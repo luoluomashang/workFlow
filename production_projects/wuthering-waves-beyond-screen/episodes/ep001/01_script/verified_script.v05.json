@@ -1,0 +1,287 @@
+{
+  "schema_version": "1.0",
+  "episode_id": "ep001",
+  "title": "达妮娅｜第一次见面",
+  "target_duration_seconds": 90,
+  "pov": {
+    "type": "first_person",
+    "viewpoint_character": "玩家／漂泊者",
+    "face_visibility": "never_visible"
+  },
+  "setting": {
+    "primary_location": "漂泊者现实世界中的写实卧室",
+    "time": "傍晚或夜间",
+    "aspect_ratio": "16:9",
+    "visual_rules": [
+      "全程玩家第一视角",
+      "显示器只呈现达妮娅动态角色影像和不可辨识的抽取光效",
+      "粉蓝回音包裹黑色虚空形成裂缝",
+      "达妮娅保持二转三游戏 CG 质感且不真人化"
+    ],
+    "ambient_audio": [
+      "卧室空调低鸣",
+      "电脑风扇声",
+      "衣饰、座椅和床垫的真实物理声"
+    ]
+  },
+  "characters": [
+    {
+      "id": "rover",
+      "name": "玩家／漂泊者",
+      "knowledge": "身处自己的现实世界，知道游戏是自己在这个世界观察索拉里斯的媒介",
+      "performance": "只以声音、双手、局部手臂和第一视角身体反应出现，不露脸"
+    },
+    {
+      "id": "daniya",
+      "name": "达妮娅",
+      "knowledge": "来自索拉里斯，穿越前失落于虚空；直接认出眼前人是漂泊者，并把卧室理解为漂泊者真实存在的陌生故乡",
+      "performance": "粉色长发、主体服装轮廓、红手套、黑白粉蓝配色和主要配饰稳定；从警觉、好奇和调侃过渡到明显心动"
+    }
+  ],
+  "story_beats": [
+    {
+      "id": "beat_01_promise",
+      "time_hint": "约 00—08 秒",
+      "action": "玩家在卧室看到不可读的粉蓝抽取光效定格为达妮娅动态角色影像，先兴奋前倾，再认真许诺一定会找到她。",
+      "camera": "第一视角坐在书桌前，手按桌沿；屏幕无可读文字或 UI。",
+      "audio": "卧室底噪、电脑风扇、克制的游戏成功音。",
+      "dialogue_line_ids": ["line_01"]
+    },
+    {
+      "id": "beat_02_arrival",
+      "time_hint": "约 08—17 秒",
+      "action": "床铺上方的粉蓝回音包裹黑色虚空撕开裂缝；玩家推椅起身后退，达妮娅失衡跌到床上，床垫深陷后明显回弹。",
+      "camera": "第一视角急转向床，随起身抬高并本能后撤，冷光扫过镜头边缘。",
+      "audio": "游戏异常失真、回音嗡鸣、空间撕裂、椅轮滑动、衣料摩擦与床垫沉响。",
+      "dialogue_line_ids": []
+    },
+    {
+      "id": "beat_03_recognition",
+      "time_hint": "约 17—31 秒",
+      "action": "达妮娅撑起身体扫视房间，随后直接认出漂泊者并急切确认双方位置；玩家结巴后退，缓过来才说明这里是自己的世界。",
+      "camera": "聚焦玩家挡在身前的手，再回到达妮娅由警觉转为惊喜的表情。",
+      "audio": "床垫余响、裂缝低频脉动与清晰呼吸。",
+      "dialogue_line_ids": ["line_02", "line_03", "line_04"]
+    },
+    {
+      "id": "beat_04_screen_and_hometown",
+      "time_hint": "约 31—45 秒",
+      "action": "达妮娅走到桌边，明确指向屏幕并比对自己；听完游戏媒介解释后，她重新打量卧室和漂泊者，确认这里才是漂泊者的故乡。",
+      "camera": "第一视角跟随达妮娅侧移，从无可读信息的屏幕转向床、台灯、虚焦窗景，最后回到她。",
+      "audio": "电脑风扇、裂缝轻微起伏与衣饰细响。",
+      "dialogue_line_ids": ["line_05", "line_06", "line_07"]
+    },
+    {
+      "id": "beat_05_pulled_me",
+      "time_hint": "约 45—51 秒",
+      "action": "达妮娅微眯眼追问“终于抽到我”；玩家手指尴尬蜷起，无意间坦白一直想让她来到身边。",
+      "camera": "在达妮娅审视的笑意和玩家蜷起的手指之间自然移动。",
+      "audio": "卧室底噪与两人短暂呼吸停顿。",
+      "dialogue_line_ids": ["line_08", "line_09"]
+    },
+    {
+      "id": "beat_06_flustered_repair",
+      "time_hint": "约 51—64 秒",
+      "action": "达妮娅靠近镜头、歪头带笑；玩家意识到暧昧后摊开蜷起的手指，慌张解释一起行动，达妮娅不退反而追问，玩家脱口承认没想到她真会过来。",
+      "camera": "达妮娅近景压近镜头，玩家慌忙摊开的手留在画面下缘。",
+      "audio": "语速加快、衣饰轻响，裂缝低鸣在尾句时异常升高。",
+      "dialogue_line_ids": ["line_10", "line_11", "line_12"]
+    },
+    {
+      "id": "beat_07_rift_closes",
+      "time_hint": "约 64—69.5 秒",
+      "action": "床铺上方裂缝骤然收缩并彻底关闭；玩家试探消失处后询问能否返回，达妮娅闭眼感应，睁眼明确摇头。",
+      "camera": "从达妮娅近景急转至床铺上方，再落到玩家触摸正常空气的手和达妮娅摇头的动作。",
+      "audio": "尖锐收缩、低频抽离、清脆闭合，随后只剩卧室底噪。",
+      "dialogue_line_ids": ["line_13"]
+    },
+    {
+      "id": "beat_08_temporary_stay",
+      "time_hint": "约 69.5—75 秒",
+      "action": "达妮娅确认暂时找不到归路；玩家立刻转回，掌心朝上并笑着欢迎她留下，达妮娅眼神随之变软。",
+      "camera": "从达妮娅摇头落到玩家邀请般摊开的手，再抬回她的表情。",
+      "audio": "安静卧室底噪与一句带笑的欢迎。",
+      "dialogue_line_ids": ["line_14", "line_15"]
+    },
+    {
+      "id": "beat_09_confession",
+      "time_hint": "约 75—90 秒",
+      "action": "达妮娅脸红并明显心动，靠近后以红手套握住玩家的手；说完第一次承诺后，她环顾房间，再次直视镜头，明确喜欢漂泊者。",
+      "camera": "随牵手自然前移，结束时停在相握的手与达妮娅明亮的表情之间。",
+      "audio": "手套与手掌轻触、衣饰微响、柔和卧室底噪，无旁白。",
+      "dialogue_line_ids": ["line_16", "line_17"]
+    }
+  ],
+  "dialogue_lines": [
+    {
+      "id": "line_01",
+      "speaker": "玩家",
+      "text": "终于抽到达妮娅了……达妮娅，我一定会找到你的。",
+      "intent": "以抽取成功的惊喜建立钩子，并认真许下寻找承诺。",
+      "required_locked": false
+    },
+    {
+      "id": "line_02",
+      "speaker": "玩家",
+      "text": "发、发生什么了？达……达妮娅？！",
+      "intent": "用结巴与后退呈现穿越成真的强烈震惊。",
+      "required_locked": false
+    },
+    {
+      "id": "line_03",
+      "speaker": "达妮娅",
+      "text": "漂泊者！真的是你。你怎么在这里？这里是哪儿？我们回到索拉里斯了吗？",
+      "intent": "直接认出漂泊者，急切确认双方位置和是否回到索拉里斯。",
+      "required_locked": false
+    },
+    {
+      "id": "line_04",
+      "speaker": "玩家",
+      "text": "这可能有点难解释。这里是我的世界。",
+      "intent": "承认情形复杂，并确认这里是漂泊者的现实世界。",
+      "required_locked": false
+    },
+    {
+      "id": "line_05",
+      "speaker": "达妮娅",
+      "text": "这是……我？",
+      "intent": "以真实存在者的视角错愕确认屏幕影像。",
+      "required_locked": true,
+      "required_order": 1
+    },
+    {
+      "id": "line_06",
+      "speaker": "玩家",
+      "text": "那是游戏。你可以把它理解成……我在这个世界观察索拉里斯的方式。",
+      "intent": "将游戏解释为现实观察索拉里斯的媒介，不把达妮娅虚构化。",
+      "required_locked": true,
+      "required_order": 2
+    },
+    {
+      "id": "line_07",
+      "speaker": "达妮娅",
+      "text": "所以这里才是漂泊者的故乡？难怪和我知道的地方完全不一样。",
+      "intent": "重新打量卧室与漂泊者，确认现实世界是他的故乡。",
+      "required_locked": true,
+      "required_order": 3
+    },
+    {
+      "id": "line_08",
+      "speaker": "达妮娅",
+      "text": "‘终于抽到我’是什么意思？",
+      "intent": "微眯眼字面追问开场用语，开启误解喜剧。",
+      "required_locked": true,
+      "required_order": 4
+    },
+    {
+      "id": "line_09",
+      "speaker": "玩家",
+      "text": "就是……我一直想让你来我身边。",
+      "intent": "手指尴尬蜷起，无意间坦白自己的期待。",
+      "required_locked": true,
+      "required_order": 5
+    },
+    {
+      "id": "line_10",
+      "speaker": "玩家",
+      "text": "那个不是你想的意思！就是……从现在开始，你可以和我一起行动了。",
+      "intent": "意识到暧昧后慌张补救，将抽取解释为可以一起行动。",
+      "required_locked": true,
+      "required_order": 6
+    },
+    {
+      "id": "line_11",
+      "speaker": "达妮娅",
+      "text": "哦，原来漂泊者这么希望我来到你身边？",
+      "intent": "靠近镜头、歪头带笑，顺势调侃漂泊者。",
+      "required_locked": true,
+      "required_order": 7
+    },
+    {
+      "id": "line_12",
+      "speaker": "玩家",
+      "text": "我只是没想到你会真的过来啊！",
+      "intent": "在达妮娅追问下脱口承认自己对她到来的震惊。",
+      "required_locked": true,
+      "required_order": 8
+    },
+    {
+      "id": "line_13",
+      "speaker": "玩家",
+      "text": "通道没了……你还能回去吗？",
+      "intent": "看到裂缝关闭后担心达妮娅能否返回。",
+      "required_locked": true,
+      "required_order": 9
+    },
+    {
+      "id": "line_14",
+      "speaker": "达妮娅",
+      "text": "暂时找不到回去的路。看来，要打扰你一阵子了。",
+      "intent": "感应后摇头，承认暂时无法返回并试探提出留下。",
+      "required_locked": true,
+      "required_order": 10
+    },
+    {
+      "id": "line_15",
+      "speaker": "玩家",
+      "text": "欢迎打扰！",
+      "intent": "笑着、毫不犹豫地欢迎达妮娅暂住。",
+      "required_locked": true,
+      "required_order": 11
+    },
+    {
+      "id": "line_16",
+      "speaker": "达妮娅",
+      "text": "我说过，下次见面，会把所有的讨厌都换成喜欢。现在，我真的见到你了。",
+      "intent": "脸红心动，握住玩家的手并回收再次见面的承诺。",
+      "required_locked": true,
+      "required_order": 12
+    },
+    {
+      "id": "line_17",
+      "speaker": "达妮娅",
+      "text": "你的故乡，我会努力喜欢。至于漂泊者……不用努力，我已经喜欢上了。",
+      "intent": "环顾房间后重新直视漂泊者，直白确认已经喜欢上他。",
+      "required_locked": true,
+      "required_order": 13
+    }
+  ],
+  "dialogue_statistics": {
+    "counting_method": "dialogue_characters 按 Unicode 字符逐个计数并包含标点；spoken_characters 仅计汉字、字母和数字，排除标点及空白",
+    "all_dialogue": {
+      "line_count": 17,
+      "dialogue_characters": 350,
+      "spoken_characters": 292
+    },
+    "required_second_half_dialogue": {
+      "line_count": 13,
+      "dialogue_characters": 261,
+      "spoken_characters": 220
+    },
+    "natural_table_read_estimate_seconds": {
+      "minimum": 84,
+      "maximum": 89,
+      "basis": "中文现场口语每秒约 4.3—4.8 个口语字符，加入约 18—21 秒可见反应、停顿和环境声，并允许少量动作与对白自然重叠"
+    }
+  },
+  "ending_state": {
+    "rift": "closed",
+    "daniya_return_status": "感应后确认暂时找不到返回索拉里斯的路",
+    "living_arrangement": "达妮娅提出打扰一阵，漂泊者笑着欢迎她暂住",
+    "relationship": "达妮娅主动靠近并握住漂泊者的手，明确表示已经喜欢上他",
+    "unresolved": "穿越机制保持未知"
+  },
+  "constraints": [
+    "13 句指定后半段对白逐字逐序保留，不删减、不合并、不改写",
+    "不展示玩家正脸或面部反射",
+    "不让达妮娅知道或使用玩家概念",
+    "不让达妮娅把自己理解成虚构角色",
+    "不把现实世界误写成索拉里斯",
+    "不把达妮娅真人化",
+    "不出现字幕、标题、可读文字、可读 UI、Logo 或水印",
+    "不接入外部生成、编辑、TTS 或发布 API",
+    "不解释完整穿越机制",
+    "不加入未确认角色群像或额外旁白",
+    "时间提示仅作连续表演参考，不构成正式分段"
+  ]
+}

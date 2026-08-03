@@ -1,0 +1,92 @@
+{
+  "allowed_input_paths": [
+    "episodes/ep001/02_segments/segments.v01.json",
+    "episodes/ep001/04_storyboards/ep001-s01/panels/panel_001.v01.png",
+    "episodes/ep001/04_storyboards/ep001-s01/panels/panel_002.v02.png",
+    "episodes/ep001/04_storyboards/ep001-s01/panels/panel_003.v03.png",
+    "episodes/ep001/04_storyboards/ep001-s01/storyboard.v01.json",
+    "episodes/ep001/04_storyboards/ep001-s01/storyboard_grid.v01.png"
+  ],
+  "allowed_output_root": "staging/agent-runs/run-70392f66e671506b858895e47147a6ef",
+  "created_at": "2026-07-30T16:09:48+00:00",
+  "locked_input_artifact_ids": {
+    "episodes/ep001/02_segments/segments.v01.json": "artifact-04a89bb3df265d6685da56ba7ea09cdb",
+    "episodes/ep001/04_storyboards/ep001-s01/panels/panel_001.v01.png": "artifact-d8f72d134fb1572d8443b0f00b977dee",
+    "episodes/ep001/04_storyboards/ep001-s01/panels/panel_002.v02.png": "artifact-5904c22f5cb85c9985c4fb23247b1716",
+    "episodes/ep001/04_storyboards/ep001-s01/panels/panel_003.v03.png": "artifact-e247edfc8ce35bc588f075212f0e205e",
+    "episodes/ep001/04_storyboards/ep001-s01/storyboard.v01.json": "artifact-d46d473c1ecc50709a7a4abec1e34a33",
+    "episodes/ep001/04_storyboards/ep001-s01/storyboard_grid.v01.png": "artifact-fff5849a4a3357b3a2c7043a9ae591b0"
+  },
+  "locked_input_hashes": {
+    "episodes/ep001/02_segments/segments.v01.json": "c552af86e3fa4e7c8cc615cdb05f80b7e4c4f3aabcca91e98cb2eb06d397badf",
+    "episodes/ep001/04_storyboards/ep001-s01/panels/panel_001.v01.png": "2b9ce386bb4355a2a84a22dd77817fbf6100b94089819af491a046ed75aa9032",
+    "episodes/ep001/04_storyboards/ep001-s01/panels/panel_002.v02.png": "7bded183b8663dfe5a61c7466d5ca2a9e540b3781ce10b4b11a6d51c6b8a8013",
+    "episodes/ep001/04_storyboards/ep001-s01/panels/panel_003.v03.png": "88a90dc2f636cc3d34b3af2d4935846f82486c5ee84069c1f921a1c787d94fc6",
+    "episodes/ep001/04_storyboards/ep001-s01/storyboard.v01.json": "a474395aa287bff3c2c709e2be79cf647e54a75b7cb497411c4ee42bd8ac5358",
+    "episodes/ep001/04_storyboards/ep001-s01/storyboard_grid.v01.png": "263e5d8d8440f8f2375a26eb527d883a13fbf52e16af5f9d6a3b4a47cda5c814"
+  },
+  "output_contract": {
+    "storyboard_review.md": {
+      "constraints": "report evidence from the locked storyboard JSON, deterministic grid and every panel; do not claim a human gate decision",
+      "decision_values": [
+        "PASS",
+        "REVISE"
+      ],
+      "required_checks": [
+        "sequential_story_beats",
+        "character_identity",
+        "spatial_and_prop_continuity",
+        "approved_visual_assets",
+        "text_logo_watermark_absence",
+        "safe_16_9_crop"
+      ],
+      "type": "markdown"
+    }
+  },
+  "parent_episode_id": "ep001",
+  "required_outputs": [
+    "storyboard_review.md"
+  ],
+  "required_tool": null,
+  "role": "storyboard_director",
+  "run_id": "run-70392f66e671506b858895e47147a6ef",
+  "scope": {
+    "id": "ep001-s01",
+    "type": "segment"
+  },
+  "segment": {
+    "active_approved_video_artifact_id": null,
+    "active_raw_video_artifact_id": null,
+    "active_seedance_task_artifact_id": null,
+    "active_storyboard_artifact_id": null,
+    "character_asset_ids": [
+      "phibee-character",
+      "nuonu-character"
+    ],
+    "current_phase": "STORYBOARD_DRAFT",
+    "dialogue_intent": "无旁白、无背景音乐、无字幕；仅竹叶和游客环境声、风声、脚步声。菲比啾比在礼让与追帽时以名字发声“菲比啾比／菲比啾比！”，糯糯在跟上时轻声“糯糯”。",
+    "entry_state": "熊猫基地游客竹林步道；菲比啾比戴着唯一的帽子，糯糯在其后侧；两人面向前方，准备沿安全游客动线同行。",
+    "episode_id": "ep001",
+    "exit_state": "熊猫基地游客竹林步道；唯一帽子已飞在两人前方的前景外；菲比啾比无帽并向前起跑，糯糯在后方同向追随。",
+    "full_auto_redraws_used": 0,
+    "location_asset_ids": [
+      "panda-base-location"
+    ],
+    "order": 1,
+    "panel_auto_redraws_used": {},
+    "panel_count": 3,
+    "prop_asset_ids": [
+      "phibee-hat"
+    ],
+    "segment_id": "ep001-s01",
+    "story_beats": [
+      "0-5s：戴帽的菲比啾比在熊猫基地游客竹林步道礼貌侧身让路，示意糯糯同行。",
+      "5-10s：阵风掀起帽檐；菲比啾比按帽失败，单一帽子向前翻飞，糯糯抬眼跟随。",
+      "10-15s：帽子飞出前景；无帽菲比啾比俯身向前起跑，糯糯停顿后同向追上。"
+    ],
+    "target_duration_seconds": 15.0,
+    "time_range": "1",
+    "visual_continuity": "低机位表现20–30厘米玩偶尺度，保持接触阴影和环境反光；帽子从菲比啾比头上被风卷至前方，角色与帽子均向前运动。"
+  },
+  "stage": "storyboard_review"
+}

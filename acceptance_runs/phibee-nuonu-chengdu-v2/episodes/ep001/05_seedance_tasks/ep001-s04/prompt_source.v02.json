@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "segment_id": "ep001-s04",
+  "duration_seconds": 15.0,
+  "scene": "宽窄巷子内串串香店的安全空处：无文字遮棚、稳定串串锅和一根远大于角色的竹签处于分离景深。唯一帽子停在遮棚边缘。",
+  "look_and_feel": "Q版2D原画、平面材质与清晰描边，低机位突出20—30厘米玩偶和超大竹签的尺度关系。右向运动轴承接前段，锅中暖蒸汽、轻沸与竹签摩擦建立香气氛围。锅具保持远景稳定。",
+  "characters": [
+    {"name": "菲比啾比", "visual_asset_id": "artifact-54e14fc5d058570490415008be0f4d7b", "persistent_rule": "金色长发、紫色大眼、白黑制服配亮蓝领带与黑手套的Q版女孩；身份、服装、平面材质和小巧玩偶尺度始终一致，性格友善又冒失。"},
+    {"name": "糯糯", "visual_asset_id": "artifact-057c846d102056ecadab10190928c653", "persistent_rule": "薄荷绿长发、半垂眼、红白和服式外套与红色蝴蝶结的Q版女孩；身份、服装、平面材质和小巧玩偶尺度始终一致，性格安静、体贴且可靠。"}
+  ],
+  "shots": [
+    {
+      "shot_number": 1, "panel_id": "ep001-s04-p01", "start_seconds": 0, "end_seconds": 5,
+      "framing_and_composition": "低机位中广景，无文字遮棚位于右上方并托住帽子；稳定串串锅置于右侧中后景，菲比啾比在前中景闻向蒸汽，糯糯在其后观察。",
+      "camera": "镜头从前中景缓缓推向右侧蒸汽。",
+      "beats": [
+        {"kind": "event", "description": "唯一帽子停在无文字遮棚边缘，稳定锅具的蒸汽飘入安全空处"},
+        {"kind": "action", "character": "菲比啾比", "description": "无帽停下追逐，俯身闻向锅中香气"},
+        {"kind": "reaction", "character": "糯糯", "description": "在后方安静观察她转移注意力"},
+        {"kind": "dialogue", "speaker": "菲比啾比", "tone": "陶醉轻软", "text": "菲比啾比…", "synchronous_action": "凑近蒸汽"}
+      ]
+    },
+    {
+      "shot_number": 2, "panel_id": "ep001-s04-p02", "start_seconds": 5, "end_seconds": 10,
+      "framing_and_composition": "低机位中广景，单根超大竹签横贯前中景成为唯一焦点；菲比啾比双手拖签朝右侧安全锅边移动，糯糯留在左后方只观察，帽子仍在上方遮棚。",
+      "camera": "镜头贴着竹签向右侧平移。",
+      "beats": [
+        {"kind": "action", "character": "菲比啾比", "description": "无帽双手拖住远大于自身的竹签，朝安全锅边挪动"},
+        {"kind": "reaction", "character": "糯糯", "description": "站在左后方警觉观察，双手始终不碰竹签"},
+        {"kind": "event", "description": "锅具、桌椅和食物保持稳定，帽子继续停在遮棚边缘"},
+        {"kind": "dialogue", "speaker": "菲比啾比", "tone": "兴奋", "text": "菲比啾比！", "synchronous_action": "拖动竹签"}
+      ]
+    },
+    {
+      "shot_number": 3, "panel_id": "ep001-s04-p03", "start_seconds": 10, "end_seconds": 15,
+      "framing_and_composition": "低机位中广景，糯糯位于左前景，一手稳住横向竹签，另一手接住下落的帽子；菲比啾比在中景继续看向右侧稳定锅具。",
+      "camera": "镜头从遮棚向下轻移至糯糯的双手。",
+      "beats": [
+        {"kind": "event", "description": "唯一帽子从遮棚边缘轻轻飘下"},
+        {"kind": "action", "character": "糯糯", "description": "左手稳住竹签，右手接住帽子"},
+        {"kind": "reaction", "character": "菲比啾比", "description": "仍沉醉地望着锅中香气"},
+        {"kind": "dialogue", "speaker": "糯糯", "tone": "平静可靠", "text": "糯糯", "synchronous_action": "接住帽子"}
+      ]
+    }
+  ]
+}

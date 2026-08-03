@@ -1,0 +1,5 @@
+{"type":"server-started","port":52691,"host":"127.0.0.1","url_host":"localhost","url":"http://localhost:52691","screen_dir":"E:\\codex\\workFlow\\.superpowers\\brainstorm\\codex-9164-1783178799\\content","state_dir":"E:\\codex\\workFlow\\.superpowers\\brainstorm\\codex-9164-1783178799\\state"}
+{"type":"screen-added","file":"E:\\codex\\workFlow\\.superpowers\\brainstorm\\codex-9164-1783178799\\content\\setting-direction.html"}
+{"source":"user-event","type":"click","text":"B\n    \n      公园观察异常生物\n      现实公园里发现一只很普通却被她们误判成异常生物的小东西，名字更贴题。","choice":"b","id":null,"timestamp":1783178917090}
+{"type":"screen-added","file":"E:\\codex\\workFlow\\.superpowers\\brainstorm\\codex-9164-1783178799\\content\\waiting-after-direction.html"}
+{"type":"server-stopped","reason":"idle timeout"}

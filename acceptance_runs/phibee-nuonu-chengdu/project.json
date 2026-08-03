@@ -1,0 +1,17 @@
+{
+  "project_id": "phibee-nuonu-chengdu",
+  "title": "菲比啾比与糯糯环游中国",
+  "format": "75秒城市单元轻喜剧",
+  "target_audience": "全年龄短视频观众",
+  "genre": "轻松幽默旅行单元剧",
+  "visual_style": "Q版角色置入摄影级真实世界，玩偶尺度20至30厘米",
+  "default_aspect_ratio": "16:9",
+  "default_resolution": "1280x720",
+  "seedance_allowed_durations_seconds": [
+    15.0
+  ],
+  "video_duration_tolerance_seconds": 1.0,
+  "created_at": "2026-07-27T11:09:41+00:00",
+  "updated_at": "2026-07-27T11:09:41+00:00",
+  "schema_version": "2.0"
+}

@@ -1,0 +1,78 @@
+{
+  "assets": [
+    {
+      "applicable_segments": [
+        "A1",
+        "A2",
+        "B1",
+        "B2"
+      ],
+      "artifact_id": "artifact-935c1a42d610535cbec81664ea28a322",
+      "asset_id": "character-red-fighter",
+      "asset_type": "character",
+      "canonical_file": "episodes/ep001/03_visual_assets/characters/red_fighter/reference.v02.png",
+      "fixed_traits": [
+        "约30岁的成年虚构男性，人物身份、五官与年龄感四段保持一致",
+        "较矮壮的爆发型力量选手，宽肩、厚躯干、粗壮四肢",
+        "温暖中等肤色，方形脸，黑色极短寸发",
+        "暗绯红无袖压缩上衣",
+        "黑色格斗短裤，带低调暗红拼片",
+        "红色手绑带，赤脚",
+        "沉稳、克制、具有压迫感"
+      ],
+      "forbidden_drift": [
+        "不得改变人物身份、脸型、肤色、发型、年龄感或矮壮宽厚体型",
+        "不得更换上衣、短裤、暗红配色、红色手绑带或赤脚状态",
+        "不得变成高瘦长肢体型，不得与蓝方外貌或服装特征混淆",
+        "不得增加鞋袜、拳套、武器、品牌标记、Logo、文字或水印",
+        "不得出现血液、开放性伤口、残肢或可见严重伤害",
+        "不得增加第二个红方、额外肢体或不稳定的人体结构"
+      ],
+      "reference_name": "红方",
+      "sha256": "366b93272ad6d8ff9f198eb19c9077297f40a264d38a7520f0fd7453fd0c708f",
+      "source_file": "characters/red_fighter/reference.png",
+      "variable_traits": [
+        "可随九节拍变化的格斗架势、重心、步幅与肢体动作",
+        "可随接触和防守变化的轻微表情、呼吸与肌肉张力",
+        "可随固定全景或动态跟拍产生的合理视角与透视变化"
+      ]
+    },
+    {
+      "applicable_segments": [
+        "A1",
+        "A2",
+        "B1",
+        "B2"
+      ],
+      "artifact_id": "artifact-a44bcdd63e7b5fc79a60cc2a3cacd5c2",
+      "asset_id": "character-blue-fighter",
+      "asset_type": "character",
+      "canonical_file": "episodes/ep001/03_visual_assets/characters/blue_fighter/reference.v01.png",
+      "fixed_traits": [
+        "约28岁的成年虚构男性，人物身份、五官与年龄感四段保持一致",
+        "明显更高、更精瘦的灵活反击型选手，长臂长腿",
+        "深棕肤色，高颧骨，短而紧密的黑色卷发",
+        "深海军蓝短袖压缩上衣",
+        "石板灰格斗短裤，带低调暗蓝拼片",
+        "蓝色手绑带，赤脚",
+        "冷静、警觉、敏捷"
+      ],
+      "forbidden_drift": [
+        "不得改变人物身份、脸型、肤色、发型、年龄感或高瘦长肢体型",
+        "不得更换上衣、短裤、深蓝配色、蓝色手绑带或赤脚状态",
+        "不得变成矮壮厚躯干体型，不得与红方外貌或服装特征混淆",
+        "不得增加鞋袜、拳套、武器、品牌标记、Logo、文字或水印",
+        "不得出现血液、开放性伤口、残肢或可见严重伤害",
+        "不得增加第二个蓝方、额外肢体或不稳定的人体结构"
+      ],
+      "reference_name": "蓝方",
+      "sha256": "a0017572b68f32adcbb8235f9f7abcdb09d84da67b9d17b7245a9d28e6321609",
+      "source_file": "characters/blue_fighter/reference.png",
+      "variable_traits": [
+        "可随九节拍变化的格斗架势、重心、步幅与肢体动作",
+        "可随后仰、拨挡、下潜和反击变化的轻微表情、呼吸与肌肉张力",
+        "可随固定全景或动态跟拍产生的合理视角与透视变化"
+      ]
+    }
+  ]
+}

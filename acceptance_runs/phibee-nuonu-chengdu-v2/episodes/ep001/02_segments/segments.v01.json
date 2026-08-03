@@ -1,0 +1,100 @@
+{
+  "episode_id": "ep001",
+  "segments": [
+    {
+      "segment_id": "ep001-s01",
+      "order": 1,
+      "target_duration_seconds": 15.0,
+      "panel_count": 3,
+      "story_beats": [
+        "0-5s：戴帽的菲比啾比在熊猫基地游客竹林步道礼貌侧身让路，示意糯糯同行。",
+        "5-10s：阵风掀起帽檐；菲比啾比按帽失败，单一帽子向前翻飞，糯糯抬眼跟随。",
+        "10-15s：帽子飞出前景；无帽菲比啾比俯身向前起跑，糯糯停顿后同向追上。"
+      ],
+      "dialogue_intent": "无旁白、无背景音乐、无字幕；仅竹叶和游客环境声、风声、脚步声。菲比啾比在礼让与追帽时以名字发声“菲比啾比／菲比啾比！”，糯糯在跟上时轻声“糯糯”。",
+      "visual_continuity": "低机位表现20–30厘米玩偶尺度，保持接触阴影和环境反光；帽子从菲比啾比头上被风卷至前方，角色与帽子均向前运动。",
+      "entry_state": "熊猫基地游客竹林步道；菲比啾比戴着唯一的帽子，糯糯在其后侧；两人面向前方，准备沿安全游客动线同行。",
+      "exit_state": "熊猫基地游客竹林步道；唯一帽子已飞在两人前方的前景外；菲比啾比无帽并向前起跑，糯糯在后方同向追随。",
+      "character_asset_ids": ["phibee-character", "nuonu-character"],
+      "location_asset_ids": ["panda-base-location"],
+      "prop_asset_ids": ["phibee-hat"],
+      "style_asset_ids": ["duo-composite-style"]
+    },
+    {
+      "segment_id": "ep001-s02",
+      "order": 2,
+      "target_duration_seconds": 15.0,
+      "panel_count": 3,
+      "story_beats": [
+        "15-20s：帽子越过低矮护栏，菲比啾比借落叶垫脚跃上石沿，落地关系清晰。",
+        "20-25s：菲比啾比继续向前冲过被游客碰歪的空白小木牌；糯糯停下扶正木牌。",
+        "25-30s：菲比啾比扑向将落地帽子而扑空；上升气流把帽子带往前方，糯糯追到她身边。"
+      ],
+      "dialogue_intent": "无旁白、无背景音乐、无字幕；风声、落叶摩擦、落地声、木牌轻响和脚步声承接追逐。糯糯扶牌时“糯糯”，菲比啾比扑空时“菲比啾比！”。",
+      "visual_continuity": "承接s01的同向追逐和无帽状态；同一顶帽子始终在前方，空白木牌不得出现可读文字。结尾以帽子、菲比啾比、糯糯从后向前的运动为遮挡转场预备。",
+      "entry_state": "熊猫基地游客竹林步道；唯一帽子已飞在两人前方的前景外；菲比啾比无帽并向前起跑，糯糯在后方同向追随。",
+      "exit_state": "熊猫基地游客步道；唯一帽子被上升气流带在菲比啾比与糯糯前方；菲比啾比无帽坐起后指向前方，糯糯已到其身边；三者继续同向向前。",
+      "character_asset_ids": ["phibee-character", "nuonu-character"],
+      "location_asset_ids": ["panda-base-location"],
+      "prop_asset_ids": ["phibee-hat"],
+      "style_asset_ids": ["duo-composite-style"]
+    },
+    {
+      "segment_id": "ep001-s03",
+      "order": 3,
+      "target_duration_seconds": 15.0,
+      "panel_count": 3,
+      "story_beats": [
+        "30-35s：以前景空白纸伞、竹叶和灰砖纹理同向掠过遮挡切开；镜头在宽窄巷子入口接上帽子在前、两人紧随的前向运动。",
+        "35-40s：菲比啾比沿灰砖墙根追跑，帽子擦过半掩木门；糯糯绕过竹椅并避开盖碗茶桌。",
+        "40-45s：帽子借热气上扬向巷口；菲比啾比踩竹椅边缘预备跃起，糯糯从后扶稳竹椅。"
+      ],
+      "dialogue_intent": "无旁白、无背景音乐、无字幕；转场掠过声、风声、脚步、轻微瓷响、热气与椅子微响。菲比啾比在起跳前“菲比啾比！”，糯糯扶椅时“糯糯”。",
+      "visual_continuity": "s02→s03严格使用验证剧本的同向遮挡转场：遮挡前后帽子均在前、菲比啾比与糯糯均从后向前；不反轴、不停顿。宽窄巷子保持无文字前景与川西院落特征。",
+      "entry_state": "熊猫基地游客步道；唯一帽子被上升气流带在菲比啾比与糯糯前方；菲比啾比无帽坐起后指向前方，糯糯已到其身边；三者继续同向向前。",
+      "exit_state": "宽窄巷子院落巷口；唯一帽子在热气中上扬至前方遮棚方向；菲比啾比无帽站在被糯糯从后扶稳的竹椅边缘，二人均面向前方。",
+      "character_asset_ids": ["phibee-character", "nuonu-character"],
+      "location_asset_ids": ["kuanzhai-location"],
+      "prop_asset_ids": ["phibee-hat"],
+      "style_asset_ids": ["duo-composite-style"]
+    },
+    {
+      "segment_id": "ep001-s04",
+      "order": 4,
+      "target_duration_seconds": 15.0,
+      "panel_count": 3,
+      "story_beats": [
+        "45-50s：帽子停在无文字遮棚边缘；串串锅蒸汽飘来，菲比啾比由追帽转为闻香。",
+        "50-55s：菲比啾比忘记帽子，双手拖住远大于自身的串串竹签向安全锅边移动，锅具稳定。",
+        "55-60s：糯糯一手稳住竹签，另一手接住从遮棚飘下的同一顶帽子；菲比啾比仍看着锅。"
+      ],
+      "dialogue_intent": "无旁白、无背景音乐、无字幕；街巷环境、轻沸、竹签摩擦和布料轻响。菲比啾比闻香与拖签时“菲比啾比…／菲比啾比！”，糯糯接帽时“糯糯”。",
+      "visual_continuity": "承接s03：同一帽子从前方热气轨迹落至无文字遮棚边缘，再由糯糯接住；菲比啾比全程无帽。串串锅不被碰翻，角色活动于安全空处。",
+      "entry_state": "宽窄巷子院落巷口；唯一帽子在热气中上扬至前方遮棚方向；菲比啾比无帽站在被糯糯从后扶稳的竹椅边缘，二人均面向前方。",
+      "exit_state": "串串香店安全空处；唯一帽子由糯糯拿在手中，菲比啾比仍无帽并被锅中香气吸引；糯糯同时稳住竹签，二人面向锅具。",
+      "character_asset_ids": ["phibee-character", "nuonu-character"],
+      "location_asset_ids": ["chuanchuan-location"],
+      "prop_asset_ids": ["phibee-hat"],
+      "style_asset_ids": ["duo-composite-style"]
+    },
+    {
+      "segment_id": "ep001-s05",
+      "order": 5,
+      "target_duration_seconds": 15.0,
+      "panel_count": 3,
+      "story_beats": [
+        "60-65s：糯糯从菲比啾比身后将同一顶帽子轻轻戴回并整理帽檐，菲比啾比动作停住。",
+        "65-70s：戴帽后的菲比啾比恢复端正，回头看见糯糯，露出可爱疑惑。",
+        "70-75s：新锅蒸汽飘来，菲比啾比伸手摸帽檐想主动摘下；糯糯温柔而坚定地按住她的手，两人在蒸汽和接触阴影中定格。"
+      ],
+      "dialogue_intent": "无旁白、无背景音乐、无字幕；维持锅中轻沸、环境声和布料声。糯糯戴帽时“糯糯”，菲比啾比疑惑时“菲比啾比？”，结尾菲比啾比“菲比啾比…”，糯糯“糯糯”。",
+      "visual_continuity": "承接s04的糯糯持帽与两人面向锅具状态；帽子只从糯糯手中回到菲比啾比头上。结尾帽子仍被佩戴，糯糯按住的是菲比啾比欲摘帽的手。",
+      "entry_state": "串串香店安全空处；唯一帽子由糯糯拿在手中，菲比啾比仍无帽并被锅中香气吸引；糯糯同时稳住竹签，二人面向锅具。",
+      "exit_state": "串串香店安全空处；唯一帽子已戴回菲比啾比头上；菲比啾比欲摸帽檐摘帽的手被糯糯按住，二人在蒸汽与接触阴影中定格。",
+      "character_asset_ids": ["phibee-character", "nuonu-character"],
+      "location_asset_ids": ["chuanchuan-location"],
+      "prop_asset_ids": ["phibee-hat"],
+      "style_asset_ids": ["duo-composite-style"]
+    }
+  ]
+}

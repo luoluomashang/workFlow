@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "estimated_result_position": 1.0,
+  "longest_no_progress_seconds": 0.0,
+  "last_effective_change_before_end": 0.0,
+  "repeated_motion_risk": false,
+  "audio_visual_causality": "PASS：未新增对白或独立声音事件；动作接触、落脚与格挡如在后续阶段使用自然声，均有对应可见原因，不能以氛围声替代节拍进展。",
+  "upstream_owner": "segment_plan",
+  "issues": [],
+  "suggestions": [],
+  "dialogue_estimates": []
+}

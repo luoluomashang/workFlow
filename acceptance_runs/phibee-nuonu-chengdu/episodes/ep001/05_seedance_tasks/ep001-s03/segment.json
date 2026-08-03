@@ -1,0 +1,49 @@
+{
+  "audio_intent": {
+    "action_sound": [
+      "石面脚步",
+      "门轴",
+      "竹椅轻吱",
+      "盖碗盖瓷响"
+    ],
+    "allowed_character_vocalizations": {
+      "nuonu": [
+        "糯糯"
+      ],
+      "phibee": [
+        "菲比啾比"
+      ]
+    },
+    "environment_sound": [
+      "院落穿堂风",
+      "远处巷中模糊人声",
+      "树叶轻响"
+    ],
+    "generated_background_music": false,
+    "mode": "native_audio_video",
+    "narration": false,
+    "prohibited_sound": [
+      "额外对白",
+      "文字提示音"
+    ],
+    "subtitles": false
+  },
+  "episode_id": "ep001",
+  "panel_ids": [
+    "ep001-s03-panel-001",
+    "ep001-s03-panel-002",
+    "ep001-s03-panel-003",
+    "ep001-s03-panel-004"
+  ],
+  "segment_id": "ep001-s03",
+  "segment_manifest_sha256": "19cd3bb044e6554fccb8d01a238863d2cfe6fa9848dc0aff808dc96f123382e3",
+  "segment_plan": {
+    "artifact_id": "artifact-9c6ba54e345a5814a08e32ac386e98ea",
+    "sha256": "5bbe05c8f38094019bcc697ec973d0ab117d4c296925a0c3400246657f31b659"
+  },
+  "storyboard": {
+    "artifact_id": "artifact-5f548d3d3553540e8a7299b07deb64c1",
+    "sha256": "22e01068eef74f78f7646846a14fc3143775a19311af099c8557108080109d92"
+  },
+  "target_duration_seconds": 15.0
+}

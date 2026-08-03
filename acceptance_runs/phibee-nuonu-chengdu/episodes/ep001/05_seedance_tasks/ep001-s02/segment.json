@@ -1,0 +1,49 @@
+{
+  "audio_intent": {
+    "action_sound": [
+      "石面急促脚步",
+      "起跳落地",
+      "竹编摩擦",
+      "竹叶拂过"
+    ],
+    "allowed_character_vocalizations": {
+      "nuonu": [
+        "糯糯"
+      ],
+      "phibee": [
+        "菲比啾比"
+      ]
+    },
+    "environment_sound": [
+      "竹林风",
+      "远处模糊人声",
+      "鸟鸣"
+    ],
+    "generated_background_music": false,
+    "mode": "native_audio_video",
+    "narration": false,
+    "prohibited_sound": [
+      "熊猫叫声",
+      "额外对白"
+    ],
+    "subtitles": false
+  },
+  "episode_id": "ep001",
+  "panel_ids": [
+    "ep001-s02-p001",
+    "ep001-s02-p002",
+    "ep001-s02-p003",
+    "ep001-s02-p004"
+  ],
+  "segment_id": "ep001-s02",
+  "segment_manifest_sha256": "7424cb65f98c2250b6d6a2ff8d7be2050da0e4f42a007974296bbb9c4374f617",
+  "segment_plan": {
+    "artifact_id": "artifact-9c6ba54e345a5814a08e32ac386e98ea",
+    "sha256": "5bbe05c8f38094019bcc697ec973d0ab117d4c296925a0c3400246657f31b659"
+  },
+  "storyboard": {
+    "artifact_id": "artifact-d308c1531bcd5dc9a8bf1965ec28e1a6",
+    "sha256": "3fd9a4c5861d9554b88366627c3afc297345bc4900b43dba37baf699d99b398a"
+  },
+  "target_duration_seconds": 15.0
+}

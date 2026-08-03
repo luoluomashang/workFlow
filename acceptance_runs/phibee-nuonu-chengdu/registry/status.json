@@ -1,0 +1,1004 @@
+{
+  "commands": {
+    "accept-animatic-durationfix-01-20260727": [
+      "962ef04c-6f59-4e04-8d06-415aa1eabeda",
+      "dbfa166d-b2bc-4a9e-a522-645976d26b48",
+      "49827f74-48fc-42e7-a1af-2f4ae191ba85",
+      "d1f10cb4-9b02-4194-9e16-90eb7c334ce2",
+      "1d491562-5edc-46a1-beb4-5ffd1d594f85"
+    ],
+    "accept-animatic-durationfix-02-20260727": [
+      "723d9bd8-c7b4-460e-9614-89012e9b0e6a",
+      "c54892ed-3c21-4224-b21f-ff8dacf97155",
+      "1fb2807a-713b-4c8b-ae82-aabd3ddd11be",
+      "d2d449be-826a-4dd5-9817-2705c2894387",
+      "72507652-9920-4531-ae85-0e5aae42d4fc"
+    ],
+    "accept-animatic-durationfix-03-20260727": [
+      "f66d4ce8-ba7a-4f73-acd6-f02b1b235b3f",
+      "60d4425c-f57f-420b-949d-150d0ca1b763",
+      "bef0367b-a53a-4429-b520-51c81bb6c77d",
+      "256ef67b-8680-49fa-b025-5553dee8aba4",
+      "af436f26-7924-429f-882e-b90a4fec4d54"
+    ],
+    "accept-animatic-durationfix-04-20260727": [
+      "4739baec-bb66-4e68-ae71-3f8710032875",
+      "1459ec12-1724-49bf-abed-4a3354763bb7",
+      "50c5d9e1-c55d-4963-8354-5342606186f0",
+      "1be63195-b167-4a25-ad11-cedac5dd0bbf",
+      "9fb9374a-e49d-48cc-b3e8-2a23c65d5aa5"
+    ],
+    "accept-animatic-durationfix-05-20260727": [
+      "01e4408e-1b3d-4d83-aab5-cbf9cdc4a260",
+      "5fe46f1d-efc5-416d-a136-f69844be6945",
+      "b54a016e-702f-4d3c-bc1d-7feb9d52a7ec",
+      "6585139e-7461-42de-9eb5-2020e6f6e304",
+      "ac5a2e02-5db3-4915-aa07-8004add5bad4"
+    ],
+    "accept-animatic-rebuild-02-v3-20260727": [
+      "99c9e5cb-4403-40c4-8ce4-8ff8c4a55d57",
+      "11128629-dd11-456e-9968-3d61874158b4",
+      "23012c4b-9f93-4253-be8c-12c5bad9882e"
+    ],
+    "accept-animatic-rebuild-02-v4-20260727": [
+      "770da2f1-2953-4081-ac64-705bc0f7b4d2",
+      "f4c6ec6b-208f-431a-a148-dcd5ee82efe2",
+      "602ea2c5-8774-42c4-96ff-3ed3818888eb"
+    ],
+    "accept-animatic-rebuild-03-v3-20260727": [
+      "3e3be6e0-f092-4304-a928-08aebcc145ef",
+      "9010daba-aca1-4d85-bc9b-76912d530a51",
+      "b5a7b067-5c88-4909-893d-3575233bc0a0"
+    ],
+    "accept-animatic-rebuild-04-v3-20260727": [
+      "63d5f5b1-564f-4cad-963a-f7fdeaa71b32",
+      "f8341bb2-ccb6-4cd9-8c65-0191fd9ce291",
+      "bb8a5467-ed22-4e83-8ec5-bd1a3f237fa3"
+    ],
+    "accept-animatic-rebuild-04-v4-20260727": [
+      "c94ab4fc-645f-4d1c-9f44-180277895ec2",
+      "815aeefa-9948-44ba-86b3-9cce038cb496",
+      "e9234325-1ca3-400d-8583-b560d5e47be3"
+    ],
+    "accept-animatic-rebuild-04-v5-20260729": [
+      "2aeff308-7646-4424-a6fc-c2931bbeb4b3",
+      "8dafb1b0-7361-45c8-bf47-50a14869e8df",
+      "35e5ccd6-5185-4929-a016-36ea0ddc179e"
+    ],
+    "accept-animatic-rebuild-05-v3-20260729": [
+      "7c5c863f-a92b-4fff-a876-b820a96e1ad0",
+      "d9306835-178a-4650-b234-0afc8fbcebd7",
+      "aa668b52-26ac-4fa2-9dc3-7011e795b147"
+    ],
+    "accept-animatic-rebuild-05-v4-20260729": [
+      "734508b1-f56a-434d-996a-79627c8f7167",
+      "1bf7a51a-686d-4dfa-91cc-1f99277964ec",
+      "f61592ac-8b0f-4ab7-a7f6-d8214789e0d2"
+    ],
+    "accept-seedance-pack-ep001-s01-20260729-v2": [
+      "24764966-e5c6-4e9a-a2a1-3b34aaccec71",
+      "8178e129-aaea-4d45-90d4-922caac961f6"
+    ],
+    "accept-seedance-pack-ep001-s01-20260729-v4": [
+      "30073311-46a9-412f-a1de-f6dccc24ba9c",
+      "5b8f0dc5-c296-42c5-8ca1-6e72ba3ccd58",
+      "37ab3242-5007-4889-bbdd-b325bd190e9d"
+    ],
+    "accept-seedance-pack-ep001-s02-20260729-v2": [
+      "bdcada30-be7a-4c8a-af56-c0ba084b9e9d",
+      "522c6977-02e3-45a6-839a-cdf0838d7506"
+    ],
+    "accept-seedance-pack-ep001-s02-20260729-v4": [
+      "7d69982a-2641-494f-9423-6636d0df9859",
+      "d2e827ea-ae04-4109-b50f-704820f879aa",
+      "9e094c9b-c446-4ede-a6bd-b278ca4ee8eb"
+    ],
+    "accept-seedance-pack-ep001-s03-20260729-v2": [
+      "5089fe25-8e5f-4beb-8f42-fed51271c4fc",
+      "fc192415-fb72-459a-a511-2ce38eee5619"
+    ],
+    "accept-seedance-pack-ep001-s03-20260729-v4": [
+      "b52179a1-2f16-4eff-866a-735d3abf7076",
+      "5a10ee68-1de1-40b4-ae82-c8250dc91553",
+      "9aa259fa-d69d-402c-94bc-b195cb12093c"
+    ],
+    "accept-seedance-pack-ep001-s04-20260729-v2": [
+      "29d80e9c-a743-4354-a24e-e065784b7592",
+      "e559890b-594f-4628-bd7c-0db5e30d7080"
+    ],
+    "accept-seedance-pack-ep001-s04-20260729-v4": [
+      "644cc3e6-23f6-4d1f-a878-9bbd819559fd",
+      "25239439-8e79-461d-a050-1116c40504f8",
+      "12910ada-7ac9-4431-94ae-2723d947dbb6"
+    ],
+    "accept-seedance-pack-ep001-s05-20260729-v2": [
+      "2b0c28ed-692f-47dc-8cbb-1e08c4b52c0d",
+      "9eed4c81-22b8-469d-9027-fa0292f66248"
+    ],
+    "accept-seedance-pack-ep001-s05-20260729-v4": [
+      "b9107133-81f1-4959-b582-a23e38000e4b",
+      "9e50c406-ae47-4a77-ae8f-bae490694a58",
+      "03cf2cd2-053e-4602-b898-41c7a7d3f04f"
+    ],
+    "accept-storyboard-gate-pass-20260729": [
+      "765f43e7-f9f0-4bb1-8d1c-cf9d31d5c158",
+      "33f25462-bac8-4c5b-871d-b8f6a26eb93f"
+    ],
+    "accept-storyboard-refresh-prepare-05-20260727": [
+      "5b492583-242f-4968-9273-99c3487e390f"
+    ],
+    "accept-storyboard-refresh2-complete-05-20260729": [
+      "ef6658ff-6fb1-4e87-ae32-7d27d07fa488",
+      "17e93fc6-53a7-419e-b164-0c7a7e893b69",
+      "99839b51-4ec6-4553-8e49-341849e9568f",
+      "00becab8-45b0-4f56-9388-41b77aaafcf5",
+      "5dfbc40e-ce47-404c-82f8-f6d8839e6ab9",
+      "6b94eaf1-4f06-4a31-ac1d-eda4526ee9aa",
+      "9ca8eb94-a577-48fb-8570-b245ddd38e02",
+      "f46fd46c-dd00-4d07-a78f-5dab8a6db026"
+    ],
+    "accept-storyboard-refresh2-prepare-05-20260729": [
+      "2d5bdb25-9c9f-4f48-959c-be05e25fb42b"
+    ],
+    "accept-storyboard-repair-complete-02-20260727": [
+      "99a9d6ce-22c6-478c-8560-8b04821e043e",
+      "d8804194-51cc-4a8c-bd74-9b41a5f94da3",
+      "3866f929-e6e1-4aed-94b1-92147de2db95",
+      "3ac3ac9d-2619-4819-aad1-127befc1631d",
+      "2dc6e6fd-ff96-4175-a0cb-e05a5104417d",
+      "6efdce33-bedb-4745-ac97-0cc2d9e47dd1",
+      "405c6709-5f6a-41dd-b820-29da6e216d69",
+      "be186316-38da-426c-a9e9-d60d37ff7e6e",
+      "a92c588b-e4c3-4582-9487-526f8a6b5fc8",
+      "88ea8d54-dcb8-42ac-9f18-9154eff8af92",
+      "e685cec1-1601-437c-955d-49592237d782",
+      "e7529e39-84f7-489b-865d-1c2bb11d49b6",
+      "4da6bbfb-cfd5-4261-8a2c-94b36a4cd6ea",
+      "29b72689-8714-4d27-a876-00cb39eb46b4"
+    ],
+    "accept-storyboard-repair-complete-03-20260727": [
+      "0f15ab97-f6ff-48c1-b453-ac234295e287",
+      "82775788-e95b-47a6-941a-a9919c472522",
+      "ae520813-9009-4a73-9eac-850054b3fdf6",
+      "3f390fad-ce25-43fb-bd94-a902ae61d18a",
+      "75e44be3-6596-40f5-8ffc-799410cafb54",
+      "9477f65d-1c93-4af5-8283-ef09efe91975",
+      "91027bd3-a93c-4eec-a80c-78c44e3b959a",
+      "4f28e04b-0da8-41c2-9fe0-c699c73bc237",
+      "daf51972-e2d0-4080-a5ff-8faaf8a039e7",
+      "ba8c1723-e68b-475f-a576-b7d8f42d6373",
+      "3bd208fb-0209-40be-ac5a-cf19ab844612",
+      "9a2e85bf-4d91-45d1-be6f-d94ce846eab4",
+      "6a346579-63b2-4bf5-bad7-aa8093c649b2",
+      "3d557e6d-9362-4782-9948-f5f36a1ba502"
+    ],
+    "accept-storyboard-repair-complete-04-20260727": [
+      "cc1f224c-3e5c-46cb-9c7b-01f5425ef1fa",
+      "8618a0e0-2b6b-4b21-a5f7-91451433b92c",
+      "e6072ae9-c83c-48d1-ae3c-8feedb80344c",
+      "cbc12d68-f74d-4f6e-98e0-f57aabe6931a",
+      "33803f87-6e31-4d99-a9d2-dc43ff8503e2",
+      "ed0add9a-4740-42ae-b556-25939ba8b13c",
+      "55a31f0b-68b1-4f58-a4ea-88d067fb1fcb",
+      "50bb8133-2d18-4a2b-9ad8-9c39d2cd2ace",
+      "743bd183-b2d4-4f2c-a0d2-a73d02ba6b31",
+      "70c4d1b8-f9b7-429a-8de8-ff9e9b0b030c",
+      "4e884536-05b2-4390-94a4-3f134ea27fbc",
+      "4a3b7dfc-1e51-4cda-909f-90770c66d96b",
+      "60f8986b-a77d-40ff-b543-717f4296011b",
+      "ba0b1300-5171-4282-ac09-c786fc8e70c4"
+    ],
+    "accept-storyboard-repair-complete-05-20260729": [
+      "dd3f8ed3-6c9f-48ff-b009-897b17a0dec9",
+      "1096a450-0c58-4b3f-993a-b0ac8fbad2ae",
+      "9df667db-7d9e-4356-8fa0-f6e2e16f441f",
+      "6eb01854-8528-47b7-9bb2-b4627a273c77",
+      "4375a83a-3ba5-420c-9741-27796fbbfe68",
+      "a712593b-5b83-4d9a-b2e5-614bfbb950be",
+      "0f3561fd-83af-4fbb-ac28-8a0a37e0466c",
+      "28b98727-bd43-4b2d-b2a9-a2d8d3cbb541",
+      "7742a24c-69d0-412c-965d-9b35e9af0394",
+      "6d78ff73-9b62-4ac7-8698-c1ab32a87b68",
+      "b8d97c5a-25bb-49b8-9763-7f110add7b59",
+      "3f3a4615-ba87-45de-9ed0-9f3997d68600",
+      "89e42fe3-57d9-4eeb-bb51-1174a2417969",
+      "773e160c-c5c5-4827-919a-c7e82bab1cdd"
+    ],
+    "accept-storyboard-repair-prepare-02-20260727": [
+      "63c86ec9-f409-4ce0-86b6-e189826a3576"
+    ],
+    "accept-storyboard-repair-prepare-03-20260727": [
+      "ecc451da-8cdc-469e-94c0-af8b57bb8800"
+    ],
+    "accept-storyboard-repair-prepare-04-20260727": [
+      "b5de420c-c3de-41e3-bbe4-fd830a779703"
+    ],
+    "accept-storyboard-repair-prepare-05-20260729": [
+      "2e113a57-a111-4fe4-91d3-3b084873559f"
+    ],
+    "accept-storyboard-repair2-complete-02-20260727": [
+      "8089bd2d-70b5-4dc4-99bd-cce7d6ea4e05",
+      "4503a717-e691-4ca8-b642-6d20ea7b457e",
+      "70bf4d32-8055-46c0-93a2-de7684b164be",
+      "71f222ad-7a8c-49e4-8ef4-17ea711d2701",
+      "7731693e-932f-4147-9e9c-3e4774ce769e",
+      "168d4350-7add-464b-b85e-3a6d1b7b7dca",
+      "fa75d332-b6d1-4a06-b010-4a0baf11933a",
+      "9e3629aa-7c79-4ae7-b2bc-3e5dd924dba1",
+      "036124bf-5c78-4a42-a191-037d7c7a1081",
+      "a18c34ac-8a7e-4b1f-b834-618cec14ec6b",
+      "cd6c6a97-0ccd-4dc5-87e1-890c26052c86",
+      "547a8fdc-e67a-4c0a-b18c-67549446c8ec",
+      "643156f1-2ecb-489e-b0d0-2b1d1f27ea70",
+      "92494f9d-125c-4f88-8ee2-feecb02a99db"
+    ],
+    "accept-storyboard-repair2-complete-04-20260727": [
+      "6a16feac-2759-4238-828b-3361f7d63f27",
+      "811d063f-8d6d-4b16-bb75-1d70ae53ad7d",
+      "38f2c60a-8aba-4917-b6ed-9d48b889b581",
+      "81c84e22-c5be-4ec6-8a4f-9b1fb1b47238",
+      "9c109bcf-0a24-4b1b-8e18-0abdf0e1b8e3",
+      "15288636-f480-498b-9831-ee98a8860bfb",
+      "9e5e2cae-b95d-4486-8a2f-53aa64447a66",
+      "ad8f89ac-3d0c-4333-8311-48198cba8afe",
+      "ea36fde2-5668-489e-9465-0f6dac76b886",
+      "ffa7e953-1f62-4ef1-8e51-9d031ec438e2",
+      "5f2961dc-4e9b-432e-88e5-ece8158e2ee2",
+      "42ddfb55-d690-41f2-9286-60f7ea979f83",
+      "9acbb198-bf7d-47a8-97ab-1965d70da3ef",
+      "39d279ea-d1d3-4bae-a371-217526749f80"
+    ],
+    "accept-storyboard-repair2-prepare-02-20260727": [
+      "6be670ad-f6ad-40be-ba21-9e22cefd4aea"
+    ],
+    "accept-storyboard-repair2-prepare-04-20260727": [
+      "e5c2e652-7524-46c6-89c9-fdbb4ae9045c"
+    ],
+    "accept-storyboard-repair3-complete-04-20260729": [
+      "549abb4c-56cc-45e7-8e4d-ead24a2b4694",
+      "f03b481f-3587-437b-88a5-0fc7b90b7a0e",
+      "ae5c816e-31d6-4cc0-8c37-8f9318582953",
+      "6587390e-4cf9-45b7-88ef-04571b2a9869",
+      "788f403b-4212-47c2-802b-5dae535d0aa1",
+      "06788acb-f3fc-4ef1-8e66-67180d7bfa0a",
+      "b3f8d888-1e85-412f-a9fd-960f9add903e",
+      "52e24ee3-0a56-499e-bb0e-f637e68a1233",
+      "b6dc6ea5-2991-42c2-a2a2-f21ee63b3368",
+      "d2c00cb5-0596-4045-997f-31f8edb6667d",
+      "a3f60a4a-f63f-4202-b2b0-e06998a73424",
+      "5eeb9f10-13fe-4f4f-9cb3-edbfb6fcc988",
+      "4b54b314-a530-449f-a51c-7fa4a8ecb6ab",
+      "84a9e632-8bc4-4a3c-8db6-13020ecc0008"
+    ],
+    "accept-storyboard-repair3-prepare-04-20260729": [
+      "fb1fd8b0-f1f0-46ca-ac91-21003a181c51"
+    ],
+    "accept-storyboard-rereview-complete-02-20260727": [
+      "91c58935-e9a5-4c5d-9dec-583adbe7eaf6",
+      "61e0f583-2cb4-45f2-8280-9ec505f245c1",
+      "ba2a9359-4035-47c2-8d68-8da1fcd669fb"
+    ],
+    "accept-storyboard-rereview-complete-03-20260727": [
+      "2774e10d-63b8-429b-9b40-314ac71a66af",
+      "ef607a1e-f4d0-4cba-85a4-18d3438c2250",
+      "32e84113-27bd-44a2-8b65-cfddc31ffa33"
+    ],
+    "accept-storyboard-rereview-complete-04-20260727": [
+      "7d9eb77a-2ead-476b-b25c-6405ca280831",
+      "3d2ba242-8ad6-456d-a8c5-d665173b15a3",
+      "193e8581-4cd9-4aa4-8011-c7562352b79c"
+    ],
+    "accept-storyboard-rereview-complete-05-20260729": [
+      "c4dfd831-e9c5-4657-91f4-e2641ce19d9e",
+      "b1d5a175-712f-421e-a5dc-3fd63e8802ce",
+      "fa01ea9e-a65a-4608-8808-b082a36518da",
+      "e98822e3-9db8-49d3-b478-72b86e3bb75f"
+    ],
+    "accept-storyboard-rereview-prepare-02-20260727": [
+      "f2ab1611-1a32-4e73-92d5-d480ca8d8688"
+    ],
+    "accept-storyboard-rereview-prepare-03-20260727": [
+      "28d231f6-8dd9-4cee-9754-3960de748dc1"
+    ],
+    "accept-storyboard-rereview-prepare-04-20260727": [
+      "23aa8cdd-fbb8-428c-8a78-3336c3d96a70"
+    ],
+    "accept-storyboard-rereview-prepare-05-20260729": [
+      "6665483d-c6e6-4e96-bad6-50b55a9907d4"
+    ],
+    "accept-storyboard-rereview2-complete-02-20260727": [
+      "834b692c-50b0-4e4d-8088-86b16e9f39f7",
+      "f60106e4-bb2b-45a6-a735-9f4b2d005dd9",
+      "c160cc94-fd61-4d6a-b08e-e28a22a77622"
+    ],
+    "accept-storyboard-rereview2-complete-05-20260729": [
+      "8a084848-0cf6-482c-9a42-40e8f1acc596",
+      "f675c020-1f26-41fa-9a7d-ffb6ff3da25c",
+      "b2d8199d-c34b-4d5a-9942-3a7c916c4aaa"
+    ],
+    "accept-storyboard-rereview2-prepare-02-20260727": [
+      "c643c024-5fb3-4852-9211-ddad677f2dec"
+    ],
+    "accept-storyboard-rereview2-prepare-04-20260727": [
+      "a0fe39c7-2884-402c-881a-e57e20ac716c"
+    ],
+    "accept-storyboard-rereview2-prepare-05-20260729": [
+      "0ba08214-52e9-4c8e-b067-8b8949807128"
+    ],
+    "accept-storyboard-rereview3-complete-04-20260729": [
+      "4c70d978-d41c-491c-80f5-f7bc3ccea153",
+      "e8651907-9ff7-4af6-ae05-3beb2a49a7d5",
+      "2735604d-f183-456b-a1b9-cb045c739fe8"
+    ],
+    "accept-storyboard-rereview4-complete-04-20260729": [
+      "543fe749-2ec4-45f9-950a-97088be441b4",
+      "55783b28-807b-4d72-b63b-3268f4d7d908",
+      "6051c5f3-c148-4242-97f4-69dea82337d2"
+    ],
+    "accept-storyboard-rereview4-prepare-04-20260729": [
+      "08c14ad2-b031-4086-91c3-f010b292ef37"
+    ],
+    "accept-storyboard-review-complete-01-20260727": [
+      "89f19ad8-5163-4077-8908-8c8c03aacce3",
+      "13248a36-a20b-4375-857f-8e473e87cf97",
+      "d182af4a-14d8-43de-9ed3-ac38523bc8f9"
+    ],
+    "accept-storyboard-review-complete-02-20260727": [
+      "c2f66c56-3699-4d35-92bc-2f5bdf295c01",
+      "65e0440e-e2a2-4228-80a6-a30679c0aa70",
+      "0daff501-1781-4ede-98d3-d8b99ba1214d"
+    ],
+    "accept-storyboard-review-complete-03-20260727": [
+      "8d8306e9-45ca-4f31-a226-b102fb5d2c9b",
+      "61f2691b-c070-4dac-9278-c8e0c7cce80b",
+      "7921c8b6-490f-4e27-a3e2-c73727f6a3ed"
+    ],
+    "accept-storyboard-review-complete-04-20260727": [
+      "dcef7392-3b1f-4489-9676-316e10ec7ceb",
+      "d669fd66-eeb0-4e4a-bde9-5aed57598001",
+      "f4973c6a-70e7-41dd-8c2d-17e3d1d336f4"
+    ],
+    "accept-storyboard-review-complete-05-20260727": [
+      "f7b92744-978a-4fdd-9fb1-63afaa26850d",
+      "84e3c5ca-0724-473f-8a4a-92880ab25d3b",
+      "0b2e40f6-7c6c-4a8f-8086-072ee7a32dc9"
+    ],
+    "accept-storyboard-review-prepare-01-20260727": [
+      "2268d5dd-d50e-483e-84ae-705304da4a40"
+    ],
+    "accept-storyboard-review-prepare-02-20260727": [
+      "e74b6ca3-c29c-4632-ab7d-b35b4e02ac96"
+    ],
+    "accept-storyboard-review-prepare-03-20260727": [
+      "31281ea1-49e6-40ed-93b5-0c8d956f90d2"
+    ],
+    "accept-storyboard-review-prepare-04-20260727": [
+      "a797f4ca-fab4-4c97-85bb-13a58220ec05"
+    ],
+    "accept-storyboard-review-prepare-05-20260727": [
+      "a8cb9c37-e7bc-4564-8fbe-56e83d8ca06b"
+    ],
+    "acceptance-record-v1-register-20260729": [
+      "2504ae05-bb69-4967-af78-b7047623d2b7"
+    ],
+    "chengdu-brief-create-001": [
+      "5724a501-b434-4cd3-93cd-b3d9701d9b94",
+      "7fbb7a92-8c8c-43cf-8bf1-50a28189b358"
+    ],
+    "chengdu-discussion-decide-001": [
+      "030e582a-0833-4a9c-8bda-84b0f2e60090"
+    ],
+    "chengdu-discussion-record-001": [
+      "1961308d-7a3d-48ea-9769-8131b5e03418"
+    ],
+    "chengdu-ep001-s01-animatic-001": [
+      "2f3a721c-53f8-488e-8b84-f6f53cfe7f81",
+      "49caf094-350a-4190-ad33-0c44623d88ed",
+      "16982eb0-1a2d-4130-935e-f7f71b2c95aa"
+    ],
+    "chengdu-ep001-s02-animatic-001": [
+      "bfeb03ec-45df-4e2a-b665-cbc1392c7e8b",
+      "3f291b83-4990-4844-886f-2a96f5e9ccfc",
+      "85079758-7336-4580-9d3c-8659b7fa60fa"
+    ],
+    "chengdu-ep001-s03-animatic-001": [
+      "474f1483-a18f-4f65-b01f-9e4be24b498f",
+      "41c4c649-3ea0-456c-84b2-859f9cf585b6",
+      "87e570d5-8506-47e4-a7fb-53defa5b365d"
+    ],
+    "chengdu-ep001-s04-animatic-001": [
+      "e2276617-e719-473c-9dc7-3fd533822410",
+      "69d4d919-a8ed-449d-901d-47f3ced17d49",
+      "1c8343f9-ce50-4a79-a487-ffb24d307666"
+    ],
+    "chengdu-ep001-s05-animatic-001": [
+      "9a7345e0-ed8d-473f-ac0c-ea6fd46abb08",
+      "22ea246e-2213-4e1d-aec1-f2e9c56a242e",
+      "b02f52bc-d739-4820-aaa1-3bc5cedb513e"
+    ],
+    "chengdu-episode-init-001": [
+      "bb146cdd-e93e-42b5-8ebb-1182c9e8f24f"
+    ],
+    "chengdu-project-gate-001": [
+      "fa453411-ee6d-4056-92b7-674884ec2359",
+      "a2bb6c5f-0319-4735-b5cb-355a67538673",
+      "c4b1d480-46cc-40d7-82b6-5f0548ff7877"
+    ],
+    "chengdu-project-init-001": [
+      "a0457c03-854a-4220-b09a-2ee5feb3a288"
+    ],
+    "chengdu-script-gate-001": [
+      "12f16693-a016-4325-a61f-32f86ff4be0c",
+      "b59e6a6b-95e9-49ef-9092-0ca94eb33c10"
+    ],
+    "chengdu-script-review-complete-001": [
+      "c3820f18-f149-428f-9a6c-8aec42f0e142",
+      "2d99e5e9-9428-4d7b-9052-53d807f2f61d",
+      "e8ee4804-1806-4f57-9420-04b68aa28187",
+      "33a0db3b-9380-4a8d-9c57-ce831ae8f046",
+      "fb09cded-9f87-41f0-8996-fc3159421d61",
+      "16e26037-4d19-4d93-b179-39ac1144b08a",
+      "bfca7942-acec-4440-9a05-321563a7fb4f"
+    ],
+    "chengdu-script-review-prepare-001": [
+      "ba69a9e3-aa19-40e6-8aa7-f06359dba625"
+    ],
+    "chengdu-segment-gate-pass-001": [
+      "6f6d06b6-08a5-4049-9cd3-43a2601fc827",
+      "51d946f6-d43e-4eeb-bc27-76cdfa222a07"
+    ],
+    "chengdu-segment-plan-complete-002": [
+      "901500cb-6b01-406b-93f6-8a7c6022359b",
+      "78587bdf-108e-455b-a3bb-43af1c4a74cf",
+      "6d050de4-d0e1-4e8e-96ff-39dba72bb7c1",
+      "b6ebd16f-439c-4167-9a0c-0fb8fee8c4b5",
+      "5b9436e2-e09c-49d3-8dc7-564317cf8614",
+      "05dfa71e-ecf0-49da-a028-49c76edd2675",
+      "e8c5e185-2ae0-4f23-8aed-6869ed8b6afd",
+      "259db79c-efce-4209-a87c-89d674ff54b7",
+      "34bffe54-9c57-4bc0-a6df-d2de61c2e068",
+      "d3e9293d-f9e0-4196-b426-83379906f127"
+    ],
+    "chengdu-segment-plan-prepare-001": [
+      "dab7a4a1-ac47-4eec-a29a-d4ac546a2ba2"
+    ],
+    "chengdu-segment-plan-prepare-002": [
+      "b058d481-422c-4f18-b5f5-9f3aa71d96ca"
+    ],
+    "chengdu-storyboard-ep001-s01-prepare-001": [
+      "b8b220eb-503d-4bea-929d-fdecb9698f43"
+    ],
+    "chengdu-storyboard-ep001-s02-prepare-001": [
+      "abc2430c-0ab4-408f-8368-efcfec472d91"
+    ],
+    "chengdu-storyboard-ep001-s03-prepare-001": [
+      "c67c6d12-4ae7-4d1c-8e2b-285e5bf24c60"
+    ],
+    "chengdu-storyboard-ep001-s04-prepare-001": [
+      "5d96bc29-8c87-4451-a435-e62d9e7508e1"
+    ],
+    "chengdu-storyboard-ep001-s05-prepare-001": [
+      "f1ed0bb2-fd62-4588-9e7a-a48c08d98acf"
+    ],
+    "chengdu-storyboard-ep001-s05-prepare-002": [
+      "6b6948bf-d660-4ba1-a0ec-76b4ec408bdc"
+    ],
+    "chengdu-storyboard-s01-complete-001": [
+      "b674b448-12b6-4d36-9208-f74d564c8f4d",
+      "c784fb1c-4a6b-4f53-bd2e-dad654c5fd68",
+      "3dc40087-cb5a-4c9c-9ad2-e6c0caf36e85",
+      "2554be16-2c74-4a77-90c0-7d4b70c9861a",
+      "33149d26-ba5e-4d02-b8b3-620ed2012454",
+      "29ca7edc-181d-483f-b0b1-3b0bbc75ff74",
+      "244eebb9-7b77-424c-8039-ec3caa044366",
+      "bdd17783-89ad-42d3-bd18-ec0bb56c62d0"
+    ],
+    "chengdu-storyboard-s02-complete-001": [
+      "5396bb32-7f9f-4225-bbea-822ddba08b25",
+      "d75c77e7-2c64-4542-b707-06c4d1facc4a",
+      "2739807e-e38f-460b-b863-e6ba832608da",
+      "f73fa353-4e42-4cef-a0c9-1e97c2cf75e0",
+      "d3a57e2a-684e-495e-9df6-b04c2729c54c",
+      "d822e7a3-f86f-4955-8b40-9bc60ec8a8c1",
+      "6cb3e131-f568-42df-a1b5-c7d44bfaa140",
+      "dc7a840b-80d2-493c-8df9-baa9798932e3"
+    ],
+    "chengdu-storyboard-s03-complete-001": [
+      "c338d48c-1fba-493d-9ca8-ae963f6756a9",
+      "304bf606-a4da-4656-bfa6-9746889b13e6",
+      "bb58799d-747c-4a24-a1ba-26ee6c134ad2",
+      "bd422f71-2626-4f72-b3fe-a09701c57c66",
+      "a684d133-fc95-4550-b7fb-14b2e9e082a8",
+      "e0e9313f-061a-4005-9582-0fbd6bc39498",
+      "7df3a8f0-408f-45d0-893f-401080cc5b16",
+      "c9cc0645-81c7-40b9-9257-f1b1887244fc"
+    ],
+    "chengdu-storyboard-s04-complete-001": [
+      "25378206-f1e5-4350-ac1a-b8e24e4297fe",
+      "6e42c3b5-7aaf-42ad-b818-c9b938aac83f",
+      "652b86a3-4d28-418a-9922-f0ccb830ec80",
+      "cbce183f-4992-4f14-9640-b8efb24f3c38",
+      "68160ed1-66ed-497e-a1f7-3dd3b5015a13",
+      "356788c0-6e57-49bc-ad4e-1c0bbce0f91e",
+      "4c5f7e90-ad74-4dd5-8909-4a46648e9544",
+      "a4322ade-66af-42ed-87c4-57bc0eebdc48"
+    ],
+    "chengdu-storyboard-s05-complete-002": [
+      "2c14e185-471e-4c49-9f12-e40778f7031c",
+      "fe8d2f2e-4365-4568-96a8-5e003d57b891",
+      "1a221f12-0c39-4644-882f-2bbba3f8e247",
+      "38c1194a-af04-4ee9-beab-90d04253da62",
+      "0b960e47-09df-4d39-b34f-b2a55d5d6801",
+      "335bfe56-7ee6-4b36-9410-f6779a6322aa",
+      "db93ceeb-5824-4973-932e-e7bcac31860d",
+      "b300891e-3577-4219-b597-8e22727f8288"
+    ],
+    "chengdu-visual-complete-002": [
+      "78f102f6-b64b-4348-b769-c7cec1dd6bc8",
+      "adb16313-2916-43de-a421-e2e36c9b7fd0",
+      "a282ee9c-170c-4daf-b177-d839d6f0bd7e",
+      "8e401309-eae6-4efc-bd4b-1a83e619fb88",
+      "950302d6-994e-4950-b1e3-ec75c68699b3",
+      "36c75f26-1fcb-49dd-8dfa-37cf1f098b2e",
+      "f2415e80-c2a6-4f96-99f7-6b074c0c149a",
+      "5a465af6-a47c-4fd7-bcd9-6426da64f1bc",
+      "c5c534cc-2c37-46cc-a59a-5e436ff6c8a2",
+      "e8947cf4-5781-4318-b87d-985208f75419"
+    ],
+    "chengdu-visual-evidence-bind-003": [
+      "67233a86-941a-4371-9ee5-360b23f83741"
+    ],
+    "chengdu-visual-gate-pass-001": [
+      "1330ec76-f903-4142-b144-b227435ce191",
+      "90ded049-dc67-4320-88b5-2dd852d6add8"
+    ],
+    "chengdu-visual-prepare-001": [
+      "aadd1095-8882-479a-be84-60d9e8a8933c"
+    ],
+    "chengdu-visual-prepare-002": [
+      "eeea41fe-06ae-42ee-b1c2-a9bfc7746f39"
+    ],
+    "chengdu-visual-ref-nuonu-001": [
+      "50fc8ddd-a124-4457-b56b-0a7821da59d4"
+    ],
+    "chengdu-visual-ref-phibee-001": [
+      "1e38228c-8f18-482f-8ad5-4453416ca0d3"
+    ],
+    "chengdu-visual-ref-style-001": [
+      "41b48fcb-94a8-4805-b040-08c5b671b38f"
+    ],
+    "chengdu-writer-complete-001": [
+      "23e185fc-50ae-48a2-8bd7-765d1a6d83f5",
+      "4451fd32-5584-4fe5-8577-9b955ec84f5f",
+      "9b4a98e2-2cca-4250-985e-ef13f8332d6a",
+      "7f81703d-faef-41b2-aa39-8ed473d9f82c"
+    ],
+    "chengdu-writer-prepare-001": [
+      "6ad38b0d-a368-4c00-a7b9-616b9a96f4f9"
+    ]
+  },
+  "episodes": {
+    "ep001": {
+      "active_script_artifact_id": null,
+      "created_at": "2026-07-27T11:09:57+00:00",
+      "current_phase": "VIDEO_PRODUCTION",
+      "episode_id": "ep001",
+      "episode_number": 1,
+      "logline": "在成都旅行时，菲比啾比的帽子被风吹走；失去帽子后，她从礼貌行动派切换为鲁莽爱恶作剧的状态，一路追帽又被串串香诱惑，最终由温柔安静的糯糯替她戴回帽子并阻止下一次主动摘帽。",
+      "project_id": "phibee-nuonu-chengdu",
+      "segment_order": [
+        "ep001-s01",
+        "ep001-s02",
+        "ep001-s03",
+        "ep001-s04",
+        "ep001-s05"
+      ],
+      "target_duration_seconds": 75,
+      "title": "成都篇：帽子飞走以后",
+      "updated_at": "2026-07-27T12:51:56+00:00"
+    }
+  },
+  "project": {
+    "created_at": "2026-07-27T11:09:41+00:00",
+    "default_aspect_ratio": "16:9",
+    "default_resolution": "1280x720",
+    "format": "75秒城市单元轻喜剧",
+    "genre": "轻松幽默旅行单元剧",
+    "project_id": "phibee-nuonu-chengdu",
+    "schema_version": "2.0",
+    "seedance_allowed_durations_seconds": [
+      15.0
+    ],
+    "target_audience": "全年龄短视频观众",
+    "title": "菲比啾比与糯糯环游中国",
+    "updated_at": "2026-07-27T11:09:41+00:00",
+    "video_duration_tolerance_seconds": 1.0,
+    "visual_style": "Q版角色置入摄影级真实世界，玩偶尺度20至30厘米"
+  },
+  "segments": {
+    "ep001-s01": {
+      "active_approved_video_artifact_id": null,
+      "active_raw_video_artifact_id": null,
+      "active_seedance_task_artifact_id": null,
+      "active_storyboard_artifact_id": null,
+      "audio_intent": {
+        "action_sound": [
+          "轻脚步",
+          "衣料和竹叶摩擦",
+          "帽子掠叶",
+          "蹬地"
+        ],
+        "allowed_character_vocalizations": {
+          "nuonu": [
+            "糯糯"
+          ],
+          "phibee": [
+            "菲比啾比"
+          ]
+        },
+        "environment_sound": [
+          "竹林风",
+          "远处模糊游客人声",
+          "稀疏鸟鸣"
+        ],
+        "generated_background_music": false,
+        "narration": false,
+        "prohibited_sound": [
+          "熊猫叫声",
+          "惊扰动物的呼喊"
+        ],
+        "subtitles": false
+      },
+      "character_asset_ids": [
+        "phibee-character",
+        "nuonu-character",
+        "duo-composite-style"
+      ],
+      "current_phase": "VIDEO_TASK_PRECHECKED",
+      "dialogue_intent": {
+        "allowed_vocalizations": {
+          "nuonu": [
+            "糯糯"
+          ],
+          "phibee": [
+            "菲比啾比"
+          ]
+        },
+        "no_other_dialogue": true,
+        "planned_order": [
+          "phibee",
+          "nuonu",
+          "phibee"
+        ]
+      },
+      "entry_state": "菲比啾比戴原帽、礼貌自信；糯糯在其右后方半步安静跟随；两人位于熊猫基地游客竹林步道。",
+      "episode_id": "ep001",
+      "exit_state": "帽子在游客步道前方低空飞行；菲比啾比摘帽、处于顽皮冲刺状态并在前；糯糯在后跟随；二人均在游客步道内。",
+      "location_asset_ids": [
+        "panda-base-location"
+      ],
+      "order": 1,
+      "panel_count": 4,
+      "prop_asset_ids": [
+        "phibee-hat"
+      ],
+      "segment_id": "ep001-s01",
+      "story_beats": [
+        "低机位竹林步道中，戴帽菲比啾比礼貌让出栏杆前观察位，糯糯在其右后方半步点头。",
+        "穿竹风吹动衣发，菲比啾比压住帽檐并示意糯糯站稳。",
+        "第二阵风将原帽擦过竹叶、沿游客步道前方低空吹走。",
+        "菲比啾比由礼貌转为顽皮，摘帽伏低冲刺；糯糯惊讶后快步跟随。"
+      ],
+      "target_duration_seconds": 15.0,
+      "time_range": "1",
+      "visual_continuity": "摄影级真实成都大熊猫基地游客竹林步道，20至30厘米平面Q版2D角色以贴地阴影、冷绿色反光和竹叶前景融入；熊猫只在远处安静活动。"
+    },
+    "ep001-s02": {
+      "active_approved_video_artifact_id": null,
+      "active_raw_video_artifact_id": null,
+      "active_seedance_task_artifact_id": null,
+      "active_storyboard_artifact_id": null,
+      "audio_intent": {
+        "action_sound": [
+          "石面急促脚步",
+          "起跳落地",
+          "竹编摩擦",
+          "竹叶拂过"
+        ],
+        "allowed_character_vocalizations": {
+          "nuonu": [
+            "糯糯"
+          ],
+          "phibee": [
+            "菲比啾比"
+          ]
+        },
+        "environment_sound": [
+          "竹林风",
+          "远处模糊人声",
+          "鸟鸣"
+        ],
+        "generated_background_music": false,
+        "narration": false,
+        "prohibited_sound": [
+          "熊猫叫声",
+          "额外对白"
+        ],
+        "subtitles": false
+      },
+      "character_asset_ids": [
+        "phibee-character",
+        "nuonu-character",
+        "duo-composite-style"
+      ],
+      "current_phase": "VIDEO_TASK_PRECHECKED",
+      "dialogue_intent": {
+        "allowed_vocalizations": {
+          "nuonu": [
+            "糯糯"
+          ],
+          "phibee": [
+            "菲比啾比"
+          ]
+        },
+        "no_other_dialogue": true,
+        "planned_order": [
+          "phibee",
+          "nuonu"
+        ]
+      },
+      "entry_state": "帽子在游客步道前方低空飞行；菲比啾比摘帽、处于顽皮冲刺状态并在前；糯糯在后跟随；二人均在游客步道内。",
+      "episode_id": "ep001",
+      "exit_state": "帽子先进入近景绿色竹叶遮挡；菲比啾比摘帽且紧跟帽子；糯糯已扶正摆件并随后进入同一遮挡；现场物件稳定。",
+      "location_asset_ids": [
+        "panda-base-location"
+      ],
+      "order": 2,
+      "panel_count": 4,
+      "prop_asset_ids": [
+        "phibee-hat"
+      ],
+      "segment_id": "ep001-s02",
+      "story_beats": [
+        "帽子以低空飞行和冲刺顺序入画；菲比啾比越过石阶边缘与长椅横撑。",
+        "回旋风托高帽子；菲比啾比轻碰无文字竹编摆件并险些撞到椅脚。",
+        "菲比啾比抱椅脚旋转借势；糯糯停下将摆件扶正拍稳。",
+        "帽子先穿入近景竹叶遮挡，菲比啾比钻入，糯糯确认物件稳定后跟入。"
+      ],
+      "target_duration_seconds": 15.0,
+      "time_range": "2",
+      "visual_continuity": "同一熊猫基地游客步道和低机位，帽子运动方向、角色先后和玩偶尺度保持不变；不触摸、投喂或惊扰熊猫。"
+    },
+    "ep001-s03": {
+      "active_approved_video_artifact_id": null,
+      "active_raw_video_artifact_id": null,
+      "active_seedance_task_artifact_id": null,
+      "active_storyboard_artifact_id": null,
+      "audio_intent": {
+        "action_sound": [
+          "石面脚步",
+          "门轴",
+          "竹椅轻吱",
+          "盖碗盖瓷响"
+        ],
+        "allowed_character_vocalizations": {
+          "nuonu": [
+            "糯糯"
+          ],
+          "phibee": [
+            "菲比啾比"
+          ]
+        },
+        "environment_sound": [
+          "院落穿堂风",
+          "远处巷中模糊人声",
+          "树叶轻响"
+        ],
+        "generated_background_music": false,
+        "narration": false,
+        "prohibited_sound": [
+          "额外对白",
+          "文字提示音"
+        ],
+        "subtitles": false
+      },
+      "character_asset_ids": [
+        "phibee-character",
+        "nuonu-character",
+        "duo-composite-style"
+      ],
+      "current_phase": "VIDEO_TASK_PRECHECKED",
+      "dialogue_intent": {
+        "allowed_vocalizations": {
+          "nuonu": [
+            "糯糯"
+          ],
+          "phibee": [
+            "菲比啾比"
+          ]
+        },
+        "no_other_dialogue": true,
+        "planned_order": [
+          "phibee",
+          "nuonu"
+        ]
+      },
+      "entry_state": "帽子先进入近景绿色竹叶遮挡；菲比啾比摘帽且紧跟帽子；糯糯已扶正摆件并随后进入同一遮挡；现场物件稳定。",
+      "episode_id": "ep001",
+      "exit_state": "帽子越过前景木柱并朝市井街巷飞去；菲比啾比仍摘帽冲动、先行离场；糯糯已稳住木门和盖碗并随后跟出。",
+      "location_asset_ids": [
+        "kuanzhai-location"
+      ],
+      "order": 3,
+      "panel_count": 4,
+      "prop_asset_ids": [
+        "phibee-hat"
+      ],
+      "segment_id": "ep001-s03",
+      "story_beats": [
+        "绿色竹叶满画面掠开，帽子以相同方向和速度沿宽窄巷子灰砖墙滑翔，菲比啾比抓空。",
+        "帽子穿过半开木门，菲比啾比挤门缝并加速门扇，糯糯轻接门扇。",
+        "帽子擦竹椅并越盖碗茶桌；菲比啾比经椅座跳向桌沿，盖碗盖轻晃。",
+        "糯糯稳住盖碗并示意方向；菲比啾比跳下追出，帽子在前景木柱后一闪。"
+      ],
+      "target_duration_seconds": 15.0,
+      "time_range": "3",
+      "visual_continuity": "以竹叶遮挡从熊猫步道自然转入宽窄巷子川西院落；灰砖、半开木门、竹椅、盖碗茶桌与前景木柱均无可读文字。"
+    },
+    "ep001-s04": {
+      "active_approved_video_artifact_id": null,
+      "active_raw_video_artifact_id": null,
+      "active_seedance_task_artifact_id": null,
+      "active_storyboard_artifact_id": null,
+      "audio_intent": {
+        "action_sound": [
+          "急停摩擦",
+          "竹签刮空盘",
+          "空盘滑动",
+          "掸帽"
+        ],
+        "allowed_character_vocalizations": {
+          "nuonu": [
+            "糯糯"
+          ],
+          "phibee": [
+            "菲比啾比"
+          ]
+        },
+        "environment_sound": [
+          "锅中轻沸",
+          "蒸汽",
+          "店内远处模糊交谈",
+          "街巷底噪"
+        ],
+        "generated_background_music": false,
+        "narration": false,
+        "prohibited_sound": [
+          "额外对白",
+          "音乐"
+        ],
+        "subtitles": false
+      },
+      "character_asset_ids": [
+        "phibee-character",
+        "nuonu-character",
+        "duo-composite-style"
+      ],
+      "current_phase": "VIDEO_TASK_PRECHECKED",
+      "dialogue_intent": {
+        "allowed_vocalizations": {
+          "nuonu": [
+            "糯糯"
+          ],
+          "phibee": [
+            "菲比啾比"
+          ]
+        },
+        "no_other_dialogue": true,
+        "planned_order": [
+          "phibee",
+          "nuonu"
+        ]
+      },
+      "entry_state": "帽子越过前景木柱并朝市井街巷飞去；菲比啾比仍摘帽冲动、先行离场；糯糯已稳住木门和盖碗并随后跟出。",
+      "episode_id": "ep001",
+      "exit_state": "菲比啾比仍摘帽、双手抱住已稳定竹签；空盘稳定停在桌面内侧；糯糯手持帽子站在菲比啾比身后半步。",
+      "location_asset_ids": [
+        "chuanchuan-location"
+      ],
+      "order": 4,
+      "panel_count": 4,
+      "prop_asset_ids": [
+        "phibee-hat"
+      ],
+      "segment_id": "ep001-s04",
+      "story_beats": [
+        "帽子承接木柱遮挡飞入奎星楼街串串香店，落在空竹椅靠背顶端，菲比啾比准备扑帽。",
+        "热锅蒸汽使菲比啾比转向空盘上的串串竹签，抱住竹签拖拉并忘掉帽子。",
+        "空盘滑向桌沿；糯糯按稳盘沿并托住竹签中段抵消拉力。",
+        "菲比啾比抱签闻香不再拖动；糯糯确认空盘稳定后取帽掸尘。"
+      ],
+      "target_duration_seconds": 15.0,
+      "time_range": "4",
+      "visual_continuity": "木柱遮挡转入同向低机位的奎星楼街市井串串香店；真实桌椅腿、蒸汽和冷暖反光保持角色尺度，规避店招、菜单和价签。"
+    },
+    "ep001-s05": {
+      "active_approved_video_artifact_id": null,
+      "active_raw_video_artifact_id": null,
+      "active_seedance_task_artifact_id": null,
+      "active_storyboard_artifact_id": null,
+      "audio_intent": {
+        "action_sound": [
+          "帽子落发",
+          "扶帽檐",
+          "松签轻震",
+          "衣袖与双手轻触"
+        ],
+        "allowed_character_vocalizations": {
+          "nuonu": [
+            "糯糯"
+          ],
+          "phibee": [
+            "菲比啾比"
+          ]
+        },
+        "environment_sound": [
+          "锅中轻沸",
+          "蒸汽",
+          "店内远处模糊交谈",
+          "街巷底噪"
+        ],
+        "generated_background_music": false,
+        "narration": false,
+        "prohibited_sound": [
+          "额外对白",
+          "音乐",
+          "结尾文字"
+        ],
+        "subtitles": false
+      },
+      "character_asset_ids": [
+        "phibee-character",
+        "nuonu-character",
+        "duo-composite-style"
+      ],
+      "current_phase": "VIDEO_TASK_PRECHECKED",
+      "dialogue_intent": {
+        "allowed_vocalizations": {
+          "nuonu": [
+            "糯糯"
+          ],
+          "phibee": [
+            "菲比啾比"
+          ]
+        },
+        "no_other_dialogue": true,
+        "planned_order": [
+          "nuonu",
+          "phibee"
+        ]
+      },
+      "entry_state": "菲比啾比仍摘帽、双手抱住已稳定竹签；空盘稳定停在桌面内侧；糯糯手持帽子站在菲比啾比身后半步。",
+      "episode_id": "ep001",
+      "exit_state": "菲比啾比帽子端正、礼貌人格保持，右手停在帽檐前并被糯糯温柔按住；糯糯站在她身侧；空盘、竹签和周围器物稳定。",
+      "location_asset_ids": [
+        "chuanchuan-location"
+      ],
+      "order": 5,
+      "panel_count": 4,
+      "prop_asset_ids": [
+        "phibee-hat"
+      ],
+      "segment_id": "ep001-s05",
+      "story_beats": [
+        "糯糯在同一桌椅位置踮脚，将帽子按原朝向端正戴回并扶正帽檐。",
+        "菲比啾比松开稳定竹签，恢复礼貌站姿，环顾帽子、竹签和四周，露出可爱疑惑表情，仿佛完全不知道刚才发生过什么。",
+        "新锅蒸汽飘来，菲比啾比被香味吸引，右手刚碰帽檐。",
+        "菲比啾比保持无辜笑容，糯糯温柔按住她的手并带一点早有预料的无奈；两人在稳定物件与自然环境音中定格。"
+      ],
+      "target_duration_seconds": 15.0,
+      "time_range": "5",
+      "visual_continuity": "同一串串香店、同一桌椅与光向，蒸汽从后景缓慢上升；角色比例、空盘和竹签位置保持连续且无任何可读文字。菲比啾比恢复礼貌后的可爱疑惑、末尾无辜笑容，以及糯糯温柔按手时带一点早有预料的无奈均为锁定表演。"
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "panels": [
+    {
+      "action": "帽子贴近石板低空前飞，菲比啾比起跳越过障碍，糯糯保持跟随。",
+      "camera_intent": "距湿石板约十五至二十厘米的低机位，强调二十至三十厘米角色尺度、贴地阴影与运动前后关系。",
+      "character_positions": "帽子在最前方；摘帽的菲比啾比居中偏右越过石阶和长椅横撑；糯糯在左后方的同一游客步道内跟随。",
+      "composition": "同一熊猫基地湿石板游客步道的低机位广角；帽子位于运动前方低空，长椅横撑与石阶形成前景障碍，远处栏杆外仅见安静小尺度熊猫。",
+      "continuity_state": "进入状态成立：帽子在前方低空、菲比啾比摘帽冲刺且领先、糯糯在后；三者均在游客步道内，运动方向保持向步道深处。",
+      "expression": "菲比啾比淘气兴奋；糯糯温柔专注。",
+      "image_artifact_id": "artifact-5aeeb293625e5be49829d52cff95a70e",
+      "image_path": "panels/panel_001.v01.png",
+      "image_sha256": "439c0e26a744dd24b89265798cd108b3fc7c571ea2fabb728cc5d88151f7d9fd",
+      "panel_id": "ep001-s02-p001",
+      "sequence_index": 1,
+      "story_beat": "帽子以低空飞行和冲刺顺序入画；菲比啾比越过石阶边缘与长椅横撑。",
+      "visual_asset_hashes": [
+        "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+        "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+        "d958c682723f98d7ef31ae693ab2ca9f5ebab7b72cf58e1e27e5da8e6a8c9924",
+        "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+        "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b"
+      ]
+    },
+    {
+      "action": "回旋风抬高帽子，菲比啾比轻触摆件使其短暂倾斜、险些碰到椅脚，糯糯继续追随。",
+      "camera_intent": "低机位保持长椅腿的真实尺度参照，展示帽子高度变化与即将发生的摆件失稳。",
+      "character_positions": "帽子仍在最前方上方；摘帽菲比啾比居中冲向右侧、刚轻碰摆件并靠近椅脚；糯糯在左后方追近。",
+      "composition": "同一低机位沿步道跟拍；帽子在画面上方被小型回旋风托起，长椅腿和无文字竹编摆件占近景。",
+      "continuity_state": "帽子方向与先后未变；菲比啾比持续摘帽领先，竹编摆件无文字且仅倾斜，糯糯仍在其后方。",
+      "expression": "菲比啾比兴奋而专注；糯糯克制担心。",
+      "image_artifact_id": "artifact-03eaa970b0045313b5165c6333dcbf16",
+      "image_path": "panels/panel_002.v02.png",
+      "image_sha256": "4d8fc86131d6eaa7c693954d4f5176e67a97fc46dc4929ed94b66e20ec58800b",
+      "panel_id": "ep001-s02-p002",
+      "sequence_index": 2,
+      "story_beat": "回旋风托高帽子；菲比啾比轻碰无文字竹编摆件并险些撞到椅脚。",
+      "visual_asset_hashes": [
+        "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+        "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+        "d958c682723f98d7ef31ae693ab2ca9f5ebab7b72cf58e1e27e5da8e6a8c9924",
+        "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+        "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b"
+      ]
+    },
+    {
+      "action": "菲比啾比绕椅脚旋转借势继续追帽，糯糯停步把摆件扶回直立并拍稳。",
+      "camera_intent": "保留同一低机位和湿石板反光，用椅脚与摆件证明微型角色尺度和动作衔接。",
+      "character_positions": "帽子在最远处前方；摘帽菲比啾比抱住左侧椅脚旋转；糯糯停在右侧、双手扶正同一竹编摆件。",
+      "composition": "低机位将长椅脚置于左侧近景，步道深处仍可见领先的帽子；扶正的竹编摆件和糯糯位于右侧中景。",
+      "continuity_state": "帽子依然最先向同一方向飞行；菲比啾比摘帽且在糯糯前方；摆件由倾斜过渡至直立稳定。",
+      "expression": "菲比啾比淘气投入；糯糯沉静、认真确认物件。",
+      "image_artifact_id": "artifact-12c7472381c7549fb4924c530f1cc2ba",
+      "image_path": "panels/panel_003.v03.png",
+      "image_sha256": "f576192395b39df1e9ffaae6b5aed4a22c56565e3d4e9d8d49da2578ae14d240",
+      "panel_id": "ep001-s02-p003",
+      "sequence_index": 3,
+      "story_beat": "菲比啾比抱椅脚旋转借势；糯糯停下将摆件扶正拍稳。",
+      "visual_asset_hashes": [
+        "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+        "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+        "d958c682723f98d7ef31ae693ab2ca9f5ebab7b72cf58e1e27e5da8e6a8c9924",
+        "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+        "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b"
+      ]
+    },
+    {
+      "action": "帽子先穿过竹叶，菲比啾比紧跟钻入，糯糯确认摆件稳定后跟入同一遮挡。",
+      "camera_intent": "以真实近景竹叶作无文字转场遮挡，同时保留低机位、湿石板和角色尺度线索。",
+      "character_positions": "帽子最先在上方叶片间部分遮挡；摘帽菲比啾比第二个钻入叶片；糯糯最后进入，身后摆件保持直立稳定。",
+      "composition": "同一低机位以大面积近景绿色竹叶遮挡步道深处；帽子、菲比啾比与糯糯沿同一纵深路线依次进入遮挡。",
+      "continuity_state": "退出状态成立：帽子先进入绿色竹叶遮挡，摘帽菲比啾比紧随，糯糯在摆件稳定后第三个进入；现场物件稳定，运动方向不变。",
+      "expression": "菲比啾比兴奋前扑；糯糯温柔确认后平静跟随。",
+      "image_artifact_id": "artifact-a1bad8f7ae5655a6881161594b5207fa",
+      "image_path": "panels/panel_004.v04.png",
+      "image_sha256": "7438519256c3b34ef0f04e1037307be565da7c7cb7421f76f7489a820a394ae0",
+      "panel_id": "ep001-s02-p004",
+      "sequence_index": 4,
+      "story_beat": "帽子先穿入近景竹叶遮挡，菲比啾比钻入，糯糯确认物件稳定后跟入。",
+      "visual_asset_hashes": [
+        "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+        "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+        "d958c682723f98d7ef31ae693ab2ca9f5ebab7b72cf58e1e27e5da8e6a8c9924",
+        "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+        "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b"
+      ]
+    }
+  ],
+  "segment_id": "ep001-s02"
+}

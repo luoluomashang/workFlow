@@ -1,0 +1,105 @@
+{
+  "allowed_input_paths": [
+    "episodes/ep001/01_script/verified_script.v02.md",
+    "episodes/ep001/03_visual_assets/assets/chuanchuan-location.v01.png",
+    "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png",
+    "episodes/ep001/03_visual_assets/assets/kuanzhai-location.v03.png",
+    "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png",
+    "episodes/ep001/03_visual_assets/assets/panda-base-location.v05.png",
+    "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png",
+    "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png",
+    "episodes/ep001/03_visual_assets/visual_catalog.v01.json"
+  ],
+  "allowed_output_root": "staging/agent-runs/run-fd69c4fc77f05d7fbf5bfe41c32e0403",
+  "created_at": "2026-07-27T12:51:56+00:00",
+  "locked_input_artifact_ids": {
+    "episodes/ep001/01_script/verified_script.v02.md": "artifact-5f29ab93b49653e58c3b82fa5dc94e9c",
+    "episodes/ep001/03_visual_assets/assets/chuanchuan-location.v01.png": "artifact-ff63254fee10563ca3764c7566535465",
+    "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png": "artifact-68942853238d5ba4a8e4a215f557d580",
+    "episodes/ep001/03_visual_assets/assets/kuanzhai-location.v03.png": "artifact-01a80079a2b45b47b4d9df3269c28432",
+    "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png": "artifact-eb50fc2b59535532b0ec2d74a088ffe8",
+    "episodes/ep001/03_visual_assets/assets/panda-base-location.v05.png": "artifact-e3a4590979365a698d4806fe2972e4f3",
+    "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png": "artifact-a75c48b7e8d8591fa02298d4e707b045",
+    "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png": "artifact-fd1e6d9c05005c9aabcb258792f20bf2",
+    "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "artifact-f3a361887c5855f2bba35ca983899e6a"
+  },
+  "locked_input_hashes": {
+    "episodes/ep001/01_script/verified_script.v02.md": "72390347464248a6b62f79c317b9b39ca613b7dcab51de7250b80379c2321e85",
+    "episodes/ep001/03_visual_assets/assets/chuanchuan-location.v01.png": "503c856a6659be334bffadd8c6f81005afda20b84ee955fb9a98dc3cfccdd519",
+    "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png": "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+    "episodes/ep001/03_visual_assets/assets/kuanzhai-location.v03.png": "95bcf19339334dd36172aa438eebd098f260a34139eb59b9304dbeaf3f0f9fe9",
+    "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png": "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+    "episodes/ep001/03_visual_assets/assets/panda-base-location.v05.png": "d958c682723f98d7ef31ae693ab2ca9f5ebab7b72cf58e1e27e5da8e6a8c9924",
+    "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png": "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+    "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png": "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b",
+    "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "02c4271e30867c0f4cec51d595584a492ddb9e62619b5150a2729e61ab8798ab"
+  },
+  "output_contract": {
+    "segment_review.md": {
+      "required_checks": [
+        "duration",
+        "continuity",
+        "approved_asset_ids",
+        "dialogue",
+        "audio",
+        "location_specificity"
+      ],
+      "type": "markdown"
+    },
+    "segments.json": {
+      "constraints": {
+        "adjacent_continuity": "next.entry_state must exactly equal previous.exit_state",
+        "allowed_durations_seconds": [
+          15.0
+        ],
+        "allowed_panel_counts": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          9
+        ],
+        "asset_ids": "use only asset_id values from the locked approved visual_catalog input",
+        "audio_intent": "object describing allowed character vocalizations, environment and action sound; generated background music and subtitles must be false",
+        "segment_order": "unique integers starting at 1 with no gaps",
+        "story_beats": "length must exactly equal panel_count",
+        "target_duration_seconds": "must be one of allowed_durations_seconds and at most 15"
+      },
+      "required_root_fields": [
+        "episode_id",
+        "segments"
+      ],
+      "required_segment_fields": [
+        "segment_id",
+        "order",
+        "target_duration_seconds",
+        "panel_count",
+        "story_beats",
+        "dialogue_intent",
+        "audio_intent",
+        "visual_continuity",
+        "entry_state",
+        "exit_state",
+        "character_asset_ids",
+        "location_asset_ids",
+        "prop_asset_ids"
+      ],
+      "type": "object"
+    }
+  },
+  "parent_episode_id": "ep001",
+  "required_outputs": [
+    "segments.json",
+    "segment_review.md"
+  ],
+  "required_tool": null,
+  "role": "segment_director",
+  "run_id": "run-fd69c4fc77f05d7fbf5bfe41c32e0403",
+  "scope": {
+    "id": "ep001",
+    "type": "episode"
+  },
+  "segment": null,
+  "stage": "segment_plan"
+}

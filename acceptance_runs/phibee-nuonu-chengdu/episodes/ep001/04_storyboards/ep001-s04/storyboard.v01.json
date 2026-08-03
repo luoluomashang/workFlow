@@ -1,0 +1,89 @@
+{
+  "panels": [
+    {
+      "action": "菲比啾比注视椅背上的帽子并蓄势；糯糯观察。",
+      "camera_intent": "以椅背、木柱和桌沿建立20–30厘米角色尺度，并保留后方安全热锅与蒸汽。",
+      "character_positions": "摘帽的菲比啾比在桌面上低伏准备扑向椅背帽子；糯糯在其后半步安静跟随。",
+      "composition": "同向低机位，前景木柱和竹椅形成遮挡；帽子清晰落在竹椅靠背顶端，角色与空盘位于真实矮桌桌面。",
+      "continuity_state": "帽子稳定在空竹椅靠背顶端；空盘和竹签平放在桌面内侧；热锅远处直立且安全。",
+      "expression": "菲比啾比淘气兴奋；糯糯半垂眼、平静专注。",
+      "image_artifact_id": "artifact-d4d42791560654a882db06634b5a5afa",
+      "image_path": "panels/panel_001.v01.png",
+      "image_sha256": "847f777b015b8ebfe676426fc1b8ce754dd95273f8ac34d287f5f98a7fe42281",
+      "panel_id": "ep001-s04-panel-001",
+      "sequence_index": 1,
+      "story_beat": "帽子承接木柱遮挡飞入奎星楼街串串香店，落在空竹椅靠背顶端，菲比啾比准备扑帽。",
+      "visual_asset_hashes": [
+        "503c856a6659be334bffadd8c6f81005afda20b84ee955fb9a98dc3cfccdd519",
+        "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+        "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+        "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+        "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b"
+      ]
+    },
+    {
+      "action": "菲比啾比受蒸汽香气吸引转而抱签，空盘保持平放并由桌面承托。",
+      "camera_intent": "用前景竹椅和桌面纵深将微型角色、稳定空盘、远处热锅区分为安全层次。",
+      "character_positions": "摘帽的菲比啾比在桌面上抱住竹签中段轻拉；糯糯在她身后观察；帽子仍在左侧椅背。",
+      "composition": "延续同向低机位与椅背位置；热锅在桌面后方，蒸汽引向前景空盘与竹签。",
+      "continuity_state": "帽子仍稳定在椅背；空盘仍在桌面内侧且水平；竹签由空盘与菲比啾比双手共同支撑；热锅未移动。",
+      "expression": "菲比啾比专注闻香；糯糯安静警觉。",
+      "image_artifact_id": "artifact-08120b298cf75736a98f107af17887a0",
+      "image_path": "panels/panel_002.v02.png",
+      "image_sha256": "4e5f5b6f55367eece6e272839aad358437d5cf2bc08517e64354402b5dbc2d16",
+      "panel_id": "ep001-s04-panel-002",
+      "sequence_index": 2,
+      "story_beat": "热锅蒸汽使菲比啾比转向空盘上的串串竹签，抱住竹签拖拉并忘掉帽子。",
+      "visual_asset_hashes": [
+        "503c856a6659be334bffadd8c6f81005afda20b84ee955fb9a98dc3cfccdd519",
+        "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+        "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+        "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+        "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b"
+      ]
+    },
+    {
+      "action": "糯糯按稳盘沿并托住竹签中段，抵消菲比啾比的拉力。",
+      "camera_intent": "强调盘仍完整在桌面内侧、糯糯的双手支撑与远处安全热锅之间的空间距离。",
+      "character_positions": "菲比啾比在盘左侧继续握签；糯糯在其后半步，单手按盘沿、另一手托住竹签中段；帽子仍在椅背。",
+      "composition": "同一低机位，空盘靠近近侧桌沿但完整置于桌面；两名角色与盘、签形成清晰受力三角。",
+      "continuity_state": "空盘仅靠近桌沿且始终平稳水平；糯糯已经稳住盘和签；帽子仍稳定在椅背；热锅远处直立。",
+      "expression": "菲比啾比仍被香气吸引；糯糯克制、专注。",
+      "image_artifact_id": "artifact-eeb774bc2fd85031a3b1b9f8ad2b8699",
+      "image_path": "panels/panel_003.v03.png",
+      "image_sha256": "d6a383a3c7a3ff1f6ef039490c9430853319a1ddf3ece7125f5e1923084e4785",
+      "panel_id": "ep001-s04-panel-003",
+      "sequence_index": 3,
+      "story_beat": "空盘滑向桌沿；糯糯按稳盘沿并托住竹签中段抵消拉力。",
+      "visual_asset_hashes": [
+        "503c856a6659be334bffadd8c6f81005afda20b84ee955fb9a98dc3cfccdd519",
+        "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+        "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+        "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+        "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b"
+      ]
+    },
+    {
+      "action": "菲比啾比停止拖拉、安静闻香；糯糯确认空盘稳定后从椅背取帽并掸尘。",
+      "camera_intent": "以稳定桌沿、空盘、竹签和独立持帽动作收束前面三格的安全连续性。",
+      "character_positions": "菲比啾比在桌面前侧双手抱住稳定竹签；糯糯站在其后半步，手持帽檐并轻掸帽子。",
+      "composition": "延续同一低机位和桌椅关系；稳定空盘与抱签菲比啾比居前，糯糯在后半步独立持帽掸尘。",
+      "continuity_state": "菲比啾比仍摘帽并双手抱住已稳定竹签；空盘稳定停在桌面内侧；糯糯手持帽子站在菲比啾比身后半步；热锅远处直立。",
+      "expression": "菲比啾比满足安静；糯糯温柔从容。",
+      "image_artifact_id": "artifact-fbfbfaab1bfc5ff38cd1891e0f2be09b",
+      "image_path": "panels/panel_004.v04.png",
+      "image_sha256": "7ce373ef0f716de79c8df7b4e87d9349a945069109e2ddf911351061fe5088ee",
+      "panel_id": "ep001-s04-panel-004",
+      "sequence_index": 4,
+      "story_beat": "菲比啾比抱签闻香不再拖动；糯糯确认空盘稳定后取帽掸尘。",
+      "visual_asset_hashes": [
+        "503c856a6659be334bffadd8c6f81005afda20b84ee955fb9a98dc3cfccdd519",
+        "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+        "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+        "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+        "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b"
+      ]
+    }
+  ],
+  "segment_id": "ep001-s04"
+}

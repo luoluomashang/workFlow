@@ -1,0 +1,96 @@
+{
+  "commands": {
+    "chengdu-v3-ref-nuonu-001": [
+      "dced3852-4706-45ce-8f6b-663a98a056e9"
+    ],
+    "chengdu-v3-ref-phibee-001": [
+      "191ee992-c681-47f1-8c00-07f15ce84011"
+    ],
+    "chengdu-v3-ref-style-001": [
+      "5206b873-06f2-4153-bfbb-1e58e60896f8"
+    ],
+    "chengdu-v3-script-review-complete-001": [
+      "f925ce97-99fd-4e6e-94ff-99a5be5d017c",
+      "9cda9f81-5ec7-4fda-912e-88bbc727d2ef",
+      "0f295106-5d81-4922-b386-a872894876be",
+      "2e710561-a44b-4ab1-8695-1163629daa3f",
+      "cf804696-2a59-4b8f-8fd7-2901683d9346",
+      "6914369a-95c9-46a8-a3cb-97117df76c85",
+      "87e06e05-4f3b-4a86-99ec-76de444211b8"
+    ],
+    "chengdu-v3-script-review-prepare-001": [
+      "15c88e92-fe1d-4185-8f59-d9ab033a2382"
+    ],
+    "phibee-v3-episode-brief-001": [
+      "2933bff0-2ae9-4b60-ac79-b1f4432d7e68",
+      "1c7522d5-a8ae-4fc7-a2c3-2b6b5a57fa30"
+    ],
+    "phibee-v3-episode-init": [
+      "d8b3c249-ec9b-4722-b177-adbe5f12119e"
+    ],
+    "phibee-v3-project-gate-approve-001": [
+      "46e6dead-96ca-43f4-ac2c-7f97ba2548f4",
+      "597766bf-2c13-48ec-b5bc-e88c432c2513",
+      "ae19b300-e3fb-4010-8f1d-9c25c2210020"
+    ],
+    "phibee-v3-project-gate-discussion-001": [
+      "7e417533-1549-4899-a139-2f5c5cfab7d5"
+    ],
+    "phibee-v3-project-init": [
+      "7abe675c-1ce2-43b8-9fd6-8095c9933eac"
+    ],
+    "phibee-v3-writer-prepare-001": [
+      "df75e1fc-42b9-4511-be49-f598225a3b64"
+    ],
+    "v3-writer-complete-20260802-01": [
+      "658cdd62-d82b-48f1-a9b4-ee9c1b55194a",
+      "7c7e020f-f574-499a-9d1f-b46e1b864835",
+      "bb8a48c5-0d27-45c4-aec5-ad1e68738301",
+      "a9720c3b-cdf1-45cc-9af1-c97663f7b8cc"
+    ]
+  },
+  "episodes": {
+    "ep001": {
+      "active_script_artifact_id": null,
+      "created_at": "2026-08-02T03:00:21+00:00",
+      "current_phase": "SCRIPT_REVIEW",
+      "episode_id": "ep001",
+      "episode_number": 1,
+      "logline": "在成都旅行时，菲比啾比的帽子被风吹走；两名角色一路追帽，菲比啾比又被串串香吸引，最终由温柔安静的糯糯找回帽子、替她戴回，并阻止她再次主动摘帽。",
+      "project_id": "phibee-nuonu-chengdu-v3",
+      "segment_order": [],
+      "target_duration_seconds": 75,
+      "title": "帽子飞走了",
+      "updated_at": "2026-08-02T05:24:53+00:00"
+    }
+  },
+  "project": {
+    "created_at": "2026-08-02T03:00:21+00:00",
+    "default_aspect_ratio": "16:9",
+    "default_resolution": "1280x720",
+    "format": "75秒城市单元轻喜剧",
+    "genre": "轻松幽默旅行单元剧",
+    "project_id": "phibee-nuonu-chengdu-v3",
+    "schema_version": "2.0",
+    "seedance_allowed_durations_seconds": [
+      4.0,
+      5.0,
+      6.0,
+      7.0,
+      8.0,
+      9.0,
+      10.0,
+      11.0,
+      12.0,
+      13.0,
+      14.0,
+      15.0
+    ],
+    "target_audience": "全年龄短视频观众",
+    "title": "菲比啾比与糯糯环游中国（动态节奏验收）",
+    "updated_at": "2026-08-02T03:00:21+00:00",
+    "video_duration_tolerance_seconds": 1.0,
+    "visual_style": "Q版角色置入摄影级真实世界，玩偶尺度20至30厘米"
+  },
+  "segments": {}
+}

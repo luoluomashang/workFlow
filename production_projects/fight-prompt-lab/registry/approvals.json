@@ -1,0 +1,82 @@
+{
+  "approval-037156e2177b4f24bde555e70639b136": {
+    "approval_id": "approval-037156e2177b4f24bde555e70639b136",
+    "created_at": "2026-08-02T07:35:54+00:00",
+    "decision": "PASS",
+    "gate_type": "SEGMENT_GATE",
+    "review_notes": "用户明确批准 SEGMENT_GATE；确认 A1/A2/B1/B2 四个15秒、九节拍分段计划。",
+    "reviewed_artifact_hashes": [
+      "66419e822a6e462390b084976b84b8efed9d49ec14394144c3fcf4bd6d64ebe6"
+    ],
+    "reviewed_artifact_ids": [
+      "artifact-610d015fc0e75f208690b058e986f574"
+    ],
+    "reviewer": "user",
+    "scope_id": "ep001",
+    "scope_type": "episode",
+    "status": "APPROVED",
+    "superseded_by": null
+  },
+  "approval-135a11d505ff41b2a086ee901a947975": {
+    "approval_id": "approval-135a11d505ff41b2a086ee901a947975",
+    "created_at": "2026-08-02T06:53:56+00:00",
+    "decision": "PASS",
+    "gate_type": "SCRIPT_GATE",
+    "review_notes": "用户明确批准 SCRIPT_GATE；确认核验版四片段九节拍实验剧本及独立审查报告。",
+    "reviewed_artifact_hashes": [
+      "0249edbefa0dce419ac4a3d316dbcc733f1e7071a4fee07efbbc4522f088ca09",
+      "2095aef9b509be1bccd7b46eeeb99906ec75b782b9654a4cbeb984c5883fd0d4"
+    ],
+    "reviewed_artifact_ids": [
+      "artifact-da6d9c42c44f5fdb9476fc8a7a897a80",
+      "artifact-e877be521d925215a7860acf4cafcc58"
+    ],
+    "reviewer": "user",
+    "scope_id": "ep001",
+    "scope_type": "episode",
+    "status": "APPROVED",
+    "superseded_by": null
+  },
+  "approval-b4af4be258b546f9bb108b353b3159a4": {
+    "approval_id": "approval-b4af4be258b546f9bb108b353b3159a4",
+    "created_at": "2026-08-02T07:08:43+00:00",
+    "decision": "PASS",
+    "gate_type": "VISUAL_GATE",
+    "review_notes": "用户明确批准 VISUAL_GATE；确认差异化红方与蓝方标准角色图及视觉目录。",
+    "reviewed_artifact_hashes": [
+      "54159ca3ba7c7e0c6236182b05acf4a6ef8925b2d86b2c844452da3619cafa4d",
+      "366b93272ad6d8ff9f198eb19c9077297f40a264d38a7520f0fd7453fd0c708f",
+      "a0017572b68f32adcbb8235f9f7abcdb09d84da67b9d17b7245a9d28e6321609"
+    ],
+    "reviewed_artifact_ids": [
+      "artifact-58b1bccb6f8b581eb87aab2bfefcae2e",
+      "artifact-935c1a42d610535cbec81664ea28a322",
+      "artifact-a44bcdd63e7b5fc79a60cc2a3cacd5c2"
+    ],
+    "reviewer": "user",
+    "scope_id": "ep001",
+    "scope_type": "episode",
+    "status": "APPROVED",
+    "superseded_by": null
+  },
+  "approval-dd83175833d145028623c4cb8dcb4ef7": {
+    "approval_id": "approval-dd83175833d145028623c4cb8dcb4ef7",
+    "created_at": "2026-08-02T06:36:08+00:00",
+    "decision": "PASS",
+    "gate_type": "PROJECT_GATE",
+    "review_notes": "用户明确批准 PROJECT_GATE；确认四个15秒、16:9、九节拍拳馆徒手近战实验片段 A1/A2/B1/B2。",
+    "reviewed_artifact_hashes": [
+      "297d6e272794ab5dc74055f749815159880a97021aa43959561dbb5632289784",
+      "47a7172f921d0b0937df332c1038dfc1ce33ab3183a1e70faf89552dc15371d6"
+    ],
+    "reviewed_artifact_ids": [
+      "artifact-10ca60ea0ba14c0597d833fca8906533",
+      "artifact-971faa84c69e4763b51988458de5abf8"
+    ],
+    "reviewer": "user",
+    "scope_id": "ep001",
+    "scope_type": "episode",
+    "status": "APPROVED",
+    "superseded_by": null
+  }
+}

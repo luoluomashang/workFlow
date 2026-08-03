@@ -1,0 +1,89 @@
+{
+  "panels": [
+    {
+      "action": "准备扑帽。",
+      "camera_intent": "尺度与安全锅。",
+      "character_positions": "菲比前，糯糯后。",
+      "composition": "低机位椅背帽子与桌面。",
+      "continuity_state": "帽子椅背，盘签桌内，锅远。",
+      "expression": "兴奋、安静。",
+      "image_artifact_id": "artifact-cdd86d8f563157c983902164db6f32d0",
+      "image_path": "panels/panel_001.v09.png",
+      "image_sha256": "2a093379f8e45684a1990a8bb4fde1e71d1da8c5565929ebb94d66a681ea9435",
+      "panel_id": "p001",
+      "sequence_index": 1,
+      "story_beat": "帽子承接木柱遮挡飞入奎星楼街串串香店，落在空竹椅靠背顶端，菲比啾比准备扑帽。",
+      "visual_asset_hashes": [
+        "503c856a6659be334bffadd8c6f81005afda20b84ee955fb9a98dc3cfccdd519",
+        "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+        "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+        "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+        "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b"
+      ]
+    },
+    {
+      "action": "闻香拖签。",
+      "camera_intent": "安全分开锅与桌面。",
+      "character_positions": "菲比抱签，糯糯后。",
+      "composition": "桌面签与远处蒸汽。",
+      "continuity_state": "帽留椅背，盘稳定。",
+      "expression": "沉醉、观察。",
+      "image_artifact_id": "artifact-2b33b28afdb556db9d33d6613d8cc421",
+      "image_path": "panels/panel_002.v10.png",
+      "image_sha256": "ae69f395581295cd927e0aa4c1da29fa5baaac4677f9bb0b36f97e231d181293",
+      "panel_id": "p002",
+      "sequence_index": 2,
+      "story_beat": "热锅蒸汽使菲比啾比转向空盘上的串串竹签，抱住竹签拖拉并忘掉帽子。",
+      "visual_asset_hashes": [
+        "503c856a6659be334bffadd8c6f81005afda20b84ee955fb9a98dc3cfccdd519",
+        "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+        "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+        "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+        "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b"
+      ]
+    },
+    {
+      "action": "糯糯两手大幅分开：一手压外盘沿，一手托竹签中段。",
+      "camera_intent": "明确两接触点及中间空隙。",
+      "character_positions": "糯糯和菲比分居盘签两侧。",
+      "composition": "侧向轻俯视近景，完整盘无遮挡。",
+      "continuity_state": "盘完整水平留桌，锅远，帽留椅背。",
+      "expression": "专注、闻香。",
+      "image_artifact_id": "artifact-250939efa28b54e5861175e59ca29281",
+      "image_path": "panels/panel_003.v11.png",
+      "image_sha256": "7057a0f7c6d9b846afa653e4a71ab4d552538aa6151f44e265354e790e74ca64",
+      "panel_id": "p003",
+      "sequence_index": 3,
+      "story_beat": "空盘滑向桌沿；糯糯按稳盘沿并托住竹签中段抵消拉力。",
+      "visual_asset_hashes": [
+        "503c856a6659be334bffadd8c6f81005afda20b84ee955fb9a98dc3cfccdd519",
+        "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+        "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+        "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+        "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b"
+      ]
+    },
+    {
+      "action": "菲比抱签，糯糯取帽掸尘。",
+      "camera_intent": "中心16:9保留角色、盘签、帽、锅。",
+      "character_positions": "完整菲比、完整糯糯持帽同框。",
+      "composition": "关键证据置于方图中央横带。",
+      "continuity_state": "盘稳定，锅远，帽离锅。",
+      "expression": "满足、温柔。",
+      "image_artifact_id": "artifact-bce939209d215f9eae8268b707d5f90a",
+      "image_path": "panels/panel_004.v12.png",
+      "image_sha256": "46f3da7312a504bfe37962694a21f2760b8104cd758f6eda0fcba49712f731c8",
+      "panel_id": "p004",
+      "sequence_index": 4,
+      "story_beat": "菲比啾比抱签闻香不再拖动；糯糯确认空盘稳定后取帽掸尘。",
+      "visual_asset_hashes": [
+        "503c856a6659be334bffadd8c6f81005afda20b84ee955fb9a98dc3cfccdd519",
+        "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+        "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+        "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+        "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b"
+      ]
+    }
+  ],
+  "segment_id": "ep001-s04"
+}

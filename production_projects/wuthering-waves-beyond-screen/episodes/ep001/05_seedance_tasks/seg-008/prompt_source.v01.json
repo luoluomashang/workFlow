@@ -1,0 +1,99 @@
+{
+  "schema_version": "3.0",
+  "segment_id": "seg-008",
+  "duration_seconds": 8.0,
+  "scene": "seedance_prompt_preflight草稿；16:9横屏，同一间夜晚写实卧室，左侧显示器、右侧床铺，床上方裂缝已经完全关闭且不再投光；全程玩家第一视角，只允许玩家的手与前臂入镜，玩家面部和身体不出现；达妮娅保持二转三动漫游戏CG角色形态，与真实卧室自然融合。此草稿不是STORYBOARD_GATE证据，也不是生成包输入，正式分镜绑定提示词与审查仍待后续完成。",
+  "atmosphere_and_quality": {
+    "style_core": "写实电影感卧室环境与二转三高品质动漫游戏CG角色融合，原生音画一体",
+    "visual_tone": "裂缝关闭后的安静夜晚，先是无回音的短暂失落与理性接受，随后被真诚欢迎转为柔和暖意",
+    "color_and_lighting": "冷蓝窗光与暖色台灯共同塑形，正常卧室照明稳定，裂缝区域不再发光，细腻肤色、布料与红手套质感，电影级动态范围"
+  },
+  "characters": [
+    {
+      "name": "达妮娅",
+      "visual_asset_id": "artifact-29a78965fd6f5a689d92c455a271f64f",
+      "fixed_traits": [
+        "二转三高品质动漫游戏CG形态，禁止转为真人或真人Cosplay",
+        "粉色长发并在卷曲发梢过渡为淡紫与冰蓝色，头顶有环形呆毛",
+        "蓝紫色眼睛、黑色细发箍与蓝色金属发饰，面部比例保持日系游戏角色特征",
+        "白色分层束身礼裙、黑色金纹荷叶短裙与深蓝星空纹内衬",
+        "粉色分离袖和带星形镂空及流苏的长款不对称外摆",
+        "鲜红手套、金色链饰与黑色小玩偶配件、黑色蝴蝶结系带鞋",
+        "温柔而自信的神态与纤细优雅的整体轮廓"
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "shot_number": 1,
+      "panel_id": "preflight-beat-001",
+      "start_seconds": 0.0,
+      "end_seconds": 6.0,
+      "shot_size": "第一视角中近景",
+      "composition": "右侧床边的达妮娅为主体，玩家刚从已闭合裂缝处收回的一只手位于画面下缘；左侧显示器、右侧床铺和床上方恢复正常的墙面共同交代同一卧室空间",
+      "camera": "从床上方已经恢复正常的空气平稳移回达妮娅，随她睁眼与摇头轻微收近，保持自然第一视角呼吸感",
+      "beats": [
+        {
+          "kind": "action",
+          "character": "达妮娅",
+          "description": "她维持红手套抬起的感应姿势片刻，指尖周围始终没有粉蓝回音，床上方墙面保持正常，随后她睁开眼并明确摇头",
+          "information_point_ids": [
+            "preflight-beat-001-info-01"
+          ]
+        },
+        {
+          "kind": "reaction",
+          "character": "达妮娅",
+          "description": "她接受感应无果的现实，肩膀放松，红手套从感应姿势自然放下，衣饰随动作发出轻微摩擦声，卧室稳定底噪持续",
+          "information_point_ids": [
+            "preflight-beat-001-info-02"
+          ]
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "达妮娅",
+          "tone": "感应无果后接受现状，平静坦然，不自怜",
+          "text": "暂时找不到回去的路。看来，要打扰你一阵子了。",
+          "information_point_ids": [
+            "preflight-beat-001-info-03"
+          ]
+        }
+      ]
+    },
+    {
+      "shot_number": 2,
+      "panel_id": "preflight-beat-002",
+      "start_seconds": 6.0,
+      "end_seconds": 8.0,
+      "shot_size": "第一视角近景",
+      "composition": "玩家摊开的手掌从画面下方进入前景，达妮娅站在右侧床边正面看向镜头后的漂泊者，关闭的裂缝区域仍是无光的正常墙面",
+      "camera": "玩家立刻转回达妮娅面前并短促稳定，手掌朝上展开时轻微前送，焦点从手掌自然落到她的眼睛",
+      "beats": [
+        {
+          "kind": "action",
+          "description": "玩家立刻转回她面前，第一视角的一只手从画面下方摊开，掌心朝上作出毫不犹豫的欢迎姿势，袖口带起很轻的布料声",
+          "information_point_ids": [
+            "preflight-beat-002-info-01"
+          ]
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "玩家／漂泊者",
+          "tone": "立刻回应，笑意进入声音，真诚欢迎",
+          "text": "欢迎打扰！",
+          "information_point_ids": [
+            "preflight-beat-002-info-02"
+          ]
+        },
+        {
+          "kind": "reaction",
+          "character": "达妮娅",
+          "description": "她看向摊开的手与镜头后的漂泊者，原本接受现状的目光被逗得柔软，唇角浮出克制的暖意",
+          "information_point_ids": [
+            "preflight-beat-002-info-03"
+          ]
+        }
+      ]
+    }
+  ]
+}

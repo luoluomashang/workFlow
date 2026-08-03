@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "segment_id": "ep001-s03",
+  "status": "NEEDS_PROMPT_REVISION",
+  "reviewed_artifacts": {
+    "seedance_prompt": {"artifact_id": "artifact-7df33e291c82592188bd95b27bbd05df", "sha256": "787b4893f66f66918ccc6448669513b769afd50a358e38e8c03a24feed58684c"},
+    "storyboard_grid": {"artifact_id": "artifact-fc4f5c9d7db35934a3876d02c6c58342", "sha256": "e59cfa97b5c4be73ceb6d85e1655b967dc27e80657822e32f4f01528695234e3"},
+    "character_images": [{"name": "菲比啾比", "artifact_id": "artifact-54e14fc5d058570490415008be0f4d7b", "sha256": "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704"}, {"name": "糯糯", "artifact_id": "artifact-057c846d102056ecadab10190928c653", "sha256": "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d"}]
+  },
+  "shot_mappings": [{"shot_number": 1, "panel_id": "ep001-s03-p01", "time_range_seconds": [0, 5]}, {"shot_number": 2, "panel_id": "ep001-s03-p02", "time_range_seconds": [5, 10]}, {"shot_number": 3, "panel_id": "ep001-s03-p03", "time_range_seconds": [10, 15]}],
+  "issues": [{"severity": "major", "code": "GLOBAL_VISUAL_STYLE_SCOPE", "detail": "提示词须明确角色保持Q版2D原画、平面材质与描边；成都环境保持摄影级真实材质、自然光、景深、反光，并以接触阴影融合；禁止背景卡通化或角色写实化。"}],
+  "content_quality_conclusion": "遮挡转场、帽子领先、从后向前右向轴、竹椅起跳预备与扶椅动作均对应三格；只需修正全局视觉风格表述。"
+}

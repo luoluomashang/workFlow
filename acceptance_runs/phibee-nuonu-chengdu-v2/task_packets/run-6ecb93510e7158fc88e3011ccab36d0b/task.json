@@ -1,0 +1,59 @@
+{
+  "allowed_input_paths": [
+    "episodes/ep001/01_script/verified_script.v02.json",
+    "episodes/ep001/01_script/verified_script.v02.md",
+    "episodes/ep001/03_visual_assets/references/live-action-composite.v03.mp4",
+    "episodes/ep001/03_visual_assets/references/nuonu.v02.jpeg",
+    "episodes/ep001/03_visual_assets/references/phibee.v01.jpeg",
+    "episodes/ep001/03_visual_assets/references/reuse-chuanchuan-location.v04.png",
+    "episodes/ep001/03_visual_assets/references/reuse-duo-composite-style.v05.png",
+    "episodes/ep001/03_visual_assets/references/reuse-kuanzhai-location.v06.png",
+    "episodes/ep001/03_visual_assets/references/reuse-nuonu-character.v07.png",
+    "episodes/ep001/03_visual_assets/references/reuse-panda-base-location.v08.png",
+    "episodes/ep001/03_visual_assets/references/reuse-phibee-character.v09.png",
+    "episodes/ep001/03_visual_assets/references/reuse-phibee-hat.v10.png"
+  ],
+  "allowed_output_root": "staging/agent-runs/run-6ecb93510e7158fc88e3011ccab36d0b",
+  "created_at": "2026-07-30T15:37:21+00:00",
+  "locked_input_artifact_ids": {
+    "episodes/ep001/01_script/verified_script.v02.json": "artifact-4b86aefdf8e35fb3a68911057b540f3a",
+    "episodes/ep001/01_script/verified_script.v02.md": "artifact-3cf7cb48ca885b249507cb05cbd44cc7",
+    "episodes/ep001/03_visual_assets/references/live-action-composite.v03.mp4": "artifact-d0c471e90a234e2381696dbb08174d80",
+    "episodes/ep001/03_visual_assets/references/nuonu.v02.jpeg": "artifact-6a280cec96a64d1597cc4f0e6090b9bc",
+    "episodes/ep001/03_visual_assets/references/phibee.v01.jpeg": "artifact-73fac0536bd84214bd443cc04188a512",
+    "episodes/ep001/03_visual_assets/references/reuse-chuanchuan-location.v04.png": "artifact-9386f89ae88b45239b1b172d02ae1e6c",
+    "episodes/ep001/03_visual_assets/references/reuse-duo-composite-style.v05.png": "artifact-1da3c9516d6945d78344b94abeec784b",
+    "episodes/ep001/03_visual_assets/references/reuse-kuanzhai-location.v06.png": "artifact-b02790cabd8747bb94ccd162bbd34247",
+    "episodes/ep001/03_visual_assets/references/reuse-nuonu-character.v07.png": "artifact-441d6bce036f415f92fd7ea9299ba1ea",
+    "episodes/ep001/03_visual_assets/references/reuse-panda-base-location.v08.png": "artifact-7be1222833dc485095c8c663d2d04d94",
+    "episodes/ep001/03_visual_assets/references/reuse-phibee-character.v09.png": "artifact-e5db4040d7ad4b789ac140b424cc15b1",
+    "episodes/ep001/03_visual_assets/references/reuse-phibee-hat.v10.png": "artifact-d5c550069d7748fdb1fa3da3f0d66e29"
+  },
+  "locked_input_hashes": {
+    "episodes/ep001/01_script/verified_script.v02.json": "5c3dbbb426f998f3ae40cdb59296d7ba667f0f3e88b7836bc652c9e4913b058d",
+    "episodes/ep001/01_script/verified_script.v02.md": "a170b093110939068d5e59484e4c62999981bb5af58e203d558d8b37e11373fe",
+    "episodes/ep001/03_visual_assets/references/live-action-composite.v03.mp4": "411fe06b464715e664310cbd56af6129cc5f71489b6b4ade9754625310d50180",
+    "episodes/ep001/03_visual_assets/references/nuonu.v02.jpeg": "1495db5774d9e93c8a631ede9c64137b3fd8c6ef75d6887499d47fa63f25e830",
+    "episodes/ep001/03_visual_assets/references/phibee.v01.jpeg": "ba0b5a60299b6c678e8f6ef65ff7050568b46d34a73838d3425685fd77d87df0",
+    "episodes/ep001/03_visual_assets/references/reuse-chuanchuan-location.v04.png": "503c856a6659be334bffadd8c6f81005afda20b84ee955fb9a98dc3cfccdd519",
+    "episodes/ep001/03_visual_assets/references/reuse-duo-composite-style.v05.png": "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+    "episodes/ep001/03_visual_assets/references/reuse-kuanzhai-location.v06.png": "95bcf19339334dd36172aa438eebd098f260a34139eb59b9304dbeaf3f0f9fe9",
+    "episodes/ep001/03_visual_assets/references/reuse-nuonu-character.v07.png": "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+    "episodes/ep001/03_visual_assets/references/reuse-panda-base-location.v08.png": "d958c682723f98d7ef31ae693ab2ca9f5ebab7b72cf58e1e27e5da8e6a8c9924",
+    "episodes/ep001/03_visual_assets/references/reuse-phibee-character.v09.png": "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+    "episodes/ep001/03_visual_assets/references/reuse-phibee-hat.v10.png": "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b"
+  },
+  "parent_episode_id": "ep001",
+  "required_outputs": [
+    "visual_catalog.json"
+  ],
+  "required_tool": "imagegen_or_manual_import",
+  "role": "visual_designer",
+  "run_id": "run-6ecb93510e7158fc88e3011ccab36d0b",
+  "scope": {
+    "id": "ep001",
+    "type": "episode"
+  },
+  "segment": null,
+  "stage": "visual"
+}

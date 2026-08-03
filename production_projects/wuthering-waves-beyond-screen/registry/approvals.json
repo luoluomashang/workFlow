@@ -1,0 +1,152 @@
+{
+  "approval-021c9d7c9c9e45fface643be4702aa4a": {
+    "approval_id": "approval-021c9d7c9c9e45fface643be4702aa4a",
+    "created_at": "2026-08-02T13:50:30+00:00",
+    "decision": "PASS",
+    "gate_type": "SEGMENT_GATE",
+    "review_notes": "用户批准 ep001 的九段、90 秒分段方案及其节奏审查；重复批准消息按同一次决定处理。",
+    "reviewed_artifact_hashes": [
+      "e2badc22db1457c0f8409937091d00b5a4801634ceea986a80afcaa48cd82d3c",
+      "d217331cf18312cf9cb5e0165cdebda58ceecb55e132ca384fb180a1032c89b7",
+      "7ba41efab2d5cb13c0861827bf96e5f1ffc3a833797c9f205bd8775cab4c08a1"
+    ],
+    "reviewed_artifact_ids": [
+      "artifact-0e92eb65e7fc5c5ab543e8e9b7c63640",
+      "artifact-920886d8a3b457e5acc3e77df361a7e0",
+      "artifact-d52405eac4f55d9aa5a6e2cf244ef6d9"
+    ],
+    "reviewer": "user-approved-by-main-agent",
+    "scope_id": "ep001",
+    "scope_type": "episode",
+    "status": "STALE",
+    "superseded_by": null
+  },
+  "approval-1f5766c1953c4c3ab83372f5e78c2c72": {
+    "approval_id": "approval-1f5766c1953c4c3ab83372f5e78c2c72",
+    "created_at": "2026-08-02T12:46:38+00:00",
+    "decision": "PASS",
+    "gate_type": "SCRIPT_GATE",
+    "review_notes": "用户明确批准 SCRIPT_GATE；确认90秒审查后剧本v05，17句对白及13句指定后半段对白，采用复审通过的连续时间分配。",
+    "reviewed_artifact_hashes": [
+      "f006d927fa1b7210e00cd7ca6b120fd0683aa2caa3d6f62a8cabe8e358c277ec",
+      "34e7d2ffcf7e584ecd11ebe679ac6856abd6c5431c1a08390c0906d8782d3626"
+    ],
+    "reviewed_artifact_ids": [
+      "artifact-95b9274595465d4685dbfc788270405b",
+      "artifact-f68664a8dd125519b37322a7daf1489b"
+    ],
+    "reviewer": "user",
+    "scope_id": "ep001",
+    "scope_type": "episode",
+    "status": "APPROVED",
+    "superseded_by": null
+  },
+  "approval-53a0f0c9e39b479cb78486caa27f251e": {
+    "approval_id": "approval-53a0f0c9e39b479cb78486caa27f251e",
+    "created_at": "2026-08-02T14:33:22+00:00",
+    "decision": "PASS",
+    "gate_type": "SEGMENT_GATE",
+    "review_notes": "用户批准更新后的分段方案：仅将 seg-001 三格节奏由 1.5/3.0/1.5 调整为 2.0/2.5/1.5；总长、剧情、对白及其余分段不变。",
+    "reviewed_artifact_hashes": [
+      "b80053a509b09711a27794ed33d8c37fc4f46bba945f8c7b20d01e6277e921a2",
+      "330ce0ef1662ebf2bbc7f42150f18af5faa6c50ae479135baafaf2c43dabee40",
+      "7ba41efab2d5cb13c0861827bf96e5f1ffc3a833797c9f205bd8775cab4c08a1"
+    ],
+    "reviewed_artifact_ids": [
+      "artifact-8495f79492fd5406a90e14e9547115cf",
+      "artifact-459dd6acf1df50c485b09651e46d06f8",
+      "artifact-59c79c9021075c16ae1acf402b4904f7"
+    ],
+    "reviewer": "user-approved-by-main-agent",
+    "scope_id": "ep001",
+    "scope_type": "episode",
+    "status": "STALE",
+    "superseded_by": null
+  },
+  "approval-566594dd1c0c44dd8cbb50c2845f7664": {
+    "approval_id": "approval-566594dd1c0c44dd8cbb50c2845f7664",
+    "created_at": "2026-08-02T11:30:54+00:00",
+    "decision": "PASS",
+    "gate_type": "PROJECT_GATE",
+    "review_notes": "用户明确批准 PROJECT_GATE；确认《鸣潮：屏幕之外》ep001《达妮娅｜第一次见面》的剧情、世界认知、第一视角形式、60秒目标与共同限制。",
+    "reviewed_artifact_hashes": [
+      "2c1e7532131c72eaf38490f77d2ff531f6da8684fd3c041c2d4d391c8b9331cd",
+      "341b359a91f370e8a2111e473cb4255e8d9be97ac68a073bccae8113db41d196"
+    ],
+    "reviewed_artifact_ids": [
+      "artifact-6b1fe44815be45ccb4e3d14e3716f0a8",
+      "artifact-2bc038ec482a4559a6da62f2c8be4810"
+    ],
+    "reviewer": "user",
+    "scope_id": "ep001",
+    "scope_type": "episode",
+    "status": "STALE",
+    "superseded_by": null
+  },
+  "approval-948160b64eec46cb8aa8259258944ae5": {
+    "approval_id": "approval-948160b64eec46cb8aa8259258944ae5",
+    "created_at": "2026-08-02T15:09:29+00:00",
+    "decision": "PASS",
+    "gate_type": "SEGMENT_GATE",
+    "review_notes": "用户批准最终修订的九段方案；仅调整格内微时长与结果阶段以满足0.5秒离散时序，剧情、对白、段落总长和全片90秒均不变。",
+    "reviewed_artifact_hashes": [
+      "ac46b294504617afd78a99e2fa9dfbe568ec85ce5dc10d229c1216b860380b31",
+      "fdb26601490064c4aef6f0710a62fa5b7366e1e9f4eed1568ea78084096e3c96",
+      "7ba41efab2d5cb13c0861827bf96e5f1ffc3a833797c9f205bd8775cab4c08a1"
+    ],
+    "reviewed_artifact_ids": [
+      "artifact-9d66b54efc0554b7878002c9c247f726",
+      "artifact-dea0d146030457f4bf4af0f5f22cfa61",
+      "artifact-c0ca4c393c7f58508f215dea129d842f"
+    ],
+    "reviewer": "user-approved-by-main-agent",
+    "scope_id": "ep001",
+    "scope_type": "episode",
+    "status": "APPROVED",
+    "superseded_by": null
+  },
+  "approval-dda7c9d10bb2457186149979ee89414a": {
+    "approval_id": "approval-dda7c9d10bb2457186149979ee89414a",
+    "created_at": "2026-08-02T13:13:42+00:00",
+    "decision": "PASS",
+    "gate_type": "VISUAL_GATE",
+    "review_notes": "用户批准达妮娅、现实卧室与虚空裂缝三套规范视觉资产，作为 ep001 后续分段和分镜的统一视觉锚点。",
+    "reviewed_artifact_hashes": [
+      "c2d7184c06456bd9e6d9a8a4a6220379b2db41bbfa95fab241e590e91c56147a",
+      "20799cbcad21be79453e913a7b85442af78aed7a19eadbba892a52d25bc7341f",
+      "26c7ea1059a4ea46e826f8019d3c73f105e62cff0d83d26d3468db7b929b5205",
+      "e2a576a2543274427eaa914f387d14708e1b50ec6701db3998fa727f40efd6af"
+    ],
+    "reviewed_artifact_ids": [
+      "artifact-079c57c4ec6c5fccb44dd370d745fd25",
+      "artifact-29a78965fd6f5a689d92c455a271f64f",
+      "artifact-41ac57417c87527fb1c67bbdaa1fbed1",
+      "artifact-0fc917e812ea56c7b16f4b9a7f344062"
+    ],
+    "reviewer": "user-approved-by-main-agent",
+    "scope_id": "ep001",
+    "scope_type": "episode",
+    "status": "APPROVED",
+    "superseded_by": null
+  },
+  "approval-f5c48d5e20c04780b9a675e9e132962e": {
+    "approval_id": "approval-f5c48d5e20c04780b9a675e9e132962e",
+    "created_at": "2026-08-02T12:29:18+00:00",
+    "decision": "PASS",
+    "gate_type": "PROJECT_GATE",
+    "review_notes": "用户明确批准新的 PROJECT_GATE；将 ep001 目标时长由60秒调整为90秒，完整保留指定13句后半段对白，单个正式生成片段仍不超过15秒。",
+    "reviewed_artifact_hashes": [
+      "1bf826a24d795fbe980c55742c72c17a3e0467b47e736107ca47bcf7eda55ee4",
+      "915861f71d4cbc51c3df9b478c26c2d22a3e4d4ae2ed4e52cd47c9ba1880cb81"
+    ],
+    "reviewed_artifact_ids": [
+      "artifact-486909d2f9fd45eba8805823c6051759",
+      "artifact-3ccb25dc9d3146a8a8bb7c931ca974d0"
+    ],
+    "reviewer": "user",
+    "scope_id": "ep001",
+    "scope_type": "episode",
+    "status": "APPROVED",
+    "superseded_by": null
+  }
+}

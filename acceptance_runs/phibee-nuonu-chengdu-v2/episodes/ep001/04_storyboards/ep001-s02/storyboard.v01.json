@@ -1,0 +1,65 @@
+{
+  "panels": [
+    {
+      "action": "帽子先越过低护栏向右前方飞行；菲比啾比跃上低石沿继续追逐；糯糯保持同向跟随。",
+      "camera_intent": "承接s01的低机位与右向运动轴，以石沿边缘和帽子轨迹清晰交代落地及前进关系。",
+      "character_positions": "无帽菲比啾比位于中右，借石沿前的落叶垫脚跃起，前脚对准石沿；糯糯在左后方沿步道同向追随；唯一帽子位于右上方并越过低矮护栏。",
+      "composition": "16:9低机位中广景；湿石板步道自左前景通向右后景，低矮护栏、石沿与落叶垫脚点组成前向动作路线。",
+      "continuity_state": "承接s01：菲比啾比与糯糯均无帽并向右前方追逐；同一顶帽子始终在两人前方；所有角色均位于安全游客侧，无动物互动。",
+      "expression": "菲比啾比专注急切；糯糯关切而沉稳。",
+      "image_artifact_id": "artifact-8edac35a48eb56c79e128dfb6e59301a",
+      "image_path": "panels/panel_001.v01.png",
+      "image_sha256": "e65057f7240c3368273d1fcf32d1b0646d64b726039c318120d0f2e472617fc4",
+      "panel_id": "ep001-s02-p01",
+      "sequence_index": 1,
+      "story_beat": "15-20s：帽子越过低矮护栏，菲比啾比借落叶垫脚跃上石沿，落地关系清晰。",
+      "visual_asset_hashes": [
+        "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+        "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+        "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b",
+        "d958c682723f98d7ef31ae693ab2ca9f5ebab7b72cf58e1e27e5da8e6a8c9924"
+      ]
+    },
+    {
+      "action": "菲比啾比继续追逐画外前方的帽子；糯糯停下将被碰歪的完全空白木牌扶正。",
+      "camera_intent": "维持低机位与右向画面轴，同时让空白木牌成为短暂停顿的可读动作节点，而非可读标识。",
+      "character_positions": "无帽菲比啾比位于中右并向右前方奔跑；糯糯位于左中景，双手扶稳小木牌；帽子在右前方画外。",
+      "composition": "16:9低机位中广景；空白小木牌立在左中景，糯糯于其后侧扶正；菲比啾比由中景向右前方冲出，步道在右侧延伸。",
+      "continuity_state": "同一顶帽子仍在两人前方但暂时画外；菲比啾比持续无帽右向奔跑；糯糯扶牌后将重新追上；木牌面无任何文字、符号或图案。",
+      "expression": "菲比啾比急切专注；糯糯平静且乐于助人。",
+      "image_artifact_id": "artifact-2490e933d4d55595922b891a63c6747e",
+      "image_path": "panels/panel_002.v02.png",
+      "image_sha256": "8061f1341a33ee129a259f047ad9d7f90c6ea9f22c77c2657158c72af75fb5b6",
+      "panel_id": "ep001-s02-p02",
+      "sequence_index": 2,
+      "story_beat": "20-25s：菲比啾比继续向前冲过被游客碰歪的空白小木牌；糯糯停下扶正木牌。",
+      "visual_asset_hashes": [
+        "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+        "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+        "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b",
+        "d958c682723f98d7ef31ae693ab2ca9f5ebab7b72cf58e1e27e5da8e6a8c9924"
+      ]
+    },
+    {
+      "action": "菲比啾比扑向将落地的帽子而未触及；上升气流将同一顶帽子再次带往前方；糯糯追到菲比啾比身边。",
+      "camera_intent": "用低机位、坐姿接触阴影和上升帽子建立短暂落点，再将视觉与运动方向推往右前方，为后续遮挡转场预备。",
+      "character_positions": "无帽菲比啾比扑空后坐在湿石板上并指向右前方；糯糯已到其身边、朝同一方向伸手；唯一帽子在两人右前方上升。",
+      "composition": "16:9低机位中广景；菲比啾比坐于左中前景，糯糯在其右侧近处，唯一帽子于右上方前景随气流上扬，步道继续导向右后方。",
+      "continuity_state": "结束状态：菲比啾比无帽坐起并指向前方；糯糯已到其身边；同一顶帽子被上升气流带在二人右前方；三者仍保持后向前的右向追逐轴。",
+      "expression": "菲比啾比惊讶不甘；糯糯关切、保持镇定。",
+      "image_artifact_id": "artifact-ff01730a0855529ea5fad1b0951a1e01",
+      "image_path": "panels/panel_003.v03.png",
+      "image_sha256": "3632dbdafb2ee5d082ccc2430bf0cf63e69557dfc99f24b2bc7d212352b8f278",
+      "panel_id": "ep001-s02-p03",
+      "sequence_index": 3,
+      "story_beat": "25-30s：菲比啾比扑向将落地帽子而扑空；上升气流把帽子带往前方，糯糯追到她身边。",
+      "visual_asset_hashes": [
+        "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+        "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+        "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b",
+        "d958c682723f98d7ef31ae693ab2ca9f5ebab7b72cf58e1e27e5da8e6a8c9924"
+      ]
+    }
+  ],
+  "segment_id": "ep001-s02"
+}

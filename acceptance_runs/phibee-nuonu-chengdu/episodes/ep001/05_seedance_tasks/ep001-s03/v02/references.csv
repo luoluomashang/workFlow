@@ -1,0 +1,5 @@
+panel_id,sequence_index,artifact_id,path,sha256
+ep001-s03-panel-001,1,artifact-cc2d6857250851448def8cb178310b71,episodes/ep001/04_storyboards/ep001-s03/panels/panel_001.v05.png,0163ebb801e5a63c05e2b6f3306a7469853a23fd8d112bdf09766f96a05a37c2
+ep001-s03-panel-002,2,artifact-e2f8974572615c238e9203ed5a14fa56,episodes/ep001/04_storyboards/ep001-s03/panels/panel_002.v06.png,4ad2c77bc705ecc079f57ca18e49394834db20b5b6cb76c91cd71eac774b15f1
+ep001-s03-panel-003,3,artifact-aa11fccaed1d59188d1bf3b7f8a6495d,episodes/ep001/04_storyboards/ep001-s03/panels/panel_003.v07.png,2d84108df884b76f39ab1dc2cd3ed1b71dce98a756a9e855584e2f53f397ddca
+ep001-s03-panel-004,4,artifact-03867c3513af53ccb201c66862c080e8,episodes/ep001/04_storyboards/ep001-s03/panels/panel_004.v08.png,17495b90f6d2c1f68fbb0df7701bbc8e8808c62523b84361c50ddfcd9665839b

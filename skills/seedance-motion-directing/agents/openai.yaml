@@ -1,0 +1,4 @@
+interface:
+  display_name: "Seedance Motion Directing"
+  short_description: "Direct Seedance rhythm and motion"
+  default_prompt: "Use $seedance-motion-directing to direct this approved segment."

@@ -1,0 +1,164 @@
+{
+  "allowed_input_paths": [
+    "episodes/ep001/02_segments/segments.v01.json",
+    "episodes/ep001/03_visual_assets/assets/chuanchuan-location.v01.png",
+    "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png",
+    "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png",
+    "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png",
+    "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png",
+    "episodes/ep001/03_visual_assets/visual_catalog.v01.json"
+  ],
+  "allowed_output_root": "staging/agent-runs/run-3b9a879957dc563f940d3c0886fc3257",
+  "created_at": "2026-07-27T13:35:50+00:00",
+  "locked_input_artifact_ids": {
+    "episodes/ep001/02_segments/segments.v01.json": "artifact-9c6ba54e345a5814a08e32ac386e98ea",
+    "episodes/ep001/03_visual_assets/assets/chuanchuan-location.v01.png": "artifact-ff63254fee10563ca3764c7566535465",
+    "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png": "artifact-68942853238d5ba4a8e4a215f557d580",
+    "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png": "artifact-eb50fc2b59535532b0ec2d74a088ffe8",
+    "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png": "artifact-a75c48b7e8d8591fa02298d4e707b045",
+    "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png": "artifact-fd1e6d9c05005c9aabcb258792f20bf2",
+    "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "artifact-f3a361887c5855f2bba35ca983899e6a"
+  },
+  "locked_input_hashes": {
+    "episodes/ep001/02_segments/segments.v01.json": "5bbe05c8f38094019bcc697ec973d0ab117d4c296925a0c3400246657f31b659",
+    "episodes/ep001/03_visual_assets/assets/chuanchuan-location.v01.png": "503c856a6659be334bffadd8c6f81005afda20b84ee955fb9a98dc3cfccdd519",
+    "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png": "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+    "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png": "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+    "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png": "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+    "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png": "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b",
+    "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "02c4271e30867c0f4cec51d595584a492ddb9e62619b5150a2729e61ab8798ab"
+  },
+  "output_contract": {
+    "contact_sheet.png": {
+      "constraints": "show every ordered panel exactly once; no captions, text, logo or watermark",
+      "type": "png"
+    },
+    "panels": {
+      "constraints": "one final sequential story beat per image; no candidate variants, captions, text, logo or watermark",
+      "exact_count_source": "segment.panel_count",
+      "filename_pattern": "panels/panel_NNN.png",
+      "type": "png_sequence"
+    },
+    "storyboard.json": {
+      "constraints": {
+        "candidate_label": "forbidden",
+        "image_path": "must exactly map to ordered panel_NNN.png",
+        "segment_id": "must exactly equal task scope id",
+        "sequence_index": "consecutive integers starting at 1",
+        "story_beat": "must exactly equal segment.story_beats at the same index",
+        "visual_asset_hashes": "non-empty subset of hashes from locked approved VISUAL_ASSET inputs"
+      },
+      "required_panel_fields": [
+        "panel_id",
+        "sequence_index",
+        "story_beat",
+        "composition",
+        "character_positions",
+        "action",
+        "expression",
+        "camera_intent",
+        "continuity_state",
+        "visual_asset_hashes",
+        "image_path"
+      ],
+      "required_root_fields": [
+        "segment_id",
+        "panels"
+      ],
+      "type": "object"
+    }
+  },
+  "parent_episode_id": "ep001",
+  "required_output_globs": [
+    "panels/panel_*.png"
+  ],
+  "required_outputs": [
+    "storyboard.json",
+    "contact_sheet.png"
+  ],
+  "required_tool": "imagegen_or_manual_import",
+  "role": "storyboard_designer",
+  "run_id": "run-3b9a879957dc563f940d3c0886fc3257",
+  "scope": {
+    "id": "ep001-s04",
+    "type": "segment"
+  },
+  "segment": {
+    "active_approved_video_artifact_id": null,
+    "active_raw_video_artifact_id": null,
+    "active_seedance_task_artifact_id": null,
+    "active_storyboard_artifact_id": null,
+    "audio_intent": {
+      "action_sound": [
+        "急停摩擦",
+        "竹签刮空盘",
+        "空盘滑动",
+        "掸帽"
+      ],
+      "allowed_character_vocalizations": {
+        "nuonu": [
+          "糯糯"
+        ],
+        "phibee": [
+          "菲比啾比"
+        ]
+      },
+      "environment_sound": [
+        "锅中轻沸",
+        "蒸汽",
+        "店内远处模糊交谈",
+        "街巷底噪"
+      ],
+      "generated_background_music": false,
+      "narration": false,
+      "prohibited_sound": [
+        "额外对白",
+        "音乐"
+      ],
+      "subtitles": false
+    },
+    "character_asset_ids": [
+      "phibee-character",
+      "nuonu-character",
+      "duo-composite-style"
+    ],
+    "current_phase": "PLANNED",
+    "dialogue_intent": {
+      "allowed_vocalizations": {
+        "nuonu": [
+          "糯糯"
+        ],
+        "phibee": [
+          "菲比啾比"
+        ]
+      },
+      "no_other_dialogue": true,
+      "planned_order": [
+        "phibee",
+        "nuonu"
+      ]
+    },
+    "entry_state": "帽子越过前景木柱并朝市井街巷飞去；菲比啾比仍摘帽冲动、先行离场；糯糯已稳住木门和盖碗并随后跟出。",
+    "episode_id": "ep001",
+    "exit_state": "菲比啾比仍摘帽、双手抱住已稳定竹签；空盘稳定停在桌面内侧；糯糯手持帽子站在菲比啾比身后半步。",
+    "location_asset_ids": [
+      "chuanchuan-location"
+    ],
+    "order": 4,
+    "panel_count": 4,
+    "prop_asset_ids": [
+      "phibee-hat"
+    ],
+    "segment_id": "ep001-s04",
+    "story_beats": [
+      "帽子承接木柱遮挡飞入奎星楼街串串香店，落在空竹椅靠背顶端，菲比啾比准备扑帽。",
+      "热锅蒸汽使菲比啾比转向空盘上的串串竹签，抱住竹签拖拉并忘掉帽子。",
+      "空盘滑向桌沿；糯糯按稳盘沿并托住竹签中段抵消拉力。",
+      "菲比啾比抱签闻香不再拖动；糯糯确认空盘稳定后取帽掸尘。"
+    ],
+    "target_duration_seconds": 15.0,
+    "time_range": "4",
+    "visual_continuity": "木柱遮挡转入同向低机位的奎星楼街市井串串香店；真实桌椅腿、蒸汽和冷暖反光保持角色尺度，规避店招、菜单和价签。"
+  },
+  "stage": "storyboard"
+}

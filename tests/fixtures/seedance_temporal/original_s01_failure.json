@@ -1,0 +1,58 @@
+{
+  "duration_seconds": 15,
+  "rhythm_plan": [
+    {
+      "duration_seconds": 15,
+      "narrative_function": "帽子飞走并追赶",
+      "required_information_points": 2,
+      "result_target_phase": "end",
+      "intentional_hold": null
+    }
+  ],
+  "temporal_plan": [
+    {
+      "start_seconds": 0,
+      "end_seconds": 15,
+      "information_points": [
+        {
+          "information_point_id": "ip-result-at-five",
+          "phase": "result",
+          "start_seconds": 0,
+          "end_seconds": 5,
+          "visible_change": "横风吹走帽子，两名角色转身开始追赶",
+          "causal_link": "横风作用于帽檐",
+          "audio_visual_link": "风声增强与帽檐脱离同步",
+          "progress_state": {
+            "movement_continues": false,
+            "distance_changes": false,
+            "direction_changes": false,
+            "obstacle_changes": false,
+            "posture_changes": true,
+            "relationship_changes": false,
+            "object_state_changes": true
+          }
+        },
+        {
+          "information_point_id": "ip-unchanged-running",
+          "phase": "exit",
+          "start_seconds": 5,
+          "end_seconds": 15,
+          "visible_change": "两名角色一直沿同一方向跑动，距离、方向、姿态和物体状态都不再改变",
+          "causal_link": "继续追赶已经飞走的帽子",
+          "audio_visual_link": "重复脚步声对应不变的跑动",
+          "progress_state": {
+            "movement_continues": true,
+            "distance_changes": false,
+            "direction_changes": false,
+            "obstacle_changes": false,
+            "posture_changes": false,
+            "relationship_changes": false,
+            "object_state_changes": false
+          }
+        }
+      ],
+      "result_information_point_id": "ip-result-at-five",
+      "intentional_hold": null
+    }
+  ]
+}

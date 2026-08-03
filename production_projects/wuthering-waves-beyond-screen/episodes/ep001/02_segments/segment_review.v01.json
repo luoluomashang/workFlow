@@ -1,0 +1,132 @@
+{
+  "status": "PASS",
+  "estimated_result_position": 1.0,
+  "longest_no_progress_seconds": 0.5,
+  "last_effective_change_before_end": 0.5,
+  "repeated_motion_risk": false,
+  "audio_visual_causality": "PASS：抽取音、裂缝声、椅轮、床垫、衣饰、闭合声、触掌声均有可见原因；裂缝关闭后立即回到可见房间支撑的稳定底噪。",
+  "upstream_owner": "segment_plan",
+  "issues": [],
+  "suggestions": [],
+  "dialogue_estimates": [
+    {
+      "text": "终于抽到达妮娅了……达妮娅，我一定会找到你的。",
+      "delivery": "fast",
+      "estimated_speech_seconds": 4.75,
+      "visible_reaction_seconds": 0.5,
+      "allocated_seconds": 5.25
+    },
+    {
+      "text": "发、发生什么了？达……达妮娅？！",
+      "delivery": "fast",
+      "estimated_speech_seconds": 3.5,
+      "visible_reaction_seconds": 0.5,
+      "allocated_seconds": 4.0
+    },
+    {
+      "text": "漂泊者！真的是你。你怎么在这里？这里是哪儿？我们回到索拉里斯了吗？",
+      "delivery": "fast",
+      "estimated_speech_seconds": 8.25,
+      "visible_reaction_seconds": 0.3,
+      "allocated_seconds": 8.55
+    },
+    {
+      "text": "这可能有点难解释。这里是我的世界。",
+      "delivery": "fast",
+      "estimated_speech_seconds": 4.0,
+      "visible_reaction_seconds": 0.3,
+      "allocated_seconds": 4.3
+    },
+    {
+      "text": "这是……我？",
+      "delivery": "fast",
+      "estimated_speech_seconds": 1.25,
+      "visible_reaction_seconds": 0.5,
+      "allocated_seconds": 1.75
+    },
+    {
+      "text": "那是游戏。你可以把它理解成……我在这个世界观察索拉里斯的方式。",
+      "delivery": "fast",
+      "estimated_speech_seconds": 6.5,
+      "visible_reaction_seconds": 0.4,
+      "allocated_seconds": 6.9
+    },
+    {
+      "text": "所以这里才是漂泊者的故乡？难怪和我知道的地方完全不一样。",
+      "delivery": "fast",
+      "estimated_speech_seconds": 6.25,
+      "visible_reaction_seconds": 0.5,
+      "allocated_seconds": 6.75
+    },
+    {
+      "text": "‘终于抽到我’是什么意思？",
+      "delivery": "fast",
+      "estimated_speech_seconds": 2.5,
+      "visible_reaction_seconds": 0.4,
+      "allocated_seconds": 2.9
+    },
+    {
+      "text": "就是……我一直想让你来我身边。",
+      "delivery": "fast",
+      "estimated_speech_seconds": 3.0,
+      "visible_reaction_seconds": 0.3,
+      "allocated_seconds": 3.3
+    },
+    {
+      "text": "那个不是你想的意思！就是……从现在开始，你可以和我一起行动了。",
+      "delivery": "fast",
+      "estimated_speech_seconds": 6.5,
+      "visible_reaction_seconds": 0.4,
+      "allocated_seconds": 6.9
+    },
+    {
+      "text": "哦，原来漂泊者这么希望我来到你身边？",
+      "delivery": "fast",
+      "estimated_speech_seconds": 4.0,
+      "visible_reaction_seconds": 0.4,
+      "allocated_seconds": 4.4
+    },
+    {
+      "text": "我只是没想到你会真的过来啊！",
+      "delivery": "fast",
+      "estimated_speech_seconds": 3.25,
+      "visible_reaction_seconds": 0.3,
+      "allocated_seconds": 3.55
+    },
+    {
+      "text": "通道没了……你还能回去吗？",
+      "delivery": "fast",
+      "estimated_speech_seconds": 2.5,
+      "visible_reaction_seconds": 0.4,
+      "allocated_seconds": 2.9
+    },
+    {
+      "text": "暂时找不到回去的路。看来，要打扰你一阵子了。",
+      "delivery": "fast",
+      "estimated_speech_seconds": 5.25,
+      "visible_reaction_seconds": 0.5,
+      "allocated_seconds": 5.75
+    },
+    {
+      "text": "欢迎打扰！",
+      "delivery": "fast",
+      "estimated_speech_seconds": 1.5,
+      "visible_reaction_seconds": 0.4,
+      "allocated_seconds": 1.9
+    },
+    {
+      "text": "我说过，下次见面，会把所有的讨厌都换成喜欢。现在，我真的见到你了。",
+      "delivery": "fast",
+      "estimated_speech_seconds": 7.5,
+      "visible_reaction_seconds": 0.3,
+      "allocated_seconds": 7.8
+    },
+    {
+      "text": "你的故乡，我会努力喜欢。至于漂泊者……不用努力，我已经喜欢上了。",
+      "delivery": "fast",
+      "estimated_speech_seconds": 6.75,
+      "visible_reaction_seconds": 0.3,
+      "allocated_seconds": 7.05
+    }
+  ]
+}

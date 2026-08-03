@@ -1,0 +1,30 @@
+{
+  "allowed_input_paths": [
+    "episodes/ep001/01_script/verified_script.v02.json",
+    "episodes/ep001/01_script/verified_script.v02.md"
+  ],
+  "allowed_output_root": "staging/agent-runs/run-ec9a43db40fa5025a4cc27a762724081",
+  "created_at": "2026-08-02T06:59:34+00:00",
+  "locked_input_artifact_ids": {
+    "episodes/ep001/01_script/verified_script.v02.json": "artifact-4abbe2f85cdf538d8292bc25aeb3b836",
+    "episodes/ep001/01_script/verified_script.v02.md": "artifact-da6d9c42c44f5fdb9476fc8a7a897a80"
+  },
+  "locked_input_hashes": {
+    "episodes/ep001/01_script/verified_script.v02.json": "56f6d1f217fb0063ee94510428fa80418b01c9c8059c6539dcf0883ee8364478",
+    "episodes/ep001/01_script/verified_script.v02.md": "0249edbefa0dce419ac4a3d316dbcc733f1e7071a4fee07efbbc4522f088ca09"
+  },
+  "parent_episode_id": "ep001",
+  "path_resolution": "Resolve allowed_input_paths and allowed_output_root relative to the project root containing task_packets; from an absolute task.json path, the project root is Path(task_json).parents[2].",
+  "required_outputs": [
+    "visual_catalog.json"
+  ],
+  "required_tool": "imagegen_or_manual_import",
+  "role": "visual_designer",
+  "run_id": "run-ec9a43db40fa5025a4cc27a762724081",
+  "scope": {
+    "id": "ep001",
+    "type": "episode"
+  },
+  "segment": null,
+  "stage": "visual"
+}

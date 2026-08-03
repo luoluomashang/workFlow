@@ -1,0 +1,276 @@
+{
+  "allowed_input_paths": [
+    "episodes/ep001/02_segments/segments.v03.json",
+    "episodes/ep001/03_visual_assets/assets/character-daniya.v01.png",
+    "episodes/ep001/03_visual_assets/assets/effect-void-rift.v02.png",
+    "episodes/ep001/03_visual_assets/assets/location-player-bedroom.v03.png",
+    "episodes/ep001/03_visual_assets/visual_catalog.v01.json",
+    "episodes/ep001/04_storyboards/seg-004/panels/panel_003.v03.png",
+    "task_packets/run-a3062b775be9581bb0219810269d4c1d/skill/SKILL.md",
+    "task_packets/run-a3062b775be9581bb0219810269d4c1d/skill/examples/early-completion.md",
+    "task_packets/run-a3062b775be9581bb0219810269d4c1d/skill/examples/intentional-hold.md",
+    "task_packets/run-a3062b775be9581bb0219810269d4c1d/skill/examples/repetitive-motion.md",
+    "task_packets/run-a3062b775be9581bb0219810269d4c1d/skill/references/audiovisual-causality.md",
+    "task_packets/run-a3062b775be9581bb0219810269d4c1d/skill/references/dramaturgy-and-visible-action.md",
+    "task_packets/run-a3062b775be9581bb0219810269d4c1d/skill/references/dynamic-storyboard.md",
+    "task_packets/run-a3062b775be9581bb0219810269d4c1d/skill/references/information-density.md",
+    "task_packets/run-a3062b775be9581bb0219810269d4c1d/skill/references/professional-role-prompts.md",
+    "task_packets/run-a3062b775be9581bb0219810269d4c1d/skill/references/source-attribution.md",
+    "task_packets/run-a3062b775be9581bb0219810269d4c1d/skill/scripts/lint_temporal_plan.py"
+  ],
+  "allowed_output_root": "staging/agent-runs/run-a3062b775be9581bb0219810269d4c1d",
+  "continuity_reference": {
+    "artifact_id": "artifact-8a093e2d0c425f0b94513bed46c7ff0c",
+    "previous_segment_id": "seg-004",
+    "relative_path": "episodes/ep001/04_storyboards/seg-004/panels/panel_003.v03.png",
+    "sha256": "d5f6fd9092a4c9d425cd224a9013906929ccac86966c08efbb88bcee9c1acdd4",
+    "usage": "preserve spatial layout, character pose, prop state, camera direction and lighting across the segment boundary"
+  },
+  "created_at": "2026-08-02T16:00:24+00:00",
+  "decision_rules": [
+    "每格对应一个连续可见节拍，并用状态变化而非重复追逐填满时长。",
+    "叙事改变型修复给出 2–3 个候选，并等待哈希绑定的用户决定。"
+  ],
+  "forbidden_behaviors": [
+    "不得添加未批准事件、目标、结果或对白意图。",
+    "不得把镜内计时、内部 ID 或计划账本泄漏到最终 Seedance 提示词。",
+    "不得把项目时间预算表述为官方 Seedance 参数。"
+  ],
+  "locked_input_artifact_ids": {
+    "episodes/ep001/02_segments/segments.v03.json": "artifact-9d66b54efc0554b7878002c9c247f726",
+    "episodes/ep001/03_visual_assets/assets/character-daniya.v01.png": "artifact-29a78965fd6f5a689d92c455a271f64f",
+    "episodes/ep001/03_visual_assets/assets/effect-void-rift.v02.png": "artifact-0fc917e812ea56c7b16f4b9a7f344062",
+    "episodes/ep001/03_visual_assets/assets/location-player-bedroom.v03.png": "artifact-41ac57417c87527fb1c67bbdaa1fbed1",
+    "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "artifact-079c57c4ec6c5fccb44dd370d745fd25",
+    "episodes/ep001/04_storyboards/seg-004/panels/panel_003.v03.png": "artifact-8a093e2d0c425f0b94513bed46c7ff0c"
+  },
+  "locked_input_hashes": {
+    "episodes/ep001/02_segments/segments.v03.json": "ac46b294504617afd78a99e2fa9dfbe568ec85ce5dc10d229c1216b860380b31",
+    "episodes/ep001/03_visual_assets/assets/character-daniya.v01.png": "20799cbcad21be79453e913a7b85442af78aed7a19eadbba892a52d25bc7341f",
+    "episodes/ep001/03_visual_assets/assets/effect-void-rift.v02.png": "e2a576a2543274427eaa914f387d14708e1b50ec6701db3998fa727f40efd6af",
+    "episodes/ep001/03_visual_assets/assets/location-player-bedroom.v03.png": "26c7ea1059a4ea46e826f8019d3c73f105e62cff0d83d26d3468db7b929b5205",
+    "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "c2d7184c06456bd9e6d9a8a4a6220379b2db41bbfa95fab241e590e91c56147a",
+    "episodes/ep001/04_storyboards/seg-004/panels/panel_003.v03.png": "d5f6fd9092a4c9d425cd224a9013906929ccac86966c08efbb88bcee9c1acdd4",
+    "task_packets/run-a3062b775be9581bb0219810269d4c1d/skill/SKILL.md": "460a702036118617539f6dbaa1a1dc63ccf60e372f8ff617ac7462d3735f451a",
+    "task_packets/run-a3062b775be9581bb0219810269d4c1d/skill/examples/early-completion.md": "086bf1b5a9db403e0f5960d60c57eb9b10a78e8f4c0cfcebb2000f5e555223ed",
+    "task_packets/run-a3062b775be9581bb0219810269d4c1d/skill/examples/intentional-hold.md": "7603e1a6e415ae5578c9e1081252e6653d5648dc15b9ceabc853463026a48f09",
+    "task_packets/run-a3062b775be9581bb0219810269d4c1d/skill/examples/repetitive-motion.md": "8d3f99dd815f57e06917ae7404e6f25587269ba354e240bd114dbe8cae730e2c",
+    "task_packets/run-a3062b775be9581bb0219810269d4c1d/skill/references/audiovisual-causality.md": "6dc0a53fd71bd5fbe83144703fe43facec9eedbacef2bfac536ca03b72c4a752",
+    "task_packets/run-a3062b775be9581bb0219810269d4c1d/skill/references/dramaturgy-and-visible-action.md": "c8433d234a97c754ccec6fe101cfb0fdeb1d8ee45ed748be3ed6424ebff4a67b",
+    "task_packets/run-a3062b775be9581bb0219810269d4c1d/skill/references/dynamic-storyboard.md": "602af8d90685262bd4bcce76b338d6ba6cd6bcd39ece311b4f423ed13b51d49d",
+    "task_packets/run-a3062b775be9581bb0219810269d4c1d/skill/references/information-density.md": "33bd05bb18725ff9105394529170937b8a6682895adeea72362be6147224f7e0",
+    "task_packets/run-a3062b775be9581bb0219810269d4c1d/skill/references/professional-role-prompts.md": "e1809513f13bff5b44952b268c155aab39a2b708457abaa9aa7d1c05f0e57558",
+    "task_packets/run-a3062b775be9581bb0219810269d4c1d/skill/references/source-attribution.md": "6c610fcf2baaa4ca04260290b66dc301ba8889575e8a271b4dfd5653e96dbef2",
+    "task_packets/run-a3062b775be9581bb0219810269d4c1d/skill/scripts/lint_temporal_plan.py": "dd8370b165e33e20b51e5e52d72bcd9386a9071552ac619181691187984eddeb"
+  },
+  "output_contract": {
+    "panels": {
+      "constraints": "one final sequential story beat per image; no candidate variants, captions, text, logo or watermark",
+      "exact_count_source": "segment.panel_count",
+      "filename_pattern": "panels/panel_NNN.png",
+      "type": "png_sequence"
+    },
+    "storyboard.json": {
+      "constraints": {
+        "candidate_label": "forbidden",
+        "image_path": "must exactly map to ordered panel_NNN.png",
+        "segment_id": "must exactly equal task scope id",
+        "sequence_index": "consecutive integers starting at 1",
+        "story_beat": "must exactly equal segment.story_beats at the same index",
+        "temporal_plan": {
+          "coverage": "gapless consecutive panel ranges match rhythm_plan and segment duration",
+          "increment_seconds": 0.5,
+          "information_point_fields": [
+            "information_point_id",
+            "phase",
+            "start_seconds",
+            "end_seconds",
+            "visible_change",
+            "causal_link",
+            "audio_visual_link",
+            "progress_state"
+          ],
+          "information_point_id": "globally_unique_within_segment",
+          "intentional_hold": "null or 0.5–2.5 second half-second interval with non-empty distinct before_state/after_state",
+          "intentional_hold_fields": [
+            "start_seconds",
+            "end_seconds",
+            "purpose",
+            "before_state",
+            "after_state"
+          ],
+          "minimum_information_points": "match rhythm_plan.required_information_points",
+          "phases": [
+            "setup",
+            "development",
+            "obstacle",
+            "result",
+            "exit"
+          ],
+          "progress_state_fields": [
+            "movement_continues",
+            "distance_changes",
+            "direction_changes",
+            "obstacle_changes",
+            "posture_changes",
+            "relationship_changes",
+            "object_state_changes"
+          ],
+          "repeated_motion_risk": "an information point over 4.0 seconds with movement_continues=true and no structured progress dimension change",
+          "representative_frame": "PNG is the representative formal frame; temporal_plan is approved dynamic process; neither is a candidate variant",
+          "required_fields": [
+            "start_seconds",
+            "end_seconds",
+            "information_points",
+            "result_information_point_id",
+            "intentional_hold"
+          ],
+          "result_phase": "within the panel result_target_phase range",
+          "rules": "information points/hold cover each panel exactly; no empty causality; tail limit=max(1.0, 15% of segment duration)",
+          "segment_relative": true
+        },
+        "visual_asset_hashes": "non-empty subset of hashes from locked approved VISUAL_ASSET inputs"
+      },
+      "required_panel_fields": [
+        "panel_id",
+        "sequence_index",
+        "story_beat",
+        "composition",
+        "character_positions",
+        "action",
+        "expression",
+        "camera_intent",
+        "continuity_state",
+        "visual_asset_hashes",
+        "image_path",
+        "temporal_plan"
+      ],
+      "required_root_fields": [
+        "segment_id",
+        "panels"
+      ],
+      "type": "object"
+    }
+  },
+  "parent_episode_id": "ep001",
+  "path_resolution": "Resolve allowed_input_paths and allowed_output_root relative to the project root containing task_packets; from an absolute task.json path, the project root is Path(task_json).parents[2].",
+  "professional_identity": "动态分镜导演兼动作编排师",
+  "professional_principles": [
+    "信息点是可见状态变化；重复运动仅在距离、方向、障碍、姿态、关系或对象改变时重新计数。",
+    "纯氛围、运镜或形容词不能填补叙事信息缺口；声音必须有可见原因或可见反应。",
+    "只使用已批准事件、目标、结果和对白意图。"
+  ],
+  "required_output_globs": [
+    "panels/panel_*.png"
+  ],
+  "required_outputs": [
+    "storyboard.json"
+  ],
+  "required_tool": "imagegen_or_manual_import",
+  "role": "storyboard_designer",
+  "run_id": "run-a3062b775be9581bb0219810269d4c1d",
+  "scope": {
+    "id": "seg-005",
+    "type": "segment"
+  },
+  "segment": {
+    "active_approved_video_artifact_id": null,
+    "active_raw_video_artifact_id": null,
+    "active_seedance_task_artifact_id": null,
+    "active_storyboard_artifact_id": null,
+    "character_asset_ids": [
+      "character-daniya"
+    ],
+    "current_phase": "PLANNED",
+    "dialogue_intent": [
+      {
+        "delivery": "从新奇观察转为恍然，目光最终落回漂泊者",
+        "speaker": "达妮娅",
+        "text": "所以这里才是漂泊者的故乡？难怪和我知道的地方完全不一样。"
+      },
+      {
+        "delivery": "微眯眼，带笑审视，问完等待回答",
+        "speaker": "达妮娅",
+        "text": "‘终于抽到我’是什么意思？"
+      }
+    ],
+    "entry_state": "玩家站在书桌与床之间并朝显示器方向侧身，已解释游戏是观察索拉里斯的方式；达妮娅站在桌边，红手套仍指向显示器并完成与自身服装的比对；显示器只有她的动态影像和不可读光效；床上方裂缝继续脉动。",
+    "episode_id": "ep001",
+    "exit_state": "玩家仍站在书桌与床之间，画面下方的手指因被追问而开始蜷起；达妮娅已离开屏幕转回玩家，站在近中景并微眯眼带笑，刚问完“终于抽到我”的含义；卧室布局未变；裂缝仍在床上方轻微脉动。",
+    "full_auto_redraws_used": 0,
+    "location_asset_ids": [
+      "location-player-bedroom"
+    ],
+    "order": 5,
+    "panel_auto_redraws_used": {},
+    "panel_count": 3,
+    "prop_asset_ids": [
+      "effect-void-rift"
+    ],
+    "rhythm_plan": [
+      {
+        "duration_seconds": 6.0,
+        "intentional_hold": null,
+        "narrative_function": "通过连续可见对象完成陌生卧室到漂泊者故乡的认知变化",
+        "required_information_points": 4,
+        "result_target_phase": "middle"
+      },
+      {
+        "duration_seconds": 1.0,
+        "intentional_hold": null,
+        "narrative_function": "让新奇目光转为想起旧话后的带笑审视",
+        "required_information_points": 2,
+        "result_target_phase": "end"
+      },
+      {
+        "duration_seconds": 3.0,
+        "intentional_hold": null,
+        "narrative_function": "抛出抽取误解并用玩家蜷指形成可见受压反应",
+        "required_information_points": 2,
+        "result_target_phase": "end"
+      }
+    ],
+    "segment_id": "seg-005",
+    "story_beats": [
+      "达妮娅离开屏幕依次打量床铺、台灯和窗外陌生城市虚焦灯色，最后回望镜头，恍然把这里理解为漂泊者的故乡。",
+      "她想起穿越前听见的开场话，微眯眼并带着审视笑意，注意目标由房间重新锁定漂泊者。",
+      "她直问“终于抽到我”是什么意思；玩家的手指在画面下方因被追问而开始尴尬蜷起。"
+    ],
+    "target_duration_seconds": 10.0,
+    "time_range": "5",
+    "visual_continuity": {
+      "character": "达妮娅由屏幕错愕转为新奇、恍然和调笑，仍保持二转三面部与服装",
+      "effect": "裂缝仍在床上方轻微起伏，对人物投光方向连续",
+      "location": "只使用同一卧室中的床、台灯、窗外虚焦城市和书桌，不扩展为第二场景",
+      "pov": "玩家站姿第一视角随达妮娅环顾而小幅转动，手指尴尬蜷起，不露脸"
+    }
+  },
+  "skill_input_hashes": {
+    "task_packets/run-a3062b775be9581bb0219810269d4c1d/skill/SKILL.md": "460a702036118617539f6dbaa1a1dc63ccf60e372f8ff617ac7462d3735f451a",
+    "task_packets/run-a3062b775be9581bb0219810269d4c1d/skill/examples/early-completion.md": "086bf1b5a9db403e0f5960d60c57eb9b10a78e8f4c0cfcebb2000f5e555223ed",
+    "task_packets/run-a3062b775be9581bb0219810269d4c1d/skill/examples/intentional-hold.md": "7603e1a6e415ae5578c9e1081252e6653d5648dc15b9ceabc853463026a48f09",
+    "task_packets/run-a3062b775be9581bb0219810269d4c1d/skill/examples/repetitive-motion.md": "8d3f99dd815f57e06917ae7404e6f25587269ba354e240bd114dbe8cae730e2c",
+    "task_packets/run-a3062b775be9581bb0219810269d4c1d/skill/references/audiovisual-causality.md": "6dc0a53fd71bd5fbe83144703fe43facec9eedbacef2bfac536ca03b72c4a752",
+    "task_packets/run-a3062b775be9581bb0219810269d4c1d/skill/references/dramaturgy-and-visible-action.md": "c8433d234a97c754ccec6fe101cfb0fdeb1d8ee45ed748be3ed6424ebff4a67b",
+    "task_packets/run-a3062b775be9581bb0219810269d4c1d/skill/references/dynamic-storyboard.md": "602af8d90685262bd4bcce76b338d6ba6cd6bcd39ece311b4f423ed13b51d49d",
+    "task_packets/run-a3062b775be9581bb0219810269d4c1d/skill/references/information-density.md": "33bd05bb18725ff9105394529170937b8a6682895adeea72362be6147224f7e0",
+    "task_packets/run-a3062b775be9581bb0219810269d4c1d/skill/references/professional-role-prompts.md": "e1809513f13bff5b44952b268c155aab39a2b708457abaa9aa7d1c05f0e57558",
+    "task_packets/run-a3062b775be9581bb0219810269d4c1d/skill/references/source-attribution.md": "6c610fcf2baaa4ca04260290b66dc301ba8889575e8a271b4dfd5653e96dbef2",
+    "task_packets/run-a3062b775be9581bb0219810269d4c1d/skill/scripts/lint_temporal_plan.py": "dd8370b165e33e20b51e5e52d72bcd9386a9071552ac619181691187984eddeb"
+  },
+  "skill_inputs": [
+    "task_packets/run-a3062b775be9581bb0219810269d4c1d/skill/SKILL.md",
+    "task_packets/run-a3062b775be9581bb0219810269d4c1d/skill/references/professional-role-prompts.md",
+    "task_packets/run-a3062b775be9581bb0219810269d4c1d/skill/references/dramaturgy-and-visible-action.md",
+    "task_packets/run-a3062b775be9581bb0219810269d4c1d/skill/references/information-density.md",
+    "task_packets/run-a3062b775be9581bb0219810269d4c1d/skill/references/dynamic-storyboard.md",
+    "task_packets/run-a3062b775be9581bb0219810269d4c1d/skill/references/audiovisual-causality.md",
+    "task_packets/run-a3062b775be9581bb0219810269d4c1d/skill/references/source-attribution.md",
+    "task_packets/run-a3062b775be9581bb0219810269d4c1d/skill/examples/early-completion.md",
+    "task_packets/run-a3062b775be9581bb0219810269d4c1d/skill/examples/repetitive-motion.md",
+    "task_packets/run-a3062b775be9581bb0219810269d4c1d/skill/examples/intentional-hold.md",
+    "task_packets/run-a3062b775be9581bb0219810269d4c1d/skill/scripts/lint_temporal_plan.py"
+  ],
+  "skill_version": "1.2.0",
+  "stage": "storyboard"
+}

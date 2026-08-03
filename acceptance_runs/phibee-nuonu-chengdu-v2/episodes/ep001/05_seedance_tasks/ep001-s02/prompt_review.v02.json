@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "segment_id": "ep001-s02",
+  "status": "NEEDS_PROMPT_REVISION",
+  "reviewed_artifacts": {
+    "seedance_prompt": {"artifact_id": "artifact-30d0fea3cde95cbd93ee6e86e2056feb", "sha256": "6b8c44f872b425cfd9b08715781ab43761b5d473296d8b469dc9a176cc825f2a"},
+    "storyboard_grid": {"artifact_id": "artifact-dfd64706687252b2b5fbb97b61e5b472", "sha256": "996816754f706883880f1c271a9f1b1d1b4d85547f29474de87390d7431d4317"},
+    "character_images": [{"name": "菲比啾比", "artifact_id": "artifact-54e14fc5d058570490415008be0f4d7b", "sha256": "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704"}, {"name": "糯糯", "artifact_id": "artifact-057c846d102056ecadab10190928c653", "sha256": "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d"}]
+  },
+  "shot_mappings": [{"shot_number": 1, "panel_id": "ep001-s02-p01", "time_range_seconds": [0, 5]}, {"shot_number": 2, "panel_id": "ep001-s02-p02", "time_range_seconds": [5, 10]}, {"shot_number": 3, "panel_id": "ep001-s02-p03", "time_range_seconds": [10, 15]}],
+  "issues": [{"severity": "major", "code": "GLOBAL_VISUAL_STYLE_SCOPE", "detail": "提示词须明确角色保持Q版2D原画、平面材质与描边；成都环境保持摄影级真实材质、自然光、景深、反光，并以接触阴影融合；禁止背景卡通化或角色写实化。"}],
+  "content_quality_conclusion": "三镜的追帽、扶正空白木牌、扑空上扬各有清晰主事件，左右轴与无帽连续性明确；只需修正全局视觉风格表述。"
+}

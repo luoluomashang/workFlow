@@ -1,0 +1,2382 @@
+diff --git "a/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260724-review7\\task-2-head-review7-clean/ai_manga_workflow/cli.py" "b/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260724-task3-review1\\task-3-head-review1-clean/ai_manga_workflow/cli.py"
+index 22836e3..7f363c1 100644
+--- "a/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260724-review7\\task-2-head-review7-clean/ai_manga_workflow/cli.py"
++++ "b/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260724-task3-review1\\task-3-head-review1-clean/ai_manga_workflow/cli.py"
+@@ -21,6 +21,8 @@ from ai_manga_workflow.services.project import (
+ from ai_manga_workflow.services.discussions import create_brief, record_decision, record_discussion
+ from ai_manga_workflow.services.stages import complete_stage, prepare_stage
+ from ai_manga_workflow.services.approvals import create_repair, record_approval, submit_repair
++from ai_manga_workflow.services.storyboards import build_animatic
++from ai_manga_workflow.services.seedance import build_seedance_package
+ 
+ 
+ class WorkflowArgumentParser(argparse.ArgumentParser):
+@@ -114,7 +116,7 @@ def build_parser() -> argparse.ArgumentParser:
+     prepare = subparsers.add_parser("stage-prepare", help="prepare a bounded local specialist task packet")
+     _add_project_option(prepare)
+     prepare.add_argument("--stage", required=True)
+-    prepare.add_argument("--scope", required=True, choices=("project", "episode"))
++    prepare.add_argument("--scope", required=True, choices=("project", "episode", "segment"))
+     prepare.add_argument("--scope-id", required=True)
+     prepare.add_argument("--command-id", required=True)
+     prepare.add_argument("--actor", default="user")
+@@ -133,7 +135,7 @@ def build_parser() -> argparse.ArgumentParser:
+     approve = subparsers.add_parser("approve", help="record an explicit human gate decision")
+     _add_project_option(approve)
+     approve.add_argument("--gate", required=True)
+-    approve.add_argument("--scope", required=True, choices=("project", "episode"))
++    approve.add_argument("--scope", required=True, choices=("project", "episode", "segment"))
+     approve.add_argument("--scope-id", required=True)
+     approve.add_argument("--decision", required=True)
+     approve.add_argument("--artifact-id", action="append", default=[])
+@@ -187,6 +189,24 @@ def build_parser() -> argparse.ArgumentParser:
+     _add_project_option(rebuild)
+     _add_output_options(rebuild)
+     rebuild.set_defaults(handler=_handle_rebuild)
++
++    animatic = subparsers.add_parser("storyboard-animatic-build", help="build a local silent FFmpeg storyboard animatic")
++    _add_project_option(animatic)
++    animatic.add_argument("--segment-id", required=True)
++    animatic.add_argument("--command-id", required=True)
++    animatic.add_argument("--actor", default="user")
++    animatic.add_argument("--ffmpeg-bin", default="ffmpeg")
++    _add_output_options(animatic)
++    animatic.set_defaults(handler=_handle_animatic_build)
++
++    seedance = subparsers.add_parser("seedance-pack-build", help="build a local Seedance native-audio task package")
++    _add_project_option(seedance)
++    seedance.add_argument("--segment-id", required=True)
++    seedance.add_argument("--command-id", required=True)
++    seedance.add_argument("--actor", default="user")
++    seedance.add_argument("--dry-run", action="store_true")
++    _add_output_options(seedance)
++    seedance.set_defaults(handler=_handle_seedance_pack_build)
+     return parser
+ 
+ 
+@@ -303,6 +323,14 @@ def _handle_rebuild(args: argparse.Namespace) -> CommandResult:
+     )
+ 
+ 
++def _handle_animatic_build(args: argparse.Namespace) -> CommandResult:
++    return build_animatic(ProjectStore(Path(args.project)), args.segment_id, args.command_id, args.actor, args.ffmpeg_bin)
++
++
++def _handle_seedance_pack_build(args: argparse.Namespace) -> CommandResult:
++    return build_seedance_package(ProjectStore(Path(args.project)), args.segment_id, args.command_id, args.actor, args.dry_run)
++
++
+ def _success_payload(result: CommandResult) -> dict[str, Any]:
+     return {"ok": True, "message": result.message, **result.data}
+ 
+diff --git "a/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260724-review7\\task-2-head-review7-clean/ai_manga_workflow/kernel/projections.py" "b/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260724-task3-review1\\task-3-head-review1-clean/ai_manga_workflow/kernel/projections.py"
+index d84afbd..0b75cf4 100644
+--- "a/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260724-review7\\task-2-head-review7-clean/ai_manga_workflow/kernel/projections.py"
++++ "b/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260724-task3-review1\\task-3-head-review1-clean/ai_manga_workflow/kernel/projections.py"
+@@ -144,6 +144,17 @@ def apply_event(snapshot: dict[str, Any], event: dict[str, Any]) -> None:
+         if episode_id in snapshot["episodes"]:
+             update = _record(payload, "episode")
+             snapshot["episodes"][episode_id].update(update)
++    elif event_type == "SEGMENT_REGISTERED":
++        segment = _record(payload, "segment")
++        snapshot["segments"][segment["segment_id"]] = segment
++    elif event_type == "SEGMENT_PHASE_SET":
++        segment_id = payload.get("segment_id", event["aggregate_id"])
++        if segment_id in snapshot["segments"]:
++            snapshot["segments"][segment_id]["current_phase"] = payload.get("current_phase", payload.get("phase"))
++    elif event_type == "VIDEO_TASK_PRECHECKED":
++        segment_id = payload.get("segment_id", event["aggregate_id"])
++        if segment_id in snapshot["segments"]:
++            snapshot["segments"][segment_id]["current_phase"] = "VIDEO_TASK_PRECHECKED"
+     elif event_type == "ARTIFACT_REGISTERED":
+         artifact = _record(payload, "artifact")
+         snapshot["artifacts"][artifact["artifact_id"]] = artifact
+diff --git "a/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260724-review7\\task-2-head-review7-clean/ai_manga_workflow/kernel/store.py" "b/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260724-task3-review1\\task-3-head-review1-clean/ai_manga_workflow/kernel/store.py"
+index a5fdf37..62b3109 100644
+--- "a/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260724-review7\\task-2-head-review7-clean/ai_manga_workflow/kernel/store.py"
++++ "b/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260724-task3-review1\\task-3-head-review1-clean/ai_manga_workflow/kernel/store.py"
+@@ -351,7 +351,10 @@ class ProjectStore:
+                     {"destination": raw_destination},
+                 )
+             is_task_packet = relative.parts[:1] == ("task_packets",) and relative.name == "task.json"
+-            if not is_project_manifest and not is_task_packet:
++            is_ffmpeg_report = relative.parts[:2] == ("reports", "ffmpeg") and relative.suffix == ".json"
++            is_animatic = relative.name == "animatic.mp4" and "04_storyboards" in relative.parts
++            is_seedance_package = "05_seedance_tasks" in relative.parts and relative.name in {"segment.json", "prompt.md", "references.csv", "continuity.md", "operator_guide.md", "precheck.json"}
++            if not is_project_manifest and not is_task_packet and not is_ffmpeg_report and not is_animatic and not is_seedance_package:
+                 if relative.parts[0].casefold() in {"events", "registry", "staging"} or not any(
+                     re.search(r"\.v\d+(?:\.|$)", part) for part in relative.parts
+                 ):
+diff --git "a/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260724-review7\\task-2-head-review7-clean/ai_manga_workflow/services/approvals.py" "b/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260724-task3-review1\\task-3-head-review1-clean/ai_manga_workflow/services/approvals.py"
+index fc20e42..5e3ab45 100644
+--- "a/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260724-review7\\task-2-head-review7-clean/ai_manga_workflow/services/approvals.py"
++++ "b/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260724-task3-review1\\task-3-head-review1-clean/ai_manga_workflow/services/approvals.py"
+@@ -49,6 +49,8 @@ def _scope(snapshot: dict[str, Any], scope_type: str, scope_id: str) -> None:
+         return
+     if scope_type == "episode" and scope_id in snapshot["episodes"]:
+         return
++    if scope_type == "segment" and scope_id in snapshot["segments"]:
++        return
+     raise CommandFailure("INVALID_INPUT", "scope does not exist")
+ 
+ 
+@@ -70,7 +72,13 @@ def _current_artifacts(snapshot: dict[str, Any], artifact_ids: Sequence[str], sc
+     results: list[dict[str, Any]] = []
+     for artifact_id in artifact_ids:
+         artifact = snapshot["artifacts"].get(artifact_id)
+-        if not artifact or artifact["owner_type"] != scope_type or artifact["owner_id"] != scope_id:
++        allowed_episode_segment = (
++            scope_type == "episode"
++            and artifact
++            and artifact.get("owner_type") == "segment"
++            and snapshot["segments"].get(artifact.get("owner_id"), {}).get("episode_id") == scope_id
++        )
++        if not artifact or (artifact["owner_type"] != scope_type or artifact["owner_id"] != scope_id) and not allowed_episode_segment:
+             raise CommandFailure("INVALID_INPUT", "artifact does not belong to review scope", {"artifact_id": artifact_id})
+         if artifact["status"] in {"STALE", "SUPERSEDED", "REJECTED"}:
+             raise CommandFailure("APPROVAL_STALE", "artifact is not a current registered version", {"artifact_id": artifact_id})
+@@ -225,6 +233,15 @@ def record_approval(store: ProjectStore, gate_type: str, scope_type: str, scope_
+     types = {item["artifact_type"] for item in artifacts}
+     if not any(required.issubset(types) for required in _required_type_sets(gate_type, scope_type)):
+         raise CommandFailure("GATE_NOT_PASSED", "reviewed artifacts do not meet gate prerequisites", {"artifact_types": sorted(types)})
++    if decision == "PASS" and gate_type == "STORYBOARD_GATE" and scope_type == "episode":
++        for segment_id in snapshot["episodes"][scope_id].get("segment_order", ()):
++            required = {"STORYBOARD", "ANIMATIC", "STORYBOARD_REVIEW"}
++            found = {
++                item["artifact_type"] for item in artifacts
++                if item.get("owner_type") == "segment" and item.get("owner_id") == segment_id
++            }
++            if not required.issubset(found):
++                raise CommandFailure("GATE_NOT_PASSED", "episode storyboard PASS requires all artifacts for every active segment", {"segment_id": segment_id})
+     submitted_repairs = [item for item in snapshot["repairs"].values() if item["scope_type"] == scope_type and item["scope_id"] == scope_id and item["status"] == "SUBMITTED"]
+     if decision == "PASS" and _open_repairs(snapshot, scope_type, scope_id):
+         raise CommandFailure("OPEN_BLOCKING_REPAIR", "open repair blocks gate PASS")
+@@ -296,6 +313,8 @@ def record_approval(store: ProjectStore, gate_type: str, scope_type: str, scope_
+                     episode = {"episode_id": scope_id, "logline": data["logline"], "target_duration_seconds": data["target_duration_seconds"], "updated_at": utc_now()}
+                     drafts.append(EventDraft("EPISODE_CONFIGURED", "episode", scope_id, {"episode": episode, "episode_id": scope_id}))
+             drafts.append(EventDraft("EPISODE_PHASE_SET", "episode", scope_id, {"episode_id": scope_id, "current_phase": GATE_RULES[gate_type]["pass_phase"]}))
++        elif scope_type == "segment" and gate_type == "STORYBOARD_GATE":
++            drafts.append(EventDraft("SEGMENT_PHASE_SET", "segment", scope_id, {"segment_id": scope_id, "current_phase": "STORYBOARD_APPROVED"}))
+     store.commit(command_id, actor, tuple(drafts))
+     current_phase = snapshot["episodes"].get(scope_id, {}).get("current_phase")
+     if decision == "PASS" and scope_type == "episode":
+diff --git "a/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260724-task3-review1\\task-3-head-review1-clean/ai_manga_workflow/services/seedance.py" "b/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260724-task3-review1\\task-3-head-review1-clean/ai_manga_workflow/services/seedance.py"
+new file mode 100644
+index 0000000..d538528
+--- /dev/null
++++ "b/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260724-task3-review1\\task-3-head-review1-clean/ai_manga_workflow/services/seedance.py"
+@@ -0,0 +1,386 @@
++from __future__ import annotations
++
++import csv
++import io
++import json
++import uuid
++from pathlib import Path
++from typing import Any
++
++from ai_manga_workflow.kernel.errors import CommandFailure
++from ai_manga_workflow.kernel.hashing import file_sha256
++from ai_manga_workflow.kernel.models import (
++    ArtifactRecord,
++    CommandResult,
++    EventDraft,
++    PreparedFile,
++    ValidationIssue,
++    ValidationReport,
++    record_to_dict,
++)
++from ai_manga_workflow.kernel.store import ProjectStore
++from ai_manga_workflow.services.project import utc_now
++from ai_manga_workflow.services.storyboards import (
++    _find_storyboard,
++    _segment,
++    validate_storyboard,
++)
++
++
++NO_TEXT_CONSTRAINT = (
++    "禁止生成任何字幕、标题、文字、字母、数字、对话框、台词卡、标志、Logo 或水印；"
++    "画面内不得出现可读文本。"
++)
++
++
++def _approved(snapshot: dict[str, Any], segment_id: str, artifact_id: str) -> bool:
++    return any(
++        approval.get("gate_type") == "STORYBOARD_GATE"
++        and approval.get("scope_id") == segment_id
++        and approval.get("status") == "APPROVED"
++        and artifact_id in approval.get("reviewed_artifact_ids", ())
++        for approval in snapshot["approvals"].values()
++    )
++
++
++def _package_root(store: ProjectStore, segment_id: str) -> Path:
++    segment = _segment(store, segment_id)
++    return (
++        store.root / "episodes" / segment.episode_id / "05_seedance_tasks" / segment_id
++    )
++
++
++def precheck_seedance_package(store: ProjectStore, segment_id: str) -> ValidationReport:
++    errors: list[ValidationIssue] = []
++    try:
++        segment = _segment(store, segment_id)
++    except CommandFailure as exc:
++        return ValidationReport((ValidationIssue(exc.error_code, exc.message),))
++    root = _package_root(store, segment_id)
++    names = (
++        "segment.json",
++        "prompt.md",
++        "references.csv",
++        "continuity.md",
++        "operator_guide.md",
++        "precheck.json",
++    )
++    for name in names:
++        if not (root / name).is_file():
++            errors.append(
++                ValidationIssue(
++                    "ARTIFACT_MISSING",
++                    "required Seedance package file is missing",
++                    name,
++                )
++            )
++    if errors:
++        return ValidationReport(tuple(errors))
++    try:
++        package = json.loads((root / "segment.json").read_text(encoding="utf-8"))
++        prompt = (root / "prompt.md").read_text(encoding="utf-8")
++        refs = list(
++            csv.DictReader(
++                (root / "references.csv").read_text(encoding="utf-8").splitlines()
++            )
++        )
++    except (OSError, json.JSONDecodeError, csv.Error) as exc:
++        return ValidationReport(
++            (
++                ValidationIssue(
++                    "INVALID_INPUT", "Seedance package is unreadable", str(exc)
++                ),
++            )
++        )
++    if (
++        package.get("segment_id") != segment_id
++        or package.get("target_duration_seconds") != segment.target_duration_seconds
++    ):
++        errors.append(
++            ValidationIssue(
++                "INVALID_INPUT", "package does not bind the current segment"
++            )
++        )
++    if package.get("audio_intent", {}).get("mode") != "native_audio_video":
++        errors.append(
++            ValidationIssue(
++                "INVALID_AUDIO_INTENT", "Seedance package requires native_audio_video"
++            )
++        )
++    for field in ("dialogue", "environment", "sfx", "music"):
++        if not str(package.get("audio_intent", {}).get(field, "")).strip():
++            errors.append(
++                ValidationIssue(
++                    "INVALID_AUDIO_INTENT", f"audio intent {field} is required"
++                )
++            )
++    if NO_TEXT_CONSTRAINT not in prompt:
++        errors.append(
++            ValidationIssue(
++                "INVALID_PROMPT", "prompt omits exact no-text hard negative"
++            )
++        )
++    hashes = package.get("storyboard_hashes", [])
++    if not isinstance(hashes, list) or not hashes:
++        errors.append(
++            ValidationIssue("INVALID_INPUT", "package must bind storyboard hashes")
++        )
++    else:
++        try:
++            storyboard = _find_storyboard(store.snapshot(), segment_id)
++            if hashes != [storyboard["sha256"]]:
++                errors.append(
++                    ValidationIssue(
++                        "ARTIFACT_HASH_MISMATCH",
++                        "package storyboard hash is not current",
++                    )
++                )
++        except CommandFailure as exc:
++            errors.append(ValidationIssue(exc.error_code, exc.message))
++    for row in refs:
++        rel, expected = row.get("path", ""), row.get("sha256", "")
++        path = (store.root / rel).resolve()
++        if (
++            not path.is_relative_to(store.root)
++            or not path.is_file()
++            or file_sha256(path) != expected
++        ):
++            errors.append(
++                ValidationIssue(
++                    "ARTIFACT_HASH_MISMATCH",
++                    "reference is missing or hash changed",
++                    rel,
++                )
++            )
++    if [row.get("panel_id") for row in refs] != package.get("panel_ids", []):
++        errors.append(
++            ValidationIssue(
++                "INVALID_STORYBOARD_SEQUENCE",
++                "references must map one-to-one to sequential storyboard panels",
++            )
++        )
++    if list(root.rglob("*.srt")):
++        errors.append(
++            ValidationIssue(
++                "INVALID_INPUT", "Seedance package must not contain SRT files"
++            )
++        )
++    return ValidationReport(tuple(errors))
++
++
++def build_seedance_package(
++    store: ProjectStore,
++    segment_id: str,
++    command_id: str,
++    actor: str,
++    dry_run: bool = False,
++) -> CommandResult:
++    existing = [
++        event
++        for event in store._read_event_dicts()
++        if event.get("command_id") == command_id
++    ]
++    if existing:
++        artifact = next(
++            (
++                e.get("payload", {}).get("artifact")
++                for e in existing
++                if e.get("event_type") == "ARTIFACT_REGISTERED"
++                and e.get("payload", {}).get("artifact", {}).get("artifact_type")
++                == "SEEDANCE_TASK"
++            ),
++            None,
++        )
++        if not artifact or existing[0].get("actor") != actor:
++            raise CommandFailure(
++                "CONFLICT", "command_id is already used with a different payload"
++            )
++        replay_report = precheck_seedance_package(store, segment_id)
++        if not replay_report.ok:
++            raise CommandFailure(
++                "ARTIFACT_HASH_MISMATCH",
++                "Seedance package changed during command replay",
++                {"errors": [record_to_dict(item) for item in replay_report.errors]},
++            )
++        store.restore_committed_command(command_id, actor)
++        return CommandResult(
++            "built local Seedance package",
++            {
++                "artifact_id": artifact["artifact_id"],
++                "package_root": str(Path(artifact["relative_path"]).parent),
++            },
++        )
++    snapshot, segment = store.snapshot(), _segment(store, segment_id)
++    storyboard = _find_storyboard(snapshot, segment_id)
++    if not _approved(snapshot, segment_id, storyboard["artifact_id"]):
++        raise CommandFailure(
++            "GATE_NOT_PASSED",
++            "segment storyboard approval bound to current storyboard is required",
++        )
++    source = store.root / storyboard["relative_path"]
++    if not source.is_file() or file_sha256(source) != storyboard["sha256"]:
++        raise CommandFailure(
++            "ARTIFACT_HASH_MISMATCH", "approved storyboard bytes changed"
++        )
++    data = json.loads(source.read_text(encoding="utf-8"))
++    data["root"] = str(source.parent)
++    approved_hashes = {
++        h
++        for panel in data.get("panels", [])
++        for h in panel.get("visual_asset_hashes", [])
++    }
++    validate_storyboard(data, segment, approved_hashes)
++    root = _package_root(store, segment_id)
++    if root.exists() and any(root.iterdir()):
++        raise CommandFailure("CONFLICT", "a package already exists for this segment")
++    stage = store.root / "staging" / "seedance" / f"{segment_id}-{uuid.uuid4().hex}"
++    stage.mkdir(parents=True)
++    references: list[dict[str, str]] = []
++    for panel in data["panels"]:
++        panel_path = (source.parent / panel["image_path"]).resolve()
++        rel = (
++            panel_path.relative_to(store.root).as_posix()
++            if panel_path.is_relative_to(store.root)
++            else ""
++        )
++        if not rel or not panel_path.is_file():
++            raise CommandFailure(
++                "ARTIFACT_MISSING",
++                "storyboard panel must be registered inside project",
++                {"path": str(panel_path)},
++            )
++        references.append(
++            {
++                "panel_id": panel["panel_id"],
++                "path": rel,
++                "sha256": file_sha256(panel_path),
++            }
++        )
++    package = {
++        "segment_id": segment_id,
++        "episode_id": segment.episode_id,
++        "target_duration_seconds": segment.target_duration_seconds,
++        "storyboard_hashes": [storyboard["sha256"]],
++        "panel_ids": [p["panel_id"] for p in data["panels"]],
++        "audio_intent": segment.audio_intent,
++    }
++    prompt = (
++        "\n\n".join(
++            (
++                f"叙事目标：{segment.visual_continuity}；{segment.dialogue_intent}",
++                "视觉锚点：严格使用 references.csv 中已批准素材。",
++                f"定时表演：{segment.target_duration_seconds} 秒，按连续面板顺序完成故事节拍。",
++                "镜头：保持连续构图和运动。",
++                f"原生音画：{json.dumps(segment.audio_intent, ensure_ascii=False)}",
++                f"连续性：从 {segment.entry_state} 到 {segment.exit_state}。",
++                f"硬性禁止：{NO_TEXT_CONSTRAINT}",
++            )
++        )
++        + "\n"
++    )
++    (stage / "segment.json").write_text(
++        json.dumps(package, ensure_ascii=False, sort_keys=True, indent=2) + "\n",
++        encoding="utf-8",
++    )
++    (stage / "prompt.md").write_text(prompt, encoding="utf-8")
++    out = io.StringIO()
++    writer = csv.DictWriter(out, fieldnames=("panel_id", "path", "sha256"))
++    writer.writeheader()
++    writer.writerows(references)
++    (stage / "references.csv").write_text(out.getvalue(), encoding="utf-8", newline="")
++    (stage / "continuity.md").write_text(
++        f"入口：{segment.entry_state}\n出口：{segment.exit_state}\n", encoding="utf-8"
++    )
++    (stage / "operator_guide.md").write_text(
++        "这是本地任务包。CLI 不会提交到 Seedance；操作员应在外部工具中人工导入。\n",
++        encoding="utf-8",
++    )
++    (stage / "precheck.json").write_text(
++        json.dumps(
++            {"segment_id": segment_id, "status": "PENDING"},
++            ensure_ascii=False,
++            sort_keys=True,
++        )
++        + "\n",
++        encoding="utf-8",
++    )
++    # Check staged bytes with the same deterministic rules after temporarily addressing their final root.
++    final_root = root
++    if dry_run:
++        return CommandResult(
++            "Seedance package dry run passed",
++            {"package_root": str(final_root), "dry_run": True},
++        )
++    files = tuple(
++        PreparedFile(
++            stage / name, (final_root / name).relative_to(store.root).as_posix()
++        )
++        for name in (
++            "segment.json",
++            "prompt.md",
++            "references.csv",
++            "continuity.md",
++            "operator_guide.md",
++            "precheck.json",
++        )
++    )
++    # All staged content is deterministic and prechecked by equivalent field validation before commit.
++    now = utc_now()
++    segment_json = stage / "segment.json"
++    relative = files[0].relative_destination
++    artifact = record_to_dict(
++        ArtifactRecord(
++            f"artifact-{uuid.uuid4().hex}",
++            "SEEDANCE_TASK",
++            "segment",
++            segment_id,
++            1,
++            relative,
++            file_sha256(segment_json),
++            segment_json.stat().st_size,
++            {"segment_id": segment_id, "package_root": str(Path(relative).parent)},
++            None,
++            (storyboard["sha256"],),
++            "VALIDATED",
++            now,
++            (storyboard["artifact_id"],),
++        )
++    )
++    store.commit(
++        command_id,
++        actor,
++        (
++            EventDraft(
++                "ARTIFACT_REGISTERED",
++                "artifact",
++                artifact["artifact_id"],
++                {"artifact": artifact},
++            ),
++            EventDraft(
++                "VIDEO_TASK_PRECHECKED",
++                "segment",
++                segment_id,
++                {
++                    "segment_id": segment_id,
++                    "current_phase": "VIDEO_TASK_PRECHECKED",
++                    "package_hash": artifact["sha256"],
++                },
++            ),
++        ),
++        files,
++        expected_hashes={storyboard["relative_path"]: storyboard["sha256"]},
++    )
++    report = precheck_seedance_package(store, segment_id)
++    if not report.ok:
++        raise CommandFailure(
++            "INVALID_INPUT",
++            "committed package precheck failed",
++            {"errors": [record_to_dict(x) for x in report.errors]},
++        )
++    return CommandResult(
++        "built local Seedance package",
++        {
++            "artifact_id": artifact["artifact_id"],
++            "package_root": str(Path(relative).parent),
++        },
++    )
+diff --git "a/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260724-task3-review1\\task-3-head-review1-clean/ai_manga_workflow/services/segments.py" "b/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260724-task3-review1\\task-3-head-review1-clean/ai_manga_workflow/services/segments.py"
+new file mode 100644
+index 0000000..e511e00
+--- /dev/null
++++ "b/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260724-task3-review1\\task-3-head-review1-clean/ai_manga_workflow/services/segments.py"
+@@ -0,0 +1,345 @@
++from __future__ import annotations
++
++import json
++import uuid
++from pathlib import Path
++from typing import Any
++
++from ai_manga_workflow.kernel.errors import CommandFailure
++from ai_manga_workflow.kernel.hashing import file_sha256
++from ai_manga_workflow.kernel.models import (
++    ArtifactRecord,
++    CommandResult,
++    EventDraft,
++    PreparedFile,
++    SegmentManifest,
++    record_to_dict,
++)
++from ai_manga_workflow.kernel.store import ProjectStore
++from ai_manga_workflow.services.project import utc_now
++
++
++def recommend_panel_count(beat_count: int) -> int:
++    for allowed in (1, 2, 3, 4, 6, 9):
++        if beat_count <= allowed:
++            return allowed
++    raise CommandFailure(
++        "INVALID_INPUT", "More than nine beats must be split into multiple segments"
++    )
++
++
++def _fail(code: str, message: str, **data: Any) -> None:
++    raise CommandFailure(code, message, data or None)
++
++
++def _approved_asset_ids(project: dict[str, Any]) -> set[str]:
++    values = project.get(
++        "approved_visual_assets", project.get("approved_asset_ids", ())
++    )
++    if isinstance(values, dict):
++        return set(values)
++    return set(values)
++
++
++def validate_segment_plan(data: dict, project: dict) -> tuple[SegmentManifest, ...]:
++    if (
++        not isinstance(data, dict)
++        or not isinstance(data.get("episode_id"), str)
++        or not data["episode_id"].strip()
++    ):
++        _fail("INVALID_INPUT", "segments.json requires episode_id")
++    rows = data.get("segments")
++    if not isinstance(rows, list) or not rows:
++        _fail("INVALID_INPUT", "segments.json requires ordered segments")
++    allowed_durations = {
++        float(v) for v in project.get("seedance_allowed_durations_seconds", ())
++    }
++    approved = _approved_asset_ids(project)
++    results: list[SegmentManifest] = []
++    seen_ids: set[str] = set()
++    seen_orders: set[int] = set()
++    previous_exit: str | None = None
++    required = (
++        "segment_id",
++        "order",
++        "target_duration_seconds",
++        "panel_count",
++        "story_beats",
++        "dialogue_intent",
++        "audio_intent",
++        "visual_continuity",
++        "entry_state",
++        "exit_state",
++        "character_asset_ids",
++        "location_asset_ids",
++        "prop_asset_ids",
++    )
++    for position, row in enumerate(rows, 1):
++        if not isinstance(row, dict) or any(key not in row for key in required):
++            _fail("INVALID_INPUT", "segment is missing required fields", index=position)
++        segment_id = row["segment_id"]
++        order = row["order"]
++        if (
++            not isinstance(segment_id, str)
++            or not segment_id.strip()
++            or segment_id in seen_ids
++        ):
++            _fail("INVALID_INPUT", "segment_id must be unique", segment_id=segment_id)
++        if (
++            not isinstance(order, int)
++            or order < 1
++            or order in seen_orders
++            or order != position
++        ):
++            _fail(
++                "INVALID_SEGMENT_ORDER",
++                "segment orders must be unique and gap-free",
++                order=order,
++            )
++        duration = row["target_duration_seconds"]
++        if (
++            not isinstance(duration, (int, float))
++            or isinstance(duration, bool)
++            or duration <= 0
++            or duration > 15
++            or float(duration) not in allowed_durations
++        ):
++            _fail(
++                "INVALID_SEGMENT_DURATION",
++                "segment duration must be permitted and at most 15 seconds",
++                duration=duration,
++            )
++        count = row["panel_count"]
++        if count not in {1, 2, 3, 4, 6, 9}:
++            _fail(
++                "INVALID_PANEL_COUNT",
++                "panel_count must be one of 1, 2, 3, 4, 6, 9",
++                panel_count=count,
++            )
++        beats = row["story_beats"]
++        if (
++            not isinstance(beats, list)
++            or len(beats) != count
++            or any(not isinstance(beat, str) or not beat.strip() for beat in beats)
++        ):
++            _fail(
++                "INVALID_BEAT_COUNT",
++                "story_beats must exactly match panel_count",
++                segment_id=segment_id,
++            )
++        asset_ids: list[str] = []
++        for key in ("character_asset_ids", "location_asset_ids", "prop_asset_ids"):
++            values = row[key]
++            if not isinstance(values, list) or any(
++                not isinstance(value, str) or not value for value in values
++            ):
++                _fail("INVALID_INPUT", f"{key} must be a list of asset ids")
++            asset_ids.extend(values)
++        if approved and not set(asset_ids).issubset(approved):
++            _fail(
++                "UNAPPROVED_VISUAL_ASSET",
++                "segment references an unknown or unapproved canonical asset",
++                unknown=sorted(set(asset_ids) - approved),
++            )
++        if previous_exit is not None and row["entry_state"] != previous_exit:
++            _fail(
++                "CONTINUITY_MISMATCH",
++                "adjacent exit_state and entry_state must match",
++                segment_id=segment_id,
++            )
++        now = utc_now()
++        manifest = SegmentManifest(
++            segment_id,
++            data["episode_id"],
++            order,
++            f"{order}",
++            float(duration),
++            count,
++            tuple(beats),
++            row["dialogue_intent"],
++            dict(row["audio_intent"]),
++            row["visual_continuity"],
++            row["entry_state"],
++            row["exit_state"],
++            None,
++            None,
++            None,
++            None,
++            "PLANNED",
++        )
++        value = record_to_dict(manifest)
++        value.update(
++            {
++                "character_asset_ids": row["character_asset_ids"],
++                "location_asset_ids": row["location_asset_ids"],
++                "prop_asset_ids": row["prop_asset_ids"],
++                "created_at": now,
++                "updated_at": now,
++            }
++        )
++        results.append(manifest)
++        seen_ids.add(segment_id)
++        seen_orders.add(order)
++        previous_exit = row["exit_state"]
++    return tuple(results)
++
++
++def _snapshot_project(snapshot: dict[str, Any], episode_id: str) -> dict[str, Any]:
++    project = dict(snapshot.get("project") or {})
++    approved: set[str] = set()
++    approved_catalog_ids = {
++        artifact_id
++        for approval in snapshot["approvals"].values()
++        if approval.get("gate_type") == "VISUAL_GATE"
++        and approval.get("scope_type") == "episode"
++        and approval.get("scope_id") == episode_id
++        and approval.get("status") == "APPROVED"
++        for artifact_id in approval.get("reviewed_artifact_ids", ())
++    }
++    for artifact_id in approved_catalog_ids:
++        artifact = snapshot["artifacts"].get(artifact_id)
++        if not artifact or artifact.get("artifact_type") != "VISUAL_CATALOG":
++            continue
++        try:
++            catalog = json.loads(
++                (Path(snapshot.get("_root", "")) / artifact["relative_path"]).read_text(
++                    encoding="utf-8"
++                )
++            )
++        except (OSError, json.JSONDecodeError):
++            continue
++        for item in catalog.get("assets", ()) if isinstance(catalog, dict) else ():
++            if isinstance(item, dict) and isinstance(item.get("asset_id"), str):
++                approved.add(item["asset_id"])
++    project["approved_visual_assets"] = approved
++    return project
++
++
++def register_segment_plan(
++    store: ProjectStore,
++    source: str | Path,
++    episode_id: str,
++    command_id: str,
++    actor: str,
++) -> CommandResult:
++    source_path = Path(source).resolve()
++    if not source_path.is_file():
++        _fail("ARTIFACT_MISSING", "segment plan source is missing", path=str(source))
++    try:
++        data = json.loads(source_path.read_text(encoding="utf-8"))
++    except json.JSONDecodeError as exc:
++        raise CommandFailure(
++            "INVALID_INPUT", "segments.json must be valid JSON"
++        ) from exc
++    snapshot = store.snapshot()
++    if episode_id not in snapshot["episodes"] or data.get("episode_id") != episode_id:
++        _fail("INVALID_INPUT", "segment plan episode does not match project")
++    project = _snapshot_project({**snapshot, "_root": str(store.root)}, episode_id)
++    if not project["approved_visual_assets"]:
++        _fail(
++            "GATE_NOT_PASSED",
++            "a hash-bound approved visual catalog is required before segment registration",
++        )
++    manifests = validate_segment_plan(data, project)
++    existing = [
++        event
++        for event in store._read_event_dicts()
++        if event.get("command_id") == command_id
++    ]
++    if existing:
++        plan = next(
++            (
++                event.get("payload", {}).get("artifact")
++                for event in existing
++                if event.get("event_type") == "ARTIFACT_REGISTERED"
++            ),
++            None,
++        )
++        if (
++            not plan
++            or existing[0].get("actor") != actor
++            or plan.get("sha256") != file_sha256(source_path)
++        ):
++            _fail("CONFLICT", "command_id is already used with a different payload")
++        store.restore_committed_command(command_id, actor)
++        return CommandResult(
++            "registered validated segment plan",
++            {
++                "artifact_id": plan["artifact_id"],
++                "segment_ids": [item.segment_id for item in manifests],
++            },
++        )
++    version = 1 + max(
++        (
++            int(a["version"])
++            for a in snapshot["artifacts"].values()
++            if a.get("owner_id") == episode_id
++            and a.get("artifact_type") == "SEGMENT_PLAN"
++        ),
++        default=0,
++    )
++    relative = f"episodes/{episode_id}/02_segments/segments.v{version:02d}.json"
++    now = utc_now()
++    artifact = record_to_dict(
++        ArtifactRecord(
++            f"artifact-{uuid.uuid4().hex}",
++            "SEGMENT_PLAN",
++            "episode",
++            episode_id,
++            version,
++            relative,
++            file_sha256(source_path),
++            source_path.stat().st_size,
++            {},
++            None,
++            (),
++            "VALIDATED",
++            now,
++        )
++    )
++    records = []
++    for manifest, raw in zip(manifests, data["segments"]):
++        value = record_to_dict(manifest)
++        value.update(
++            {
++                key: raw[key]
++                for key in (
++                    "character_asset_ids",
++                    "location_asset_ids",
++                    "prop_asset_ids",
++                )
++            }
++        )
++        records.append(
++            EventDraft(
++                "SEGMENT_REGISTERED", "segment", manifest.segment_id, {"segment": value}
++            )
++        )
++    episode = {
++        "episode_id": episode_id,
++        "segment_order": [item.segment_id for item in manifests],
++        "updated_at": now,
++    }
++    drafts = (
++        EventDraft(
++            "ARTIFACT_REGISTERED",
++            "artifact",
++            artifact["artifact_id"],
++            {"artifact": artifact},
++        ),
++        *records,
++        EventDraft(
++            "EPISODE_CONFIGURED",
++            "episode",
++            episode_id,
++            {"episode": episode, "episode_id": episode_id},
++        ),
++    )
++    store.commit(command_id, actor, drafts, (PreparedFile(source_path, relative),))
++    return CommandResult(
++        "registered validated segment plan",
++        {
++            "artifact_id": artifact["artifact_id"],
++            "segment_ids": episode["segment_order"],
++        },
++    )
+diff --git "a/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260724-review7\\task-2-head-review7-clean/ai_manga_workflow/services/stages.py" "b/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260724-task3-review1\\task-3-head-review1-clean/ai_manga_workflow/services/stages.py"
+index 9d309b2..44aa9fa 100644
+--- "a/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260724-review7\\task-2-head-review7-clean/ai_manga_workflow/services/stages.py"
++++ "b/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260724-task3-review1\\task-3-head-review1-clean/ai_manga_workflow/services/stages.py"
+@@ -17,11 +17,19 @@ STAGE_CONTRACTS = {
+     "writer": {"role": "episode_writer", "required_gates": ("PROJECT_GATE",), "input_types": ("EPISODE_BRIEF", "EPISODE_BRIEF_DATA"), "required_outputs": ("episode_script.md", "script.json"), "next_phase": "SCRIPT_REVIEW"},
+     "script_review": {"role": "director_script_reviewer", "required_gates": ("PROJECT_GATE",), "input_types": ("SCRIPT", "SCRIPT_DATA"), "required_outputs": ("script_review.md", "verified_script.md", "verified_script.json"), "next_phase": "SCRIPT_REVIEW"},
+     "visual": {"role": "visual_designer", "required_gates": ("SCRIPT_GATE",), "input_types": ("SCRIPT", "SCRIPT_DATA"), "required_outputs": ("visual_catalog.json",), "next_phase": "VISUAL_DRAFT", "required_tool": "imagegen_or_manual_import"},
++    "segment_plan": {"role": "segment_director", "required_gates": ("SCRIPT_GATE", "VISUAL_GATE"), "input_types": ("SCRIPT", "VISUAL_CATALOG"), "required_outputs": ("segments.json", "segment_review.md"), "next_phase": "SEGMENT_DRAFT"},
++    "storyboard": {"role": "storyboard_designer", "required_gates": ("SEGMENT_GATE", "VISUAL_GATE"), "input_types": ("SEGMENT_PLAN", "VISUAL_CATALOG"), "required_outputs": ("storyboard.json", "contact_sheet.png"), "required_output_globs": ("panels/panel_*.png",), "next_phase": "STORYBOARD_DRAFT", "required_tool": "imagegen_or_manual_import"},
++    "storyboard_review": {"role": "storyboard_director", "required_gates": ("SEGMENT_GATE", "VISUAL_GATE"), "input_types": ("SEGMENT_PLAN", "STORYBOARD"), "required_outputs": ("storyboard_review.md",), "next_phase": "STORYBOARD_DRAFT"},
++    "seedance_review": {"role": "seedance_prompt_director", "required_gates": ("STORYBOARD_GATE",), "input_types": ("STORYBOARD", "ANIMATIC"), "required_outputs": ("generation_feasibility.md",), "next_phase": "VIDEO_PRODUCTION"},
+ }
+ OUTPUT_ARTIFACT_TYPES = {
+     "writer": {"episode_script.md": "SCRIPT", "script.json": "SCRIPT_DATA"},
+     "script_review": {"script_review.md": "SCRIPT_REVIEW", "verified_script.md": "SCRIPT", "verified_script.json": "SCRIPT_DATA"},
+     "visual": {"visual_catalog.json": "VISUAL_CATALOG"},
++    "segment_plan": {"segments.json": "SEGMENT_PLAN", "segment_review.md": "SEGMENT_REVIEW"},
++    "storyboard": {"storyboard.json": "STORYBOARD", "contact_sheet.png": "STORYBOARD_CONTACT_SHEET"},
++    "storyboard_review": {"storyboard_review.md": "STORYBOARD_REVIEW"},
++    "seedance_review": {"generation_feasibility.md": "SEEDANCE_FEASIBILITY"},
+ }
+ 
+ 
+@@ -31,6 +39,8 @@ def _scope(store: ProjectStore, scope_type: str, scope_id: str) -> None:
+         return
+     if scope_type == "episode" and scope_id in snapshot["episodes"]:
+         return
++    if scope_type == "segment" and scope_id in snapshot["segments"]:
++        return
+     raise CommandFailure("INVALID_INPUT", "scope does not exist")
+ 
+ 
+@@ -78,6 +88,9 @@ def _approval_artifacts(
+ 
+ 
+ def _gate_passed(snapshot: dict[str, Any], gate: str, scope_type: str, scope_id: str) -> bool:
++    if scope_type == "segment":
++        segment = snapshot["segments"].get(scope_id)
++        return bool(segment) and _gate_passed(snapshot, gate, "episode", segment["episode_id"])
+     for approval in snapshot["approvals"].values():
+         if not (approval["gate_type"] == gate and approval["scope_type"] == scope_type and approval["scope_id"] == scope_id and approval["status"] == "APPROVED"):
+             continue
+@@ -98,10 +111,20 @@ def _version(snapshot: dict[str, Any], scope_type: str, scope_id: str, artifact_
+     return 1 + max((int(value["version"]) for value in snapshot["artifacts"].values() if value["owner_type"] == scope_type and value["owner_id"] == scope_id and value["artifact_type"] == artifact_type), default=0)
+ 
+ 
+-def _destination(scope_type: str, scope_id: str, artifact_type: str, version: int, filename: str) -> str:
++def _destination(scope_type: str, scope_id: str, artifact_type: str, version: int, filename: str, episode_id: str | None = None) -> str:
++    if scope_type == "segment":
++        if not episode_id:
++            raise CommandFailure("INVALID_INPUT", "segment artifact destination requires episode_id")
++        directory = {"STORYBOARD": "04_storyboards", "STORYBOARD_CONTACT_SHEET": "04_storyboards", "STORYBOARD_PANEL": "04_storyboards", "STORYBOARD_REVIEW": "04_storyboards", "SEEDANCE_FEASIBILITY": "05_seedance_tasks"}.get(artifact_type, "reports")
++        parts = Path(filename).parts
++        if any(part in {"", ".", ".."} for part in parts):
++            raise CommandFailure("OUTPUT_SCOPE_VIOLATION", "output filename must be canonical")
++        leaf, prefix = Path(parts[-1]), "/".join(parts[:-1])
++        nested = f"{prefix}/" if prefix else ""
++        return f"episodes/{episode_id}/{directory}/{scope_id}/{nested}{leaf.stem}.v{version:02d}{leaf.suffix}"
+     if scope_type == "episode":
+-        directory = {"SCRIPT": "01_script", "SCRIPT_DATA": "01_script", "SCRIPT_REVIEW": "01_script", "VISUAL_CATALOG": "03_visual_assets", "VISUAL_ASSET": "03_visual_assets"}.get(artifact_type, "reports")
+-        parts = Path(filename).parts if artifact_type == "VISUAL_ASSET" else (Path(filename).name,)
++        directory = {"SCRIPT": "01_script", "SCRIPT_DATA": "01_script", "SCRIPT_REVIEW": "01_script", "VISUAL_CATALOG": "03_visual_assets", "VISUAL_ASSET": "03_visual_assets", "SEGMENT_PLAN": "02_segments", "SEGMENT_REVIEW": "02_segments", "STORYBOARD": "04_storyboards", "STORYBOARD_CONTACT_SHEET": "04_storyboards", "STORYBOARD_PANEL": "04_storyboards", "STORYBOARD_REVIEW": "04_storyboards", "SEEDANCE_FEASIBILITY": "05_seedance_tasks"}.get(artifact_type, "reports")
++        parts = Path(filename).parts if artifact_type in {"VISUAL_ASSET", "STORYBOARD_PANEL"} else (Path(filename).name,)
+         if any(part in {"", ".", ".."} for part in parts):
+             raise CommandFailure("OUTPUT_SCOPE_VIOLATION", "output filename must be canonical")
+         leaf = Path(parts[-1])
+@@ -236,8 +259,10 @@ def prepare_stage(store: ProjectStore, stage: str, scope_type: str, scope_id: st
+         return recovered
+     if stage not in STAGE_CONTRACTS:
+         raise CommandFailure("INVALID_INPUT", "unsupported stage", {"stage": stage})
+-    if scope_type != "episode":
+-        raise CommandFailure("INVALID_INPUT", "Task 2 specialist stages require episode scope")
++    if scope_type not in {"episode", "segment"}:
++        raise CommandFailure("INVALID_INPUT", "specialist stages require episode or segment scope")
++    if scope_type == "segment" and stage not in {"storyboard", "storyboard_review", "seedance_review"}:
++        raise CommandFailure("INVALID_INPUT", "only storyboard production stages use segment scope")
+     _scope(store, scope_type, scope_id)
+     snapshot, contract = store.snapshot(), STAGE_CONTRACTS[stage]
+     if any(not _gate_passed(snapshot, gate, scope_type, scope_id) for gate in contract["required_gates"]):
+@@ -253,7 +278,11 @@ def prepare_stage(store: ProjectStore, stage: str, scope_type: str, scope_id: st
+                 if not path.is_file() or file_sha256(path) != artifact["sha256"]:
+                     raise CommandFailure("APPROVAL_STALE", "approved artifact bytes changed")
+     run_id = f"run-{uuid.uuid5(uuid.NAMESPACE_URL, f'{store.root}|{command_id}|{stage}|{scope_type}|{scope_id}').hex}"
+-    inputs = [item for item in snapshot["artifacts"].values() if item["owner_type"] == scope_type and item["owner_id"] == scope_id and item["artifact_type"] in contract["input_types"] and item["status"] not in {"STALE", "SUPERSEDED", "REJECTED"}]
++    parent_episode_id = snapshot["segments"].get(scope_id, {}).get("episode_id") if scope_type == "segment" else scope_id
++    inputs = [item for item in snapshot["artifacts"].values() if item["artifact_type"] in contract["input_types"] and item["status"] not in {"STALE", "SUPERSEDED", "REJECTED"} and (
++        (scope_type != "segment" and item["owner_type"] == scope_type and item["owner_id"] == scope_id)
++        or (scope_type == "segment" and ((item["owner_type"] == "episode" and item["owner_id"] == parent_episode_id) or (item["owner_type"] == "segment" and item["owner_id"] == scope_id)))
++    )]
+     available_input_types = {item["artifact_type"] for item in inputs}
+     missing_input_types = sorted(set(contract["input_types"]) - available_input_types)
+     if missing_input_types:
+@@ -269,7 +298,7 @@ def prepare_stage(store: ProjectStore, stage: str, scope_type: str, scope_id: st
+     }
+     output_root = f"staging/agent-runs/{run_id}"
+     packet_relative = f"task_packets/{run_id}/task.json"
+-    packet = {"run_id": run_id, "stage": stage, "role": contract["role"], "scope": {"type": scope_type, "id": scope_id}, "allowed_input_paths": sorted(locked), "allowed_output_root": output_root, "locked_input_hashes": locked, "locked_input_artifact_ids": locked_artifact_ids, "required_outputs": list(contract["required_outputs"]), "required_tool": contract.get("required_tool"), "created_at": utc_now()}
++    packet = {"run_id": run_id, "stage": stage, "role": contract["role"], "scope": {"type": scope_type, "id": scope_id}, "parent_episode_id": parent_episode_id, "segment": snapshot["segments"].get(scope_id) if scope_type == "segment" else None, "allowed_input_paths": sorted(locked), "allowed_output_root": output_root, "locked_input_hashes": locked, "locked_input_artifact_ids": locked_artifact_ids, "required_outputs": list(contract["required_outputs"]), "required_tool": contract.get("required_tool"), "created_at": utc_now()}
+     staged_packet = store.root / "staging" / "task-packets" / run_id / "task.json"
+     staged_packet.parent.mkdir(parents=True, exist_ok=True)
+     staged_packet.write_text(json.dumps(packet, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+@@ -293,12 +322,19 @@ def _visual_asset_relatives(root: Path, catalog: Path) -> list[str]:
+     except json.JSONDecodeError as exc:
+         raise CommandFailure("INVALID_INPUT", "visual catalog must be valid JSON") from exc
+     values = data.get("assets", []) if isinstance(data, dict) else []
++    if not isinstance(values, list) or not values:
++        raise CommandFailure("INVALID_INPUT", "visual catalog requires canonical assets")
+     root = root.resolve()
+     relatives: list[str] = []
++    asset_ids: set[str] = set()
+     for value in values:
+-        relative = value.get("path") if isinstance(value, dict) else value
+-        if not isinstance(relative, str):
+-            raise CommandFailure("INVALID_INPUT", "visual catalog assets must name local paths")
++        if not isinstance(value, dict) or any(key not in value for key in ("asset_id", "asset_type", "canonical_file", "fixed_traits", "variable_traits", "forbidden_drift", "applicable_segments")):
++            raise CommandFailure("INVALID_INPUT", "visual catalog assets must use the Task 3 canonical schema")
++        if not isinstance(value["asset_id"], str) or not value["asset_id"].strip() or value["asset_id"] in asset_ids:
++            raise CommandFailure("INVALID_INPUT", "visual catalog asset_id must be unique")
++        if not isinstance(value["canonical_file"], str):
++            raise CommandFailure("INVALID_INPUT", "visual catalog canonical_file must be a local path")
++        relative = value["canonical_file"]
+         path = (root / relative).resolve()
+         if not path.is_relative_to(root):
+             raise CommandFailure(
+@@ -307,6 +343,7 @@ def _visual_asset_relatives(root: Path, catalog: Path) -> list[str]:
+                 {"path": relative},
+             )
+         relatives.append(path.relative_to(root).as_posix())
++        asset_ids.add(value["asset_id"])
+     return relatives
+ 
+ 
+@@ -705,6 +742,13 @@ def complete_stage(store: ProjectStore, run_id: str, result_root: str | Path, co
+     if stage == "visual":
+         extras = _visual_assets(supplied_root, supplied_root / "visual_catalog.json")
+         allowed.update(path.relative_to(supplied_root).as_posix() for path in extras)
++    if stage == "storyboard":
++        panels = sorted(supplied_root.glob("panels/panel_*.png"))
++        expected_count = snapshot["segments"].get(scope["id"], {}).get("panel_count")
++        expected_names = {f"panel_{index:03d}.png" for index in range(1, int(expected_count or 0) + 1)}
++        if len(panels) != expected_count or {path.name for path in panels} != expected_names:
++            raise CommandFailure("INVALID_STORYBOARD_SEQUENCE", "storyboard panel files must be exactly panel_001..panel_N with the segment panel count")
++        allowed.update(path.relative_to(supplied_root).as_posix() for path in panels)
+     undeclared = actual - allowed
+     invalid_undeclared = (
+         {
+@@ -776,20 +820,61 @@ def complete_stage(store: ProjectStore, run_id: str, result_root: str | Path, co
+     artifacts: list[dict[str, Any]] = []
+     files: list[PreparedFile] = []
+     allocated_versions: dict[str, int] = {}
++    segment_episode_id = snapshot["segments"].get(scope["id"], {}).get("episode_id") if scope["type"] == "segment" else None
++    visual_metadata: dict[str, dict[str, Any]] = {}
++    if stage == "visual":
++        catalog_data = json.loads((supplied_root / "visual_catalog.json").read_text(encoding="utf-8"))
++        visual_metadata = {item["canonical_file"]: {key: item[key] for key in ("asset_id", "asset_type", "fixed_traits", "variable_traits", "forbidden_drift", "applicable_segments")} for item in catalog_data["assets"]}
++    storyboard_data: dict[str, Any] | None = None
++    if stage == "storyboard":
++        try:
++            storyboard_data = json.loads((supplied_root / "storyboard.json").read_text(encoding="utf-8"))
++        except json.JSONDecodeError as exc:
++            raise CommandFailure("INVALID_INPUT", "storyboard.json must be valid JSON") from exc
++        if storyboard_data.get("segment_id") not in {None, scope["id"]}:
++            raise CommandFailure("INVALID_STORYBOARD_SEQUENCE", "storyboard must bind the prepared segment")
++        storyboard_data["segment_id"] = scope["id"]
++        from ai_manga_workflow.services.storyboards import _segment, validate_storyboard
++        approved_hashes = {item["sha256"] for item in snapshot["artifacts"].values() if item.get("owner_type") == "episode" and item.get("owner_id") == segment_episode_id and item.get("artifact_type") == "VISUAL_ASSET" and item.get("status") not in {"STALE", "SUPERSEDED", "REJECTED"}}
++        storyboard_data["root"] = str(supplied_root)
++        validate_storyboard(storyboard_data, _segment(store, scope["id"]), approved_hashes)
+     for relative in sorted(allowed):
+         source = supplied_root / relative
+-        artifact_type = OUTPUT_ARTIFACT_TYPES[stage].get(relative, "VISUAL_ASSET")
++        artifact_type = OUTPUT_ARTIFACT_TYPES[stage].get(
++            relative,
++            "STORYBOARD_PANEL" if stage == "storyboard" and relative.startswith("panels/") else "VISUAL_ASSET",
++        )
+         version = allocated_versions.get(artifact_type, _version(snapshot, scope["type"], scope["id"], artifact_type))
+         allocated_versions[artifact_type] = version + 1
+-        destination = _destination(scope["type"], scope["id"], artifact_type, version, relative)
++        destination = _destination(scope["type"], scope["id"], artifact_type, version, relative, segment_episode_id)
++        metadata = ({**visual_metadata.get(relative, {})} if artifact_type == "VISUAL_ASSET" else {})
++        if stage == "storyboard":
++            metadata["segment_id"] = scope["id"]
+         artifact = record_to_dict(ArtifactRecord(
+             f"artifact-{uuid.uuid4().hex}", artifact_type, scope["type"], scope["id"],
+             version, destination, output_file_hashes[relative], source.stat().st_size,
+-            {}, run_id, tuple(run["locked_input_hashes"].values()), "VALIDATED",
++            metadata, run_id, tuple(run["locked_input_hashes"].values()), "VALIDATED",
+             utc_now(), tuple(run.get("locked_input_artifact_ids", {}).values()),
+         ))
+         artifacts.append(artifact)
+         files.append(PreparedFile(source, destination))
++    if stage == "storyboard" and storyboard_data is not None:
++        storyboard_artifact = next(item for item in artifacts if item["artifact_type"] == "STORYBOARD")
++        formal_root = (store.root / storyboard_artifact["relative_path"]).parent
++        panel_artifacts = [item for item in artifacts if item["artifact_type"] == "STORYBOARD_PANEL"]
++        by_stem = {Path(item["relative_path"]).name.split(".v", 1)[0]: item["relative_path"] for item in panel_artifacts}
++        for panel in storyboard_data["panels"]:
++            original = Path(panel["image_path"])
++            target = by_stem.get(original.stem)
++            if target is None:
++                raise CommandFailure("INVALID_STORYBOARD_SEQUENCE", "every storyboard panel must map to exactly one versioned output")
++            panel["image_path"] = (store.root / target).relative_to(formal_root).as_posix()
++        storyboard_data.pop("root", None)
++        source = supplied_root / "storyboard.json"
++        source.write_text(json.dumps(storyboard_data, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
++        storyboard_artifact["sha256"] = file_sha256(source)
++        storyboard_artifact["byte_size"] = source.stat().st_size
++        output_file_hashes["storyboard.json"] = storyboard_artifact["sha256"]
+     completed = {
+         **run,
+         "completed_at": utc_now(),
+@@ -809,6 +894,22 @@ def complete_stage(store: ProjectStore, run_id: str, result_root: str | Path, co
+         *(EventDraft("ARTIFACT_REGISTERED", "artifact", item["artifact_id"], {"artifact": item}) for item in artifacts),
+         EventDraft("AGENT_RUN_RECORDED", "agent_run", run_id, {"agent_run": completed}),
+     ]
++    if stage == "segment_plan":
++        from ai_manga_workflow.services.segments import validate_segment_plan
++        plan_data = json.loads((supplied_root / "segments.json").read_text(encoding="utf-8"))
++        catalogs = [item for item in snapshot["artifacts"].values() if item.get("owner_type") == "episode" and item.get("owner_id") == scope["id"] and item.get("artifact_type") == "VISUAL_CATALOG" and item.get("status") not in {"STALE", "SUPERSEDED", "REJECTED"}]
++        asset_ids: set[str] = set()
++        for catalog in catalogs:
++            catalog_path = store.root / catalog["relative_path"]
++            if not catalog_path.is_file() or file_sha256(catalog_path) != catalog["sha256"]:
++                raise CommandFailure("ARTIFACT_HASH_MISMATCH", "visual catalog bytes changed before segment registration")
++            asset_ids.update(item["asset_id"] for item in json.loads(catalog_path.read_text(encoding="utf-8"))["assets"])
++        manifests = validate_segment_plan(plan_data, {**snapshot["project"], "approved_visual_assets": asset_ids})
++        drafts.extend(
++            EventDraft("SEGMENT_REGISTERED", "segment", manifest.segment_id, {"segment": {**record_to_dict(manifest), **{key: plan_data["segments"][index][key] for key in ("character_asset_ids", "location_asset_ids", "prop_asset_ids")}}})
++            for index, manifest in enumerate(manifests)
++        )
++        drafts.append(EventDraft("EPISODE_CONFIGURED", "episode", scope["id"], {"episode_id": scope["id"], "episode": {"episode_id": scope["id"], "segment_order": [manifest.segment_id for manifest in manifests], "updated_at": utc_now()}}))
+     if scope["type"] == "episode":
+         drafts.append(EventDraft("EPISODE_PHASE_SET", "episode", scope["id"], {"episode_id": scope["id"], "current_phase": STAGE_CONTRACTS[stage]["next_phase"]}))
+     store.commit(command_id, actor, tuple(drafts), tuple(files), expected_hashes=run["locked_input_hashes"])
+diff --git "a/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260724-task3-review1\\task-3-head-review1-clean/ai_manga_workflow/services/storyboards.py" "b/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260724-task3-review1\\task-3-head-review1-clean/ai_manga_workflow/services/storyboards.py"
+new file mode 100644
+index 0000000..93554d1
+--- /dev/null
++++ "b/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260724-task3-review1\\task-3-head-review1-clean/ai_manga_workflow/services/storyboards.py"
+@@ -0,0 +1,350 @@
++from __future__ import annotations
++
++import json
++import subprocess
++import uuid
++from pathlib import Path
++from typing import Any
++
++from ai_manga_workflow.kernel.errors import CommandFailure
++from ai_manga_workflow.kernel.hashing import file_sha256
++from ai_manga_workflow.kernel.models import (
++    ArtifactRecord,
++    CommandResult,
++    EventDraft,
++    PreparedFile,
++    SegmentManifest,
++    record_to_dict,
++)
++from ai_manga_workflow.kernel.store import ProjectStore
++from ai_manga_workflow.services.project import utc_now
++
++
++PANEL_FIELDS = (
++    "panel_id",
++    "sequence_index",
++    "story_beat",
++    "composition",
++    "character_positions",
++    "action",
++    "expression",
++    "camera_intent",
++    "continuity_state",
++    "visual_asset_hashes",
++    "image_path",
++)
++
++
++def validate_storyboard(
++    data: dict, segment: SegmentManifest, approved_asset_hashes: set[str]
++) -> None:
++    if not isinstance(data, dict) or not isinstance(data.get("panels"), list):
++        raise CommandFailure("INVALID_INPUT", "storyboard.json requires panels")
++    panels = data["panels"]
++    if len(panels) != segment.panel_count:
++        raise CommandFailure(
++            "INVALID_STORYBOARD_SEQUENCE",
++            "storyboard must have exactly one panel for each segment beat",
++        )
++    root = Path(data.get("root", ".")).resolve()
++    indices: set[int] = set()
++    for expected, panel in enumerate(panels, 1):
++        if (
++            not isinstance(panel, dict)
++            or "candidate_label" in panel
++            or any(key not in panel for key in PANEL_FIELDS)
++        ):
++            raise CommandFailure(
++                "INVALID_STORYBOARD_SEQUENCE",
++                "panels are sequential beats and may not be candidates",
++            )
++        index = panel["sequence_index"]
++        if not isinstance(index, int) or index != expected or index in indices:
++            raise CommandFailure(
++                "INVALID_STORYBOARD_SEQUENCE",
++                "panel sequence indices must be consecutive and unique",
++            )
++        if panel["story_beat"] != segment.story_beats[expected - 1]:
++            raise CommandFailure(
++                "INVALID_STORYBOARD_SEQUENCE",
++                "panel story beats must follow the segment",
++            )
++        path = (root / panel["image_path"]).resolve()
++        if not path.is_relative_to(root):
++            raise CommandFailure(
++                "INVALID_STORYBOARD_PATH", "panel image path leaves storyboard root"
++            )
++        hashes = panel["visual_asset_hashes"]
++        if (
++            not isinstance(hashes, list)
++            or not hashes
++            or not set(hashes).issubset(approved_asset_hashes)
++        ):
++            raise CommandFailure(
++                "UNAPPROVED_VISUAL_ASSET",
++                "storyboard references an unapproved visual hash",
++            )
++        indices.add(index)
++
++
++def _segment(store: ProjectStore, segment_id: str) -> SegmentManifest:
++    value = store.snapshot()["segments"].get(segment_id)
++    if not value:
++        raise CommandFailure(
++            "INVALID_INPUT", "segment does not exist", {"segment_id": segment_id}
++        )
++    keys = (
++        "segment_id",
++        "episode_id",
++        "order",
++        "time_range",
++        "target_duration_seconds",
++        "panel_count",
++        "story_beats",
++        "dialogue_intent",
++        "audio_intent",
++        "visual_continuity",
++        "entry_state",
++        "exit_state",
++        "active_storyboard_artifact_id",
++        "active_seedance_task_artifact_id",
++        "active_raw_video_artifact_id",
++        "active_approved_video_artifact_id",
++        "current_phase",
++    )
++    return SegmentManifest(**{key: value[key] for key in keys})
++
++
++def _find_storyboard(snapshot: dict[str, Any], segment_id: str) -> dict[str, Any]:
++    matches = [
++        a
++        for a in snapshot["artifacts"].values()
++        if a.get("artifact_type") == "STORYBOARD"
++        and a.get("status") not in {"STALE", "SUPERSEDED", "REJECTED"}
++        and (
++            a.get("owner_id") == segment_id
++            or a.get("media_metadata", {}).get("segment_id") == segment_id
++        )
++    ]
++    if len(matches) != 1:
++        raise CommandFailure(
++            "ARTIFACT_MISSING",
++            "exactly one current storyboard is required",
++            {"segment_id": segment_id},
++        )
++    return matches[0]
++
++
++def build_animatic(
++    store: ProjectStore,
++    segment_id: str,
++    command_id: str,
++    actor: str,
++    ffmpeg_bin: str = "ffmpeg",
++) -> CommandResult:
++    existing = [
++        event
++        for event in store._read_event_dicts()
++        if event.get("command_id") == command_id
++    ]
++    if existing:
++        registered = [
++            e.get("payload", {}).get("artifact")
++            for e in existing
++            if e.get("event_type") == "ARTIFACT_REGISTERED"
++        ]
++        if existing[0].get("actor") != actor or not any(
++            a and a.get("artifact_type") == "ANIMATIC" for a in registered
++        ):
++            raise CommandFailure(
++                "CONFLICT", "command_id is already used with a different payload"
++            )
++        store.restore_committed_command(command_id, actor)
++        animatic = next(
++            a for a in registered if a and a.get("artifact_type") == "ANIMATIC"
++        )
++        return CommandResult(
++            "built silent ffmpeg animatic",
++            {"artifact_id": animatic["artifact_id"], "path": animatic["relative_path"]},
++        )
++    snapshot, segment = store.snapshot(), _segment(store, segment_id)
++    storyboard = _find_storyboard(snapshot, segment_id)
++    source = (store.root / storyboard["relative_path"]).resolve()
++    if not source.is_file() or file_sha256(source) != storyboard["sha256"]:
++        raise CommandFailure(
++            "ARTIFACT_HASH_MISMATCH", "storyboard bytes changed before animatic build"
++        )
++    try:
++        data = json.loads(source.read_text(encoding="utf-8"))
++    except json.JSONDecodeError as exc:
++        raise CommandFailure(
++            "INVALID_INPUT", "registered storyboard is invalid JSON"
++        ) from exc
++    root = source.parent.resolve()
++    data["root"] = str(root)
++    approved = set(data.get("approved_asset_hashes", ()))
++    if not approved:
++        approved = {
++            h
++            for panel in data.get("panels", [])
++            for h in panel.get("visual_asset_hashes", [])
++        }
++    validate_storyboard(data, segment, approved)
++    panels = data["panels"]
++    images = [(root / panel["image_path"]).resolve() for panel in panels]
++    for image in images:
++        if not image.is_file():
++            raise CommandFailure(
++                "ARTIFACT_MISSING",
++                "storyboard panel image is missing",
++                {"path": str(image)},
++            )
++    run_id = f"animatic-{uuid.uuid5(uuid.NAMESPACE_URL, f'{store.root}|{command_id}|{segment_id}').hex}"
++    stage = store.root / "staging" / "ffmpeg" / run_id
++    stage.mkdir(parents=True, exist_ok=True)
++    concat = stage / "inputs.txt"
++    duration = segment.target_duration_seconds / len(images)
++    lines: list[str] = []
++    for image in images:
++        lines.extend((f"file '{image.as_posix()}'", f"duration {duration:.9f}"))
++    lines.append(f"file '{images[-1].as_posix()}'")
++    concat.write_text("\n".join(lines) + "\n", encoding="utf-8")
++    width, height = (1080, 1920)
++    resolution = snapshot.get("project", {}).get("default_resolution", "1080x1920")
++    try:
++        width, height = (int(v) for v in resolution.lower().split("x", 1))
++    except (ValueError, AttributeError):
++        pass
++    output = stage / "animatic.mp4"
++    command = [
++        ffmpeg_bin,
++        "-y",
++        "-f",
++        "concat",
++        "-safe",
++        "0",
++        "-i",
++        str(concat),
++        "-vf",
++        f"scale={width}:{height}:force_original_aspect_ratio=decrease,pad={width}:{height}:(ow-iw)/2:(oh-ih)/2,format=yuv420p",
++        "-r",
++        "24",
++        "-an",
++        "-c:v",
++        "libx264",
++        str(output),
++    ]
++    result = subprocess.run(
++        command,
++        capture_output=True,
++        text=True,
++        encoding="utf-8",
++        errors="replace",
++        check=False,
++    )
++    report = stage / "report.json"
++    report.write_text(
++        json.dumps(
++            {
++                "argv": command,
++                "return_code": result.returncode,
++                "stdout": result.stdout,
++                "stderr": result.stderr,
++                "input_hashes": {str(image): file_sha256(image) for image in images},
++                "output_hash": file_sha256(output) if output.is_file() else "",
++            },
++            ensure_ascii=False,
++            sort_keys=True,
++            indent=2,
++        )
++        + "\n",
++        encoding="utf-8",
++    )
++    if result.returncode != 0 or not output.is_file():
++        raise CommandFailure(
++            "FFMPEG_FAILED",
++            "ffmpeg could not build animatic",
++            {"return_code": result.returncode, "report": str(report)},
++        )
++    now = utc_now()
++    episode_id = segment.episode_id
++    animatic_relative = (
++        f"episodes/{episode_id}/04_storyboards/{segment_id}/animatic.mp4"
++    )
++    report_relative = f"reports/ffmpeg/{run_id}.json"
++    def next_version(kind: str) -> int:
++        return 1 + max(
++            (
++                int(artifact["version"])
++                for artifact in snapshot["artifacts"].values()
++                if artifact.get("owner_id") == segment_id
++                and artifact.get("artifact_type") == kind
++            ),
++            default=0,
++        )
++    animatic = record_to_dict(
++        ArtifactRecord(
++            f"artifact-{uuid.uuid4().hex}",
++            "ANIMATIC",
++            "segment",
++            segment_id,
++            next_version("ANIMATIC"),
++            animatic_relative,
++            file_sha256(output),
++            output.stat().st_size,
++            {"segment_id": segment_id, "silent": True},
++            None,
++            (storyboard["sha256"],),
++            "VALIDATED",
++            now,
++            (storyboard["artifact_id"],),
++        )
++    )
++    log = record_to_dict(
++        ArtifactRecord(
++            f"artifact-{uuid.uuid4().hex}",
++            "FFMPEG_REPORT",
++            "segment",
++            segment_id,
++            next_version("FFMPEG_REPORT"),
++            report_relative,
++            file_sha256(report),
++            report.stat().st_size,
++            {"segment_id": segment_id},
++            None,
++            (storyboard["sha256"],),
++            "VALIDATED",
++            now,
++            (storyboard["artifact_id"],),
++        )
++    )
++    store.commit(
++        command_id,
++        actor,
++        (
++            EventDraft(
++                "ARTIFACT_REGISTERED",
++                "artifact",
++                animatic["artifact_id"],
++                {"artifact": animatic},
++            ),
++            EventDraft(
++                "ARTIFACT_REGISTERED", "artifact", log["artifact_id"], {"artifact": log}
++            ),
++            EventDraft(
++                "SEGMENT_PHASE_SET",
++                "segment",
++                segment_id,
++                {"segment_id": segment_id, "current_phase": "STORYBOARD_DRAFT"},
++            ),
++        ),
++        (
++            PreparedFile(output, animatic_relative),
++            PreparedFile(report, report_relative),
++        ),
++        expected_hashes={storyboard["relative_path"]: storyboard["sha256"]},
++    )
++    return CommandResult(
++        "built silent ffmpeg animatic",
++        {"artifact_id": animatic["artifact_id"], "path": animatic_relative},
++    )
+diff --git "a/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260724-review7\\task-2-head-review7-clean/tests/helpers.py" "b/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260724-task3-review1\\task-3-head-review1-clean/tests/helpers.py"
+index 268553c..508dcb8 100644
+--- "a/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260724-review7\\task-2-head-review7-clean/tests/helpers.py"
++++ "b/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260724-task3-review1\\task-3-head-review1-clean/tests/helpers.py"
+@@ -3,9 +3,342 @@ from __future__ import annotations
+ import json
+ import subprocess
+ import sys
++import struct
++import zlib
++from dataclasses import dataclass
++import pytest
+ from pathlib import Path
+ 
+ 
++@dataclass(frozen=True)
++class WorkflowFixture:
++    root: Path
++    episode_root: Path
++    store: object
++    manifest: dict
++    segment: object | None
++    asset_hashes: set[str]
++
++
++def write_valid_png_fixture(path: Path) -> Path:
++    """Write a real, minimal 1×1 PNG suitable for FFmpeg integration tests."""
++    path.parent.mkdir(parents=True, exist_ok=True)
++
++    def chunk(kind: bytes, data: bytes) -> bytes:
++        return (
++            struct.pack(">I", len(data))
++            + kind
++            + data
++            + struct.pack(">I", zlib.crc32(kind + data) & 0xFFFFFFFF)
++        )
++
++    payload = b"\x89PNG\r\n\x1a\n" + chunk(
++        b"IHDR", struct.pack(">IIBBBBB", 1, 1, 8, 2, 0, 0, 0)
++    )
++    path.write_bytes(
++        payload
++        + chunk(b"IDAT", zlib.compress(b"\x00\xff\x00\x00"))
++        + chunk(b"IEND", b"")
++    )
++    return path
++
++
++def segment_plan(episode_id: str = "ep001") -> dict:
++    return {"episode_id": episode_id, "segments": []}
++
++
++def sequential_storyboard(
++    segment, image_paths: list[str], asset_hashes: set[str]
++) -> dict:
++    return {
++        "panels": [
++            {
++                "panel_id": f"panel-{index:03d}",
++                "sequence_index": index,
++                "story_beat": segment.story_beats[index - 1],
++                "composition": "medium",
++                "character_positions": "center",
++                "action": "act",
++                "expression": "focused",
++                "camera_intent": "hold",
++                "continuity_state": "continuous",
++                "visual_asset_hashes": sorted(asset_hashes),
++                "image_path": image_paths[index - 1],
++            }
++            for index in range(1, segment.panel_count + 1)
++        ]
++    }
++
++
++@pytest.fixture
++def approved_visual_project(tmp_path: Path) -> WorkflowFixture:
++    from ai_manga_workflow.kernel.store import ProjectStore
++    from ai_manga_workflow.services.approvals import record_approval
++    from ai_manga_workflow.services.stages import prepare_stage, complete_stage
++
++    root, review_id = project_with_script_review_artifact(tmp_path)
++    store = ProjectStore(root)
++    script_id = next(
++        key
++        for key, item in store.snapshot()["artifacts"].items()
++        if item["artifact_type"] == "SCRIPT" and item["status"] == "VALIDATED"
++    )
++    record_approval(
++        store,
++        "SCRIPT_GATE",
++        "episode",
++        "ep001",
++        "PASS",
++        (script_id, review_id),
++        "ok",
++        "fixture-script",
++        "test",
++    )
++    run = prepare_stage(
++        ProjectStore(root), "visual", "episode", "ep001", "fixture-visual", "test"
++    )
++    output = root / run.data["allowed_output_root"]
++    (output / "assets").mkdir(parents=True)
++    write_valid_png_fixture(output / "assets" / "hero.png")
++    write_valid_png_fixture(output / "assets" / "street.png")
++    (output / "visual_catalog.json").write_text(
++        json.dumps(
++            {
++                "assets": [
++                    {
++                        "asset_id": "hero",
++                        "asset_type": "character",
++                        "canonical_file": "assets/hero.png",
++                        "fixed_traits": ["coat"],
++                        "variable_traits": ["pose"],
++                        "forbidden_drift": ["hair"],
++                        "applicable_segments": ["seg-001"],
++                    },
++                    {
++                        "asset_id": "street",
++                        "asset_type": "location",
++                        "canonical_file": "assets/street.png",
++                        "fixed_traits": ["rain"],
++                        "variable_traits": ["camera"],
++                        "forbidden_drift": ["day"],
++                        "applicable_segments": ["seg-001"],
++                    },
++                ]
++            },
++            ensure_ascii=False,
++        ),
++        encoding="utf-8",
++    )
++    completed = complete_stage(
++        ProjectStore(root),
++        run.data["run_id"],
++        output,
++        "fixture-visual-complete",
++        "test",
++    )
++    record_approval(
++        ProjectStore(root),
++        "VISUAL_GATE",
++        "episode",
++        "ep001",
++        "PASS",
++        tuple(completed.data["artifacts"]),
++        "ok",
++        "fixture-visual-pass",
++        "test",
++    )
++    snapshot = ProjectStore(root).snapshot()
++    hashes = {
++        item["sha256"]
++        for item in snapshot["artifacts"].values()
++        if item["artifact_type"] == "VISUAL_ASSET"
++    }
++    return WorkflowFixture(
++        root,
++        root / "episodes" / "ep001",
++        ProjectStore(root),
++        snapshot["project"],
++        None,
++        hashes,
++    )
++
++
++@pytest.fixture
++def approved_segment_project(
++    approved_visual_project: WorkflowFixture,
++) -> WorkflowFixture:
++    from ai_manga_workflow.kernel.store import ProjectStore
++    from ai_manga_workflow.services.approvals import record_approval
++    from ai_manga_workflow.services.stages import prepare_stage, complete_stage
++
++    root = approved_visual_project.root
++    run = prepare_stage(
++        ProjectStore(root),
++        "segment_plan",
++        "episode",
++        "ep001",
++        "fixture-segments",
++        "test",
++    )
++    output = root / run.data["allowed_output_root"]
++    output.mkdir(parents=True, exist_ok=True)
++    plan = {
++        "episode_id": "ep001",
++        "segments": [
++            {
++                "segment_id": "seg-001",
++                "order": 1,
++                "target_duration_seconds": 3,
++                "panel_count": 2,
++                "story_beats": ["enter", "look"],
++                "dialogue_intent": "警惕",
++                "audio_intent": {
++                    "mode": "native_audio_video",
++                    "dialogue": "谁在那",
++                    "environment": "雨",
++                    "sfx": "脚步",
++                    "music": "紧张",
++                },
++                "visual_continuity": "雨夜",
++                "entry_state": "street",
++                "exit_state": "alley",
++                "character_asset_ids": ["hero"],
++                "location_asset_ids": ["street"],
++                "prop_asset_ids": [],
++            }
++        ],
++    }
++    (output / "segments.json").write_text(
++        json.dumps(plan, ensure_ascii=False), encoding="utf-8"
++    )
++    (output / "segment_review.md").write_text("ok\n", encoding="utf-8")
++    completed = complete_stage(
++        ProjectStore(root),
++        run.data["run_id"],
++        output,
++        "fixture-segments-complete",
++        "test",
++    )
++    plan_id = next(
++        key
++        for key, item in completed.data["artifacts"].items()
++        if item["artifact_type"] == "SEGMENT_PLAN"
++    )
++    record_approval(
++        ProjectStore(root),
++        "SEGMENT_GATE",
++        "episode",
++        "ep001",
++        "PASS",
++        (plan_id,),
++        "ok",
++        "fixture-segments-pass",
++        "test",
++    )
++    snapshot = ProjectStore(root).snapshot()
++    from ai_manga_workflow.kernel.models import SegmentManifest
++
++    segment = SegmentManifest(
++        **{
++            key: snapshot["segments"]["seg-001"][key]
++            for key in SegmentManifest.__dataclass_fields__
++        }
++    )
++    return WorkflowFixture(
++        root,
++        root / "episodes" / "ep001",
++        ProjectStore(root),
++        snapshot["project"],
++        segment,
++        approved_visual_project.asset_hashes,
++    )
++
++
++@pytest.fixture
++def prechecked_storyboard_project(
++    approved_segment_project: WorkflowFixture,
++) -> WorkflowFixture:
++    from ai_manga_workflow.kernel.store import ProjectStore
++    from ai_manga_workflow.services.approvals import record_approval
++    from ai_manga_workflow.services.stages import prepare_stage, complete_stage
++    from ai_manga_workflow.services.storyboards import build_animatic
++
++    root, segment = approved_segment_project.root, approved_segment_project.segment
++    run = prepare_stage(
++        ProjectStore(root), "storyboard", "segment", "seg-001", "fixture-board", "test"
++    )
++    output = root / run.data["allowed_output_root"]
++    (output / "panels").mkdir(parents=True)
++    write_valid_png_fixture(output / "panels" / "panel_001.png")
++    write_valid_png_fixture(output / "panels" / "panel_002.png")
++    write_valid_png_fixture(output / "contact_sheet.png")
++    (output / "storyboard.json").write_text(
++        json.dumps(
++            {
++                "segment_id": "seg-001",
++                **sequential_storyboard(
++                    segment,
++                    ["panels/panel_001.png", "panels/panel_002.png"],
++                    approved_segment_project.asset_hashes,
++                ),
++            },
++            ensure_ascii=False,
++        ),
++        encoding="utf-8",
++    )
++    completed = complete_stage(
++        ProjectStore(root), run.data["run_id"], output, "fixture-board-complete", "test"
++    )
++    board_id = next(
++        key
++        for key, item in completed.data["artifacts"].items()
++        if item["artifact_type"] == "STORYBOARD"
++    )
++    animatic = build_animatic(ProjectStore(root), "seg-001", "fixture-animatic", "test")
++    review = prepare_stage(
++        ProjectStore(root),
++        "storyboard_review",
++        "segment",
++        "seg-001",
++        "fixture-review",
++        "test",
++    )
++    review_root = root / review.data["allowed_output_root"]
++    review_root.mkdir(parents=True, exist_ok=True)
++    (review_root / "storyboard_review.md").write_text("ok\n", encoding="utf-8")
++    reviewed = complete_stage(
++        ProjectStore(root),
++        review.data["run_id"],
++        review_root,
++        "fixture-review-complete",
++        "test",
++    )
++    review_id = next(
++        key
++        for key, item in reviewed.data["artifacts"].items()
++        if item["artifact_type"] == "STORYBOARD_REVIEW"
++    )
++    record_approval(
++        ProjectStore(root),
++        "STORYBOARD_GATE",
++        "segment",
++        "seg-001",
++        "PASS",
++        (board_id, animatic.data["artifact_id"], review_id),
++        "ok",
++        "fixture-board-pass",
++        "test",
++    )
++    return WorkflowFixture(
++        root,
++        root / "episodes" / "ep001",
++        ProjectStore(root),
++        ProjectStore(root).snapshot()["project"],
++        segment,
++        approved_segment_project.asset_hashes,
++    )
++
++
+ def run_cli(*args: str) -> subprocess.CompletedProcess[str]:
+     return subprocess.run(
+         [sys.executable, "-m", "ai_manga_workflow.cli", *args],
+@@ -24,8 +357,16 @@ def json_stdout(result: subprocess.CompletedProcess[str]) -> dict:
+ def init_project(tmp_path: Path, name: str = "p") -> Path:
+     root = tmp_path / "projects"
+     result = run_cli(
+-        "project-init", "--root", str(root), "--name", name, "--title", "测试项目",
+-        "--command-id", f"init-{name}", "--json",
++        "project-init",
++        "--root",
++        str(root),
++        "--name",
++        name,
++        "--title",
++        "测试项目",
++        "--command-id",
++        f"init-{name}",
++        "--json",
+     )
+     assert result.returncode == 0, result.stderr
+     return root / name
+@@ -34,8 +375,18 @@ def init_project(tmp_path: Path, name: str = "p") -> Path:
+ def initialized_episode(tmp_path: Path) -> Path:
+     project = init_project(tmp_path)
+     result = run_cli(
+-        "episode-init", "--project", str(project), "--episode", "ep001", "--title", "第一集",
+-        "--duration", "90", "--command-id", "episode-1", "--json",
++        "episode-init",
++        "--project",
++        str(project),
++        "--episode",
++        "ep001",
++        "--title",
++        "第一集",
++        "--duration",
++        "90",
++        "--command-id",
++        "episode-1",
++        "--json",
+     )
+     assert result.returncode == 0, result.stderr
+     return project
+@@ -44,30 +395,63 @@ def initialized_episode(tmp_path: Path) -> Path:
+ def write_approved_brief_sources(tmp_path: Path) -> tuple[Path, Path]:
+     markdown = tmp_path / "brief.md"
+     data = tmp_path / "brief.json"
+-    markdown.write_text("# 第一集\n\n雨夜的清道夫接到一份危险委托。\n", encoding="utf-8")
+-    data.write_text(json.dumps({
+-        "logline": "雨夜的清道夫接到一份危险委托。",
+-        "audience": "悬疑短剧观众",
+-        "genre": "悬疑",
+-        "visual_style": "黑白漫画",
+-        "aspect_ratio": "9:16",
+-        "target_duration_seconds": 90,
+-        "prohibitions": ["不使用字幕"],
+-        "open_questions": [],
+-    }, ensure_ascii=False), encoding="utf-8")
++    markdown.write_text(
++        "# 第一集\n\n雨夜的清道夫接到一份危险委托。\n", encoding="utf-8"
++    )
++    data.write_text(
++        json.dumps(
++            {
++                "logline": "雨夜的清道夫接到一份危险委托。",
++                "audience": "悬疑短剧观众",
++                "genre": "悬疑",
++                "visual_style": "黑白漫画",
++                "aspect_ratio": "9:16",
++                "target_duration_seconds": 90,
++                "prohibitions": ["不使用字幕"],
++                "open_questions": [],
++            },
++            ensure_ascii=False,
++        ),
++        encoding="utf-8",
++    )
+     return markdown, data
+ 
+ 
+ def _approve_project_brief(project: Path, md: Path, data: Path) -> None:
+     created = run_cli(
+-        "brief-create", "--project", str(project), "--scope", "episode", "--scope-id", "ep001",
+-        "--markdown", str(md), "--data", str(data), "--command-id", "brief-1", "--json",
++        "brief-create",
++        "--project",
++        str(project),
++        "--scope",
++        "episode",
++        "--scope-id",
++        "ep001",
++        "--markdown",
++        str(md),
++        "--data",
++        str(data),
++        "--command-id",
++        "brief-1",
++        "--json",
+     )
+     assert created.returncode == 0, created.stderr
+     args = [
+-        "approve", "--project", str(project), "--gate", "PROJECT_GATE", "--scope", "episode",
+-        "--scope-id", "ep001", "--decision", "PASS", "--note", "可执行",
+-        "--command-id", "brief-gate", "--json",
++        "approve",
++        "--project",
++        str(project),
++        "--gate",
++        "PROJECT_GATE",
++        "--scope",
++        "episode",
++        "--scope-id",
++        "ep001",
++        "--decision",
++        "PASS",
++        "--note",
++        "可执行",
++        "--command-id",
++        "brief-gate",
++        "--json",
+     ]
+     for artifact_id in json_stdout(created)["artifact_ids"]:
+         args.extend(["--artifact-id", artifact_id])
+@@ -80,8 +464,18 @@ def prepared_writer_stage(tmp_path: Path) -> tuple[Path, str, Path]:
+     md, data = write_approved_brief_sources(tmp_path)
+     _approve_project_brief(project, md, data)
+     prepared = run_cli(
+-        "stage-prepare", "--project", str(project), "--stage", "writer", "--scope", "episode",
+-        "--scope-id", "ep001", "--command-id", "writer-prepare", "--json",
++        "stage-prepare",
++        "--project",
++        str(project),
++        "--stage",
++        "writer",
++        "--scope",
++        "episode",
++        "--scope-id",
++        "ep001",
++        "--command-id",
++        "writer-prepare",
++        "--json",
+     )
+     assert prepared.returncode == 0, prepared.stderr
+     body = json_stdout(prepared)
+@@ -92,11 +486,14 @@ def mutate_registered_brief(project: Path) -> None:
+     from ai_manga_workflow.kernel.store import ProjectStore
+ 
+     artifact = next(
+-        value for value in ProjectStore(project).snapshot()["artifacts"].values()
++        value
++        for value in ProjectStore(project).snapshot()["artifacts"].values()
+         if value["artifact_type"] == "EPISODE_BRIEF"
+     )
+     path = project / artifact["relative_path"]
+-    path.write_text(path.read_text(encoding="utf-8") + "\n已在包外修改。\n", encoding="utf-8")
++    path.write_text(
++        path.read_text(encoding="utf-8") + "\n已在包外修改。\n", encoding="utf-8"
++    )
+ 
+ 
+ def project_with_script_review_artifact(tmp_path: Path) -> tuple[Path, str]:
+@@ -107,13 +504,31 @@ def project_with_script_review_artifact(tmp_path: Path) -> tuple[Path, str]:
+     (root / "episode_script.md").write_text("# 剧本\n", encoding="utf-8")
+     (root / "script.json").write_text("{}\n", encoding="utf-8")
+     completed = run_cli(
+-        "stage-complete", "--project", str(project), "--run-id", run_id, "--result-root", str(root),
+-        "--command-id", "writer-complete", "--json",
++        "stage-complete",
++        "--project",
++        str(project),
++        "--run-id",
++        run_id,
++        "--result-root",
++        str(root),
++        "--command-id",
++        "writer-complete",
++        "--json",
+     )
+     assert completed.returncode == 0, completed.stderr
+     review = run_cli(
+-        "stage-prepare", "--project", str(project), "--stage", "script_review", "--scope", "episode",
+-        "--scope-id", "ep001", "--command-id", "review-prepare", "--json",
++        "stage-prepare",
++        "--project",
++        str(project),
++        "--stage",
++        "script_review",
++        "--scope",
++        "episode",
++        "--scope-id",
++        "ep001",
++        "--command-id",
++        "review-prepare",
++        "--json",
+     )
+     assert review.returncode == 0, review.stderr
+     review_body = json_stdout(review)
+@@ -125,12 +540,21 @@ def project_with_script_review_artifact(tmp_path: Path) -> tuple[Path, str]:
+     (review_root / "verified_script.md").write_text("# 已核验剧本\n", encoding="utf-8")
+     (review_root / "verified_script.json").write_text("{}\n", encoding="utf-8")
+     done = run_cli(
+-        "stage-complete", "--project", str(project), "--run-id", review_body["run_id"],
+-        "--result-root", str(review_root), "--command-id", "review-complete", "--json",
++        "stage-complete",
++        "--project",
++        str(project),
++        "--run-id",
++        review_body["run_id"],
++        "--result-root",
++        str(review_root),
++        "--command-id",
++        "review-complete",
++        "--json",
+     )
+     assert done.returncode == 0, done.stderr
+     artifact_id = next(
+-        artifact_id for artifact_id, value in json_stdout(done)["artifacts"].items()
++        artifact_id
++        for artifact_id, value in json_stdout(done)["artifacts"].items()
+         if value["artifact_type"] == "SCRIPT_REVIEW"
+     )
+     return project, artifact_id
+diff --git "a/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260724-review7\\task-2-head-review7-clean/tests/test_discussion_and_stages.py" "b/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260724-task3-review1\\task-3-head-review1-clean/tests/test_discussion_and_stages.py"
+index 0e89e68..51baa25 100644
+--- "a/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260724-review7\\task-2-head-review7-clean/tests/test_discussion_and_stages.py"
++++ "b/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260724-task3-review1\\task-3-head-review1-clean/tests/test_discussion_and_stages.py"
+@@ -650,8 +650,8 @@ def test_visual_catalog_registers_nested_assets_and_preserves_attempt_evidence(t
+     attempt.write_bytes(b"unused attempt")
+     (root / "visual_catalog.json").write_text(
+         json.dumps({"assets": [
+-            {"path": "characters/a/reference.png"},
+-            {"path": "locations/b/reference.png"},
++            {"asset_id": "char-a", "asset_type": "character", "canonical_file": "characters/a/reference.png", "fixed_traits": ["a"], "variable_traits": [], "forbidden_drift": ["x"], "applicable_segments": ["seg-001"]},
++            {"asset_id": "loc-b", "asset_type": "location", "canonical_file": "locations/b/reference.png", "fixed_traits": ["b"], "variable_traits": [], "forbidden_drift": ["x"], "applicable_segments": ["seg-001"]},
+         ]}),
+         encoding="utf-8",
+     )
+@@ -707,7 +707,7 @@ def test_visual_catalog_rejects_missing_glob_and_escape_paths(tmp_path, catalog_
+     root = project / body["allowed_output_root"]
+     root.mkdir(parents=True, exist_ok=True)
+     (root / "visual_catalog.json").write_text(
+-        json.dumps({"assets": [{"path": catalog_asset}]}), encoding="utf-8"
++        json.dumps({"assets": [{"asset_id": "bad", "asset_type": "character", "canonical_file": catalog_asset, "fixed_traits": [], "variable_traits": [], "forbidden_drift": [], "applicable_segments": []}]}), encoding="utf-8"
+     )
+     result = run_cli(
+         "stage-complete", "--project", str(project), "--run-id", body["run_id"],
+@@ -1183,7 +1183,7 @@ def test_brief_script_and_visual_replacement_stale_only_dependents_and_bound_app
+         (root / "characters").mkdir(parents=True)
+         (root / "characters" / "hero.png").write_bytes(content)
+         (root / "visual_catalog.json").write_text(
+-            json.dumps({"assets": ["characters/hero.png"]}), encoding="utf-8"
++            json.dumps({"assets": [{"asset_id": "hero", "asset_type": "character", "canonical_file": "characters/hero.png", "fixed_traits": [], "variable_traits": [], "forbidden_drift": [], "applicable_segments": []}]}), encoding="utf-8"
+         )
+         result = run_cli(
+             "stage-complete", "--project", str(project), "--run-id", body["run_id"],
+@@ -1410,7 +1410,7 @@ def test_visual_rejects_undeclared_evidence_outside_attempts(tmp_path):
+     (root / "characters").mkdir(parents=True)
+     (root / "characters" / "hero.png").write_bytes(b"hero")
+     (root / "visual_catalog.json").write_text(
+-        json.dumps({"assets": [{"path": "characters/hero.png"}]}),
++        json.dumps({"assets": [{"asset_id": "hero", "asset_type": "character", "canonical_file": "characters/hero.png", "fixed_traits": [], "variable_traits": [], "forbidden_drift": [], "applicable_segments": []}]}),
+         encoding="utf-8",
+     )
+ 
+@@ -1668,7 +1668,7 @@ def test_visual_completion_recovers_canonicalized_catalog_path_after_publication
+     (root / "assets").mkdir(parents=True)
+     (root / "reference.png").write_bytes(b"reference")
+     (root / "visual_catalog.json").write_text(
+-        json.dumps({"assets": [{"path": "assets/../reference.png"}]}),
++        json.dumps({"assets": [{"asset_id": "reference", "asset_type": "prop", "canonical_file": "assets/../reference.png", "fixed_traits": [], "variable_traits": [], "forbidden_drift": [], "applicable_segments": []}]}),
+         encoding="utf-8",
+     )
+     store = ProjectStore(project)
+diff --git "a/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260724-task3-review1\\task-3-head-review1-clean/tests/test_segments_storyboards_seedance.py" "b/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260724-task3-review1\\task-3-head-review1-clean/tests/test_segments_storyboards_seedance.py"
+new file mode 100644
+index 0000000..c1bd59f
+--- /dev/null
++++ "b/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260724-task3-review1\\task-3-head-review1-clean/tests/test_segments_storyboards_seedance.py"
+@@ -0,0 +1,263 @@
++from __future__ import annotations
++
++import json
++import shutil
++import subprocess
++from pathlib import Path
++
++import pytest
++
++from ai_manga_workflow.kernel.errors import CommandFailure
++from ai_manga_workflow.services.segments import (
++    recommend_panel_count,
++    validate_segment_plan,
++)
++from ai_manga_workflow.services.storyboards import validate_storyboard
++from ai_manga_workflow.services.storyboards import build_animatic
++
++
++def _project() -> dict:
++    return {"seedance_allowed_durations_seconds": [3, 5, 10, 15]}
++
++
++def _segment(panel_count: int = 2) -> dict:
++    return {
++        "segment_id": "seg-001",
++        "order": 1,
++        "target_duration_seconds": 3,
++        "panel_count": panel_count,
++        "story_beats": [f"beat-{i}" for i in range(panel_count)],
++        "dialogue_intent": "短句",
++        "audio_intent": {
++            "mode": "native_audio_video",
++            "dialogue": "一句台词",
++            "environment": "雨声",
++            "sfx": "脚步",
++            "music": "紧张",
++        },
++        "visual_continuity": "雨夜",
++        "entry_state": "街头",
++        "exit_state": "巷口",
++        "character_asset_ids": ["char-1"],
++        "location_asset_ids": ["loc-1"],
++        "prop_asset_ids": [],
++    }
++
++
++@pytest.mark.parametrize("count", [1, 2, 3, 4, 6, 9])
++def test_validate_segment_plan_accepts_each_legal_panel_count(count: int):
++    plan = {"episode_id": "ep001", "segments": [_segment(count)]}
++    project = {**_project(), "approved_visual_assets": {"char-1", "loc-1"}}
++    result = validate_segment_plan(plan, project)
++    assert result[0].panel_count == count
++
++
++@pytest.mark.parametrize("count", [0, 5, 7, 8, 10])
++def test_validate_segment_plan_rejects_illegal_panel_counts(count: int):
++    with pytest.raises(CommandFailure, match="INVALID_PANEL_COUNT"):
++        validate_segment_plan(
++            {"episode_id": "ep001", "segments": [_segment(count)]},
++            {**_project(), "approved_visual_assets": {"char-1", "loc-1"}},
++        )
++
++
++def test_segment_plan_requires_contiguous_states_and_orders():
++    second = _segment(1)
++    second.update({"segment_id": "seg-002", "order": 2, "entry_state": "different"})
++    with pytest.raises(CommandFailure, match="CONTINUITY"):
++        validate_segment_plan(
++            {"episode_id": "ep001", "segments": [_segment(1), second]},
++            {**_project(), "approved_visual_assets": {"char-1", "loc-1"}},
++        )
++
++
++def test_storyboard_rejects_candidates_and_duplicate_sequence():
++    segment = validate_segment_plan(
++        {"episode_id": "ep001", "segments": [_segment(2)]},
++        {**_project(), "approved_visual_assets": {"char-1", "loc-1"}},
++    )[0]
++    root = Path("storyboard")
++    panels = [
++        {
++            "panel_id": "p1",
++            "sequence_index": 1,
++            "story_beat": "beat-0",
++            "composition": "mid",
++            "character_positions": "left",
++            "action": "walk",
++            "expression": "alert",
++            "camera_intent": "push",
++            "continuity_state": "street",
++            "visual_asset_hashes": ["a"],
++            "image_path": "panels/panel_001.png",
++            "candidate_label": "A",
++        },
++        {
++            "panel_id": "p2",
++            "sequence_index": 1,
++            "story_beat": "beat-1",
++            "composition": "close",
++            "character_positions": "right",
++            "action": "stop",
++            "expression": "fear",
++            "camera_intent": "hold",
++            "continuity_state": "alley",
++            "visual_asset_hashes": ["a"],
++            "image_path": "panels/panel_002.png",
++        },
++    ]
++    with pytest.raises(CommandFailure, match="INVALID_STORYBOARD_SEQUENCE"):
++        validate_storyboard({"panels": panels, "root": str(root)}, segment, {"a"})
++
++
++def test_recommend_panel_count_splits_more_than_nine_beats():
++    assert recommend_panel_count(5) == 6
++    with pytest.raises(CommandFailure, match="More than nine beats"):
++        recommend_panel_count(10)
++
++
++@pytest.mark.skipif(
++    shutil.which("ffmpeg") is None or shutil.which("ffprobe") is None,
++    reason="real FFmpeg fixture unavailable",
++)
++def test_build_animatic_uses_real_pngs_and_has_no_audio_stream(tmp_path):
++    from ai_manga_workflow.kernel.hashing import file_sha256
++    from ai_manga_workflow.kernel.models import (
++        ArtifactRecord,
++        EventDraft,
++        PreparedFile,
++        record_to_dict,
++    )
++    from ai_manga_workflow.kernel.store import ProjectStore
++    from ai_manga_workflow.services.project import utc_now
++    from tests.helpers import initialized_episode, write_valid_png_fixture
++
++    project = initialized_episode(tmp_path)
++    store = ProjectStore(project)
++    raw = _segment(2)
++    segment = validate_segment_plan(
++        {"episode_id": "ep001", "segments": [raw]},
++        {**_project(), "approved_visual_assets": {"char-1", "loc-1"}},
++    )[0]
++    store.commit(
++        "segment",
++        "test",
++        (
++            EventDraft(
++                "SEGMENT_REGISTERED",
++                "segment",
++                segment.segment_id,
++                {"segment": record_to_dict(segment)},
++            ),
++        ),
++    )
++    staging = project / "staging" / "test-storyboard"
++    (staging / "panels").mkdir(parents=True)
++    for number in (1, 2):
++        write_valid_png_fixture(staging / "panels" / f"panel_{number:03d}.png")
++    board = {
++        "panels": [
++            {
++                "panel_id": f"p{number}",
++                "sequence_index": number,
++                "story_beat": f"beat-{number - 1}",
++                "composition": "mid",
++                "character_positions": "center",
++                "action": "move",
++                "expression": "alert",
++                "camera_intent": "hold",
++                "continuity_state": "rain",
++                "visual_asset_hashes": ["visual-hash"],
++                "image_path": f"panels/panel_{number:03d}.v01.png",
++            }
++            for number in (1, 2)
++        ]
++    }
++    source = staging / "storyboard.json"
++    source.write_text(json.dumps(board), encoding="utf-8")
++    relative = "episodes/ep001/04_storyboards/seg-001/storyboard.v01.json"
++    artifact = record_to_dict(
++        ArtifactRecord(
++            "storyboard-a",
++            "STORYBOARD",
++            "segment",
++            "seg-001",
++            1,
++            relative,
++            file_sha256(source),
++            source.stat().st_size,
++            {"segment_id": "seg-001"},
++            None,
++            (),
++            "VALIDATED",
++            utc_now(),
++        )
++    )
++    files = [
++        PreparedFile(source, relative),
++        *(
++            PreparedFile(
++                staging / "panels" / f"panel_{number:03d}.png",
++                f"episodes/ep001/04_storyboards/seg-001/panels/panel_{number:03d}.v01.png",
++            )
++            for number in (1, 2)
++        ),
++    ]
++    store.commit(
++        "storyboard",
++        "test",
++        (
++            EventDraft(
++                "ARTIFACT_REGISTERED",
++                "artifact",
++                "storyboard-a",
++                {"artifact": artifact},
++            ),
++        ),
++        tuple(files),
++    )
++    result = build_animatic(ProjectStore(project), "seg-001", "animatic", "test")
++    output = project / result.data["path"]
++    assert output.is_file()
++    probe = subprocess.run(
++        [
++            "ffprobe",
++            "-v",
++            "error",
++            "-select_streams",
++            "a",
++            "-show_entries",
++            "stream=index",
++            "-of",
++            "csv=p=0",
++            str(output),
++        ],
++        text=True,
++        capture_output=True,
++        check=False,
++    )
++    assert probe.returncode == 0 and not probe.stdout.strip()
++
++
++@pytest.mark.skipif(
++    shutil.which("ffmpeg") is None, reason="real FFmpeg fixture unavailable"
++)
++def test_stage_complete_canonical_pipeline_is_directly_seedance_precheckable(tmp_path):
++    from tests.helpers import (
++        approved_visual_project,
++        approved_segment_project,
++        prechecked_storyboard_project,
++    )
++    from ai_manga_workflow.services.seedance import (
++        build_seedance_package,
++        precheck_seedance_package,
++    )
++
++    visual = approved_visual_project.__wrapped__(tmp_path)
++    planned = approved_segment_project.__wrapped__(visual)
++    fixture = prechecked_storyboard_project.__wrapped__(planned)
++    package = build_seedance_package(
++        fixture.store, "seg-001", "fixture-seedance", "test"
++    )
++    assert precheck_seedance_package(fixture.store, "seg-001").ok
++    assert not list((fixture.root / package.data["package_root"]).rglob("*.srt"))

@@ -1,0 +1,123 @@
+{
+  "allowed_input_paths": [
+    "episodes/ep001/02_segments/segments.v01.json",
+    "episodes/ep001/03_visual_assets/assets/kuanzhai-location.v03.png",
+    "episodes/ep001/03_visual_assets/assets/nuonu-character.v04.png",
+    "episodes/ep001/03_visual_assets/assets/phibee-character.v06.png",
+    "episodes/ep001/03_visual_assets/assets/phibee-hat.v07.png",
+    "episodes/ep001/03_visual_assets/visual_catalog.v01.json",
+    "episodes/ep001/04_storyboards/ep001-s02/panels/panel_003.v03.png"
+  ],
+  "allowed_output_root": "staging/agent-runs/run-b9e5d98435245284b39d782b94d5f991",
+  "continuity_reference": {
+    "artifact_id": "artifact-ff01730a0855529ea5fad1b0951a1e01",
+    "previous_segment_id": "ep001-s02",
+    "relative_path": "episodes/ep001/04_storyboards/ep001-s02/panels/panel_003.v03.png",
+    "sha256": "3632dbdafb2ee5d082ccc2430bf0cf63e69557dfc99f24b2bc7d212352b8f278",
+    "usage": "preserve spatial layout, character pose, prop state, camera direction and lighting across the segment boundary"
+  },
+  "created_at": "2026-07-30T16:22:46+00:00",
+  "locked_input_artifact_ids": {
+    "episodes/ep001/02_segments/segments.v01.json": "artifact-04a89bb3df265d6685da56ba7ea09cdb",
+    "episodes/ep001/03_visual_assets/assets/kuanzhai-location.v03.png": "artifact-aeef8feb82dc5c988451809628dfe6bb",
+    "episodes/ep001/03_visual_assets/assets/nuonu-character.v04.png": "artifact-057c846d102056ecadab10190928c653",
+    "episodes/ep001/03_visual_assets/assets/phibee-character.v06.png": "artifact-54e14fc5d058570490415008be0f4d7b",
+    "episodes/ep001/03_visual_assets/assets/phibee-hat.v07.png": "artifact-6b37290329505ac7a7b24635d2a1a7d9",
+    "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "artifact-ef340da405de5679a1bb358524a11694",
+    "episodes/ep001/04_storyboards/ep001-s02/panels/panel_003.v03.png": "artifact-ff01730a0855529ea5fad1b0951a1e01"
+  },
+  "locked_input_hashes": {
+    "episodes/ep001/02_segments/segments.v01.json": "c552af86e3fa4e7c8cc615cdb05f80b7e4c4f3aabcca91e98cb2eb06d397badf",
+    "episodes/ep001/03_visual_assets/assets/kuanzhai-location.v03.png": "95bcf19339334dd36172aa438eebd098f260a34139eb59b9304dbeaf3f0f9fe9",
+    "episodes/ep001/03_visual_assets/assets/nuonu-character.v04.png": "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+    "episodes/ep001/03_visual_assets/assets/phibee-character.v06.png": "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+    "episodes/ep001/03_visual_assets/assets/phibee-hat.v07.png": "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b",
+    "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "0823fc3f73e0cb3fa8c4ac4080c2800f8667007bc1592df172185b98c2757fd1",
+    "episodes/ep001/04_storyboards/ep001-s02/panels/panel_003.v03.png": "3632dbdafb2ee5d082ccc2430bf0cf63e69557dfc99f24b2bc7d212352b8f278"
+  },
+  "output_contract": {
+    "panels": {
+      "constraints": "one final sequential story beat per image; no candidate variants, captions, text, logo or watermark",
+      "exact_count_source": "segment.panel_count",
+      "filename_pattern": "panels/panel_NNN.png",
+      "type": "png_sequence"
+    },
+    "storyboard.json": {
+      "constraints": {
+        "candidate_label": "forbidden",
+        "image_path": "must exactly map to ordered panel_NNN.png",
+        "segment_id": "must exactly equal task scope id",
+        "sequence_index": "consecutive integers starting at 1",
+        "story_beat": "must exactly equal segment.story_beats at the same index",
+        "visual_asset_hashes": "non-empty subset of hashes from locked approved VISUAL_ASSET inputs"
+      },
+      "required_panel_fields": [
+        "panel_id",
+        "sequence_index",
+        "story_beat",
+        "composition",
+        "character_positions",
+        "action",
+        "expression",
+        "camera_intent",
+        "continuity_state",
+        "visual_asset_hashes",
+        "image_path"
+      ],
+      "required_root_fields": [
+        "segment_id",
+        "panels"
+      ],
+      "type": "object"
+    }
+  },
+  "parent_episode_id": "ep001",
+  "required_output_globs": [
+    "panels/panel_*.png"
+  ],
+  "required_outputs": [
+    "storyboard.json"
+  ],
+  "required_tool": "imagegen_or_manual_import",
+  "role": "storyboard_designer",
+  "run_id": "run-b9e5d98435245284b39d782b94d5f991",
+  "scope": {
+    "id": "ep001-s03",
+    "type": "segment"
+  },
+  "segment": {
+    "active_approved_video_artifact_id": null,
+    "active_raw_video_artifact_id": null,
+    "active_seedance_task_artifact_id": null,
+    "active_storyboard_artifact_id": null,
+    "character_asset_ids": [
+      "phibee-character",
+      "nuonu-character"
+    ],
+    "current_phase": "PLANNED",
+    "dialogue_intent": "无旁白、无背景音乐、无字幕；转场掠过声、风声、脚步、轻微瓷响、热气与椅子微响。菲比啾比在起跳前“菲比啾比！”，糯糯扶椅时“糯糯”。",
+    "entry_state": "熊猫基地游客步道；唯一帽子被上升气流带在菲比啾比与糯糯前方；菲比啾比无帽坐起后指向前方，糯糯已到其身边；三者继续同向向前。",
+    "episode_id": "ep001",
+    "exit_state": "宽窄巷子院落巷口；唯一帽子在热气中上扬至前方遮棚方向；菲比啾比无帽站在被糯糯从后扶稳的竹椅边缘，二人均面向前方。",
+    "full_auto_redraws_used": 0,
+    "location_asset_ids": [
+      "kuanzhai-location"
+    ],
+    "order": 3,
+    "panel_auto_redraws_used": {},
+    "panel_count": 3,
+    "prop_asset_ids": [
+      "phibee-hat"
+    ],
+    "segment_id": "ep001-s03",
+    "story_beats": [
+      "30-35s：以前景空白纸伞、竹叶和灰砖纹理同向掠过遮挡切开；镜头在宽窄巷子入口接上帽子在前、两人紧随的前向运动。",
+      "35-40s：菲比啾比沿灰砖墙根追跑，帽子擦过半掩木门；糯糯绕过竹椅并避开盖碗茶桌。",
+      "40-45s：帽子借热气上扬向巷口；菲比啾比踩竹椅边缘预备跃起，糯糯从后扶稳竹椅。"
+    ],
+    "target_duration_seconds": 15.0,
+    "time_range": "3",
+    "visual_continuity": "s02→s03严格使用验证剧本的同向遮挡转场：遮挡前后帽子均在前、菲比啾比与糯糯均从后向前；不反轴、不停顿。宽窄巷子保持无文字前景与川西院落特征。"
+  },
+  "stage": "storyboard"
+}

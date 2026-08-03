@@ -1,0 +1,252 @@
+{
+  "assets": [
+    {
+      "applicable_segments": [
+        "ep001-s01",
+        "ep001-s02",
+        "ep001-s03",
+        "ep001-s04",
+        "ep001-s05"
+      ],
+      "artifact_id": "artifact-a75c48b7e8d8591fa02298d4e707b045",
+      "asset_id": "phibee-character",
+      "asset_type": "character_sheet",
+      "canonical_file": "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png",
+      "fixed_traits": [
+        "同一菲比啾比身份与Q版2D原画风",
+        "金色长发、紫色大眼、白蓝服装",
+        "原帽的白色宽檐、深色帽顶、白色波浪纹、蓝紫色饰带与浅金侧饰",
+        "戴帽时礼貌自信，摘帽时淘气兴奋"
+      ],
+      "forbidden_drift": [
+        "真人化、3D化、毛绒化",
+        "改变发色、眼色、脸型、身体比例或服装",
+        "重新设计帽子",
+        "文字、字幕、Logo或水印"
+      ],
+      "prompt_summary": "以菲比原画为身份和服装参考，同页生成戴原帽的礼貌状态与摘帽后的淘气冲刺状态，保持粗黑描边、平面2D赛璐璐风格且无任何文字。",
+      "sha256": "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+      "source_file": "assets/phibee-character-sheet.png",
+      "source_references": [
+        "episodes/ep001/03_visual_assets/references/phibee.v01.jpeg"
+      ],
+      "variable_traits": [
+        "戴帽礼貌站姿",
+        "摘帽魔丸状态的低身冲刺准备姿势",
+        "手势与表情强度"
+      ]
+    },
+    {
+      "applicable_segments": [
+        "ep001-s01",
+        "ep001-s02",
+        "ep001-s03",
+        "ep001-s04",
+        "ep001-s05"
+      ],
+      "artifact_id": "artifact-eb50fc2b59535532b0ec2d74a088ffe8",
+      "asset_id": "nuonu-character",
+      "asset_type": "character_sheet",
+      "canonical_file": "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png",
+      "fixed_traits": [
+        "同一糯糯身份与Q版2D原画风",
+        "灰绿色长发与齐刘海",
+        "红白服装、大红蝴蝶结与缠带袖部细节",
+        "半垂眼、温柔安静气质"
+      ],
+      "forbidden_drift": [
+        "真人化、3D化、毛绒化",
+        "改变发色、脸型、身体比例或服装",
+        "变成夸张活泼或攻击性气质",
+        "文字、字幕、Logo或水印"
+      ],
+      "prompt_summary": "以糯糯原画为身份、发型、服装与画风参考，生成温柔、感性、安静三种表情和克制小动作，无文字标签。",
+      "sha256": "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+      "source_file": "assets/nuonu-character-sheet.png",
+      "source_references": [
+        "episodes/ep001/03_visual_assets/references/nuonu.v02.jpeg"
+      ],
+      "variable_traits": [
+        "温柔微笑",
+        "感性地轻触胸口",
+        "安静稳住物件的双手小动作"
+      ]
+    },
+    {
+      "applicable_segments": [
+        "ep001-s01",
+        "ep001-s02",
+        "ep001-s03",
+        "ep001-s04",
+        "ep001-s05"
+      ],
+      "artifact_id": "artifact-68942853238d5ba4a8e4a215f557d580",
+      "asset_id": "duo-composite-style",
+      "asset_type": "style_and_scale_composite",
+      "canonical_file": "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png",
+      "fixed_traits": [
+        "菲比啾比与糯糯均保持各自平面Q版2D原画风和身份",
+        "角色约20至30厘米高且两人比例稳定",
+        "背景为无品牌摄影级真实室内",
+        "脚下贴地阴影、地面反光、环境色反射与真实前景遮挡"
+      ],
+      "forbidden_drift": [
+        "角色真人化、3D化、塑料玩具化或毛绒化",
+        "背景卡通化",
+        "角色漂浮、缺少接触阴影或尺度失真",
+        "品牌、文字、Logo或水印"
+      ],
+      "prompt_summary": "以两张角色原画锁定身份，将20至30厘米高的平面2D菲比与糯糯置入摄影级真实茶室地面，以茶杯、椅腿、贴地阴影、地面反光和竹叶遮挡验证融合尺度。",
+      "sha256": "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+      "source_file": "assets/duo-scale-composite.png",
+      "source_references": [
+        "episodes/ep001/03_visual_assets/references/phibee.v01.jpeg",
+        "episodes/ep001/03_visual_assets/references/nuonu.v02.jpeg",
+        "episodes/ep001/03_visual_assets/references/live-action-composite.v03.mp4"
+      ],
+      "variable_traits": [
+        "无品牌室内或街边真实环境",
+        "低机位构图与真实物件参照尺度",
+        "礼貌引导与安静跟随的站位关系"
+      ]
+    },
+    {
+      "applicable_segments": [
+        "ep001-s01",
+        "ep001-s02"
+      ],
+      "artifact_id": "artifact-e3a4590979365a698d4806fe2972e4f3",
+      "asset_id": "panda-base-location",
+      "asset_type": "location_plate",
+      "canonical_file": "episodes/ep001/03_visual_assets/assets/panda-base-location.v05.png",
+      "fixed_traits": [
+        "摄影级真实成都大熊猫基地游客竹林步道",
+        "角色高度低机位与湿润石板路",
+        "游客侧安全栏杆和近景竹叶遮挡",
+        "熊猫仅在远处栖息地安静活动"
+      ],
+      "forbidden_drift": [
+        "卡通或插画背景",
+        "接触、投喂、呼喊吸引或惊扰熊猫",
+        "熊猫靠近镜头或角色离开游客区域",
+        "可读招牌、文字、Logo或水印"
+      ],
+      "prompt_summary": "生成摄影级真实熊猫基地竹林游客步道环境板，镜头距石板约15至20厘米，竹叶前景遮挡，熊猫只在栏杆外远处安静活动，无人物、文字或品牌。",
+      "sha256": "d958c682723f98d7ef31ae693ab2ca9f5ebab7b72cf58e1e27e5da8e6a8c9924",
+      "source_file": "assets/panda-base-location.png",
+      "source_references": [
+        "episodes/ep001/01_script/verified_script.v02.json",
+        "episodes/ep001/01_script/verified_script.v02.md"
+      ],
+      "variable_traits": [
+        "柔和阴天光线",
+        "竹叶密度与石板反光",
+        "供20至30厘米角色活动的清晰步道路面"
+      ]
+    },
+    {
+      "applicable_segments": [
+        "ep001-s03"
+      ],
+      "artifact_id": "artifact-01a80079a2b45b47b4d9df3269c28432",
+      "asset_id": "kuanzhai-location",
+      "asset_type": "location_plate",
+      "canonical_file": "episodes/ep001/03_visual_assets/assets/kuanzhai-location.v03.png",
+      "fixed_traits": [
+        "摄影级真实宽窄巷子川西院落外沿",
+        "灰砖墙、半开深色木门、竹椅和低茶桌盖碗",
+        "角色高度低机位与石板纹理",
+        "前景木柱遮挡和暖色室内光"
+      ],
+      "forbidden_drift": [
+        "现代商场、奇幻建筑或卡通背景",
+        "书法、文字、牌匾、菜单或可读招牌",
+        "品牌、Logo或水印",
+        "家具尺度和结构畸变"
+      ],
+      "prompt_summary": "生成摄影级川西院落灰砖、木门、竹椅和盖碗茶桌低机位环境板，并针对初稿门内疑似笔迹进行定点移除，保留完全无文字的暖色素墙。",
+      "sha256": "95bcf19339334dd36172aa438eebd098f260a34139eb59b9304dbeaf3f0f9fe9",
+      "source_file": "assets/kuanzhai-location.png",
+      "source_references": [
+        "episodes/ep001/01_script/verified_script.v02.json",
+        "episodes/ep001/01_script/verified_script.v02.md"
+      ],
+      "variable_traits": [
+        "院落自然磨损",
+        "门扇开合程度",
+        "可供微型角色追逐的地面和桌椅路径"
+      ]
+    },
+    {
+      "applicable_segments": [
+        "ep001-s04",
+        "ep001-s05"
+      ],
+      "artifact_id": "artifact-ff63254fee10563ca3764c7566535465",
+      "asset_id": "chuanchuan-location",
+      "asset_type": "location_plate",
+      "canonical_file": "episodes/ep001/03_visual_assets/assets/chuanchuan-location.v01.png",
+      "fixed_traits": [
+        "摄影级真实成都奎星楼街一带市井串串香店",
+        "红油锅、竹签筒、空盘、竹签、矮桌和竹椅",
+        "角色高度低机位穿过真实桌椅腿",
+        "暖色环境反光、冷色街光和真实蒸汽"
+      ],
+      "forbidden_drift": [
+        "豪华餐厅、卡通或插画背景",
+        "可读店招、菜单、价签、包装或二维码",
+        "品牌、Logo或水印",
+        "火焰、倾倒热锅或不安全场面"
+      ],
+      "prompt_summary": "生成摄影级真实市井串串香店低机位环境板，以红油锅、竹签筒、空盘、竹签、矮桌、竹椅、蒸汽和冷暖环境反光建立角色尺度，不含人物、文字和品牌。",
+      "sha256": "503c856a6659be334bffadd8c6f81005afda20b84ee955fb9a98dc3cfccdd519",
+      "source_file": "assets/chuanchuan-location.png",
+      "source_references": [
+        "episodes/ep001/01_script/verified_script.v02.json",
+        "episodes/ep001/01_script/verified_script.v02.md"
+      ],
+      "variable_traits": [
+        "蒸汽形态",
+        "红油反光强度",
+        "桌椅之间供微型角色活动的空间"
+      ]
+    },
+    {
+      "applicable_segments": [
+        "ep001-s01",
+        "ep001-s02",
+        "ep001-s03",
+        "ep001-s04",
+        "ep001-s05"
+      ],
+      "artifact_id": "artifact-fd1e6d9c05005c9aabcb258792f20bf2",
+      "asset_id": "phibee-hat",
+      "asset_type": "prop_sheet",
+      "canonical_file": "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png",
+      "fixed_traits": [
+        "菲比啾比原帽结构与Q版2D原画风",
+        "白色宽软帽檐与圆垂侧缘",
+        "深近黑色帽顶、白色波浪纹和蓝紫色饰带",
+        "匹配原画的浅金色侧饰"
+      ],
+      "forbidden_drift": [
+        "重新设计为棒球帽、尖帽或其他帽型",
+        "真人材质、3D化或毛绒化",
+        "增加装饰或改变原配色",
+        "文字、标签、箭头、Logo或水印"
+      ],
+      "prompt_summary": "以菲比原画中的原帽为唯一道具参考，生成同一帽子的前侧三分之四、侧面和顶面三视图，锁定白檐、深色帽顶、白色波浪纹、蓝紫饰带与浅金侧饰，无人物和文字。",
+      "sha256": "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b",
+      "source_file": "assets/phibee-hat-prop.png",
+      "source_references": [
+        "episodes/ep001/03_visual_assets/references/phibee.v01.jpeg",
+        "episodes/ep001/01_script/verified_script.v02.json"
+      ],
+      "variable_traits": [
+        "前侧三分之四视图",
+        "侧视图",
+        "顶视图"
+      ]
+    }
+  ]
+}

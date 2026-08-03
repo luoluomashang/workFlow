@@ -1,0 +1,87 @@
+{
+  "run-44bd7ef1f1615ca19a86eefce7b8c508": {
+    "allowed_input_paths": [
+      "episodes/ep001/01_script/episode_script.v01.md",
+      "episodes/ep001/01_script/script.v01.json"
+    ],
+    "allowed_output_root": "staging/agent-runs/run-44bd7ef1f1615ca19a86eefce7b8c508",
+    "completed_at": "2026-08-02T05:38:25+00:00",
+    "locked_input_artifact_ids": {
+      "episodes/ep001/01_script/episode_script.v01.md": "artifact-169be8b95e0e5a8d981d4409e060c390",
+      "episodes/ep001/01_script/script.v01.json": "artifact-dfbec1a0647a5a0692b5e7b0bd66bd24"
+    },
+    "locked_input_hashes": {
+      "episodes/ep001/01_script/episode_script.v01.md": "9b65318d389968efa662720143a51b6ac36cf8d3b271c461cd127e45cfd58be7",
+      "episodes/ep001/01_script/script.v01.json": "d3d2345a9499d49f15ae7f7f85b878ee59b02da553100e3a8f49dfa2d8d8cca3"
+    },
+    "notes": "Local task packet; no remote identity claim.",
+    "output_artifact_hashes": [
+      "2ca1f63304ea5f422f8b15ce0ff271454fa3bf8a2bdf2a386893424c7d0a17ad",
+      "d3d2345a9499d49f15ae7f7f85b878ee59b02da553100e3a8f49dfa2d8d8cca3",
+      "9b65318d389968efa662720143a51b6ac36cf8d3b271c461cd127e45cfd58be7"
+    ],
+    "output_file_hashes": {
+      "script_review.md": "2ca1f63304ea5f422f8b15ce0ff271454fa3bf8a2bdf2a386893424c7d0a17ad",
+      "verified_script.json": "d3d2345a9499d49f15ae7f7f85b878ee59b02da553100e3a8f49dfa2d8d8cca3",
+      "verified_script.md": "9b65318d389968efa662720143a51b6ac36cf8d3b271c461cd127e45cfd58be7"
+    },
+    "packet_sha256": "3ed9cfe6b5fce6cf327a561e63361f92cdea580f54131657eac54ed55c43a0b9",
+    "required_outputs": [
+      "script_review.md",
+      "verified_script.md",
+      "verified_script.json"
+    ],
+    "result_status": "COMPLETED",
+    "role": "director_script_reviewer",
+    "run_id": "run-44bd7ef1f1615ca19a86eefce7b8c508",
+    "scope": {
+      "id": "ep001",
+      "type": "episode"
+    },
+    "started_at": "2026-08-02T05:38:25+00:00",
+    "task_packet_path": "task_packets/run-44bd7ef1f1615ca19a86eefce7b8c508/task.json",
+    "task_type": "script_review",
+    "validation_report_path": null
+  },
+  "run-d04a53ddda54586994145d2f85122a5e": {
+    "allowed_input_paths": [
+      "episodes/ep001/00_brief/episode_brief.v01.json",
+      "episodes/ep001/00_brief/episode_brief.v01.md"
+    ],
+    "allowed_output_root": "staging/agent-runs/run-d04a53ddda54586994145d2f85122a5e",
+    "completed_at": "2026-08-02T05:25:28+00:00",
+    "locked_input_artifact_ids": {
+      "episodes/ep001/00_brief/episode_brief.v01.json": "artifact-bb4005dd07924229a110ea503c6267cd",
+      "episodes/ep001/00_brief/episode_brief.v01.md": "artifact-95acf5dd68bb4b1295e4f944823a2392"
+    },
+    "locked_input_hashes": {
+      "episodes/ep001/00_brief/episode_brief.v01.json": "3bc660e864b13086d1d3cf977d2afbd42aa520a019d45686c28368e983a46cfa",
+      "episodes/ep001/00_brief/episode_brief.v01.md": "b108130e1ada4076621840ec9e6bdc59217e7f633760256669e6549b9fadb313"
+    },
+    "notes": "Local task packet; no remote identity claim.",
+    "output_artifact_hashes": [
+      "9b65318d389968efa662720143a51b6ac36cf8d3b271c461cd127e45cfd58be7",
+      "d3d2345a9499d49f15ae7f7f85b878ee59b02da553100e3a8f49dfa2d8d8cca3"
+    ],
+    "output_file_hashes": {
+      "episode_script.md": "9b65318d389968efa662720143a51b6ac36cf8d3b271c461cd127e45cfd58be7",
+      "script.json": "d3d2345a9499d49f15ae7f7f85b878ee59b02da553100e3a8f49dfa2d8d8cca3"
+    },
+    "packet_sha256": "f1379a6ee87120ccf4341734e9d32e45365a1369faef358510c0bf123af1e404",
+    "required_outputs": [
+      "episode_script.md",
+      "script.json"
+    ],
+    "result_status": "COMPLETED",
+    "role": "episode_writer",
+    "run_id": "run-d04a53ddda54586994145d2f85122a5e",
+    "scope": {
+      "id": "ep001",
+      "type": "episode"
+    },
+    "started_at": "2026-08-02T05:25:28+00:00",
+    "task_packet_path": "task_packets/run-d04a53ddda54586994145d2f85122a5e/task.json",
+    "task_type": "writer",
+    "validation_report_path": null
+  }
+}

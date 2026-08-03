@@ -1,0 +1,279 @@
+{
+  "allowed_input_paths": [
+    "episodes/ep001/01_script/verified_script.v05.md",
+    "episodes/ep001/02_segments/segment_review.v03.json",
+    "episodes/ep001/02_segments/segment_review.v04.md",
+    "episodes/ep001/02_segments/segments.v02.json",
+    "episodes/ep001/03_visual_assets/assets/character-daniya.v01.png",
+    "episodes/ep001/03_visual_assets/assets/effect-void-rift.v02.png",
+    "episodes/ep001/03_visual_assets/assets/location-player-bedroom.v03.png",
+    "episodes/ep001/03_visual_assets/visual_catalog.v01.json",
+    "task_packets/run-fbb6d52c089d5e4fb613fc30a22dbda8/skill/SKILL.md",
+    "task_packets/run-fbb6d52c089d5e4fb613fc30a22dbda8/skill/examples/early-completion.md",
+    "task_packets/run-fbb6d52c089d5e4fb613fc30a22dbda8/skill/examples/repetitive-motion.md",
+    "task_packets/run-fbb6d52c089d5e4fb613fc30a22dbda8/skill/references/audiovisual-causality.md",
+    "task_packets/run-fbb6d52c089d5e4fb613fc30a22dbda8/skill/references/dramaturgy-and-visible-action.md",
+    "task_packets/run-fbb6d52c089d5e4fb613fc30a22dbda8/skill/references/information-density.md",
+    "task_packets/run-fbb6d52c089d5e4fb613fc30a22dbda8/skill/references/professional-role-prompts.md",
+    "task_packets/run-fbb6d52c089d5e4fb613fc30a22dbda8/skill/references/source-attribution.md"
+  ],
+  "allowed_output_root": "staging/agent-runs/run-fbb6d52c089d5e4fb613fc30a22dbda8",
+  "created_at": "2026-08-02T14:59:35+00:00",
+  "decision_rules": [
+    "按可见状态变化和信息密度分段，而非机械等长或一事件一段。",
+    "叙事改变型修复给出 2–3 个候选，并等待哈希绑定的用户决定。"
+  ],
+  "episode_target_duration_seconds": 90,
+  "forbidden_behaviors": [
+    "不得添加未批准事件、目标、结果或对白意图。",
+    "不得把镜内计时、内部 ID 或计划账本泄漏到最终 Seedance 提示词。",
+    "不得把项目时间预算表述为官方 Seedance 参数。"
+  ],
+  "locked_input_artifact_ids": {
+    "episodes/ep001/01_script/verified_script.v05.md": "artifact-95b9274595465d4685dbfc788270405b",
+    "episodes/ep001/02_segments/segment_review.v03.json": "artifact-59c79c9021075c16ae1acf402b4904f7",
+    "episodes/ep001/02_segments/segment_review.v04.md": "artifact-459dd6acf1df50c485b09651e46d06f8",
+    "episodes/ep001/02_segments/segments.v02.json": "artifact-8495f79492fd5406a90e14e9547115cf",
+    "episodes/ep001/03_visual_assets/assets/character-daniya.v01.png": "artifact-29a78965fd6f5a689d92c455a271f64f",
+    "episodes/ep001/03_visual_assets/assets/effect-void-rift.v02.png": "artifact-0fc917e812ea56c7b16f4b9a7f344062",
+    "episodes/ep001/03_visual_assets/assets/location-player-bedroom.v03.png": "artifact-41ac57417c87527fb1c67bbdaa1fbed1",
+    "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "artifact-079c57c4ec6c5fccb44dd370d745fd25"
+  },
+  "locked_input_hashes": {
+    "episodes/ep001/01_script/verified_script.v05.md": "f006d927fa1b7210e00cd7ca6b120fd0683aa2caa3d6f62a8cabe8e358c277ec",
+    "episodes/ep001/02_segments/segment_review.v03.json": "7ba41efab2d5cb13c0861827bf96e5f1ffc3a833797c9f205bd8775cab4c08a1",
+    "episodes/ep001/02_segments/segment_review.v04.md": "330ce0ef1662ebf2bbc7f42150f18af5faa6c50ae479135baafaf2c43dabee40",
+    "episodes/ep001/02_segments/segments.v02.json": "b80053a509b09711a27794ed33d8c37fc4f46bba945f8c7b20d01e6277e921a2",
+    "episodes/ep001/03_visual_assets/assets/character-daniya.v01.png": "20799cbcad21be79453e913a7b85442af78aed7a19eadbba892a52d25bc7341f",
+    "episodes/ep001/03_visual_assets/assets/effect-void-rift.v02.png": "e2a576a2543274427eaa914f387d14708e1b50ec6701db3998fa727f40efd6af",
+    "episodes/ep001/03_visual_assets/assets/location-player-bedroom.v03.png": "26c7ea1059a4ea46e826f8019d3c73f105e62cff0d83d26d3468db7b929b5205",
+    "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "c2d7184c06456bd9e6d9a8a4a6220379b2db41bbfa95fab241e590e91c56147a",
+    "task_packets/run-fbb6d52c089d5e4fb613fc30a22dbda8/skill/SKILL.md": "460a702036118617539f6dbaa1a1dc63ccf60e372f8ff617ac7462d3735f451a",
+    "task_packets/run-fbb6d52c089d5e4fb613fc30a22dbda8/skill/examples/early-completion.md": "086bf1b5a9db403e0f5960d60c57eb9b10a78e8f4c0cfcebb2000f5e555223ed",
+    "task_packets/run-fbb6d52c089d5e4fb613fc30a22dbda8/skill/examples/repetitive-motion.md": "8d3f99dd815f57e06917ae7404e6f25587269ba354e240bd114dbe8cae730e2c",
+    "task_packets/run-fbb6d52c089d5e4fb613fc30a22dbda8/skill/references/audiovisual-causality.md": "6dc0a53fd71bd5fbe83144703fe43facec9eedbacef2bfac536ca03b72c4a752",
+    "task_packets/run-fbb6d52c089d5e4fb613fc30a22dbda8/skill/references/dramaturgy-and-visible-action.md": "c8433d234a97c754ccec6fe101cfb0fdeb1d8ee45ed748be3ed6424ebff4a67b",
+    "task_packets/run-fbb6d52c089d5e4fb613fc30a22dbda8/skill/references/information-density.md": "33bd05bb18725ff9105394529170937b8a6682895adeea72362be6147224f7e0",
+    "task_packets/run-fbb6d52c089d5e4fb613fc30a22dbda8/skill/references/professional-role-prompts.md": "e1809513f13bff5b44952b268c155aab39a2b708457abaa9aa7d1c05f0e57558",
+    "task_packets/run-fbb6d52c089d5e4fb613fc30a22dbda8/skill/references/source-attribution.md": "6c610fcf2baaa4ca04260290b66dc301ba8889575e8a271b4dfd5653e96dbef2"
+  },
+  "output_contract": {
+    "segment_review.json": {
+      "dialogue_estimate_contract": {
+        "allocated_seconds": "at_least_estimated_speech_plus_visible_reaction",
+        "required_fields": [
+          "text",
+          "delivery",
+          "estimated_speech_seconds",
+          "visible_reaction_seconds",
+          "allocated_seconds"
+        ],
+        "visible_reaction_seconds": {
+          "maximum": 1.0,
+          "minimum": 0.3
+        }
+      },
+      "issue_contract": {
+        "required_fields": [
+          "issue_id",
+          "code",
+          "evidence"
+        ],
+        "unique": "issue_id"
+      },
+      "required_root_fields": [
+        "status",
+        "estimated_result_position",
+        "longest_no_progress_seconds",
+        "last_effective_change_before_end",
+        "repeated_motion_risk",
+        "audio_visual_causality",
+        "upstream_owner",
+        "issues",
+        "suggestions",
+        "dialogue_estimates"
+      ],
+      "special_issue_routing": {
+        "codes": [
+          "EPISODE_UNDERWRITTEN",
+          "EPISODE_OVERLOADED"
+        ],
+        "status": "BLOCKED_BY_USER_AUTHORIZATION",
+        "upstream_owner": "script"
+      },
+      "suggestion_contract": {
+        "count_per_issue": [
+          2,
+          3
+        ],
+        "issue_id_must_reference": "issues.issue_id",
+        "required_fields": [
+          "suggestion_id",
+          "issue_id",
+          "insertion_stage",
+          "visible_change",
+          "resolved_gap_seconds",
+          "estimated_time_cost_seconds",
+          "continuity_impact",
+          "story_impact"
+        ],
+        "unique": "suggestion_id"
+      },
+      "type": "json"
+    },
+    "segment_review.md": {
+      "required_checks": [
+        "duration",
+        "continuity",
+        "approved_asset_ids",
+        "dialogue",
+        "dialogue_feasibility",
+        "location_specificity"
+      ],
+      "type": "markdown"
+    },
+    "segments.json": {
+      "constraints": {
+        "adjacent_continuity": "next.entry_state must exactly equal previous.exit_state",
+        "allowed_durations_seconds": [
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0,
+          6.0,
+          7.0,
+          8.0,
+          9.0,
+          10.0,
+          11.0,
+          12.0,
+          13.0,
+          14.0,
+          15.0
+        ],
+        "allowed_panel_counts": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          9
+        ],
+        "asset_ids": "use only asset_id values from the locked approved visual_catalog input",
+        "episode_duration_allocation": "all segment durations must sum exactly to episode_target_duration_seconds; count is dynamic",
+        "rhythm_plan": "one row per panel with duration_seconds, narrative_function, required_information_points, result_target_phase, intentional_hold; do not invent events",
+        "segment_order": "unique integers starting at 1 with no gaps",
+        "story_beats": "length must exactly equal panel_count",
+        "target_duration_seconds": "must be an allowed integer from 4 through 15 seconds"
+      },
+      "required_root_fields": [
+        "episode_id",
+        "segments"
+      ],
+      "required_segment_fields": [
+        "segment_id",
+        "order",
+        "target_duration_seconds",
+        "panel_count",
+        "story_beats",
+        "rhythm_plan",
+        "dialogue_intent",
+        "visual_continuity",
+        "entry_state",
+        "exit_state",
+        "character_asset_ids",
+        "location_asset_ids",
+        "prop_asset_ids"
+      ],
+      "rhythm_plan_contract": {
+        "duration_seconds": {
+          "increment_seconds": 0.5,
+          "positive": true,
+          "sum_equals": "target_duration_seconds"
+        },
+        "intentional_hold": {
+          "before_after_must_differ": true,
+          "duration_seconds": {
+            "increment_seconds": 0.5,
+            "maximum": 2.5,
+            "minimum": 0.5
+          },
+          "non_empty_strings": [
+            "purpose",
+            "before_state",
+            "after_state"
+          ],
+          "null_allowed": true,
+          "required_fields": [
+            "purpose",
+            "duration_seconds",
+            "before_state",
+            "after_state"
+          ]
+        },
+        "required_fields": [
+          "duration_seconds",
+          "narrative_function",
+          "required_information_points",
+          "result_target_phase",
+          "intentional_hold"
+        ],
+        "required_information_points": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "result_target_phase": [
+          "middle",
+          "late",
+          "end"
+        ],
+        "row_count": "exactly_panel_count"
+      },
+      "type": "object"
+    }
+  },
+  "parent_episode_id": "ep001",
+  "path_resolution": "Resolve allowed_input_paths and allowed_output_root relative to the project root containing task_packets; from an absolute task.json path, the project root is Path(task_json).parents[2].",
+  "professional_identity": "短篇叙事节奏导演兼剪辑师",
+  "professional_principles": [
+    "信息点是可见状态变化；重复运动仅在距离、方向、障碍、姿态、关系或对象改变时重新计数。",
+    "纯氛围、运镜或形容词不能填补叙事信息缺口；声音必须有可见原因或可见反应。",
+    "只使用已批准事件、目标、结果和对白意图。"
+  ],
+  "required_outputs": [
+    "segments.json",
+    "segment_review.md",
+    "segment_review.json"
+  ],
+  "required_tool": null,
+  "role": "segment_director",
+  "run_id": "run-fbb6d52c089d5e4fb613fc30a22dbda8",
+  "scope": {
+    "id": "ep001",
+    "type": "episode"
+  },
+  "segment": null,
+  "skill_input_hashes": {
+    "task_packets/run-fbb6d52c089d5e4fb613fc30a22dbda8/skill/SKILL.md": "460a702036118617539f6dbaa1a1dc63ccf60e372f8ff617ac7462d3735f451a",
+    "task_packets/run-fbb6d52c089d5e4fb613fc30a22dbda8/skill/examples/early-completion.md": "086bf1b5a9db403e0f5960d60c57eb9b10a78e8f4c0cfcebb2000f5e555223ed",
+    "task_packets/run-fbb6d52c089d5e4fb613fc30a22dbda8/skill/examples/repetitive-motion.md": "8d3f99dd815f57e06917ae7404e6f25587269ba354e240bd114dbe8cae730e2c",
+    "task_packets/run-fbb6d52c089d5e4fb613fc30a22dbda8/skill/references/audiovisual-causality.md": "6dc0a53fd71bd5fbe83144703fe43facec9eedbacef2bfac536ca03b72c4a752",
+    "task_packets/run-fbb6d52c089d5e4fb613fc30a22dbda8/skill/references/dramaturgy-and-visible-action.md": "c8433d234a97c754ccec6fe101cfb0fdeb1d8ee45ed748be3ed6424ebff4a67b",
+    "task_packets/run-fbb6d52c089d5e4fb613fc30a22dbda8/skill/references/information-density.md": "33bd05bb18725ff9105394529170937b8a6682895adeea72362be6147224f7e0",
+    "task_packets/run-fbb6d52c089d5e4fb613fc30a22dbda8/skill/references/professional-role-prompts.md": "e1809513f13bff5b44952b268c155aab39a2b708457abaa9aa7d1c05f0e57558",
+    "task_packets/run-fbb6d52c089d5e4fb613fc30a22dbda8/skill/references/source-attribution.md": "6c610fcf2baaa4ca04260290b66dc301ba8889575e8a271b4dfd5653e96dbef2"
+  },
+  "skill_inputs": [
+    "task_packets/run-fbb6d52c089d5e4fb613fc30a22dbda8/skill/SKILL.md",
+    "task_packets/run-fbb6d52c089d5e4fb613fc30a22dbda8/skill/references/professional-role-prompts.md",
+    "task_packets/run-fbb6d52c089d5e4fb613fc30a22dbda8/skill/references/dramaturgy-and-visible-action.md",
+    "task_packets/run-fbb6d52c089d5e4fb613fc30a22dbda8/skill/references/information-density.md",
+    "task_packets/run-fbb6d52c089d5e4fb613fc30a22dbda8/skill/references/audiovisual-causality.md",
+    "task_packets/run-fbb6d52c089d5e4fb613fc30a22dbda8/skill/references/source-attribution.md",
+    "task_packets/run-fbb6d52c089d5e4fb613fc30a22dbda8/skill/examples/early-completion.md",
+    "task_packets/run-fbb6d52c089d5e4fb613fc30a22dbda8/skill/examples/repetitive-motion.md"
+  ],
+  "skill_version": "1.2.0",
+  "stage": "segment_plan"
+}

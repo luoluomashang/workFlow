@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "segment_id": "ep001-s01",
+  "duration_seconds": 15,
+  "scene": "熊猫基地游客竹林步道。湿石板步道由左前景延伸至右后景，护栏和竹林界定安全游客动线；全程无熊猫或其他动物出镜。",
+  "look_and_feel": "16:9，低机位表现20至30厘米玩偶尺度，柔和自然日光、湿润石板反光、接触阴影清晰。始终保持从左前景向右后景的前向运动轴；菲比啾比、糯糯和唯一帽子的材质、比例、环境反光与接触阴影连续一致。",
+  "characters": [
+    {
+      "name": "菲比啾比",
+      "visual_asset_id": "artifact-54e14fc5d058570490415008be0f4d7b",
+      "persistent_rule": "严格保持角色图中的Q版2D原画外观与平面材质、比例与面部特征。镜头一佩戴唯一帽子，镜头二起无帽；始终面向右后景安全动线并向前运动。"
+    },
+    {
+      "name": "糯糯",
+      "visual_asset_id": "artifact-057c846d102056ecadab10190928c653",
+      "persistent_rule": "严格保持角色图中的Q版2D原画外观与平面材质、比例与面部特征。始终在菲比啾比后侧同向跟随，保持平静关切的反应与玩偶尺度接触阴影。"
+    }
+  ],
+  "shots": [
+    {
+      "shot_number": 1,
+      "panel_id": "ep001-s01-p01",
+      "start_seconds": 0,
+      "end_seconds": 5,
+      "framing_and_composition": "16:9低机位中广景。湿石板步道由左前景延伸至右后景；戴帽的菲比啾比在左前景靠护栏侧身让路，糯糯在右后方一步之遥，二人都面向右后景。",
+      "camera": "低机位稳定跟拍，沿步道的右后景引导线轻微前移，建立后续追逐的右向运动轴。",
+      "beats": [
+        {
+          "kind": "action",
+          "character": "菲比啾比",
+          "description": "戴着唯一帽子的菲比啾比礼貌侧身让出步道，并向右前方示意糯糯同行。"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "菲比啾比",
+          "tone": "轻快礼貌",
+          "text": "菲比啾比",
+          "synchronous_action": "侧身让路时抬爪示意前方安全动线"
+        },
+        {
+          "kind": "action",
+          "character": "糯糯",
+          "description": "糯糯平静回应，向前起步并保持在菲比啾比右后方。"
+        }
+      ]
+    },
+    {
+      "shot_number": 2,
+      "panel_id": "ep001-s01-p02",
+      "start_seconds": 5,
+      "end_seconds": 10,
+      "framing_and_composition": "16:9低机位中广景延续上一镜。角色位于画面左下半部；已脱离头部的唯一帽子位于右上方，沿右前方轨迹翻飞；步道仍通向右后景。",
+      "camera": "延续低机位并向右前方平移跟随，轻微上仰追随帽子轨迹，不反轴。",
+      "beats": [
+        {
+          "kind": "event",
+          "description": "一阵风掀起帽檐，唯一帽子从菲比啾比头上脱离并向两人前方翻飞。"
+        },
+        {
+          "kind": "reaction",
+          "character": "菲比啾比",
+          "description": "已无帽的菲比啾比惊讶抬手按向飞走的帽子但没有按住。"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "菲比啾比",
+          "tone": "惊讶焦急",
+          "text": "菲比啾比！",
+          "synchronous_action": "抬爪追向右前方飞行的帽子"
+        },
+        {
+          "kind": "reaction",
+          "character": "糯糯",
+          "description": "糯糯抬眼注视帽子，关切地跟随菲比啾比向右前方移动。"
+        }
+      ]
+    },
+    {
+      "shot_number": 3,
+      "panel_id": "ep001-s01-p03",
+      "start_seconds": 10,
+      "end_seconds": 15,
+      "framing_and_composition": "16:9低机位动态中广景。无帽菲比啾比占据右前景并俯身起跑，糯糯在左后方追上；帽子已飞出右前景画外，右后景保留前向空步道。",
+      "camera": "低机位向右后景加速跟拍，保持帽子、菲比啾比、糯糯从后向前的同向关系，并为下一段留出明确右向出画。",
+      "beats": [
+        {
+          "kind": "action",
+          "character": "菲比啾比",
+          "description": "无帽的菲比啾比俯身向右前方起跑，追向已飞出前景外的唯一帽子。"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "菲比啾比",
+          "tone": "坚定急切",
+          "text": "菲比啾比！",
+          "synchronous_action": "起跑时伸爪朝右前方追去"
+        },
+        {
+          "kind": "reaction",
+          "character": "糯糯",
+          "description": "糯糯短暂停顿确认帽子的方向后，从左后方同向追上。"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "糯糯",
+          "tone": "轻声坚定",
+          "text": "糯糯",
+          "synchronous_action": "迈步追随菲比啾比并看向右前方"
+        }
+      ]
+    }
+  ]
+}

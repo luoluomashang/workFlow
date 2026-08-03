@@ -1,0 +1,65 @@
+{
+  "panels": [
+    {
+      "action": "纸伞、竹叶和灰砖纹理完成同向遮挡转场；镜头在宽窄巷子入口接住帽子在前、两人紧随的追逐。",
+      "camera_intent": "保留s02末格的低机位和右向追逐轴，以无文字前景遮挡切换地点而不反轴、不停顿。",
+      "character_positions": "唯一帽子在中右前方飞向右侧；无帽菲比啾比与无帽糯糯在左下至中景紧随，均朝右前方奔跑。",
+      "composition": "16:9低机位中广景；左侧空白纸伞、前景竹叶与右侧灰砖墙形成同向掠过的遮挡，宽窄巷子石板入口在中景打开。",
+      "continuity_state": "承接s02：唯一帽子仍在两人前方，菲比啾比与糯糯均无帽且由后向前右向移动；地点已切至宽窄巷子无文字入口。",
+      "expression": "菲比啾比急切专注；糯糯关切而投入。",
+      "image_artifact_id": "artifact-3ead502f0ca95fd0a269f5c0fdc8da22",
+      "image_path": "panels/panel_001.v01.png",
+      "image_sha256": "1f8ae3c9c1a2b53f3d4276020c0e20dc3c49ffb8cbf3297929cd2d279100dc45",
+      "panel_id": "ep001-s03-p01",
+      "sequence_index": 1,
+      "story_beat": "30-35s：以前景空白纸伞、竹叶和灰砖纹理同向掠过遮挡切开；镜头在宽窄巷子入口接上帽子在前、两人紧随的前向运动。",
+      "visual_asset_hashes": [
+        "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+        "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+        "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b",
+        "95bcf19339334dd36172aa438eebd098f260a34139eb59b9304dbeaf3f0f9fe9"
+      ]
+    },
+    {
+      "action": "帽子擦过半掩木门继续向右；菲比啾比沿墙根追跑；糯糯绕过竹椅并避开未触碰的盖碗茶桌。",
+      "camera_intent": "保持右向速度感，以门、帽子和墙根引导线强化前向追逐，并清晰交代糯糯的安全绕行。",
+      "character_positions": "无帽菲比啾比沿墙根位于中右、追向帽子；无帽糯糯位于左中景，从竹椅外侧绕过并与茶桌保持安全距离。",
+      "composition": "16:9低机位中广景；灰砖墙与半掩木门占据中右，帽子在木门外缘前方；竹椅和盖碗茶桌位于左中景形成安全绕行路线。",
+      "continuity_state": "同一顶帽子仍在最前方；两位角色均无帽、保持由后向前的右向运动；木门、竹椅和茶桌均无文字且未被碰撞。",
+      "expression": "菲比啾比专注急切；糯糯谨慎关切。",
+      "image_artifact_id": "artifact-9ddaf679a19e52aaa6d2997cf59ab320",
+      "image_path": "panels/panel_002.v02.png",
+      "image_sha256": "eb776101d450a216c2695532d5bba8f6280fb0f227b5502f8f49d6fc7ad191cc",
+      "panel_id": "ep001-s03-p02",
+      "sequence_index": 2,
+      "story_beat": "35-40s：菲比啾比沿灰砖墙根追跑，帽子擦过半掩木门；糯糯绕过竹椅并避开盖碗茶桌。",
+      "visual_asset_hashes": [
+        "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+        "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+        "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b",
+        "95bcf19339334dd36172aa438eebd098f260a34139eb59b9304dbeaf3f0f9fe9"
+      ]
+    },
+    {
+      "action": "帽子借热气向巷口遮棚方向上扬；菲比啾比以竹椅边缘为安全起跳预备点；糯糯从后扶稳竹椅。",
+      "camera_intent": "以低机位、椅脚接触关系和上扬热气清晰建立起跳预备，保留从后向前的右向向量供下一段承接。",
+      "character_positions": "无帽菲比啾比（金发、白黑蓝服）一脚踩在稳定竹椅边缘，向右上方预备跃起；无帽糯糯（薄荷发、红衣）从后双手扶稳椅背；唯一帽子在右上前方上扬。",
+      "composition": "16:9低机位中广景；竹椅居中，菲比啾比位于椅前缘上，糯糯在椅后，热气把唯一帽子推向右上方无文字遮棚方向。",
+      "continuity_state": "结束状态：帽子在热气中上扬至前方无文字遮棚方向；菲比啾比仍无帽并站在被糯糯从后扶稳的竹椅边缘；二人均面向右前方。",
+      "expression": "菲比啾比坚定而专注；糯糯温和、专心支撑。",
+      "image_artifact_id": "artifact-058849a1e6dd599ab8d25cec6df50e5a",
+      "image_path": "panels/panel_003.v03.png",
+      "image_sha256": "b7bdfbb8a2147ec0913754738793372edb0fd8861ea16adf9a9aba4ef975b828",
+      "panel_id": "ep001-s03-p03",
+      "sequence_index": 3,
+      "story_beat": "40-45s：帽子借热气上扬向巷口；菲比啾比踩竹椅边缘预备跃起，糯糯从后扶稳竹椅。",
+      "visual_asset_hashes": [
+        "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+        "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+        "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b",
+        "95bcf19339334dd36172aa438eebd098f260a34139eb59b9304dbeaf3f0f9fe9"
+      ]
+    }
+  ],
+  "segment_id": "ep001-s03"
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": "2.0",
+  "segment_id": "ep001-s02",
+  "duration_seconds": 15.0,
+  "scene": "熊猫基地游客竹林步道，湿石板路、低矮护栏、低石沿与散落落叶连续展开，空白小木牌立于步道旁，无可读标记。",
+  "atmosphere_and_quality": {
+    "style_core": "二维Q版角色与写实成都环境融合，电影感连续追逐",
+    "visual_tone": "低机位保持20至30厘米角色尺度，动作关系清晰且节奏轻快",
+    "color_and_lighting": "雨后青绿竹影、湿石板反光与柔和自然光，接触阴影稳定"
+  },
+  "characters": [
+    {
+      "name": "菲比啾比",
+      "visual_asset_id": "artifact-54e14fc5d058570490415008be0f4d7b",
+      "character_design": "Q版少女，金色长发和紫色大眼，白黑制服配蓝色领结与黑色手套，圆润小比例，表情灵动而友善。"
+    },
+    {
+      "name": "糯糯",
+      "visual_asset_id": "artifact-057c846d102056ecadab10190928c653",
+      "character_design": "Q版少女，薄荷绿色长发和半睁粉灰眼，红白和服式外套配大蝴蝶结，圆润小比例，神情温和沉稳。"
+    }
+  ],
+  "shots": [
+    {
+      "shot_number": 1,
+      "panel_id": "ep001-s02-p01",
+      "start_seconds": 0,
+      "end_seconds": 5,
+      "shot_size": "低机位中广景",
+      "composition": "湿石板步道自左前景通向右后景，低护栏、石沿和落叶垫脚点构成连续前向路线。",
+      "camera": "低机位沿右向运动轴稳定跟拍。",
+      "beats": [
+        {"kind": "event", "description": "唯一帽子先越过低矮护栏，持续飞向右前方。"},
+        {"kind": "sound", "description": "风声带动落叶轻擦石板。"},
+        {"kind": "action", "character": "菲比啾比", "description": "借落叶垫脚跃向低石沿，前脚清楚落稳。"},
+        {"kind": "sound", "description": "鞋底落在石沿上发出轻响。"},
+        {"kind": "action", "character": "糯糯", "description": "沿步道在后方同向跟随。"}
+      ]
+    },
+    {
+      "shot_number": 2,
+      "panel_id": "ep001-s02-p02",
+      "start_seconds": 5,
+      "end_seconds": 10,
+      "shot_size": "低机位中广景",
+      "composition": "空白小木牌在左中景，糯糯于其后侧；菲比啾比由中景冲向右前方，步道在右侧延伸。",
+      "camera": "固定低机位，保持右向画面轴。",
+      "beats": [
+        {"kind": "action", "character": "菲比啾比", "description": "从画面中部持续冲向右前方追赶画外帽子。"},
+        {"kind": "sound", "description": "她的脚步声向右后景拉远。"},
+        {"kind": "action", "character": "糯糯", "description": "停在被碰歪的空白小木牌旁，双手将木牌扶正。"},
+        {"kind": "sound", "description": "木牌回正时轻轻碰响。"},
+        {"kind": "dialogue", "speaker": "糯糯", "tone": "平静认真", "text": "糯糯"}
+      ]
+    },
+    {
+      "shot_number": 3,
+      "panel_id": "ep001-s02-p03",
+      "start_seconds": 10,
+      "end_seconds": 15,
+      "shot_size": "低机位中广景",
+      "composition": "菲比啾比坐于左中前景，糯糯在其右侧近处，唯一帽子于右上前方随气流上扬，步道导向右后景。",
+      "camera": "低机位稳定观察短暂落点，再随上扬轨迹轻微抬镜。",
+      "beats": [
+        {"kind": "action", "character": "菲比啾比", "description": "扑向将落地的唯一帽子却没有碰到，扑空后坐在湿石板上。"},
+        {"kind": "dialogue", "speaker": "菲比啾比", "tone": "不甘而惊急", "text": "菲比啾比！"},
+        {"kind": "sound", "description": "落地时传来轻微摩擦声。"},
+        {"kind": "event", "description": "上升气流把唯一帽子再次带向右前方上空。"},
+        {"kind": "reaction", "character": "糯糯", "description": "追到菲比啾比身边，朝同一方向伸手。"}
+      ]
+    }
+  ]
+}

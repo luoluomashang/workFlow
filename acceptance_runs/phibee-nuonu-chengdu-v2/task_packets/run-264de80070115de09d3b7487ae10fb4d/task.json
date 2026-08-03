@@ -1,0 +1,83 @@
+{
+  "allowed_input_paths": [
+    "episodes/ep001/03_visual_assets/assets/nuonu-character.v04.png",
+    "episodes/ep001/03_visual_assets/assets/phibee-character.v06.png",
+    "episodes/ep001/04_storyboards/ep001-s02/panels/panel_001.v01.png",
+    "episodes/ep001/04_storyboards/ep001-s02/panels/panel_002.v02.png",
+    "episodes/ep001/04_storyboards/ep001-s02/panels/panel_003.v03.png",
+    "episodes/ep001/04_storyboards/ep001-s02/storyboard.v01.json",
+    "episodes/ep001/04_storyboards/ep001-s02/storyboard_grid.v01.png",
+    "episodes/ep001/05_seedance_tasks/ep001-s02/Seedance提示词.v03.txt",
+    "episodes/ep001/05_seedance_tasks/ep001-s02/prompt_source.v03.json"
+  ],
+  "allowed_output_root": "staging/agent-runs/run-264de80070115de09d3b7487ae10fb4d",
+  "created_at": "2026-08-01T05:23:03+00:00",
+  "locked_input_artifact_ids": {
+    "episodes/ep001/03_visual_assets/assets/nuonu-character.v04.png": "artifact-057c846d102056ecadab10190928c653",
+    "episodes/ep001/03_visual_assets/assets/phibee-character.v06.png": "artifact-54e14fc5d058570490415008be0f4d7b",
+    "episodes/ep001/04_storyboards/ep001-s02/panels/panel_001.v01.png": "artifact-8edac35a48eb56c79e128dfb6e59301a",
+    "episodes/ep001/04_storyboards/ep001-s02/panels/panel_002.v02.png": "artifact-2490e933d4d55595922b891a63c6747e",
+    "episodes/ep001/04_storyboards/ep001-s02/panels/panel_003.v03.png": "artifact-ff01730a0855529ea5fad1b0951a1e01",
+    "episodes/ep001/04_storyboards/ep001-s02/storyboard.v01.json": "artifact-af760ffb88525138a3c3280392c2ff92",
+    "episodes/ep001/04_storyboards/ep001-s02/storyboard_grid.v01.png": "artifact-dfd64706687252b2b5fbb97b61e5b472",
+    "episodes/ep001/05_seedance_tasks/ep001-s02/Seedance提示词.v03.txt": "artifact-43ae8a0ac7ef58ff8060f370e807ff56",
+    "episodes/ep001/05_seedance_tasks/ep001-s02/prompt_source.v03.json": "artifact-4297f765559c5a30a9279ae3d475de83"
+  },
+  "locked_input_hashes": {
+    "episodes/ep001/03_visual_assets/assets/nuonu-character.v04.png": "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+    "episodes/ep001/03_visual_assets/assets/phibee-character.v06.png": "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+    "episodes/ep001/04_storyboards/ep001-s02/panels/panel_001.v01.png": "e65057f7240c3368273d1fcf32d1b0646d64b726039c318120d0f2e472617fc4",
+    "episodes/ep001/04_storyboards/ep001-s02/panels/panel_002.v02.png": "8061f1341a33ee129a259f047ad9d7f90c6ea9f22c77c2657158c72af75fb5b6",
+    "episodes/ep001/04_storyboards/ep001-s02/panels/panel_003.v03.png": "3632dbdafb2ee5d082ccc2430bf0cf63e69557dfc99f24b2bc7d212352b8f278",
+    "episodes/ep001/04_storyboards/ep001-s02/storyboard.v01.json": "60b4776a7b040ad6739558b252888ecfabd21e2560f956866d8f2bf7432a0417",
+    "episodes/ep001/04_storyboards/ep001-s02/storyboard_grid.v01.png": "996816754f706883880f1c271a9f1b1d1b4d85547f29474de87390d7431d4317",
+    "episodes/ep001/05_seedance_tasks/ep001-s02/Seedance提示词.v03.txt": "e276ed4d62e6cfd49e9b176983084f878825a55ec2be664e93a35e5887d1c942",
+    "episodes/ep001/05_seedance_tasks/ep001-s02/prompt_source.v03.json": "8b2044af542cbf65231c9f209815460c986fce61397559f0e428c9c494a24c61"
+  },
+  "parent_episode_id": "ep001",
+  "required_outputs": [
+    "prompt_review.json"
+  ],
+  "required_tool": null,
+  "role": "seedance_prompt_reviewer",
+  "run_id": "run-264de80070115de09d3b7487ae10fb4d",
+  "scope": {
+    "id": "ep001-s02",
+    "type": "segment"
+  },
+  "segment": {
+    "active_approved_video_artifact_id": null,
+    "active_raw_video_artifact_id": null,
+    "active_seedance_task_artifact_id": null,
+    "active_storyboard_artifact_id": null,
+    "character_asset_ids": [
+      "phibee-character",
+      "nuonu-character"
+    ],
+    "current_phase": "VIDEO_TASK_PRECHECKED",
+    "dialogue_intent": "无旁白、无背景音乐、无字幕；风声、落叶摩擦、落地声、木牌轻响和脚步声承接追逐。糯糯扶牌时“糯糯”，菲比啾比扑空时“菲比啾比！”。",
+    "entry_state": "熊猫基地游客竹林步道；唯一帽子已飞在两人前方的前景外；菲比啾比无帽并向前起跑，糯糯在后方同向追随。",
+    "episode_id": "ep001",
+    "exit_state": "熊猫基地游客步道；唯一帽子被上升气流带在菲比啾比与糯糯前方；菲比啾比无帽坐起后指向前方，糯糯已到其身边；三者继续同向向前。",
+    "full_auto_redraws_used": 0,
+    "location_asset_ids": [
+      "panda-base-location"
+    ],
+    "order": 2,
+    "panel_auto_redraws_used": {},
+    "panel_count": 3,
+    "prop_asset_ids": [
+      "phibee-hat"
+    ],
+    "segment_id": "ep001-s02",
+    "story_beats": [
+      "15-20s：帽子越过低矮护栏，菲比啾比借落叶垫脚跃上石沿，落地关系清晰。",
+      "20-25s：菲比啾比继续向前冲过被游客碰歪的空白小木牌；糯糯停下扶正木牌。",
+      "25-30s：菲比啾比扑向将落地帽子而扑空；上升气流把帽子带往前方，糯糯追到她身边。"
+    ],
+    "target_duration_seconds": 15.0,
+    "time_range": "2",
+    "visual_continuity": "承接s01的同向追逐和无帽状态；同一顶帽子始终在前方，空白木牌不得出现可读文字。结尾以帽子、菲比啾比、糯糯从后向前的运动为遮挡转场预备。"
+  },
+  "stage": "seedance_review"
+}

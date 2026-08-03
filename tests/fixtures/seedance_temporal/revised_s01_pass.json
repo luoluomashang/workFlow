@@ -1,0 +1,171 @@
+{
+  "duration_seconds": 15,
+  "rhythm_plan": [
+    {
+      "duration_seconds": 15,
+      "narrative_function": "横风升级、帽子脱落、追近受阻并转向出画",
+      "required_information_points": 5,
+      "result_target_phase": "end",
+      "intentional_hold": null
+    }
+  ],
+  "temporal_plan": [
+    {
+      "start_seconds": 0,
+      "end_seconds": 15,
+      "information_points": [
+        {
+          "information_point_id": "ip-wind-builds",
+          "phase": "setup",
+          "start_seconds": 0,
+          "end_seconds": 3,
+          "visible_change": "风势增强，帽檐连续颤动",
+          "causal_link": "横风先作用于帽檐",
+          "audio_visual_link": "风声随帽檐颤动增强",
+          "progress_state": {
+            "movement_continues": false,
+            "distance_changes": false,
+            "direction_changes": false,
+            "obstacle_changes": false,
+            "posture_changes": false,
+            "relationship_changes": false,
+            "object_state_changes": true
+          }
+        },
+        {
+          "information_point_id": "ip-hat-leaves",
+          "phase": "development",
+          "start_seconds": 3,
+          "end_seconds": 6,
+          "visible_change": "菲比啾比压帽失衡，帽子脱离头顶",
+          "causal_link": "增强的横风突破手掌控制",
+          "audio_visual_link": "衣料摩擦声对应压帽和失衡",
+          "progress_state": {
+            "movement_continues": false,
+            "distance_changes": false,
+            "direction_changes": false,
+            "obstacle_changes": false,
+            "posture_changes": true,
+            "relationship_changes": false,
+            "object_state_changes": true
+          }
+        },
+        {
+          "information_point_id": "ip-reach-misses",
+          "phase": "obstacle",
+          "start_seconds": 6,
+          "end_seconds": 9,
+          "visible_change": "帽子低空翻滚，菲比啾比伸手追近却没有够到",
+          "causal_link": "帽子保持领先距离",
+          "audio_visual_link": "急促脚步声对应伸手追近",
+          "progress_state": {
+            "movement_continues": true,
+            "distance_changes": true,
+            "direction_changes": false,
+            "obstacle_changes": false,
+            "posture_changes": true,
+            "relationship_changes": false,
+            "object_state_changes": false
+          }
+        },
+        {
+          "information_point_id": "ip-nuonu-joins",
+          "phase": "development",
+          "start_seconds": 9,
+          "end_seconds": 12,
+          "visible_change": "糯糯加入追赶并从后侧缩短距离",
+          "causal_link": "菲比啾比落空促使糯糯行动",
+          "audio_visual_link": "第二组脚步声随糯糯起步加入",
+          "progress_state": {
+            "movement_continues": true,
+            "distance_changes": true,
+            "direction_changes": false,
+            "obstacle_changes": false,
+            "posture_changes": true,
+            "relationship_changes": true,
+            "object_state_changes": false
+          }
+        },
+        {
+          "information_point_id": "ip-puddle-turn-exit",
+          "phase": "result",
+          "start_seconds": 12,
+          "end_seconds": 15,
+          "visible_change": "帽子擦过水洼边缘改变方向，越过右前景出画",
+          "causal_link": "水洼边缘改变帽子滚动轨迹",
+          "audio_visual_link": "轻微溅水声对应帽子擦过水洼",
+          "progress_state": {
+            "movement_continues": true,
+            "distance_changes": false,
+            "direction_changes": true,
+            "obstacle_changes": true,
+            "posture_changes": false,
+            "relationship_changes": false,
+            "object_state_changes": true
+          }
+        }
+      ],
+      "result_information_point_id": "ip-puddle-turn-exit",
+      "intentional_hold": null
+    }
+  ],
+  "prompt_source": {
+    "schema_version": "3.0",
+    "segment_id": "ep001-s01",
+    "duration_seconds": 15,
+    "scene": "成都公园步道",
+    "atmosphere_and_quality": {
+      "style_core": "Q版角色置入摄影级真实世界",
+      "visual_tone": "自然晨光与真实景深",
+      "color_and_lighting": "清透暖色，暗部保留细节"
+    },
+    "characters": [
+      {
+        "name": "菲比啾比",
+        "visual_asset_id": "fixture-character-phibee",
+        "fixed_traits": ["圆润Q版比例", "浅色柔软绒毛"]
+      },
+      {
+        "name": "糯糯",
+        "visual_asset_id": "fixture-character-nuonu",
+        "fixed_traits": ["圆润Q版比例", "柔软玩偶质感"]
+      }
+    ],
+    "shots": [
+      {
+        "shot_number": 1,
+        "panel_id": "panel-001",
+        "start_seconds": 0,
+        "end_seconds": 15,
+        "shot_size": "中景转全景",
+        "composition": "角色位于左中景，步道向右前方延伸",
+        "camera": "跟随动作平稳横移，在帽子转向时轻微调整关注方向",
+        "beats": [
+          {
+            "kind": "action",
+            "character": "菲比啾比",
+            "description": "风势逐渐增强，帽檐连续颤动；他一手压住帽子，突来的横风令他身体失衡，帽子这才脱离头顶",
+            "information_point_ids": ["ip-wind-builds", "ip-hat-leaves"]
+          },
+          {
+            "kind": "action",
+            "character": "菲比啾比",
+            "description": "帽子在前方低空翻滚，他伸手追近却没有够到",
+            "information_point_ids": ["ip-reach-misses"]
+          },
+          {
+            "kind": "action",
+            "character": "糯糯",
+            "description": "随即加入追赶并从后侧缩短距离",
+            "information_point_ids": ["ip-nuonu-joins"]
+          },
+          {
+            "kind": "event",
+            "description": "帽子擦过水洼边缘改变方向，最后越过右前景出画，轻微溅水声与接触同步",
+            "information_point_ids": ["ip-puddle-turn-exit"]
+          }
+        ]
+      }
+    ]
+  }
+}

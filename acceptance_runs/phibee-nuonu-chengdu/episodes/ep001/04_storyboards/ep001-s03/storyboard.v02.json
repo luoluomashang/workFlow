@@ -1,0 +1,89 @@
+{
+  "panels": [
+    {
+      "action": "帽子沿灰砖墙低空向左滑翔，菲比啾比伸手追赶但抓空。",
+      "camera_intent": "保持从竹叶遮挡到院落的低机位转场，并用石板和门槛锁定20–30厘米尺度。",
+      "character_positions": "摘帽菲比啾比在右侧低姿前扑抓空；帽子在左侧前方；糯糯仍在画外后方承接进入状态。",
+      "composition": "同向低机位，近景绿色竹叶掠开后露出无文字灰砖院落和半开深色木门；帽子在左前方低空，菲比啾比在其后。",
+      "continuity_state": "帽子始终在前、菲比啾比摘帽紧跟；方向指向左侧市井街巷；院落无文字。",
+      "expression": "菲比啾比淘气兴奋且专注。",
+      "image_artifact_id": "artifact-cc2d6857250851448def8cb178310b71",
+      "image_path": "panels/panel_001.v05.png",
+      "image_sha256": "0163ebb801e5a63c05e2b6f3306a7469853a23fd8d112bdf09766f96a05a37c2",
+      "panel_id": "ep001-s03-panel-001",
+      "sequence_index": 1,
+      "story_beat": "绿色竹叶满画面掠开，帽子以相同方向和速度沿宽窄巷子灰砖墙滑翔，菲比啾比抓空。",
+      "visual_asset_hashes": [
+        "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+        "95bcf19339334dd36172aa438eebd098f260a34139eb59b9304dbeaf3f0f9fe9",
+        "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+        "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+        "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b"
+      ]
+    },
+    {
+      "action": "菲比啾比加速门扇穿过门缝，糯糯轻手接住门扇使其保持安全半开。",
+      "camera_intent": "以门框、门扇和石阶作为真实尺度锚点，清晰表达帽子先行与受控门扇。",
+      "character_positions": "帽子在最左前方；摘帽菲比啾比正从门缝挤出；糯糯在门边，以一手轻接并控制门扇。",
+      "composition": "同一低机位对准半开深色木门和暖色室内光；帽子先行在左前景，门缝、门扇和门槛清晰可见。",
+      "continuity_state": "帽子、菲比啾比、糯糯依次前进；门保持半开；无碰撞、无文字。",
+      "expression": "菲比啾比急切兴奋；糯糯半垂眼、冷静专注。",
+      "image_artifact_id": "artifact-e2f8974572615c238e9203ed5a14fa56",
+      "image_path": "panels/panel_002.v06.png",
+      "image_sha256": "4ad2c77bc705ecc079f57ca18e49394834db20b5b6cb76c91cd71eac774b15f1",
+      "panel_id": "ep001-s03-panel-002",
+      "sequence_index": 2,
+      "story_beat": "帽子穿过半开木门，菲比啾比挤门缝并加速门扇，糯糯轻接门扇。",
+      "visual_asset_hashes": [
+        "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+        "95bcf19339334dd36172aa438eebd098f260a34139eb59b9304dbeaf3f0f9fe9",
+        "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+        "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+        "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b"
+      ]
+    },
+    {
+      "action": "帽子安全掠过竹椅和茶桌；菲比啾比由椅座起跳；盖碗直立，盖子仅以可见细小缝隙与轻微偏移安全晃动。",
+      "camera_intent": "用竹椅、桌脚、盖碗和石板证明微型角色尺度，同时让无倾倒的微小盖碗盖晃动清晰可读。",
+      "character_positions": "帽子在左前方，菲比啾比在竹椅与桌沿之间腾空；糯糯仍在后方画外。",
+      "composition": "低机位横向延续灰砖、半开门、竹椅和矮茶桌；帽子领先越过桌面，菲比啾比从椅座侧腾空朝桌沿追去。",
+      "continuity_state": "帽子仍领先、菲比啾比仍摘帽；盖碗保持在桌面中央、碗身直立、无泼洒、盖子未脱离。",
+      "expression": "菲比啾比淘气、兴奋、专注追逐。",
+      "image_artifact_id": "artifact-aa11fccaed1d59188d1bf3b7f8a6495d",
+      "image_path": "panels/panel_003.v07.png",
+      "image_sha256": "2d84108df884b76f39ab1dc2cd3ed1b71dce98a756a9e855584e2f53f397ddca",
+      "panel_id": "ep001-s03-panel-003",
+      "sequence_index": 3,
+      "story_beat": "帽子擦竹椅并越盖碗茶桌；菲比啾比经椅座跳向桌沿，盖碗盖轻晃。",
+      "visual_asset_hashes": [
+        "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+        "95bcf19339334dd36172aa438eebd098f260a34139eb59b9304dbeaf3f0f9fe9",
+        "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+        "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+        "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b"
+      ]
+    },
+    {
+      "action": "糯糯以一手实际接触并扶稳直立盖碗，另一手指向帽子与菲比啾比离开的方向；菲比啾比跳下追出。",
+      "camera_intent": "用前景木柱收束帽子离场钩子，并将糯糯接触盖碗的稳定动作和指向手势同时放入清晰画面。",
+      "character_positions": "帽子仅在左侧木柱后露出一闪；摘帽菲比啾比在木柱右侧跳下向左追出；糯糯在茶桌旁，一手直接按住盖碗盖顶端，另一手温柔指向左方。",
+      "composition": "同一低机位，左侧粗深色木柱遮挡帽子前行；茶桌、竹椅和半开门保持位置，糯糯在茶桌旁成为稳定动作焦点。",
+      "continuity_state": "帽子仍先行并转向街巷；菲比啾比摘帽、先行离场；糯糯已直接扶稳盖碗后随后跟出；盖碗安全直立、无泼洒。",
+      "expression": "菲比啾比冲动兴奋；糯糯温柔、沉着且专注保护器物。",
+      "image_artifact_id": "artifact-03867c3513af53ccb201c66862c080e8",
+      "image_path": "panels/panel_004.v08.png",
+      "image_sha256": "17495b90f6d2c1f68fbb0df7701bbc8e8808c62523b84361c50ddfcd9665839b",
+      "panel_id": "ep001-s03-panel-004",
+      "sequence_index": 4,
+      "story_beat": "糯糯稳住盖碗并示意方向；菲比啾比跳下追出，帽子在前景木柱后一闪。",
+      "visual_asset_hashes": [
+        "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+        "95bcf19339334dd36172aa438eebd098f260a34139eb59b9304dbeaf3f0f9fe9",
+        "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+        "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+        "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b"
+      ]
+    }
+  ],
+  "segment_id": "ep001-s03"
+}

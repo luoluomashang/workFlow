@@ -1,0 +1,169 @@
+{
+  "schema_version": "3.0",
+  "segment_id": "seg-009",
+  "duration_seconds": 15.0,
+  "scene": "seedance_prompt_preflight草稿；16:9横屏，同一间夜晚写实卧室，左侧显示器、右侧床铺，床上方裂缝保持关闭；全程玩家第一视角，只允许玩家被握住的手与前臂入镜，玩家面部和身体不出现；达妮娅保持二转三动漫游戏CG角色形态，与真实卧室自然融合。此草稿不是STORYBOARD_GATE证据，也不是生成包输入，正式分镜绑定提示词与审查仍待后续完成。",
+  "atmosphere_and_quality": {
+    "style_core": "写实电影感卧室环境与二转三高品质动漫游戏CG角色融合，原生音画一体，以细腻表演和真实手部接触承载心动告白",
+    "visual_tone": "安静夜色中的羞涩、主动与坦率，情绪从心动靠近逐步落到笃定喜欢",
+    "color_and_lighting": "冷蓝窗光与暖色台灯稳定交织，柔和勾勒泛红脸颊、蓝紫眼睛、相握双手与衣饰材质，电影级动态范围"
+  },
+  "characters": [
+    {
+      "name": "达妮娅",
+      "visual_asset_id": "artifact-29a78965fd6f5a689d92c455a271f64f",
+      "fixed_traits": [
+        "二转三高品质动漫游戏CG形态，禁止转为真人或真人Cosplay",
+        "粉色长发并在卷曲发梢过渡为淡紫与冰蓝色，头顶有环形呆毛",
+        "蓝紫色眼睛、黑色细发箍与蓝色金属发饰，面部比例保持日系游戏角色特征",
+        "白色分层束身礼裙、黑色金纹荷叶短裙与深蓝星空纹内衬",
+        "粉色分离袖和带星形镂空及流苏的长款不对称外摆",
+        "鲜红手套、金色链饰与黑色小玩偶配件、黑色蝴蝶结系带鞋",
+        "温柔而自信的神态与纤细优雅的整体轮廓"
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "shot_number": 1,
+      "panel_id": "preflight-beat-001",
+      "start_seconds": 0.0,
+      "end_seconds": 2.0,
+      "shot_size": "第一视角近景",
+      "composition": "达妮娅站在右侧床边占据中景，玩家摊开的手位于画面下方前景，左侧显示器与右侧床铺维持空间方位",
+      "camera": "保持玩家第一视角稳定看向她，她靠近握手时镜头被相握的手轻轻牵近，不主动切离",
+      "beats": [
+        {
+          "kind": "reaction",
+          "character": "达妮娅",
+          "description": "她因刚听见欢迎而脸颊泛红，目光仍停在镜头后的漂泊者身上，胸口起伏加快又被她轻轻压稳，可见地流露心动",
+          "information_point_ids": [
+            "preflight-beat-001-info-01"
+          ]
+        },
+        {
+          "kind": "action",
+          "character": "达妮娅",
+          "description": "她没有退开，反而带着克制的急切主动靠近，发梢和衣饰随步伐轻晃并发出细微摩擦声",
+          "information_point_ids": [
+            "preflight-beat-001-info-02"
+          ]
+        },
+        {
+          "kind": "action",
+          "character": "达妮娅",
+          "description": "她用鲜红手套握住玩家摊开的手，手套触掌产生轻柔接触声，相握的手成为清晰前景",
+          "information_point_ids": [
+            "preflight-beat-001-info-03"
+          ]
+        },
+        {
+          "kind": "event",
+          "description": "玩家第一视角被她通过相握的手轻轻牵近，视线终点从双手自然回到她泛红却坦率的脸",
+          "information_point_ids": [
+            "preflight-beat-001-info-04"
+          ]
+        }
+      ]
+    },
+    {
+      "shot_number": 2,
+      "panel_id": "preflight-beat-002",
+      "start_seconds": 2.0,
+      "end_seconds": 8.5,
+      "shot_size": "第一视角近景",
+      "composition": "达妮娅的面部与蓝紫眼睛居于视觉中心，相握的手保持在画面下方前景，真实卧室的床与暖灯柔和虚化在后方",
+      "camera": "镜头随被握住的手维持近距离轻微呼吸感，焦点在她不躲闪的目光与拇指扣紧动作之间自然转换",
+      "beats": [
+        {
+          "kind": "action",
+          "character": "达妮娅",
+          "description": "她不躲开镜头后的目光，鲜红手套包住玩家的手，拇指在玩家掌侧进一步扣紧，柔软摩擦声紧贴接触动作",
+          "information_point_ids": [
+            "preflight-beat-002-info-01"
+          ]
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "达妮娅",
+          "tone": "坦率，目光不躲，握手后完整说完，不压缩自然停顿",
+          "text": "我说过，下次见面，会把所有的讨厌都换成喜欢。现在，我真的见到你了。",
+          "information_point_ids": [
+            "preflight-beat-002-info-02"
+          ]
+        },
+        {
+          "kind": "reaction",
+          "character": "达妮娅",
+          "description": "她说到真的见到时，确认般看进镜头，泛红脸颊与扣紧的拇指共同把重逢的确信落在相握状态上",
+          "information_point_ids": [
+            "preflight-beat-002-info-03"
+          ]
+        }
+      ]
+    },
+    {
+      "shot_number": 3,
+      "panel_id": "preflight-beat-003",
+      "start_seconds": 8.5,
+      "end_seconds": 9.5,
+      "shot_size": "第一视角中近景",
+      "composition": "相握的手始终留在下方前景，达妮娅侧目时，右侧床铺、暖色台灯、左侧显示器与窗外冷蓝夜色依次进入她的视线",
+      "camera": "不切换视角，顺着她短暂环顾做克制的小幅横移，始终保留相握双手作为第一视角锚点",
+      "beats": [
+        {
+          "kind": "action",
+          "character": "达妮娅",
+          "description": "她仍握着玩家的手没有松开，只短暂环顾床铺、台灯、左侧显示器和窗外夜色，目光认真辨认这个陌生的现实房间",
+          "information_point_ids": [
+            "preflight-beat-003-info-01"
+          ]
+        },
+        {
+          "kind": "reaction",
+          "character": "达妮娅",
+          "description": "她的神情从观察转为主动接纳，掌心仍稳定贴住玩家的手，卧室底噪和轻微呼吸声保持自然连续",
+          "information_point_ids": [
+            "preflight-beat-003-info-02"
+          ]
+        }
+      ]
+    },
+    {
+      "shot_number": 4,
+      "panel_id": "preflight-beat-004",
+      "start_seconds": 9.5,
+      "end_seconds": 15.0,
+      "shot_size": "第一视角情感近景",
+      "composition": "达妮娅重新正对镜头后的漂泊者，蓝紫眼睛与泛红脸颊清晰，相握的手稳定留在画面下方，冷蓝窗光与暖灯围住她",
+      "camera": "随她重新对视轻柔归正并缓慢收近，在完整告白后保持稳定，让未松开的手与逐渐明亮的笑意自然停留至画面结束",
+      "beats": [
+        {
+          "kind": "action",
+          "character": "达妮娅",
+          "description": "她结束环顾，重新直视镜头后的漂泊者，相握的手始终没有松开，姿态变得笃定",
+          "information_point_ids": [
+            "preflight-beat-004-info-01"
+          ]
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "达妮娅",
+          "tone": "直白而笃定，完整说完，省略处保留自然停顿",
+          "text": "你的故乡，我会努力喜欢。至于漂泊者……不用努力，我已经喜欢上了。",
+          "information_point_ids": [
+            "preflight-beat-004-info-02"
+          ]
+        },
+        {
+          "kind": "reaction",
+          "character": "达妮娅",
+          "description": "话音落下后她仍直视漂泊者，相握未松，笑意比说完时更明亮并自然停留，完成对故乡与漂泊者的明确接纳",
+          "information_point_ids": [
+            "preflight-beat-004-info-03"
+          ]
+        }
+      ]
+    }
+  ]
+}

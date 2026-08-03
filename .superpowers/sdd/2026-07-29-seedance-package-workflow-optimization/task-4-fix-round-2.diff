@@ -1,0 +1,1380 @@
+diff --git "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-4-fix-2-head/ai_manga_workflow/kernel/path_safety.py" "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-4-fix-2-head/ai_manga_workflow/kernel/path_safety.py"
+new file mode 100644
+index 0000000..add42c1
+--- /dev/null
++++ "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-4-fix-2-head/ai_manga_workflow/kernel/path_safety.py"
+@@ -0,0 +1,111 @@
++from __future__ import annotations
++
++import re
++import unicodedata
++
++
++SAFE_SEEDANCE_IMAGE_SUFFIXES = frozenset({".png", ".jpg", ".jpeg", ".webp"})
++_WINDOWS_RESERVED = frozenset(
++    {
++        "CON",
++        "PRN",
++        "AUX",
++        "NUL",
++        "CLOCK$",
++        "CONIN$",
++        "CONOUT$",
++        *(f"COM{number}" for number in range(1, 10)),
++        *(f"LPT{number}" for number in range(1, 10)),
++    }
++)
++_WINDOWS_INVALID = frozenset('<>:"/\\|?*')
++_SEEDANCE_TOP_LEVEL = frozenset({"Seedance提示词.txt", "多宫格分镜.png"})
++
++
++def normalize_windows_leaf(
++    value: object,
++    *,
++    allowed_suffixes: frozenset[str] | None = None,
++) -> str:
++    """Return one NFKC-normalized Win32-safe leaf or raise ValueError."""
++    if not isinstance(value, str):
++        raise ValueError("leaf must be text")
++    normalized = unicodedata.normalize("NFKC", value)
++    if (
++        not normalized
++        or normalized in {".", ".."}
++        or normalized.rstrip(". ") != normalized
++        or any(character in _WINDOWS_INVALID for character in normalized)
++        or any(
++            unicodedata.category(character).startswith("C")
++            for character in normalized
++        )
++    ):
++        raise ValueError("leaf is not Win32-safe")
++    device_stem = normalized.split(".", 1)[0].rstrip(" ").upper()
++    if not device_stem or device_stem in _WINDOWS_RESERVED:
++        raise ValueError("leaf is a reserved Win32 name")
++    if allowed_suffixes is not None:
++        dot = normalized.rfind(".")
++        suffix = normalized[dot:].casefold() if dot > 0 else ""
++        if suffix not in allowed_suffixes:
++            raise ValueError("leaf suffix is not allowed")
++    return normalized
++
++
++def canonical_seedance_member(value: object) -> str:
++    """Validate one canonical path relative to a Seedance package root."""
++    if not isinstance(value, str) or not value or "\\" in value:
++        raise ValueError("Seedance package member is not canonical")
++    if value in _SEEDANCE_TOP_LEVEL:
++        return value
++    parts = value.split("/")
++    if len(parts) != 2 or parts[0] != "角色图":
++        raise ValueError("Seedance package member has an invalid shape")
++    normalized = normalize_windows_leaf(
++        parts[1],
++        allowed_suffixes=SAFE_SEEDANCE_IMAGE_SUFFIXES,
++    )
++    if normalized != parts[1]:
++        raise ValueError("Seedance package member is not NFKC-canonical")
++    return f"角色图/{normalized}"
++
++
++def canonical_seedance_destination(value: object) -> str:
++    """Validate the complete project-relative Seedance package destination."""
++    if not isinstance(value, str) or "\\" in value:
++        raise ValueError("Seedance destination is not canonical")
++    parts = value.split("/")
++    if (
++        len(parts) not in {6, 7}
++        or parts[0] != "episodes"
++        or parts[2] != "05_seedance_tasks"
++        or re.fullmatch(r"v(?:0[1-9]|[1-9]\d+)", parts[4]) is None
++    ):
++        raise ValueError("Seedance destination has an invalid root shape")
++    for identity in (parts[1], parts[3]):
++        if normalize_windows_leaf(identity) != identity:
++            raise ValueError("Seedance destination identity is not canonical")
++    member = canonical_seedance_member("/".join(parts[5:]))
++    canonical = "/".join((*parts[:5], member))
++    if canonical != value:
++        raise ValueError("Seedance destination is not canonical")
++    return canonical
++
++
++def validate_seedance_manifest_members(values: object) -> tuple[str, ...]:
++    """Validate manifest keys and reject NFKC/casefold destination aliases."""
++    if not isinstance(values, (list, tuple)):
++        raise ValueError("Seedance manifest members must be ordered text")
++    canonical: list[str] = []
++    seen: set[str] = set()
++    for value in values:
++        member = canonical_seedance_member(value)
++        folded = member.casefold()
++        if folded in seen:
++            raise ValueError("Seedance manifest members are duplicated")
++        seen.add(folded)
++        canonical.append(member)
++    if not _SEEDANCE_TOP_LEVEL.issubset(canonical):
++        raise ValueError("Seedance manifest omits required operator files")
++    return tuple(canonical)
+diff --git "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-4-fix-1-head/ai_manga_workflow/kernel/store.py" "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-4-fix-2-head/ai_manga_workflow/kernel/store.py"
+index f4948ab..49912b8 100644
+--- "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-4-fix-1-head/ai_manga_workflow/kernel/store.py"
++++ "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-4-fix-2-head/ai_manga_workflow/kernel/store.py"
+@@ -16,20 +16,24 @@ from ai_manga_workflow.kernel.hashing import file_sha256, json_sha256
+ from ai_manga_workflow.kernel.models import (
+     ArtifactRecord,
+     EventDraft,
+     PreparedFile,
+     ProjectManifest,
+     ValidationIssue,
+     ValidationReport,
+     WorkflowEvent,
+     record_to_dict,
+ )
++from ai_manga_workflow.kernel.path_safety import (
++    canonical_seedance_destination,
++    validate_seedance_manifest_members,
++)
+ from ai_manga_workflow.kernel.projections import reduce_events
+ 
+ 
+ REGISTRY_FILES = {
+     "artifacts.json": "artifacts",
+     "approvals.json": "approvals",
+     "repairs.json": "repairs",
+     "agent_runs.json": "agent_runs",
+ }
+ 
+@@ -346,47 +350,39 @@ class ProjectStore:
+                     {"destination": raw_destination},
+                 )
+             is_project_manifest = relative.as_posix().casefold() == "project.json"
+             if is_project_manifest and raw_destination != "project.json":
+                 raise CommandFailure(
+                     "OUTPUT_SCOPE_VIOLATION",
+                     "project.json must use its reserved canonical spelling",
+                     {"destination": raw_destination},
+                 )
+             is_task_packet = relative.parts[:1] == ("task_packets",) and relative.name == "task.json"
+-            seedance_index = (
+-                relative.parts.index("05_seedance_tasks")
+-                if "05_seedance_tasks" in relative.parts
+-                else -1
+-            )
+-            seedance_tail = (
+-                relative.parts[seedance_index + 3 :]
+-                if seedance_index >= 0 and len(relative.parts) >= seedance_index + 4
+-                else ()
+-            )
+-            is_seedance_package = (
+-                seedance_index == 2
++            try:
++                is_seedance_package = (
++                    canonical_seedance_destination(relative.as_posix())
++                    == relative.as_posix()
++                )
++            except ValueError:
++                is_seedance_package = False
++            if (
++                len(relative.parts) >= 5
+                 and relative.parts[:1] == ("episodes",)
+-                and len(relative.parts) >= 6
+                 and relative.parts[2] == "05_seedance_tasks"
+-                and re.fullmatch(r"v\d{2,}", relative.parts[4]) is not None
+-                and (
+-                    relative.parts[5:] in {("Seedance提示词.txt",), ("多宫格分镜.png",)}
+-                    or (
+-                        len(relative.parts) == 7
+-                        and relative.parts[5] == "角色图"
+-                        and relative.parts[6] == Path(relative.parts[6]).name
+-                        and not re.search(r'[<>:"|?*]', relative.parts[6])
+-                        and relative.parts[6].rstrip(". ") == relative.parts[6]
+-                    )
++                and re.fullmatch(r"v\d+", relative.parts[4]) is not None
++                and not is_seedance_package
++            ):
++                raise CommandFailure(
++                    "OUTPUT_SCOPE_VIOLATION",
++                    "Seedance destination is unsafe or non-canonical",
++                    {"destination": prepared.relative_destination},
+                 )
+-            )
+             if not is_project_manifest and not is_task_packet and not is_seedance_package:
+                 if relative.parts[0].casefold() in {"events", "registry", "staging"} or not any(
+                     re.search(r"\.v\d+(?:\.|$)", part) for part in relative.parts
+                 ):
+                     raise CommandFailure(
+                         "OUTPUT_SCOPE_VIOLATION",
+                         "formal destination must be versioned",
+                         {"destination": prepared.relative_destination},
+                     )
+             if source in seen_sources:
+@@ -577,26 +573,30 @@ class ProjectStore:
+             package_root = metadata.get("package_root")
+             formal_files = metadata.get(
+                 "formal_package_manifest",
+                 {},
+             ).get("files")
+             if not isinstance(package_root, str) or not isinstance(
+                 formal_files,
+                 dict,
+             ):
+                 continue
+-            for filename, expected_hash in formal_files.items():
++            try:
++                members = validate_seedance_manifest_members(
++                    list(formal_files)
++                )
++            except ValueError:
++                continue
++            for filename in members:
++                expected_hash = formal_files[filename]
+                 if (
+-                    isinstance(filename, str)
+-                    and not Path(filename).is_absolute()
+-                    and all(part not in {"", ".", ".."} for part in Path(filename).parts)
+-                    and isinstance(expected_hash, str)
++                    isinstance(expected_hash, str)
+                 ):
+                     bindings[
+                         (
+                             f"{package_root.rstrip('/')}/{filename}",
+                             expected_hash,
+                         )
+                     ] = None
+         return bindings
+ 
+     def _validated_intent(
+@@ -992,31 +992,26 @@ class ProjectStore:
+                     or artifact.get("status")
+                     in {"STALE", "SUPERSEDED", "REJECTED"}
+                 ):
+                     raise CommandFailure(
+                         "CONFLICT",
+                         "artifact supersede target is no longer current",
+                         {"artifact_id": artifact_id},
+                     )
+                 artifact["status"] = "SUPERSEDED"
+             elif draft.event_type == "ARTIFACT_REGISTERED":
+-                artifact = draft.payload.get("artifact", draft.payload)
+-                if (
+-                    not isinstance(artifact, dict)
+-                    or artifact.get("artifact_id") != draft.aggregate_id
+-                ):
++                artifact = self._artifact_from_draft(draft)
++                if artifact is None:
+                     raise CommandFailure(
+                         "INVALID_INPUT",
+                         "artifact registration payload is invalid",
+                     )
+-                if not {"owner_type", "owner_id", "artifact_type", "version"}.issubset(artifact):
+-                    continue
+                 artifact_id = artifact["artifact_id"]
+                 owner_type = artifact.get("owner_type")
+                 owner_id = artifact.get("owner_id")
+                 artifact_type = artifact.get("artifact_type")
+                 version = artifact.get("version")
+                 relative_path = artifact.get("relative_path")
+                 if (
+                     artifact_id in snapshot["artifacts"]
+                     or not isinstance(version, int)
+                     or not isinstance(relative_path, str)
+@@ -1041,31 +1036,31 @@ class ProjectStore:
+                 if artifact_type == "SEEDANCE_TASK":
+                     segment = snapshot["segments"].get(owner_id)
+                     metadata = artifact.get("media_metadata", {})
+                     package_root = metadata.get("package_root")
+                     expected_root = (
+                         f"episodes/{segment.get('episode_id')}/05_seedance_tasks/"
+                         f"{owner_id}/v{version:02d}"
+                         if owner_type == "segment" and segment else None
+                     )
+                     manifest = metadata.get("formal_package_manifest", {}).get("files")
++                    try:
++                        manifest_members = validate_seedance_manifest_members(
++                            list(manifest) if isinstance(manifest, dict) else None
++                        )
++                    except ValueError:
++                        manifest_members = ()
+                     if (
+                         package_root != expected_root
+                         or relative_path != f"{expected_root}/Seedance提示词.txt"
+                         or not isinstance(manifest, dict)
+-                        or any(
+-                            not isinstance(name, str)
+-                            or not name
+-                            or (name not in {"Seedance提示词.txt", "多宫格分镜.png"}
+-                                and not (len(Path(name).parts) == 2 and Path(name).parts[0] == "角色图"))
+-                            for name in manifest
+-                        )
++                        or len(manifest_members) != len(manifest)
+                         or any(
+                             item.get("artifact_type") == "SEEDANCE_TASK"
+                             and item.get("owner_type") == owner_type
+                             and item.get("owner_id") == owner_id
+                             and item.get("version") == version
+                             for item in snapshot["artifacts"].values()
+                         )
+                     ):
+                         raise CommandFailure("CONFLICT", "Seedance task version or package root is already claimed")
+                 snapshot["artifacts"][artifact_id] = dict(artifact)
+@@ -2024,27 +2019,27 @@ class ProjectStore:
+             )
+             if (
+                 not isinstance(package_root_value, str)
+                 or not isinstance(files, dict)
+             ):
+                 continue
+             try:
+                 package_root = self._destination(package_root_value)
+             except CommandFailure:
+                 continue
+-            for filename, expected_hash in files.items():
+-                if (
+-                    not isinstance(filename, str)
+-                    or Path(filename).is_absolute()
+-                    or any(part in {"", ".", ".."} for part in Path(filename).parts)
+-                    or not isinstance(expected_hash, str)
+-                ):
++            try:
++                members = validate_seedance_manifest_members(list(files))
++            except ValueError:
++                continue
++            for filename in members:
++                expected_hash = files[filename]
++                if not isinstance(expected_hash, str):
+                     continue
+                 path = (package_root / filename).resolve()
+                 if (
+                     path.is_relative_to(package_root)
+                     and path.is_file()
+                     and file_sha256(path) == expected_hash
+                 ):
+                     registered_paths.add(path)
+         infrastructure_paths = {
+             (self.root / "project.json").resolve(),
+diff --git "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-4-fix-1-head/ai_manga_workflow/services/media.py" "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-4-fix-2-head/ai_manga_workflow/services/media.py"
+index 093a788..23e4610 100644
+--- "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-4-fix-1-head/ai_manga_workflow/services/media.py"
++++ "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-4-fix-2-head/ai_manga_workflow/services/media.py"
+@@ -13,20 +13,23 @@ from typing import Any
+ 
+ from ai_manga_workflow.kernel.errors import CommandFailure
+ from ai_manga_workflow.kernel.hashing import file_sha256, json_sha256
+ from ai_manga_workflow.kernel.models import (
+     ArtifactRecord,
+     CommandResult,
+     EventDraft,
+     PreparedFile,
+     record_to_dict,
+ )
++from ai_manga_workflow.kernel.path_safety import (
++    validate_seedance_manifest_members,
++)
+ from ai_manga_workflow.kernel.store import ProjectStore
+ from ai_manga_workflow.services.seedance import precheck_seedance_package
+ 
+ 
+ CURRENT_STATUSES = {"VALIDATED", "APPROVED", "DRAFT"}
+ VIDEO_EVIDENCE_TYPES = {
+     "RAW_VIDEO",
+     "VIDEO_REVIEW",
+     "VIDEO_REVIEW_FIRST_FRAME",
+     "VIDEO_REVIEW_LAST_FRAME",
+@@ -291,20 +294,34 @@ def _task_context(
+         not isinstance(manifest, dict)
+         or not isinstance(manifest.get("files"), dict)
+         or not isinstance(package_root, str)
+     ):
+         raise CommandFailure(
+             "TASK_PACKET_STALE",
+             "Seedance task omits its formal package manifest",
+         )
+     root = (store.root / package_root).resolve()
+     manifest_files = manifest["files"]
++    try:
++        manifest_members = validate_seedance_manifest_members(
++            list(manifest_files)
++        )
++    except ValueError as exc:
++        raise CommandFailure(
++            "TASK_PACKET_STALE",
++            "Seedance task package manifest is unsafe",
++        ) from exc
++    if len(manifest_members) != len(manifest_files):
++        raise CommandFailure(
++            "TASK_PACKET_STALE",
++            "Seedance task package manifest is unsafe",
++        )
+     if not root.is_relative_to(store.root) or not root.is_dir():
+         raise CommandFailure("TASK_PACKET_STALE", "Seedance task package root is invalid")
+     actual = {
+         path.relative_to(root).as_posix(): path
+         for path in root.rglob("*")
+         if path.is_file()
+     }
+     if set(actual) != set(manifest_files):
+         raise CommandFailure("TASK_PACKET_STALE", "Seedance task package files are missing or extra")
+     for relative, digest in manifest_files.items():
+@@ -319,65 +336,135 @@ def _task_context(
+             or file_sha256(path) != digest
+         ):
+             raise CommandFailure("TASK_PACKET_STALE", "Seedance task package file hash is stale", {"path": relative})
+     if metadata.get("package_aggregate_sha256") != json_sha256({"files": manifest_files}):
+         raise CommandFailure("TASK_PACKET_STALE", "Seedance task package aggregate hash is stale")
+     expected: dict[str, str] = {
+         f"{package_root}/{name}": digest
+         for name, digest in manifest["files"].items()
+     }
+     input_facts: list[dict[str, Any]] = []
+-    for artifact_id in task.get("input_artifact_ids", ()):
++    input_ids = task.get("input_artifact_ids")
++    input_hashes = task.get("input_artifact_hashes")
++    if (
++        not isinstance(input_ids, list)
++        or not isinstance(input_hashes, list)
++        or len(input_ids) != len(input_hashes)
++        or len(set(input_ids)) != len(input_ids)
++    ):
++        raise CommandFailure(
++            "TASK_PACKET_STALE",
++            "Seedance task input provenance is malformed",
++        )
++    for artifact_id, input_hash in zip(input_ids, input_hashes):
+         artifact = snapshot["artifacts"].get(artifact_id)
+         if (
+             not artifact
+             or artifact.get("status") not in CURRENT_STATUSES
+-            or artifact.get("sha256")
+-            not in set(task.get("input_artifact_hashes", ()))
++            or artifact.get("sha256") != input_hash
+         ):
+             raise CommandFailure(
+                 "TASK_PACKET_STALE",
+                 "Seedance task input artifact is no longer current",
+                 {"artifact_id": artifact_id},
+             )
+         expected[artifact["relative_path"]] = artifact["sha256"]
+         input_facts.append(
+             {
+                 "artifact_id": artifact_id,
+                 "artifact_type": artifact["artifact_type"],
+                 "sha256": artifact["sha256"],
+             }
+         )
+     gate_id = metadata.get("storyboard_gate_approval_id")
+     approval = snapshot["approvals"].get(gate_id)
+-    if not isinstance(gate_id, str) or not approval or approval.get("gate_type") != "STORYBOARD_GATE" or approval.get("status") != "APPROVED":
++    segment = snapshot["segments"].get(segment_id, {})
++    approval_scope_matches = bool(
++        approval
++        and (
++            (
++                approval.get("scope_type") == "segment"
++                and approval.get("scope_id") == segment_id
++            )
++            or (
++                approval.get("scope_type") == "episode"
++                and approval.get("scope_id") == segment.get("episode_id")
++            )
++        )
++    )
++    if (
++        not isinstance(gate_id, str)
++        or not approval
++        or approval.get("gate_type") != "STORYBOARD_GATE"
++        or approval.get("status") != "APPROVED"
++        or not approval_scope_matches
++    ):
+         raise CommandFailure(
+             "GATE_NOT_PASSED",
+             "task-bound current storyboard approval is required",
+         )
+     bound_ids = metadata.get("storyboard_gate_artifact_ids")
+-    if not isinstance(bound_ids, list) or len(set(bound_ids)) != len(bound_ids) or not set(bound_ids).issubset(set(approval.get("reviewed_artifact_ids", []))):
++    approval_ids = approval.get("reviewed_artifact_ids")
++    approval_hashes = approval.get("reviewed_artifact_hashes")
++    if (
++        not isinstance(bound_ids, list)
++        or len(set(bound_ids)) != len(bound_ids)
++        or bound_ids != input_ids
++        or not isinstance(approval_ids, list)
++        or not isinstance(approval_hashes, list)
++        or len(approval_ids) != len(approval_hashes)
++        or len(set(approval_ids)) != len(approval_ids)
++        or not set(bound_ids).issubset(set(approval_ids))
++    ):
+         raise CommandFailure("TASK_PACKET_STALE", "Seedance task gate provenance is stale")
++    approval_hash_by_id = dict(zip(approval_ids, approval_hashes))
++    if any(
++        snapshot["artifacts"].get(artifact_id, {}).get("sha256")
++        != approval_hash_by_id.get(artifact_id)
++        for artifact_id in bound_ids
++    ):
++        raise CommandFailure(
++            "TASK_PACKET_STALE",
++            "Seedance task gate provenance is stale",
++        )
++    prompt_id = metadata.get("prompt_artifact_id")
++    grid_id = metadata.get("grid_artifact_id")
++    if (
++        not isinstance(prompt_id, str)
++        or not isinstance(grid_id, str)
++        or prompt_id not in bound_ids
++        or grid_id not in bound_ids
++        or snapshot["artifacts"].get(prompt_id, {}).get("artifact_type")
++        != "SEEDANCE_PROMPT"
++        or snapshot["artifacts"].get(grid_id, {}).get("artifact_type")
++        != "STORYBOARD_GRID"
++    ):
++        raise CommandFailure(
++            "TASK_PACKET_STALE",
++            "Seedance task prompt/grid provenance is stale",
++        )
+     storyboard_approvals = [{
+         "approval_id": approval["approval_id"], "scope_type": approval["scope_type"], "scope_id": approval["scope_id"],
+         "reviewed_artifact_ids": bound_ids,
+-        "reviewed_artifact_hashes": approval.get("reviewed_artifact_hashes", []),
++        "reviewed_artifact_hashes": [
++            approval_hash_by_id[artifact_id] for artifact_id in bound_ids
++        ],
+     }]
+     task_fact = {
+         "artifact_id": task["artifact_id"],
+         "sha256": task["sha256"],
+         "package_aggregate_sha256": metadata.get("package_aggregate_sha256"),
+         "formal_package_manifest": manifest,
+         "input_artifacts": input_facts,
+         "storyboard_approvals": storyboard_approvals,
+-        "prompt_artifact_id": metadata.get("prompt_artifact_id"),
+-        "grid_artifact_id": metadata.get("grid_artifact_id"),
++        "prompt_artifact_id": prompt_id,
++        "grid_artifact_id": grid_id,
+     }
+     return task, expected, task_fact
+ 
+ 
+ def _event_log_expected(store: ProjectStore) -> dict[str, str]:
+     if not store.event_path.is_file():
+         return {}
+     return {
+         store.event_path.relative_to(store.root).as_posix(): file_sha256(
+             store.event_path
+diff --git "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-4-fix-1-head/ai_manga_workflow/services/seedance.py" "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-4-fix-2-head/ai_manga_workflow/services/seedance.py"
+index 1736407..755d01a 100644
+--- "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-4-fix-1-head/ai_manga_workflow/services/seedance.py"
++++ "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-4-fix-2-head/ai_manga_workflow/services/seedance.py"
+@@ -1,48 +1,46 @@
+ from __future__ import annotations
+ 
+ import shutil
+ import uuid
+ import json
+-import unicodedata
+ from pathlib import Path
+ from typing import Any
+ 
+ from ai_manga_workflow.kernel.errors import CommandFailure
+ from ai_manga_workflow.kernel.hashing import file_sha256, json_sha256
+ from ai_manga_workflow.kernel.models import (
+     ArtifactRecord,
+     CommandResult,
+     EventDraft,
+     PreparedFile,
+     ValidationIssue,
+     ValidationReport,
+     record_to_dict,
+ )
++from ai_manga_workflow.kernel.path_safety import (
++    SAFE_SEEDANCE_IMAGE_SUFFIXES,
++    canonical_seedance_member,
++    normalize_windows_leaf,
++)
+ from ai_manga_workflow.kernel.store import ProjectStore
+ 
+ 
+ PACKAGE_NAMES = ("Seedance提示词.txt", "多宫格分镜.png")
+ CORE_TYPES = frozenset({
+     "STORYBOARD",
+     "STORYBOARD_GRID",
+     "STORYBOARD_REVIEW",
+     "SEEDANCE_PROMPT",
+     "SEEDANCE_PROMPT_REVIEW",
+ })
+ CURRENT_STATUSES = {"DRAFT", "VALIDATED", "APPROVED"}
+-WINDOWS_RESERVED = {
+-    "CON", "PRN", "AUX", "NUL",
+-    *(f"COM{number}" for number in range(1, 10)),
+-    *(f"LPT{number}" for number in range(1, 10)),
+-}
+-SAFE_IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp"}
+ 
+ 
+ def _package_base(store: ProjectStore, segment_id: str) -> Path:
+     segment = store.snapshot()["segments"].get(segment_id)
+     if not segment:
+         raise CommandFailure("INVALID_INPUT", "segment does not exist")
+     return store.root / "episodes" / segment["episode_id"] / "05_seedance_tasks" / segment_id
+ 
+ 
+ def _current_tasks(snapshot: dict[str, Any], segment_id: str) -> list[dict[str, Any]]:
+@@ -258,50 +256,58 @@ def _storyboard_approval(store: ProjectStore, segment_id: str) -> tuple[dict[str
+                     if {item["artifact_id"] for values in selected.values() for item in values} != {item["artifact_id"] for item in artifacts}:
+                         raise CommandFailure("GATE_NOT_PASSED", "episode storyboard approval contains unrelated artifacts")
+                     return approval, selected[segment_id]
+                 return approval, _exact_gate_artifacts(store, snapshot, artifacts, segment_id)
+             except CommandFailure:
+                 continue
+     raise CommandFailure("GATE_NOT_PASSED", "current exact storyboard approval is required")
+ 
+ 
+ def _safe_reference_name(value: object, seen: set[str]) -> str:
+-    if not isinstance(value, str) or not value or value.rstrip(". ") != value:
+-        raise CommandFailure("INVALID_INPUT", "character reference_name is unsafe")
+-    if any(character in value for character in ("/", "\\", "<", ">", ":", '"', "|", "?", "*")) or any(unicodedata.category(character).startswith("C") for character in value):
+-        raise CommandFailure("INVALID_INPUT", "character reference_name is unsafe")
+-    normalized = unicodedata.normalize("NFKC", value)
+-    if normalized.split(".", 1)[0].upper() in WINDOWS_RESERVED:
+-        raise CommandFailure("INVALID_INPUT", "character reference_name is a Windows reserved name")
++    try:
++        normalized = normalize_windows_leaf(value)
++    except ValueError as exc:
++        raise CommandFailure(
++            "INVALID_INPUT",
++            "character reference_name is unsafe",
++        ) from exc
+     folded = normalized.casefold()
+     if folded in seen:
+         raise CommandFailure("INVALID_INPUT", "character reference_name must be case-insensitively unique")
+     seen.add(folded)
+     return normalized
+ 
+ 
+ def _package_context(store: ProjectStore, segment_id: str) -> dict[str, Any]:
+     approval, evidence = _storyboard_approval(store, segment_id)
+     by_type = {artifact["artifact_type"]: artifact for artifact in evidence if artifact["artifact_type"] in CORE_TYPES}
+     prompt, grid = by_type["SEEDANCE_PROMPT"], by_type["STORYBOARD_GRID"]
+     characters = [artifact for artifact in evidence if artifact["artifact_type"] == "VISUAL_ASSET"]
+     files: list[tuple[str, dict[str, Any]]] = [
+         ("Seedance提示词.txt", prompt),
+         ("多宫格分镜.png", grid),
+     ]
+     seen: set[str] = set()
+     for character in characters:
+         name = _safe_reference_name(character.get("media_metadata", {}).get("reference_name"), seen)
+         suffix = Path(character["relative_path"]).suffix.casefold()
+-        if suffix not in SAFE_IMAGE_SUFFIXES:
++        if suffix not in SAFE_SEEDANCE_IMAGE_SUFFIXES:
+             raise CommandFailure("INVALID_INPUT", "character visual asset must retain its source suffix")
+-        files.append((f"角色图/{name}{suffix}", character))
++        relative = f"角色图/{name}{suffix}"
++        try:
++            canonical_seedance_member(relative)
++        except ValueError as exc:
++            raise CommandFailure(
++                "INVALID_INPUT",
++                "character reference_name is unsafe",
++            ) from exc
++        files.append((relative, character))
+     if len({relative.casefold() for relative, _ in files}) != len(files):
+         raise CommandFailure("INVALID_INPUT", "Seedance package destinations must be case-insensitively unique")
+     return {
+         "approval": approval,
+         "files": tuple(files),
+         "input_artifacts": evidence,
+         "prompt": prompt,
+         "grid": grid,
+     }
+ 
+@@ -315,20 +321,69 @@ def _formal_manifest(root: Path) -> dict[str, Any]:
+     return {"files": files, "aggregate_sha256": json_sha256({"files": files})}
+ 
+ 
+ def _is_reparse(path: Path) -> bool:
+     try:
+         return path.is_symlink() or bool(getattr(path.lstat(), "st_file_attributes", 0) & 0x400)
+     except OSError:
+         return True
+ 
+ 
++def _copy_destinations(
++    store: ProjectStore,
++    stage: Path,
++    files: tuple[tuple[str, dict[str, Any]], ...],
++) -> tuple[Path, ...]:
++    project_root = store.root.resolve()
++    staging_root = (store.root / "staging" / "seedance").resolve()
++    stage_root = stage.resolve()
++    if (
++        not staging_root.is_relative_to(project_root)
++        or not stage_root.is_relative_to(staging_root)
++        or stage_root.parent != staging_root
++        or (stage.exists() and _is_reparse(stage))
++    ):
++        raise CommandFailure(
++            "OUTPUT_SCOPE_VIOLATION",
++            "Seedance staging root is unsafe",
++        )
++    character_root = (stage_root / "角色图").resolve()
++    destinations: list[Path] = []
++    for relative, _ in files:
++        try:
++            member = canonical_seedance_member(relative)
++        except ValueError as exc:
++            raise CommandFailure(
++                "INVALID_INPUT",
++                "Seedance package destination is unsafe",
++                {"path": relative},
++            ) from exc
++        destination = stage_root.joinpath(*member.split("/"))
++        resolved = destination.resolve()
++        if member.startswith("角色图/"):
++            safe = (
++                destination.parent == stage / "角色图"
++                and resolved.parent == character_root
++                and resolved.is_relative_to(character_root)
++            )
++        else:
++            safe = destination.parent == stage and resolved.parent == stage_root
++        if not safe:
++            raise CommandFailure(
++                "OUTPUT_SCOPE_VIOLATION",
++                "Seedance package destination escapes its exact root",
++                {"path": relative},
++            )
++        destinations.append(destination)
++    return tuple(destinations)
++
++
+ def _validate_package_root(store: ProjectStore, segment_id: str, root: Path, *, require_registered: bool) -> ValidationReport:
+     errors: list[ValidationIssue] = []
+     try:
+         context = _package_context(store, segment_id)
+     except CommandFailure as exc:
+         return ValidationReport((ValidationIssue(exc.error_code, exc.message),))
+     expected_sources = {relative: artifact for relative, artifact in context["files"]}
+     if not root.is_dir() or _is_reparse(root):
+         return ValidationReport((ValidationIssue("INVALID_INPUT", "Seedance package root is invalid"),))
+     walked = list(root.rglob("*"))
+@@ -473,22 +528,25 @@ def build_seedance_package(store: ProjectStore, segment_id: str, command_id: str
+         raise CommandFailure("ARTIFACT_HASH_MISMATCH", "current Seedance package changed before rebuild")
+     context = _package_context(store, segment_id)
+     final_root = _next_package_root(store, segment_id, snapshot)
+     if dry_run:
+         return CommandResult("Seedance package dry run passed", {"package_root": final_root.relative_to(store.root).as_posix(), "dry_run": True})
+     stage = store.root / "staging" / "seedance" / uuid.uuid5(uuid.NAMESPACE_URL, f"{store.root}|{command_id}|seedance|{segment_id}").hex
+     pending = store.pending_transaction(command_id)
+     if pending is None:
+         if final_root.exists():
+             raise CommandFailure("CONFLICT", "the next Seedance package destination already exists")
+-        for relative, artifact in context["files"]:
+-            destination = stage / relative
++        destinations = _copy_destinations(store, stage, context["files"])
++        for (relative, artifact), destination in zip(
++            context["files"],
++            destinations,
++        ):
+             destination.parent.mkdir(parents=True, exist_ok=True)
+             shutil.copyfile(store.root / artifact["relative_path"], destination)
+             materialized = stage if all((stage / relative).is_file() for relative, _ in context["files"]) else final_root
+         report = _validate_package_root(store, segment_id, materialized, require_registered=False)
+         if not report.ok:
+             raise CommandFailure("INVALID_INPUT", "staged Seedance package precheck failed", {"errors": [record_to_dict(error) for error in report.errors]})
+     else:
+         for relative, artifact in context["files"]:
+             candidates = (stage / relative, final_root / relative)
+             if not any(path.is_file() and file_sha256(path) == artifact["sha256"] for path in candidates):
+diff --git "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-4-fix-1-head/tests/test_kernel.py" "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-4-fix-2-head/tests/test_kernel.py"
+index 6b5409b..576f681 100644
+--- "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-4-fix-1-head/tests/test_kernel.py"
++++ "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-4-fix-2-head/tests/test_kernel.py"
+@@ -15,21 +15,27 @@ from ai_manga_workflow.kernel.models import (
+     ApprovalRecord,
+     ArtifactRecord,
+     EventDraft,
+     PreparedFile,
+     ProjectManifest,
+     SegmentManifest,
+     record_to_dict,
+ )
+ from ai_manga_workflow.kernel.store import ProjectStore
+ from ai_manga_workflow.services.project import create_episode
+-from tests.helpers import init_project, json_stdout, run_cli
++from tests.helpers import (
++    approved_segment_project,
++    approved_visual_project,
++    init_project,
++    json_stdout,
++    run_cli,
++)
+ 
+ 
+ def test_project_init_is_neutral_event_backed_and_idempotent(tmp_path):
+     project = init_project(tmp_path)
+     assert (project / "project.json").exists()
+     assert (project / "events" / "workflow.jsonl").exists()
+     assert not (project / "production_brief.md").exists()
+     assert not list(project.rglob("*.mp4"))
+     assert not list(project.rglob("*.srt"))
+ 
+@@ -127,35 +133,47 @@ def test_validate_reports_tampered_malformed_event_without_internal_error(tmp_pa
+ 
+     result = run_cli("validate", "--project", str(project), "--json")
+ 
+     assert result.returncode == 4
+     assert json_stdout(result)["error_code"] == "EVENT_HASH_MISMATCH"
+ 
+ 
+ def test_validate_reports_out_of_root_artifact_path_without_throwing(tmp_path):
+     project = init_project(tmp_path)
+     store = ProjectStore(project)
++    artifact = record_to_dict(
++        ArtifactRecord(
++            "artifact-1",
++            "TEST_ASSET",
++            "project",
++            "p",
++            1,
++            "../outside.bin",
++            "0" * 64,
++            0,
++            {},
++            None,
++            (),
++            "DRAFT",
++            "2026-07-23T00:00:00+00:00",
++            (),
++        )
++    )
+     store.commit(
+         command_id="bad-artifact-path",
+         actor="test",
+         drafts=(
+             EventDraft(
+                 event_type="ARTIFACT_REGISTERED",
+                 aggregate_type="artifact",
+                 aggregate_id="artifact-1",
+-                payload={
+-                    "artifact_id": "artifact-1",
+-                    "relative_path": "../outside.bin",
+-                    "sha256": "0" * 64,
+-                    "status": "DRAFT",
+-                    "input_artifact_hashes": [],
+-                },
++                payload={"artifact": artifact},
+             ),
+         ),
+     )
+ 
+     result = run_cli("validate", "--project", str(project), "--json")
+ 
+     assert result.returncode == 4
+     assert json_stdout(result)["error_code"] == "ARTIFACT_MISSING"
+ 
+ 
+@@ -605,31 +623,43 @@ def test_expected_hashes_are_rechecked_under_lock(tmp_path, monkeypatch):
+ 
+     assert failure.value.error_code == "CONFLICT"
+     assert "stale-input" not in store.snapshot()["commands"]
+ 
+ 
+ def test_superseding_artifact_invalidates_only_transitive_dependents(tmp_path):
+     project = init_project(tmp_path)
+     store = ProjectStore(project)
+ 
+     def artifact(artifact_id: str, sha256: str, inputs: list[str]) -> EventDraft:
++        payload = record_to_dict(
++            ArtifactRecord(
++                artifact_id,
++                "TEST_ASSET",
++                "project",
++                "p",
++                1,
++                f"reports/{artifact_id}.v01.bin",
++                sha256,
++                0,
++                {},
++                None,
++                tuple(inputs),
++                "APPROVED",
++                "2026-07-23T00:00:00+00:00",
++                (),
++            )
++        )
+         return EventDraft(
+             "ARTIFACT_REGISTERED",
+             "artifact",
+             artifact_id,
+-            {
+-                "artifact_id": artifact_id,
+-                "relative_path": f"reports/{artifact_id}.v01.bin",
+-                "sha256": sha256,
+-                "status": "APPROVED",
+-                "input_artifact_hashes": inputs,
+-            },
++            {"artifact": payload},
+         )
+ 
+     store.commit(
+         command_id="dependency-graph",
+         actor="test",
+         drafts=(
+             artifact("source", "a" * 64, []),
+             artifact("dependent", "b" * 64, ["a" * 64]),
+             artifact("unrelated", "c" * 64, []),
+             EventDraft(
+@@ -668,20 +698,178 @@ def test_superseding_artifact_invalidates_only_transitive_dependents(tmp_path):
+     )
+ 
+     snapshot = store.snapshot()
+     assert snapshot["artifacts"]["source"]["status"] == "SUPERSEDED"
+     assert snapshot["artifacts"]["dependent"]["status"] == "STALE"
+     assert snapshot["artifacts"]["unrelated"]["status"] == "APPROVED"
+     assert snapshot["approvals"]["approval-dependent"]["status"] == "STALE"
+     assert snapshot["approvals"]["approval-unrelated"]["status"] == "APPROVED"
+ 
+ 
++def test_commit_rejects_malformed_artifact_registration_payload(tmp_path):
++    project = init_project(tmp_path)
++    store = ProjectStore(project)
++    before = len(store._read_event_dicts())
++
++    with pytest.raises(CommandFailure, match="artifact registration"):
++        store.commit(
++            command_id="malformed-artifact",
++            actor="test",
++            drafts=(
++                EventDraft(
++                    "ARTIFACT_REGISTERED",
++                    "artifact",
++                    "artifact-malformed",
++                    {
++                        "artifact_id": "artifact-malformed",
++                        "relative_path": "reports/malformed.v01.bin",
++                        "sha256": "0" * 64,
++                        "status": "DRAFT",
++                        "input_artifact_hashes": [],
++                    },
++                ),
++            ),
++        )
++
++    assert len(store._read_event_dicts()) == before
++    assert "artifact-malformed" not in store.snapshot()["artifacts"]
++
++
++@pytest.mark.parametrize(
++    "leaf",
++    ("CON.png", "bad\x01.png", "nested／escape.png", "unsafe.exe"),
++)
++def test_commit_rejects_unsafe_seedance_character_destination(tmp_path, leaf):
++    project = init_project(tmp_path)
++    store = ProjectStore(project)
++    source = project / "staging" / "unsafe-character.bin"
++    source.write_bytes(b"unsafe")
++    with pytest.raises(CommandFailure, match="destination|Seedance"):
++        store._prepared_paths(
++            (
++                PreparedFile(
++                    source,
++                    (
++                        "episodes/ep001/05_seedance_tasks/seg-001/"
++                        f"v01/角色图/{leaf}"
++                    ),
++                ),
++            )
++        )
++
++    assert source.is_file()
++
++
++@pytest.mark.parametrize(
++    "leaf",
++    ("CON.png", "bad\x01.png", "nested／escape.png", "unsafe.exe"),
++)
++def test_seedance_manifest_precondition_rejects_unsafe_character_leaf(
++    approved_segment_project,
++    leaf,
++):
++    store = approved_segment_project.store
++    package_root = "episodes/ep001/05_seedance_tasks/seg-001/v01"
++    artifact = record_to_dict(
++        ArtifactRecord(
++            f"unsafe-manifest-{leaf.encode('unicode_escape').decode()}",
++            "SEEDANCE_TASK",
++            "segment",
++            "seg-001",
++            1,
++            f"{package_root}/Seedance提示词.txt",
++            "0" * 64,
++            0,
++            {
++                "package_root": package_root,
++                "formal_package_manifest": {
++                    "files": {
++                        "Seedance提示词.txt": "0" * 64,
++                        "多宫格分镜.png": "1" * 64,
++                        f"角色图/{leaf}": "2" * 64,
++                    },
++                    "aggregate_sha256": "3" * 64,
++                },
++            },
++            None,
++            (),
++            "VALIDATED",
++            "2026-07-23T00:00:00+00:00",
++            (),
++        )
++    )
++
++    with pytest.raises(CommandFailure, match="Seedance"):
++        store.commit(
++            command_id=f"unsafe-manifest-{leaf.encode('unicode_escape').decode()}",
++            actor="test",
++            drafts=(
++                EventDraft(
++                    "ARTIFACT_REGISTERED",
++                    "artifact",
++                    artifact["artifact_id"],
++                    {"artifact": artifact},
++                ),
++            ),
++        )
++
++
++def test_seedance_manifest_precondition_rejects_casefold_aliases(
++    approved_segment_project,
++):
++    store = approved_segment_project.store
++    package_root = "episodes/ep001/05_seedance_tasks/seg-001/v01"
++    artifact = record_to_dict(
++        ArtifactRecord(
++            "unsafe-manifest-alias",
++            "SEEDANCE_TASK",
++            "segment",
++            "seg-001",
++            1,
++            f"{package_root}/Seedance提示词.txt",
++            "0" * 64,
++            0,
++            {
++                "package_root": package_root,
++                "formal_package_manifest": {
++                    "files": {
++                        "Seedance提示词.txt": "0" * 64,
++                        "多宫格分镜.png": "1" * 64,
++                        "角色图/Hero.png": "2" * 64,
++                        "角色图/hero.PNG": "3" * 64,
++                    },
++                    "aggregate_sha256": "4" * 64,
++                },
++            },
++            None,
++            (),
++            "VALIDATED",
++            "2026-07-23T00:00:00+00:00",
++            (),
++        )
++    )
++
++    with pytest.raises(CommandFailure, match="Seedance"):
++        store.commit(
++            command_id="unsafe-manifest-alias",
++            actor="test",
++            drafts=(
++                EventDraft(
++                    "ARTIFACT_REGISTERED",
++                    "artifact",
++                    artifact["artifact_id"],
++                    {"artifact": artifact},
++                ),
++            ),
++        )
++
++
+ def test_commit_rejects_duplicate_prepared_source(tmp_path):
+     project = init_project(tmp_path)
+     store = ProjectStore(project)
+     source = project / "staging" / "shared.bin"
+     source.write_bytes(b"shared")
+ 
+     with pytest.raises(CommandFailure) as failure:
+         store.commit(
+             command_id="duplicate-source",
+             actor="test",
+diff --git "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-4-fix-1-head/tests/test_segments_storyboards_seedance.py" "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-4-fix-2-head/tests/test_segments_storyboards_seedance.py"
+index ccc4827..be28d10 100644
+--- "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-4-fix-1-head/tests/test_segments_storyboards_seedance.py"
++++ "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-4-fix-2-head/tests/test_segments_storyboards_seedance.py"
+@@ -5,20 +5,21 @@ from pathlib import Path
+ 
+ import pytest
+ 
+ from ai_manga_workflow.kernel.errors import CommandFailure
+ from ai_manga_workflow.kernel.hashing import file_sha256
+ from ai_manga_workflow.kernel.models import EventDraft
+ from ai_manga_workflow.kernel.store import ProjectStore
+ from ai_manga_workflow.services.approvals import record_approval
+ from ai_manga_workflow.services.seedance import (
+     PACKAGE_NAMES,
++    _safe_reference_name,
+     build_seedance_package,
+     precheck_seedance_package,
+ )
+ from ai_manga_workflow.services.segments import (
+     recommend_panel_count,
+     validate_segment_plan,
+ )
+ from ai_manga_workflow.services.stages import complete_stage, prepare_stage
+ from ai_manga_workflow.services.storyboards import validate_storyboard
+ from tests.helpers import (
+@@ -1420,20 +1421,77 @@ def test_seedance_package_manifest_binds_exact_lean_operator_files(
+         "Seedance提示词.txt",
+         "多宫格分镜.png",
+         "角色图/菲比啾比.png",
+     }
+     for name in durable_manifest["files"]:
+         assert durable_manifest["files"][name] == file_sha256(root / name)
+     assert durable_manifest["aggregate_sha256"]
+     assert precheck_seedance_package(fixture.store, "seg-001").ok
+ 
+ 
++def test_seedance_rejects_nfkc_unsafe_reference_names_before_copy(
++    prechecked_storyboard_project: WorkflowFixture,
++    monkeypatch,
++):
++    fixture = prechecked_storyboard_project
++    real_snapshot = fixture.store.snapshot
++    copied: list[tuple[object, object]] = []
++
++    def snapshot_with_reference_name(reference_name: str):
++        snapshot = real_snapshot()
++        character = next(
++            artifact
++            for artifact in snapshot["artifacts"].values()
++            if artifact.get("artifact_type") == "VISUAL_ASSET"
++            and artifact.get("media_metadata", {}).get("asset_type") == "character"
++        )
++        character["media_metadata"]["reference_name"] = reference_name
++        return snapshot
++
++    def reject_copy(source, destination):
++        copied.append((source, destination))
++        raise CommandFailure("COPY_CALLED", "copy started before validation")
++
++    monkeypatch.setattr(
++        "ai_manga_workflow.services.seedance.shutil.copyfile",
++        reject_copy,
++    )
++    for index, reference_name in enumerate(
++        ("..／..／events／workflow", "bad：stream", "．", "．．"),
++        1,
++    ):
++        monkeypatch.setattr(
++            fixture.store,
++            "snapshot",
++            lambda value=reference_name: snapshot_with_reference_name(value),
++        )
++        with pytest.raises(CommandFailure, match="unsafe") as failure:
++            build_seedance_package(
++                fixture.store,
++                "seg-001",
++                f"red-nfkc-reference-{index}",
++                "test",
++            )
++        assert failure.value.error_code == "INVALID_INPUT"
++
++    assert copied == []
++    assert not (fixture.root / "staging" / "seedance").exists()
++
++
++def test_seedance_reference_names_reject_nfkc_casefold_collision():
++    seen: set[str] = set()
++
++    assert _safe_reference_name("Ａ", seen) == "A"
++    with pytest.raises(CommandFailure, match="unique"):
++        _safe_reference_name("a", seen)
++
++
+ def test_seedance_new_command_supersedes_prior_derivative(
+     prechecked_storyboard_project: WorkflowFixture,
+ ):
+     fixture = prechecked_storyboard_project
+     first = build_seedance_package(
+         fixture.store,
+         "seg-001",
+         "red-package-rebuild-v1",
+         "test",
+     )
+diff --git "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-4-fix-1-head/tests/test_video_roughcut.py" "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-4-fix-2-head/tests/test_video_roughcut.py"
+index d7b1150..9448e09 100644
+--- "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-4-fix-1-head/tests/test_video_roughcut.py"
++++ "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-4-fix-2-head/tests/test_video_roughcut.py"
+@@ -18,33 +18,167 @@ from tests.helpers import (
+     make_silent_clip,
+     prechecked_storyboard_project,
+     prechecked_video_project,
+     run_cli,
+     two_segment_project,
+ )
+ from ai_manga_workflow.kernel.errors import CommandFailure
+ from ai_manga_workflow.kernel.hashing import file_sha256
+ from ai_manga_workflow.kernel.models import EventDraft
+ from ai_manga_workflow.kernel.store import ProjectStore
+-from ai_manga_workflow.services.media import import_segment_video, probe_media
++from ai_manga_workflow.kernel.models import ValidationReport
++from ai_manga_workflow.services.media import (
++    _task_context,
++    import_segment_video,
++    probe_media,
++)
+ from ai_manga_workflow.services.postproduction import (
+     build_capcut_package,
+     build_roughcut,
+ )
+ 
+ 
+ pytestmark = pytest.mark.skipif(
+     not shutil.which("ffmpeg") or not shutil.which("ffprobe"),
+     reason="FFmpeg required",
+ )
+ 
+ 
++def _episode_task_snapshot(fixture, segment_id: str) -> tuple[dict, dict, list[str]]:
++    snapshot = ProjectStore(fixture.root).snapshot()
++    approvals = sorted(
++        (
++            approval
++            for approval in snapshot["approvals"].values()
++            if approval.get("gate_type") == "STORYBOARD_GATE"
++            and approval.get("scope_type") == "segment"
++            and approval.get("status") == "APPROVED"
++        ),
++        key=lambda approval: approval["scope_id"],
++    )
++    combined_pairs: list[tuple[str, str]] = []
++    seen_ids: set[str] = set()
++    for approval in approvals:
++        for artifact_id, digest in zip(
++            approval["reviewed_artifact_ids"],
++            approval["reviewed_artifact_hashes"],
++        ):
++            if artifact_id not in seen_ids:
++                seen_ids.add(artifact_id)
++                combined_pairs.append((artifact_id, digest))
++    combined = {
++        **approvals[0],
++        "approval_id": "approval-episode-task-test",
++        "scope_type": "episode",
++        "scope_id": "ep001",
++        "reviewed_artifact_ids": [pair[0] for pair in combined_pairs],
++        "reviewed_artifact_hashes": [pair[1] for pair in combined_pairs],
++    }
++    snapshot["approvals"][combined["approval_id"]] = combined
++    task = next(
++        artifact
++        for artifact in snapshot["artifacts"].values()
++        if artifact.get("artifact_type") == "SEEDANCE_TASK"
++        and artifact.get("owner_id") == segment_id
++        and artifact.get("status") == "VALIDATED"
++    )
++    bound_ids = list(task["media_metadata"]["storyboard_gate_artifact_ids"])
++    assert bound_ids == task["input_artifact_ids"]
++    task["media_metadata"]["storyboard_gate_approval_id"] = combined["approval_id"]
++    return snapshot, task, bound_ids
++
++
++def test_media_episode_task_approval_ids_and_hashes_are_exact_zip(
++    two_segment_project,
++    monkeypatch,
++):
++    snapshot, _, bound_ids = _episode_task_snapshot(
++        two_segment_project,
++        "seg-001",
++    )
++    monkeypatch.setattr(
++        "ai_manga_workflow.services.media.precheck_seedance_package",
++        lambda store, segment_id: ValidationReport(errors=()),
++    )
++
++    _, _, task_fact = _task_context(
++        ProjectStore(two_segment_project.root),
++        snapshot,
++        "seg-001",
++    )
++
++    approval_fact = task_fact["storyboard_approvals"][0]
++    episode_approval = snapshot["approvals"]["approval-episode-task-test"]
++    hash_by_id = dict(
++        zip(
++            episode_approval["reviewed_artifact_ids"],
++            episode_approval["reviewed_artifact_hashes"],
++        )
++    )
++    assert approval_fact["reviewed_artifact_ids"] == bound_ids
++    assert approval_fact["reviewed_artifact_hashes"] == [
++        hash_by_id[artifact_id] for artifact_id in bound_ids
++    ]
++    assert len(approval_fact["reviewed_artifact_ids"]) == len(
++        approval_fact["reviewed_artifact_hashes"]
++    )
++
++
++def test_media_task_rejects_prompt_grid_or_scope_rebind(
++    two_segment_project,
++    monkeypatch,
++):
++    snapshot, task, bound_ids = _episode_task_snapshot(
++        two_segment_project,
++        "seg-001",
++    )
++    monkeypatch.setattr(
++        "ai_manga_workflow.services.media.precheck_seedance_package",
++        lambda store, segment_id: ValidationReport(errors=()),
++    )
++    other_prompt = next(
++        artifact_id
++        for artifact_id, artifact in snapshot["artifacts"].items()
++        if artifact.get("artifact_type") == "SEEDANCE_PROMPT"
++        and artifact.get("owner_id") == "seg-002"
++    )
++    assert other_prompt not in bound_ids
++    task["media_metadata"]["prompt_artifact_id"] = other_prompt
++
++    with pytest.raises(
++        CommandFailure,
++        match="TASK_PACKET_STALE|GATE_NOT_PASSED|provenance",
++    ):
++        _task_context(
++            ProjectStore(two_segment_project.root),
++            snapshot,
++            "seg-001",
++        )
++
++    task["media_metadata"]["prompt_artifact_id"] = next(
++        artifact_id
++        for artifact_id in bound_ids
++        if snapshot["artifacts"][artifact_id]["artifact_type"]
++        == "SEEDANCE_PROMPT"
++    )
++    snapshot["approvals"]["approval-episode-task-test"]["scope_id"] = "ep-other"
++    with pytest.raises(
++        CommandFailure,
++        match="TASK_PACKET_STALE|GATE_NOT_PASSED|provenance",
++    ):
++        _task_context(
++            ProjectStore(two_segment_project.root),
++            snapshot,
++            "seg-001",
++        )
++
++
+ def test_video_import_requires_real_audio_and_does_not_approve(
+     prechecked_video_project, tmp_path
+ ):
+     silent = make_silent_clip(tmp_path / "silent.mp4", duration=3.0)
+     rejected = run_cli(
+         "video-import",
+         "--project",
+         str(prechecked_video_project.root),
+         "--segment",
+         "seg-001",

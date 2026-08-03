@@ -1,0 +1,248 @@
+{
+  "panels": [
+    {
+      "action": "达妮娅完成从床边到桌边的短距离侧移，裙摆与长发保留刚停步的轻微滞后；显示器中的角色影像恰在她抵达时完成转身。",
+      "camera_intent": "跟随人物横向移动但不越轴，在同一镜头中交代床到桌的距离、她的到达结果以及屏幕影像的转身因果。",
+      "character_positions": "达妮娅已从右侧床边沿清晰通道移动到左中景桌边，身体朝显示器转去；玩家站在书桌与床之间；屏幕内的达妮娅影像被严格限制在显示器边框内。",
+      "composition": "16:9 第一视角中广景，显示器与书桌在画面左侧，达妮娅位于左中景，床和持续脉动的裂缝留在右侧背景，玩家仅有一只放低的手进入画面下缘。",
+      "continuity_state": "承接上一段玩家站立且手已放低的状态；床品仍保留坠落褶皱；桌床方位、冷暖混合光与床上方开放裂缝均不改变。",
+      "expression": "达妮娅被屏幕里的同步人物吸引，神情由环境警戒转为专注好奇，尚未指屏或确认身份。",
+      "image_artifact_id": "artifact-03f29eafdf805910b7de7df5a131aaec",
+      "image_path": "panels/panel_001.v01.png",
+      "image_sha256": "6de330d890fdb939ce8189429d3e0741020402f43f2b97f67f36ec755c56b167",
+      "panel_id": "seg-004-panel-001",
+      "sequence_index": 1,
+      "story_beat": "达妮娅从床边下地走到书桌，第一视角随她侧移；显示器中的达妮娅影像恰好转身。",
+      "temporal_plan": {
+        "end_seconds": 1.5,
+        "information_points": [
+          {
+            "audio_visual_link": "衣料与脚步的轻响对应她从床边启步。",
+            "causal_link": "显示器中活动的人影吸引她离开刚刚站稳的位置。",
+            "end_seconds": 0.5,
+            "information_point_id": "seg004-p01-ip01",
+            "phase": "setup",
+            "progress_state": {
+              "direction_changes": false,
+              "distance_changes": true,
+              "movement_continues": true,
+              "object_state_changes": false,
+              "obstacle_changes": false,
+              "posture_changes": true,
+              "relationship_changes": true
+            },
+            "start_seconds": 0.0,
+            "visible_change": "达妮娅离开床边支撑姿态并迈入床与书桌之间的通道。"
+          },
+          {
+            "audio_visual_link": "镜头的平稳横移与连续脚步声同步，脚步将停时屏幕影像开始改变姿态。",
+            "causal_link": "她持续追踪屏幕中的人影并到达目标位置，玩家为保持观察而同步侧移。",
+            "end_seconds": 1.0,
+            "information_point_id": "seg004-p01-ip02",
+            "phase": "result",
+            "progress_state": {
+              "direction_changes": true,
+              "distance_changes": true,
+              "movement_continues": true,
+              "object_state_changes": false,
+              "obstacle_changes": false,
+              "posture_changes": true,
+              "relationship_changes": true
+            },
+            "start_seconds": 0.5,
+            "visible_change": "第一视角随她向左侧移，达妮娅抵达书桌并转肩朝向屏幕，屏幕影像开始转身。"
+          },
+          {
+            "audio_visual_link": "脚步声完全停下后，屏幕内影像定姿并留下短促电子光效。",
+            "causal_link": "到达结果已经成立，屏幕角色的转身定姿把她的注意力引向下一拍身份比对。",
+            "end_seconds": 1.5,
+            "information_point_id": "seg004-p01-ip03",
+            "phase": "exit",
+            "progress_state": {
+              "direction_changes": false,
+              "distance_changes": false,
+              "movement_continues": false,
+              "object_state_changes": true,
+              "obstacle_changes": false,
+              "posture_changes": true,
+              "relationship_changes": true
+            },
+            "start_seconds": 1.0,
+            "visible_change": "达妮娅在桌边停稳，显示器里的达妮娅影像完成转身，相似轮廓成为她新的注意焦点。"
+          }
+        ],
+        "intentional_hold": null,
+        "result_information_point_id": "seg004-p01-ip02",
+        "start_seconds": 0.0
+      },
+      "visual_asset_hashes": [
+        "20799cbcad21be79453e913a7b85442af78aed7a19eadbba892a52d25bc7341f",
+        "26c7ea1059a4ea46e826f8019d3c73f105e62cff0d83d26d3468db7b929b5205",
+        "e2a576a2543274427eaa914f387d14708e1b50ec6701db3998fa727f40efd6af"
+      ]
+    },
+    {
+      "action": "她先指向屏幕，再低头比较屏中人与自己衣装的白、粉、深蓝轮廓，最后抬眼确认屏幕里的人是否就是自己。",
+      "camera_intent": "用清楚的指屏—比对—确认动作链把“另一个达妮娅”的误解变成可见事实，并保留现实与屏幕边界。",
+      "character_positions": "达妮娅站定于桌边，以左侧红手套指向显示器，另一只红手套靠近自身裙摆；玩家仍在桌床之间，仅下缘出现一只手。",
+      "composition": "16:9 第一视角中广景沿用同一轴线，左侧显示器、桌边达妮娅的指向手势和她自身服装处于同一视觉链，右后方床与裂缝保持可见。",
+      "continuity_state": "达妮娅留在上一格到达的桌边位置，显示器仅呈现她的全身动态影像与不可读光效；玩家尚未解释，裂缝继续在床上方脉动。",
+      "expression": "眉峰抬起、双唇微张，惊讶与不解明显，但没有恐惧；视觉上对应错愕的“这是……我？”。",
+      "image_artifact_id": "artifact-09bc2d212f0e5039b92a30cc550eaef8",
+      "image_path": "panels/panel_002.v02.png",
+      "image_sha256": "ac83bcbba34266a6e3d1ba0cce21e53e6139ca0bf75a48a8e7ffb7fedae4c1c6",
+      "panel_id": "seg-004-panel-002",
+      "sequence_index": 2,
+      "story_beat": "她用红手套指向屏幕，低头比对自身服装轮廓，错愕确认屏幕中的人是不是自己。",
+      "temporal_plan": {
+        "end_seconds": 3.0,
+        "information_points": [
+          {
+            "audio_visual_link": "她开口前的短促吸气对应手指突然定向屏幕。",
+            "causal_link": "屏幕中的粉发与服装轮廓促使她锁定那个影像。",
+            "end_seconds": 2.0,
+            "information_point_id": "seg004-p02-ip01",
+            "phase": "setup",
+            "progress_state": {
+              "direction_changes": true,
+              "distance_changes": false,
+              "movement_continues": false,
+              "object_state_changes": false,
+              "obstacle_changes": false,
+              "posture_changes": true,
+              "relationship_changes": true
+            },
+            "start_seconds": 1.5,
+            "visible_change": "达妮娅抬起红手套，明确指向显示器内与自己相似的人影。"
+          },
+          {
+            "audio_visual_link": "短暂停顿对应视线从屏幕落到自身并重新抬起，确认结果落在抬眼一刻。",
+            "causal_link": "指向只确认相似，她通过自身服装细节完成身份验证。",
+            "end_seconds": 2.5,
+            "information_point_id": "seg004-p02-ip02",
+            "phase": "result",
+            "progress_state": {
+              "direction_changes": true,
+              "distance_changes": false,
+              "movement_continues": false,
+              "object_state_changes": false,
+              "obstacle_changes": false,
+              "posture_changes": true,
+              "relationship_changes": true
+            },
+            "start_seconds": 2.0,
+            "visible_change": "她低头扫过自己的白色衣身、粉色外摆与深蓝内衬，再抬眼确认屏幕轮廓与自己一致。"
+          },
+          {
+            "audio_visual_link": "对白的重音落在“我”上，与她再次看向屏中脸部并等待回答同时发生。",
+            "causal_link": "连续比对得出两者外观一致的结果，出口的问题开启玩家下一拍解释。",
+            "end_seconds": 3.0,
+            "information_point_id": "seg004-p02-ip03",
+            "phase": "exit",
+            "progress_state": {
+              "direction_changes": false,
+              "distance_changes": false,
+              "movement_continues": false,
+              "object_state_changes": false,
+              "obstacle_changes": false,
+              "posture_changes": false,
+              "relationship_changes": true
+            },
+            "start_seconds": 2.5,
+            "visible_change": "确认结果已经成立，她保持指屏姿势并错愕地问出“这是……我？”，把问题交给玩家。"
+          }
+        ],
+        "intentional_hold": null,
+        "result_information_point_id": "seg004-p02-ip02",
+        "start_seconds": 1.5
+      },
+      "visual_asset_hashes": [
+        "20799cbcad21be79453e913a7b85442af78aed7a19eadbba892a52d25bc7341f",
+        "26c7ea1059a4ea46e826f8019d3c73f105e62cff0d83d26d3468db7b929b5205",
+        "e2a576a2543274427eaa914f387d14708e1b50ec6701db3998fa727f40efd6af"
+      ]
+    },
+    {
+      "action": "玩家放慢语速，用手势把显示器与现实房间关联起来；达妮娅先看屏幕，再顺着手势看向玩家，在解释结束时形成对游戏作为观察媒介的初步理解。",
+      "camera_intent": "保持稳定第一视角，让声音的可见来源、玩家解释手势与达妮娅的视线反应逐段对应，并把理解结果压到段尾。",
+      "character_positions": "玩家位于桌床之间并向显示器侧身，一只手在下方前景做平缓开放手势；达妮娅仍站在桌边，红手套维持指屏但略微放松，视线最终回到镜头。",
+      "composition": "16:9 同轴第一视角中广景，玩家下方前景的开放手势、左侧显示器和桌边达妮娅构成解释关系三角；床与开放裂缝仍在右侧背景。",
+      "continuity_state": "玩家仍不露脸，桌床轴线不变；显示器继续只有达妮娅的动态影像与不可读光效；达妮娅完成服装比对且红手套仍朝向屏幕；裂缝保持开放脉动。",
+      "expression": "达妮娅由错愕逐渐放松，眉眼转为专注思考，最后以带有轻微疑问但已理解的柔和神情直视玩家。",
+      "image_artifact_id": "artifact-8a093e2d0c425f0b94513bed46c7ff0c",
+      "image_path": "panels/panel_003.v03.png",
+      "image_sha256": "d5f6fd9092a4c9d425cd224a9013906929ccac86966c08efbb88bcee9c1acdd4",
+      "panel_id": "seg-004-panel-003",
+      "sequence_index": 3,
+      "story_beat": "玩家放缓语速解释游戏是自己在这个世界观察索拉里斯的方式；她在屏幕与镜头之间重新建立理解。",
+      "temporal_plan": {
+        "end_seconds": 9.0,
+        "information_points": [
+          {
+            "audio_visual_link": "“那是游戏”的说明对应玩家掌心朝向显示器，达妮娅随手势重新确认屏幕边界。",
+            "causal_link": "她对屏中身份的疑问促使玩家先澄清影像的媒介性质。",
+            "end_seconds": 5.5,
+            "information_point_id": "seg004-p03-ip01",
+            "phase": "setup",
+            "progress_state": {
+              "direction_changes": true,
+              "distance_changes": false,
+              "movement_continues": false,
+              "object_state_changes": false,
+              "obstacle_changes": false,
+              "posture_changes": true,
+              "relationship_changes": true
+            },
+            "start_seconds": 3.0,
+            "visible_change": "玩家抬起一只开放的手，用放缓的语速先说明屏幕中的影像是游戏；达妮娅的错愕视线仍停在屏幕。"
+          },
+          {
+            "audio_visual_link": "对白在“这个世界”处略作停顿，玩家手势由屏幕打开至房间，达妮娅的视线同步转移。",
+            "causal_link": "媒介解释进一步建立屏中索拉里斯与玩家所在现实之间的观察关系。",
+            "end_seconds": 7.5,
+            "information_point_id": "seg004-p03-ip02",
+            "phase": "development",
+            "progress_state": {
+              "direction_changes": true,
+              "distance_changes": false,
+              "movement_continues": false,
+              "object_state_changes": false,
+              "obstacle_changes": false,
+              "posture_changes": true,
+              "relationship_changes": true
+            },
+            "start_seconds": 5.5,
+            "visible_change": "玩家以手势把显示器指向现实房间并解释这是在这个世界观察索拉里斯的方式；达妮娅的目光沿手势从屏幕移向镜头。"
+          },
+          {
+            "audio_visual_link": "“观察索拉里斯的方式”收尾时，她的眉眼放松并把目光稳定落回玩家。",
+            "causal_link": "玩家把游戏定义为观察方式，使她不再把屏中影像理解为另一个现实中的自己。",
+            "end_seconds": 9.0,
+            "information_point_id": "seg004-p03-ip03",
+            "phase": "result",
+            "progress_state": {
+              "direction_changes": true,
+              "distance_changes": false,
+              "movement_continues": false,
+              "object_state_changes": true,
+              "obstacle_changes": false,
+              "posture_changes": true,
+              "relationship_changes": true
+            },
+            "start_seconds": 7.5,
+            "visible_change": "解释结束后，达妮娅放松指屏的红手套，在显示器与镜头之间完成最后一次确认，神情转为初步理解。"
+          }
+        ],
+        "intentional_hold": null,
+        "result_information_point_id": "seg004-p03-ip03",
+        "start_seconds": 3.0
+      },
+      "visual_asset_hashes": [
+        "20799cbcad21be79453e913a7b85442af78aed7a19eadbba892a52d25bc7341f",
+        "26c7ea1059a4ea46e826f8019d3c73f105e62cff0d83d26d3468db7b929b5205",
+        "e2a576a2543274427eaa914f387d14708e1b50ec6701db3998fa727f40efd6af"
+      ]
+    }
+  ],
+  "segment_id": "seg-004"
+}

@@ -1,0 +1,4 @@
+{"type":"server-started","port":56309,"host":"127.0.0.1","url_host":"localhost","url":"http://localhost:56309/?key=7e317b26cd62cb287a6d65683b9eca65964831549de880da5f9e51e865ab2f41","screen_dir":"E:\\codex\\workFlow\\.superpowers\\brainstorm\\175-1785669152\\content","state_dir":"E:\\codex\\workFlow\\.superpowers\\brainstorm\\175-1785669152\\state","idle_timeout_ms":14400000}
+{"type":"screen-added","file":"E:\\codex\\workFlow\\.superpowers\\brainstorm\\175-1785669152\\content\\storyboard-first-person.html"}
+{"type":"screen-added","file":"E:\\codex\\workFlow\\.superpowers\\brainstorm\\175-1785669152\\content\\waiting-project-spec.html"}
+{"type":"server-stopped","reason":"idle timeout"}

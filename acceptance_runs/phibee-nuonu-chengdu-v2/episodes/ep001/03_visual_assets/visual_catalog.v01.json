@@ -1,0 +1,202 @@
+{
+  "assets": [
+    {
+      "applicable_segments": [
+        "s01",
+        "s02",
+        "s03",
+        "s04",
+        "s05"
+      ],
+      "artifact_id": "artifact-54e14fc5d058570490415008be0f4d7b",
+      "asset_id": "phibee-character",
+      "asset_type": "character",
+      "canonical_file": "episodes/ep001/03_visual_assets/assets/phibee-character.v06.png",
+      "fixed_traits": [
+        "菲比啾比的既有角色外观、比例、配色和 Q 版轮廓",
+        "与糯糯同框时保持既有角色尺度关系"
+      ],
+      "forbidden_drift": [
+        "不得改变角色身份、发型、服装主体设计、体型比例或主色",
+        "不得增加可读文字、Logo 或水印",
+        "不得出现触摸、投喂或惊扰真实熊猫的行为"
+      ],
+      "reference_name": "菲比啾比",
+      "sha256": "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+      "source_file": "assets/phibee-character.png",
+      "variable_traits": [
+        "礼貌、冲动、困惑等表情",
+        "步行、奔跑、跳跃、扑空、闻香与摸帽檐动作",
+        "戴帽或无帽状态（由 phibee-hat 单独控制）"
+      ]
+    },
+    {
+      "applicable_segments": [
+        "s01",
+        "s02",
+        "s03",
+        "s04",
+        "s05"
+      ],
+      "artifact_id": "artifact-057c846d102056ecadab10190928c653",
+      "asset_id": "nuonu-character",
+      "asset_type": "character",
+      "canonical_file": "episodes/ep001/03_visual_assets/assets/nuonu-character.v04.png",
+      "fixed_traits": [
+        "糯糯的既有角色外观、比例、配色和 Q 版轮廓",
+        "与菲比啾比同框时保持既有角色尺度关系"
+      ],
+      "forbidden_drift": [
+        "不得改变角色身份、发型、服装主体设计、体型比例或主色",
+        "不得增加可读文字、Logo 或水印",
+        "不得出现触摸、投喂或惊扰真实熊猫的行为"
+      ],
+      "reference_name": "糯糯",
+      "sha256": "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+      "source_file": "assets/nuonu-character.png",
+      "variable_traits": [
+        "跟跑、扶正木牌、扶稳竹椅、稳住竹签、接帽、戴帽与按住手的动作",
+        "平静、关切、温柔的表情与姿态"
+      ]
+    },
+    {
+      "applicable_segments": [
+        "s01",
+        "s02",
+        "s03",
+        "s04",
+        "s05"
+      ],
+      "artifact_id": "artifact-0a003b92d4545448bad4db52d1ecf4fd",
+      "asset_id": "duo-composite-style",
+      "asset_type": "style_reference",
+      "canonical_file": "episodes/ep001/03_visual_assets/assets/duo-composite-style.v02.png",
+      "fixed_traits": [
+        "Q 版角色置入摄影级真实成都环境",
+        "低机位、接触阴影、环境反光与前景遮挡融合",
+        "角色与实景光向、透视和落地关系一致"
+      ],
+      "forbidden_drift": [
+        "不得改为纯卡通、纯写实人物或脱离实景的拼贴效果",
+        "不得破坏角色相对尺度、接触阴影或环境反光",
+        "不得出现可读文字、Logo 或水印"
+      ],
+      "sha256": "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+      "source_file": "assets/duo-composite-style.png",
+      "variable_traits": [
+        "随各地点调整自然光色、景深和前景遮挡",
+        "为追逐节奏调整机位、构图和运动方向"
+      ]
+    },
+    {
+      "applicable_segments": [
+        "s01",
+        "s02"
+      ],
+      "artifact_id": "artifact-dbb2de49f71850238c86c47a235bc391",
+      "asset_id": "panda-base-location",
+      "asset_type": "location",
+      "canonical_file": "episodes/ep001/03_visual_assets/assets/panda-base-location.v05.png",
+      "fixed_traits": [
+        "成都大熊猫繁育研究基地游客竹林步道与游客步道的真实环境基调",
+        "竹林、步道、护栏、石沿与落叶等可用环境元素",
+        "游客动线安全且不干扰真实熊猫"
+      ],
+      "forbidden_drift": [
+        "不得加入可读标识、Logo 或水印",
+        "不得将游客区域改成熊猫直接互动区",
+        "不得展示触摸、投喂或惊扰真实熊猫"
+      ],
+      "sha256": "d958c682723f98d7ef31ae693ab2ca9f5ebab7b72cf58e1e27e5da8e6a8c9924",
+      "source_file": "assets/panda-base-location.png",
+      "variable_traits": [
+        "竹叶、落叶和阵风的运动",
+        "帽子越栏、石沿追逐、空白小木牌等剧情摆放",
+        "追逐镜头的低机位和前景遮挡"
+      ]
+    },
+    {
+      "applicable_segments": [
+        "s03"
+      ],
+      "artifact_id": "artifact-aeef8feb82dc5c988451809628dfe6bb",
+      "asset_id": "kuanzhai-location",
+      "asset_type": "location",
+      "canonical_file": "episodes/ep001/03_visual_assets/assets/kuanzhai-location.v03.png",
+      "fixed_traits": [
+        "宽窄巷子川西院落的灰砖墙、木门、院落与盖碗茶桌环境基调",
+        "无文字纸伞、竹叶和灰砖纹理可作为前景遮挡",
+        "承接前段向前追逐的空间方向"
+      ],
+      "forbidden_drift": [
+        "不得加入可读店招、标牌、Logo 或水印",
+        "不得将川西院落替换为非成都风貌",
+        "不得中断从 s02 进入 s03 的同向追逐连续性"
+      ],
+      "sha256": "95bcf19339334dd36172aa438eebd098f260a34139eb59b9304dbeaf3f0f9fe9",
+      "source_file": "assets/kuanzhai-location.png",
+      "variable_traits": [
+        "纸伞、竹叶、热气与前景遮挡的景别",
+        "角色和帽子在入口、院落、竹椅旁的移动位置"
+      ]
+    },
+    {
+      "applicable_segments": [
+        "s04",
+        "s05"
+      ],
+      "artifact_id": "artifact-61f8c872107b5d95ad1f425c5511b571",
+      "asset_id": "chuanchuan-location",
+      "asset_type": "location",
+      "canonical_file": "episodes/ep001/03_visual_assets/assets/chuanchuan-location.v01.png",
+      "fixed_traits": [
+        "奎星楼街市井串串香店及安全空处的真实环境基调",
+        "无文字遮棚、串串竹签、锅具与香气热气等可用环境元素",
+        "锅具保持稳定、安全，角色在安全空处活动"
+      ],
+      "forbidden_drift": [
+        "不得加入可读店招、菜单、Logo 或水印",
+        "不得让角色碰翻锅具或造成危险",
+        "不得把场景替换为非成都街市串串香环境"
+      ],
+      "sha256": "503c856a6659be334bffadd8c6f81005afda20b84ee955fb9a98dc3cfccdd519",
+      "source_file": "assets/chuanchuan-location.png",
+      "variable_traits": [
+        "帽子在遮棚边缘、热气和角色间的相对位置",
+        "闻香、拖竹签、稳竹签、接帽和定格的镜头构图"
+      ]
+    },
+    {
+      "applicable_segments": [
+        "s01",
+        "s02",
+        "s03",
+        "s04",
+        "s05"
+      ],
+      "artifact_id": "artifact-6b37290329505ac7a7b24635d2a1a7d9",
+      "asset_id": "phibee-hat",
+      "asset_type": "prop",
+      "canonical_file": "episodes/ep001/03_visual_assets/assets/phibee-hat.v07.png",
+      "fixed_traits": [
+        "菲比啾比既有帽子的外形、颜色、材质和装饰",
+        "作为单一连续剧情道具，必须是同一顶帽子"
+      ],
+      "forbidden_drift": [
+        "不得变成另一种帽型、颜色、材质或装饰",
+        "不得复制为多顶帽子、无故消失或跳跃位置",
+        "不得添加可读文字、Logo 或水印"
+      ],
+      "sha256": "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b",
+      "source_file": "assets/phibee-hat.png",
+      "variable_traits": [
+        "s01 开始佩戴、被风卷走，s02-s04 处于飞行或被接住状态，s05 戴回角色头上",
+        "随阵风、热气和追逐改变位置、朝向与轻微动态"
+      ]
+    }
+  ],
+  "catalog_role": "visual_designer",
+  "episode_id": "ep001",
+  "reuse_policy": "All canonical files are byte-for-byte copies of their locked reuse- PNG inputs; no new image was generated.",
+  "schema_version": "1.0"
+}

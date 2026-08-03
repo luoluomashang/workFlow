@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "run_id": "run-ceb2493a2db45285b47ac4f8f3168520",
+  "segment_id": "ep001-s03",
+  "prompt_artifact_id": "artifact-449a688551b45d95b307c146c158c11a",
+  "prompt_sha256": "0fec54a6d13bb60ece3dcb9c90906115f0f545c806e27202c5f8f0489fecc99e",
+  "grid_artifact_id": "artifact-fc4f5c9d7db35934a3876d02c6c58342",
+  "grid_sha256": "e59cfa97b5c4be73ceb6d85e1655b967dc27e80657822e32f4f01528695234e3",
+  "character_hashes": {
+    "artifact-54e14fc5d058570490415008be0f4d7b": "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+    "artifact-057c846d102056ecadab10190928c653": "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d"
+  },
+  "shot_mappings": [
+    {"shot_number": 1, "panel_id": "ep001-s03-p01"},
+    {"shot_number": 2, "panel_id": "ep001-s03-p02"},
+    {"shot_number": 3, "panel_id": "ep001-s03-p03"}
+  ],
+  "issues": [],
+  "checks": {
+    "stable_character_design_only": "PASS",
+    "atmosphere_three_part_structure": "PASS",
+    "separate_shot_size_and_composition": "PASS",
+    "camera_instruction_clarity": "PASS",
+    "ordered_action_dialogue_and_sound": "PASS",
+    "storyboard_mapping": "PASS",
+    "character_identity": "PASS",
+    "text_logo_watermark_absence": "PASS",
+    "compile_seedance_prompt_byte_identity": "PASS"
+  }
+}

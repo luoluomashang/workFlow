@@ -1,0 +1,115 @@
+{
+  "assets": [
+    {
+      "applicable_segments": [
+        "seg-001",
+        "seg-002",
+        "seg-003",
+        "seg-004",
+        "seg-005",
+        "seg-006"
+      ],
+      "artifact_id": "artifact-29a78965fd6f5a689d92c455a271f64f",
+      "asset_id": "character-daniya",
+      "asset_type": "character",
+      "canonical_file": "episodes/ep001/03_visual_assets/assets/character-daniya.v01.png",
+      "fixed_traits": [
+        "二转三高品质动漫游戏CG形态，禁止转为真人或真人Cosplay",
+        "粉色长发并在卷曲发梢过渡为淡紫与冰蓝色，头顶有环形呆毛",
+        "蓝紫色眼睛、黑色细发箍与蓝色金属发饰，面部比例保持日系游戏角色特征",
+        "白色分层束身礼裙、黑色金纹荷叶短裙与深蓝星空纹内衬",
+        "粉色分离袖和带星形镂空及流苏的长款不对称外摆",
+        "鲜红手套、金色链饰与黑色小玩偶配件、黑色蝴蝶结系带鞋",
+        "温柔而自信的神态与纤细优雅的整体轮廓"
+      ],
+      "forbidden_drift": [
+        "不得真人化、写实人脸化或变成Cosplay摄影",
+        "不得改变粉蓝渐变长发、蓝紫眼睛或核心面部身份",
+        "不得替换、简化或移除白黑金礼裙、粉色星形外摆、红手套和深蓝星空内衬",
+        "不得丢失金链黑色玩偶配件、发饰或黑色系带鞋",
+        "不得出现多余角色、文字、可读UI、Logo或水印"
+      ],
+      "reference_name": "达妮娅",
+      "sha256": "20799cbcad21be79453e913a7b85442af78aed7a19eadbba892a52d25bc7341f",
+      "source_file": "assets/character-daniya.png",
+      "variable_traits": [
+        "表情可在惊讶、好奇、调笑、羞红和明确心动之间变化",
+        "姿势可随跌落、观察、靠近、握手和驻足动作变化",
+        "头发与外摆可以随坠落或走动产生合理运动",
+        "角色受现实卧室冷蓝窗光与暖色台灯影响时可产生匹配的环境光"
+      ]
+    },
+    {
+      "applicable_segments": [
+        "seg-001",
+        "seg-002",
+        "seg-003",
+        "seg-004",
+        "seg-005",
+        "seg-006"
+      ],
+      "artifact_id": "artifact-41ac57417c87527fb1c67bbdaa1fbed1",
+      "asset_id": "location-player-bedroom",
+      "asset_type": "location",
+      "canonical_file": "episodes/ep001/03_visual_assets/assets/location-player-bedroom.v03.png",
+      "fixed_traits": [
+        "现代真实世界卧室，整体采用电影级写实室内摄影质感",
+        "电脑桌与床位于同一连续空间，第一人称坐在桌前即可直接看见床",
+        "显示器位于左前景，床位于右侧或中后景，二者之间保留可供角色走近的通道",
+        "床铺上方拥有宽阔、无遮挡的墙面与空气负空间，供裂缝出现和角色坠落",
+        "夜间冷蓝窗光与暖色台灯共同照明，空间尺度和家具材质真实可信",
+        "显示器仅有无文字的深色抽象光，房间内无品牌标识"
+      ],
+      "forbidden_drift": [
+        "不得把卧室改成幻想世界、酒店套房、多个房间或无法连通的空间",
+        "不得交换或移除桌、显示器、床与床上方负空间的核心布局关系",
+        "不得加入第三人称玩家面孔、额外人物或镜中人物",
+        "不得在屏幕或物件上出现可读文字、品牌、Logo或水印",
+        "不得使用鱼眼畸变、失真家具或不合理尺度"
+      ],
+      "sha256": "26c7ea1059a4ea46e826f8019d3c73f105e62cff0d83d26d3468db7b929b5205",
+      "source_file": "assets/location-player-bedroom.png",
+      "variable_traits": [
+        "镜头可在第一人称坐姿视点内轻微摇移、抬头或靠近",
+        "窗外冷光、台灯暖光和显示器微光可随情节变化强弱",
+        "桌面杯子、键盘、鼠标和少量生活物件可在不改变布局时做轻微连续性调整",
+        "床品可因角色坠落产生自然褶皱与回弹"
+      ]
+    },
+    {
+      "applicable_segments": [
+        "seg-001",
+        "seg-002",
+        "seg-003",
+        "seg-004",
+        "seg-005",
+        "seg-006"
+      ],
+      "artifact_id": "artifact-0fc917e812ea56c7b16f4b9a7f344062",
+      "asset_id": "effect-void-rift",
+      "asset_type": "prop",
+      "canonical_file": "episodes/ep001/03_visual_assets/assets/effect-void-rift.v02.png",
+      "fixed_traits": [
+        "单一横向椭圆状空间裂缝，中央为具有纵深感的纯黑虚空核心",
+        "边缘由粉色、淡紫色与冰蓝色的多层回声光环构成",
+        "外轮廓不规则但优雅，兼具二维线性节奏与三维体积光",
+        "仅使用少量细碎粒子、光丝和空间扭曲弧线，保持清晰轮廓",
+        "整体神秘、不稳定而美丽，不呈现火焰或法阵语义"
+      ],
+      "forbidden_drift": [
+        "不得变成橙色火焰传送门、完整圆形法阵或星系风景",
+        "不得加入符文、字母、可读文字、游戏Logo或水印",
+        "不得在裂缝内部加入人物剪影、建筑或额外物体",
+        "不得让过量烟雾或粒子遮蔽黑色核心和粉蓝回声环"
+      ],
+      "sha256": "e2a576a2543274427eaa914f387d14708e1b50ec6701db3998fa727f40efd6af",
+      "source_file": "assets/effect-void-rift.png",
+      "variable_traits": [
+        "裂缝可随开启、扩张、稳定和闭合改变尺寸与亮度",
+        "粉蓝回声环可轻微旋转、脉动或产生波纹延迟",
+        "粒子数量和漂移方向可配合坠落冲击与通道关闭",
+        "在卧室中可向墙面、床品与达妮娅边缘投射粉蓝色环境光"
+      ]
+    }
+  ]
+}

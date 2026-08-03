@@ -1,0 +1,416 @@
+{
+  "allowed_input_paths": [
+    "episodes/ep001/02_segments/segments.v01.json",
+    "episodes/ep001/03_visual_assets/characters/blue_fighter/reference.v01.png",
+    "episodes/ep001/03_visual_assets/characters/red_fighter/reference.v02.png",
+    "task_packets/run-a80c36cb9b08551b95e196cd6284b8e7/skill/SKILL.md",
+    "task_packets/run-a80c36cb9b08551b95e196cd6284b8e7/skill/examples/good-bad-pairs.md",
+    "task_packets/run-a80c36cb9b08551b95e196cd6284b8e7/skill/references/audiovisual-causality.md",
+    "task_packets/run-a80c36cb9b08551b95e196cd6284b8e7/skill/references/professional-role-prompts.md",
+    "task_packets/run-a80c36cb9b08551b95e196cd6284b8e7/skill/references/reference-prompt-analysis.md",
+    "task_packets/run-a80c36cb9b08551b95e196cd6284b8e7/skill/references/seedance-prompt-grammar.md",
+    "task_packets/run-a80c36cb9b08551b95e196cd6284b8e7/skill/references/source-attribution.md"
+  ],
+  "allowed_output_root": "staging/agent-runs/run-a80c36cb9b08551b95e196cd6284b8e7",
+  "character_bindings": [
+    {
+      "artifact_id": "artifact-935c1a42d610535cbec81664ea28a322",
+      "fixed_traits": [
+        "约30岁的成年虚构男性，人物身份、五官与年龄感四段保持一致",
+        "较矮壮的爆发型力量选手，宽肩、厚躯干、粗壮四肢",
+        "温暖中等肤色，方形脸，黑色极短寸发",
+        "暗绯红无袖压缩上衣",
+        "黑色格斗短裤，带低调暗红拼片",
+        "红色手绑带，赤脚",
+        "沉稳、克制、具有压迫感"
+      ],
+      "logical_asset_id": "character-red-fighter",
+      "reference_name": "红方",
+      "relative_path": "episodes/ep001/03_visual_assets/characters/red_fighter/reference.v02.png",
+      "sha256": "366b93272ad6d8ff9f198eb19c9077297f40a264d38a7520f0fd7453fd0c708f"
+    },
+    {
+      "artifact_id": "artifact-a44bcdd63e7b5fc79a60cc2a3cacd5c2",
+      "fixed_traits": [
+        "约28岁的成年虚构男性，人物身份、五官与年龄感四段保持一致",
+        "明显更高、更精瘦的灵活反击型选手，长臂长腿",
+        "深棕肤色，高颧骨，短而紧密的黑色卷发",
+        "深海军蓝短袖压缩上衣",
+        "石板灰格斗短裤，带低调暗蓝拼片",
+        "蓝色手绑带，赤脚",
+        "冷静、警觉、敏捷"
+      ],
+      "logical_asset_id": "character-blue-fighter",
+      "reference_name": "蓝方",
+      "relative_path": "episodes/ep001/03_visual_assets/characters/blue_fighter/reference.v01.png",
+      "sha256": "a0017572b68f32adcbb8235f9f7abcdb09d84da67b9d17b7245a9d28e6321609"
+    }
+  ],
+  "created_at": "2026-08-02T08:19:22+00:00",
+  "decision_rules": [
+    "依据批准的分段节拍先编写预演草稿，并使用确定性的 preflight-beat 绑定保留可追溯性。",
+    "预演草稿不得冒充正式提示词或门禁证据；分镜完成后仍须重新编译并审查正式提示词。"
+  ],
+  "forbidden_behaviors": [
+    "不得添加未批准事件、目标、结果或对白意图。",
+    "不得把镜内计时、内部 ID 或计划账本泄漏到最终 Seedance 提示词。",
+    "不得把项目时间预算表述为官方 Seedance 参数。"
+  ],
+  "locked_input_artifact_ids": {
+    "episodes/ep001/02_segments/segments.v01.json": "artifact-610d015fc0e75f208690b058e986f574",
+    "episodes/ep001/03_visual_assets/characters/blue_fighter/reference.v01.png": "artifact-a44bcdd63e7b5fc79a60cc2a3cacd5c2",
+    "episodes/ep001/03_visual_assets/characters/red_fighter/reference.v02.png": "artifact-935c1a42d610535cbec81664ea28a322"
+  },
+  "locked_input_hashes": {
+    "episodes/ep001/02_segments/segments.v01.json": "66419e822a6e462390b084976b84b8efed9d49ec14394144c3fcf4bd6d64ebe6",
+    "episodes/ep001/03_visual_assets/characters/blue_fighter/reference.v01.png": "a0017572b68f32adcbb8235f9f7abcdb09d84da67b9d17b7245a9d28e6321609",
+    "episodes/ep001/03_visual_assets/characters/red_fighter/reference.v02.png": "366b93272ad6d8ff9f198eb19c9077297f40a264d38a7520f0fd7453fd0c708f",
+    "task_packets/run-a80c36cb9b08551b95e196cd6284b8e7/skill/SKILL.md": "460a702036118617539f6dbaa1a1dc63ccf60e372f8ff617ac7462d3735f451a",
+    "task_packets/run-a80c36cb9b08551b95e196cd6284b8e7/skill/examples/good-bad-pairs.md": "3c60d88c035b5045eac668603f59f530b7b891e85be685f937144985ba94fa06",
+    "task_packets/run-a80c36cb9b08551b95e196cd6284b8e7/skill/references/audiovisual-causality.md": "6dc0a53fd71bd5fbe83144703fe43facec9eedbacef2bfac536ca03b72c4a752",
+    "task_packets/run-a80c36cb9b08551b95e196cd6284b8e7/skill/references/professional-role-prompts.md": "e1809513f13bff5b44952b268c155aab39a2b708457abaa9aa7d1c05f0e57558",
+    "task_packets/run-a80c36cb9b08551b95e196cd6284b8e7/skill/references/reference-prompt-analysis.md": "3e896dca4f318dc5eac2e4e4cd86c023991b17df4fed562576c00c43778e92cb",
+    "task_packets/run-a80c36cb9b08551b95e196cd6284b8e7/skill/references/seedance-prompt-grammar.md": "330ca6d8be4b8a7a7f112bb278a24624be320ba7d10157c856f713dc2378a824",
+    "task_packets/run-a80c36cb9b08551b95e196cd6284b8e7/skill/references/source-attribution.md": "6c610fcf2baaa4ca04260290b66dc301ba8889575e8a271b4dfd5653e96dbef2"
+  },
+  "output_contract": {
+    "Seedance提示词.txt": {
+      "constraints": "actions, reactions, dialogue, ambience and foley must appear in occurrence order inside 画面内容; never emit a separate 声音 block, a 镜头功能 field, @图片 references, braces, subtitles, readable text, logos or watermarks",
+      "required_atmosphere_labels": [
+        "风格核心",
+        "视觉基调",
+        "色彩与影调"
+      ],
+      "required_sections": [
+        "基础设定",
+        "氛围与画质",
+        "画面内容",
+        "生成限制"
+      ],
+      "required_shot_labels": [
+        "景别",
+        "构图",
+        "运镜手法",
+        "画面内容"
+      ],
+      "type": "text"
+    },
+    "draft_status": {
+      "artifact_types": [
+        "SEEDANCE_PROMPT_PREFLIGHT_SOURCE",
+        "SEEDANCE_PROMPT_PREFLIGHT"
+      ],
+      "binding_scheme": "preflight-beat-NNN / preflight-beat-NNN-info-NN",
+      "evidence_boundary": "draft only; never valid STORYBOARD_GATE evidence or a generation package input; formal storyboard-bound prompt and review remain required"
+    },
+    "prompt_source.json": {
+      "beat_contract": {
+        "dialogue_fields": [
+          "kind",
+          "speaker",
+          "tone",
+          "text",
+          "information_point_ids"
+        ],
+        "forbidden_internal_timing": [
+          "前N秒",
+          "随后N秒",
+          "最后N秒",
+          "第N秒",
+          "numeric internal ranges"
+        ],
+        "information_point_ids": "non-empty bindings to deterministic prompt_preflight_bindings derived from the approved segment rhythm plan",
+        "non_dialogue_fields": [
+          "kind",
+          "character (optional)",
+          "description",
+          "information_point_ids"
+        ]
+      },
+      "character_contract": {
+        "binding": "exact equality with bound approved VISUAL_ASSET.media_metadata.fixed_traits",
+        "empty_compile": "外观以当前批准角色图为唯一依据",
+        "fixed_traits_type": "ordered list of non-empty strings"
+      },
+      "constraints": {
+        "atmosphere_and_quality": "use exactly style_core, visual_tone and color_and_lighting",
+        "beats": "preserve the intended occurrence order of action, reaction, event, dialogue and synchronous natural sound",
+        "fixed_traits": "must exactly equal the ordered media_metadata.fixed_traits on the bound current approved character VISUAL_ASSET; do not add, remove, rewrite, reorder or substitute traits",
+        "internal_data": "information_point_ids and storyboard temporal planning metadata are validation-only and never compile into prompt prose",
+        "shot_structure": "keep shot_size and composition separate; camera remains one plain-language directing field; do not add shot_function"
+      },
+      "required_atmosphere_fields": [
+        "style_core",
+        "visual_tone",
+        "color_and_lighting"
+      ],
+      "required_character_fields": [
+        "name",
+        "visual_asset_id",
+        "fixed_traits"
+      ],
+      "required_root_fields": [
+        "schema_version",
+        "segment_id",
+        "duration_seconds",
+        "scene",
+        "atmosphere_and_quality",
+        "characters",
+        "shots"
+      ],
+      "required_shot_fields": [
+        "shot_number",
+        "panel_id",
+        "start_seconds",
+        "end_seconds",
+        "shot_size",
+        "composition",
+        "camera",
+        "beats"
+      ],
+      "schema_version": "3.0",
+      "type": "object"
+    }
+  },
+  "parent_episode_id": "ep001",
+  "path_resolution": "Resolve allowed_input_paths and allowed_output_root relative to the project root containing task_packets; from an absolute task.json path, the project root is Path(task_json).parents[2].",
+  "professional_identity": "Seedance视听提示词导演",
+  "professional_principles": [
+    "信息点是可见状态变化；重复运动仅在距离、方向、障碍、姿态、关系或对象改变时重新计数。",
+    "纯氛围、运镜或形容词不能填补叙事信息缺口；声音必须有可见原因或可见反应。",
+    "只使用已批准事件、目标、结果和对白意图。"
+  ],
+  "prompt_preflight_bindings": [
+    {
+      "end_seconds": 1.5,
+      "information_point_ids": [
+        "preflight-beat-001-info-01",
+        "preflight-beat-001-info-02"
+      ],
+      "panel_id": "preflight-beat-001",
+      "start_seconds": 0.0,
+      "story_beat": "红方前脚轻进半步，以前手刺拳直取蓝方面部作试探；蓝方重心移向后腿，上身沿拳路向后仰开，双脚位置基本不变，让拳锋从面前掠过。"
+    },
+    {
+      "end_seconds": 3.0,
+      "information_point_ids": [
+        "preflight-beat-002-info-01",
+        "preflight-beat-002-info-02"
+      ],
+      "panel_id": "preflight-beat-002",
+      "start_seconds": 1.5,
+      "story_beat": "红方顺势转髋送肩打出后手右直拳；蓝方向自身右侧略偏头，同时用前臂由内向外拨开来拳，使拳路越过其左肩外侧。"
+    },
+    {
+      "end_seconds": 4.5,
+      "information_point_ids": [
+        "preflight-beat-003-info-01",
+        "preflight-beat-003-info-02"
+      ],
+      "panel_id": "preflight-beat-003",
+      "start_seconds": 3.0,
+      "story_beat": "蓝方借拨挡后的回转踏近，左臂屈肘划短弧打出左勾拳；红方收下巴、抬右前臂贴近太阳穴，以肘臂承接并封住拳路。"
+    },
+    {
+      "end_seconds": 6.0,
+      "information_point_ids": [
+        "preflight-beat-004-info-01",
+        "preflight-beat-004-info-02"
+      ],
+      "panel_id": "preflight-beat-004",
+      "start_seconds": 4.5,
+      "story_beat": "蓝方上身保持警戒，转髋以右腿向红方前腿外侧低扫；红方及时把受击侧膝盖提至腰前、小腿斜收，用胫骨外侧完成硬朗但克制的防守接触。"
+    },
+    {
+      "end_seconds": 8.0,
+      "information_point_ids": [
+        "preflight-beat-005-info-01",
+        "preflight-beat-005-info-02",
+        "preflight-beat-005-info-03"
+      ],
+      "panel_id": "preflight-beat-005",
+      "start_seconds": 6.0,
+      "story_beat": "红方防守腿落地站稳后立刻提起另一膝，髋部向前送出直线前踢，脚掌控制性顶向蓝方躯干；蓝方双臂护身并连续后退两步卸力。"
+    },
+    {
+      "end_seconds": 9.5,
+      "information_point_ids": [
+        "preflight-beat-006-info-01",
+        "preflight-beat-006-info-02",
+        "preflight-beat-006-info-03"
+      ],
+      "panel_id": "preflight-beat-006",
+      "start_seconds": 8.0,
+      "story_beat": "红方随蓝方退势前压一步，肩髋同转打出横向摆拳；蓝方屈膝降重心，上身从拳弧下方下潜穿过，摆拳明确落空。"
+    },
+    {
+      "end_seconds": 11.0,
+      "information_point_ids": [
+        "preflight-beat-007-info-01",
+        "preflight-beat-007-info-02",
+        "preflight-beat-007-info-03"
+      ],
+      "panel_id": "preflight-beat-007",
+      "start_seconds": 9.5,
+      "story_beat": "蓝方从下潜位置沿红方近侧起身，收紧左肘打出短促身体勾拳；红方将躯干转开并向外侧移一步，让接触被侧移和旋身化解，不夸张受伤。"
+    },
+    {
+      "end_seconds": 13.0,
+      "information_point_ids": [
+        "preflight-beat-008-info-01",
+        "preflight-beat-008-info-02",
+        "preflight-beat-008-info-03"
+      ],
+      "panel_id": "preflight-beat-008",
+      "start_seconds": 11.0,
+      "story_beat": "红方借侧步旋转躯干，回头确认距离后送出水平转身肘；蓝方双前臂在头侧合拢格挡，红方肘尖在护架处受控停住，形成清晰接触但不造成伤害。"
+    },
+    {
+      "end_seconds": 15.0,
+      "information_point_ids": [
+        "preflight-beat-009-info-01",
+        "preflight-beat-009-info-02",
+        "preflight-beat-009-info-03"
+      ],
+      "panel_id": "preflight-beat-009",
+      "start_seconds": 13.0,
+      "story_beat": "两人立即各退一步半，恢复安全距离，双手回到护架，重心稳定，再次形成与开场方向一致的对峙姿态。"
+    }
+  ],
+  "required_outputs": [
+    "prompt_source.json",
+    "Seedance提示词.txt"
+  ],
+  "required_tool": null,
+  "role": "seedance_prompt_designer",
+  "run_id": "run-a80c36cb9b08551b95e196cd6284b8e7",
+  "scope": {
+    "id": "A2",
+    "type": "segment"
+  },
+  "segment": {
+    "active_approved_video_artifact_id": null,
+    "active_raw_video_artifact_id": null,
+    "active_seedance_task_artifact_id": null,
+    "active_storyboard_artifact_id": null,
+    "character_asset_ids": [
+      "character-red-fighter",
+      "character-blue-fighter"
+    ],
+    "current_phase": "PLANNED",
+    "dialogue_intent": [],
+    "entry_state": "现代拳馆；稳定电影灯光；红方位于画面左侧、蓝方位于画面右侧，相距约两臂；双方全身与双脚可见，徒手、赤脚、双手护架、重心稳定、面向彼此对峙；角色外观、服装、护具均与批准参考一致；双方无可见伤害。",
+    "episode_id": "ep001",
+    "exit_state": "现代拳馆；稳定电影灯光；红方位于画面左侧、蓝方位于画面右侧，相距约两臂；双方全身与双脚可见，徒手、赤脚、双手护架、重心稳定、面向彼此对峙；角色外观、服装、护具均与批准参考一致；双方无可见伤害。",
+    "full_auto_redraws_used": 0,
+    "location_asset_ids": [],
+    "order": 2,
+    "panel_auto_redraws_used": {},
+    "panel_count": 9,
+    "prop_asset_ids": [],
+    "rhythm_plan": [
+      {
+        "duration_seconds": 1.5,
+        "intentional_hold": null,
+        "narrative_function": "试探并首次改变蓝方躯干姿态",
+        "required_information_points": 2,
+        "result_target_phase": "late"
+      },
+      {
+        "duration_seconds": 1.5,
+        "intentional_hold": null,
+        "narrative_function": "连续进攻并改变拳路方向",
+        "required_information_points": 2,
+        "result_target_phase": "late"
+      },
+      {
+        "duration_seconds": 1.5,
+        "intentional_hold": null,
+        "narrative_function": "攻守权转换并形成高位格挡接触",
+        "required_information_points": 2,
+        "result_target_phase": "end"
+      },
+      {
+        "duration_seconds": 1.5,
+        "intentional_hold": null,
+        "narrative_function": "低位攻击迫使红方由双脚支撑转为单腿提膝防守",
+        "required_information_points": 2,
+        "result_target_phase": "end"
+      },
+      {
+        "duration_seconds": 2.0,
+        "intentional_hold": null,
+        "narrative_function": "红方防守腿落地站稳后换另一腿前踢，蓝方后退改变双方距离",
+        "required_information_points": 3,
+        "result_target_phase": "late"
+      },
+      {
+        "duration_seconds": 1.5,
+        "intentional_hold": null,
+        "narrative_function": "红方前压追击，蓝方降低重心使摆拳落空",
+        "required_information_points": 3,
+        "result_target_phase": "end"
+      },
+      {
+        "duration_seconds": 1.5,
+        "intentional_hold": null,
+        "narrative_function": "蓝方由低位起身反击，红方向外侧步并转开躯干卸力",
+        "required_information_points": 3,
+        "result_target_phase": "end"
+      },
+      {
+        "duration_seconds": 2.0,
+        "intentional_hold": null,
+        "narrative_function": "红方承接既有侧步旋身送肘，蓝方合拢双臂格挡并在护架处止住接触",
+        "required_information_points": 3,
+        "result_target_phase": "end"
+      },
+      {
+        "duration_seconds": 2.0,
+        "intentional_hold": null,
+        "narrative_function": "双方退开、恢复护架与稳定重心，重建开场同向对峙状态",
+        "required_information_points": 3,
+        "result_target_phase": "end"
+      }
+    ],
+    "segment_id": "A2",
+    "story_beats": [
+      "红方前脚轻进半步，以前手刺拳直取蓝方面部作试探；蓝方重心移向后腿，上身沿拳路向后仰开，双脚位置基本不变，让拳锋从面前掠过。",
+      "红方顺势转髋送肩打出后手右直拳；蓝方向自身右侧略偏头，同时用前臂由内向外拨开来拳，使拳路越过其左肩外侧。",
+      "蓝方借拨挡后的回转踏近，左臂屈肘划短弧打出左勾拳；红方收下巴、抬右前臂贴近太阳穴，以肘臂承接并封住拳路。",
+      "蓝方上身保持警戒，转髋以右腿向红方前腿外侧低扫；红方及时把受击侧膝盖提至腰前、小腿斜收，用胫骨外侧完成硬朗但克制的防守接触。",
+      "红方防守腿落地站稳后立刻提起另一膝，髋部向前送出直线前踢，脚掌控制性顶向蓝方躯干；蓝方双臂护身并连续后退两步卸力。",
+      "红方随蓝方退势前压一步，肩髋同转打出横向摆拳；蓝方屈膝降重心，上身从拳弧下方下潜穿过，摆拳明确落空。",
+      "蓝方从下潜位置沿红方近侧起身，收紧左肘打出短促身体勾拳；红方将躯干转开并向外侧移一步，让接触被侧移和旋身化解，不夸张受伤。",
+      "红方借侧步旋转躯干，回头确认距离后送出水平转身肘；蓝方双前臂在头侧合拢格挡，红方肘尖在护架处受控停住，形成清晰接触但不造成伤害。",
+      "两人立即各退一步半，恢复安全距离，双手回到护架，重心稳定，再次形成与开场方向一致的对峙姿态。"
+    ],
+    "target_duration_seconds": 15.0,
+    "time_range": "2",
+    "visual_continuity": {
+      "camera_mode": "固定全景",
+      "rules": "摄影机在拳馆一侧平视固定；焦段、构图、机位、景别锁定；两人全身和双脚始终同框；不推拉、不摇移、不跟拍、不变焦、不切镜。",
+      "transition": "本段第9拍在镜内恢复规范化开场状态；下一段从完全相同状态独立重置。"
+    }
+  },
+  "skill_input_hashes": {
+    "task_packets/run-a80c36cb9b08551b95e196cd6284b8e7/skill/SKILL.md": "460a702036118617539f6dbaa1a1dc63ccf60e372f8ff617ac7462d3735f451a",
+    "task_packets/run-a80c36cb9b08551b95e196cd6284b8e7/skill/examples/good-bad-pairs.md": "3c60d88c035b5045eac668603f59f530b7b891e85be685f937144985ba94fa06",
+    "task_packets/run-a80c36cb9b08551b95e196cd6284b8e7/skill/references/audiovisual-causality.md": "6dc0a53fd71bd5fbe83144703fe43facec9eedbacef2bfac536ca03b72c4a752",
+    "task_packets/run-a80c36cb9b08551b95e196cd6284b8e7/skill/references/professional-role-prompts.md": "e1809513f13bff5b44952b268c155aab39a2b708457abaa9aa7d1c05f0e57558",
+    "task_packets/run-a80c36cb9b08551b95e196cd6284b8e7/skill/references/reference-prompt-analysis.md": "3e896dca4f318dc5eac2e4e4cd86c023991b17df4fed562576c00c43778e92cb",
+    "task_packets/run-a80c36cb9b08551b95e196cd6284b8e7/skill/references/seedance-prompt-grammar.md": "330ca6d8be4b8a7a7f112bb278a24624be320ba7d10157c856f713dc2378a824",
+    "task_packets/run-a80c36cb9b08551b95e196cd6284b8e7/skill/references/source-attribution.md": "6c610fcf2baaa4ca04260290b66dc301ba8889575e8a271b4dfd5653e96dbef2"
+  },
+  "skill_inputs": [
+    "task_packets/run-a80c36cb9b08551b95e196cd6284b8e7/skill/SKILL.md",
+    "task_packets/run-a80c36cb9b08551b95e196cd6284b8e7/skill/references/professional-role-prompts.md",
+    "task_packets/run-a80c36cb9b08551b95e196cd6284b8e7/skill/references/seedance-prompt-grammar.md",
+    "task_packets/run-a80c36cb9b08551b95e196cd6284b8e7/skill/references/audiovisual-causality.md",
+    "task_packets/run-a80c36cb9b08551b95e196cd6284b8e7/skill/references/reference-prompt-analysis.md",
+    "task_packets/run-a80c36cb9b08551b95e196cd6284b8e7/skill/references/source-attribution.md",
+    "task_packets/run-a80c36cb9b08551b95e196cd6284b8e7/skill/examples/good-bad-pairs.md"
+  ],
+  "skill_version": "1.1.0",
+  "stage": "seedance_prompt_preflight"
+}

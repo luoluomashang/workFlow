@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "segment_id": "ep001-s02",
+  "duration_seconds": 15.0,
+  "scene": "熊猫基地同一条湿石板游客步道，低护栏、石沿、落叶和一块完全空白的小木牌依次位于右向路线。唯一帽子始终飞在无帽的两人前方。",
+  "look_and_feel": "Q版2D原画与平面材质，低机位强调小玩偶尺度、石沿高度和地面接触阴影。画面从左前方持续导向右后方，风、落叶摩擦和脚步声延续追逐。空白木牌保持纯净无图案。",
+  "characters": [
+    {"name": "菲比啾比", "visual_asset_id": "artifact-54e14fc5d058570490415008be0f4d7b", "persistent_rule": "金色长发、紫色大眼、白黑制服配亮蓝领带与黑手套的Q版女孩；身份、服装、平面材质和小巧玩偶尺度始终一致，性格友善又冒失。"},
+    {"name": "糯糯", "visual_asset_id": "artifact-057c846d102056ecadab10190928c653", "persistent_rule": "薄荷绿长发、半垂眼、红白和服式外套与红色蝴蝶结的Q版女孩；身份、服装、平面材质和小巧玩偶尺度始终一致，性格安静、体贴且可靠。"}
+  ],
+  "shots": [
+    {
+      "shot_number": 1, "panel_id": "ep001-s02-p01", "start_seconds": 0, "end_seconds": 5,
+      "framing_and_composition": "低机位中广景，落叶垫脚点、低护栏和石沿连成右向路线；帽子位于右上方，菲比啾比在中右跃向石沿，糯糯在左后方跟随。",
+      "camera": "镜头向右后方平移，贴着石沿跟随跃起。",
+      "beats": [
+        {"kind": "event", "description": "唯一帽子先越过低护栏，继续飞向右前方"},
+        {"kind": "action", "character": "菲比啾比", "description": "借落叶垫脚跃上石沿，前脚稳稳落向边缘"},
+        {"kind": "reaction", "character": "糯糯", "description": "沿步道保持同向追随"}
+      ]
+    },
+    {
+      "shot_number": 2, "panel_id": "ep001-s02-p02", "start_seconds": 5, "end_seconds": 10,
+      "framing_and_composition": "低机位中广景，完全空白的小木牌在左中景成为焦点；菲比啾比由中景冲往右前方，糯糯在木牌后侧扶正，帽子留在画外前方。",
+      "camera": "镜头保持原轴缓慢向右移动，掠过空白木牌。",
+      "beats": [
+        {"kind": "action", "character": "菲比啾比", "description": "无帽冲过木牌，继续追向画外前方"},
+        {"kind": "action", "character": "糯糯", "description": "停下双手扶正被碰歪的空白木牌"},
+        {"kind": "dialogue", "speaker": "糯糯", "tone": "轻声", "text": "糯糯", "synchronous_action": "扶正木牌"}
+      ]
+    },
+    {
+      "shot_number": 3, "panel_id": "ep001-s02-p03", "start_seconds": 10, "end_seconds": 15,
+      "framing_and_composition": "低机位中广景，坐起的菲比啾比位于左中前景，糯糯赶到右侧；帽子在右上前景被气流托起，步道继续指向右后方。",
+      "camera": "镜头由低处向右上方轻推，追随帽子的上扬。",
+      "beats": [
+        {"kind": "action", "character": "菲比啾比", "description": "扑向将落地的帽子却未碰到，坐起后指向前方"},
+        {"kind": "event", "description": "上升气流再次把唯一帽子带往右前方"},
+        {"kind": "reaction", "character": "糯糯", "description": "追到身边，朝同一方向伸手"},
+        {"kind": "dialogue", "speaker": "菲比啾比", "tone": "不甘又急切", "text": "菲比啾比！", "synchronous_action": "扑空后指向前方"}
+      ]
+    }
+  ]
+}

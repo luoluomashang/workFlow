@@ -1,0 +1,19 @@
+{
+  "repair-799074d00ddf4465a3ead2ea74ef0007": {
+    "created_at": "2026-08-02T14:15:05+00:00",
+    "locked_unaffected_artifacts": [],
+    "problem_statement": "seg-001 第一格的已批准节奏为 1.5 秒、3 个信息点、middle 结果阶段；在 0.5 秒离散时间下不存在合法结果落点，导致分镜时序 EARLY_RESULT。",
+    "repair_id": "repair-799074d00ddf4465a3ead2ea74ef0007",
+    "required_changes": [
+      "保持 seg-001 总长 6 秒及全部故事节拍不变，将三格节奏时长从 1.5/3.0/1.5 调整为 2.0/2.5/1.5，使第一格 middle 结果落点可合法映射。"
+    ],
+    "scope_id": "ep001",
+    "scope_type": "episode",
+    "severity": "MINOR",
+    "source_approval_id": "approval-021c9d7c9c9e45fface643be4702aa4a",
+    "status": "CANCELLED",
+    "submitted_artifact_ids": [],
+    "updated_at": "2026-08-02T14:16:35+00:00",
+    "verification_gate": "SEGMENT_GATE"
+  }
+}

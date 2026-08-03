@@ -1,0 +1,29 @@
+{
+  "allowed_input_paths": [
+    "episodes/ep001/01_script/verified_script.v02.json",
+    "episodes/ep001/01_script/verified_script.v02.md"
+  ],
+  "allowed_output_root": "staging/agent-runs/run-f284048dc6dd5461b5f15e92666b09c5",
+  "created_at": "2026-07-27T11:42:09+00:00",
+  "locked_input_artifact_ids": {
+    "episodes/ep001/01_script/verified_script.v02.json": "artifact-5e5905ca741f5338873ee1aa6ec36d61",
+    "episodes/ep001/01_script/verified_script.v02.md": "artifact-5f29ab93b49653e58c3b82fa5dc94e9c"
+  },
+  "locked_input_hashes": {
+    "episodes/ep001/01_script/verified_script.v02.json": "515bfbd8df4273a84caeb265a9bfc99489df407eb49d8cce5edcbc39c2669ef6",
+    "episodes/ep001/01_script/verified_script.v02.md": "72390347464248a6b62f79c317b9b39ca613b7dcab51de7250b80379c2321e85"
+  },
+  "parent_episode_id": "ep001",
+  "required_outputs": [
+    "visual_catalog.json"
+  ],
+  "required_tool": "imagegen_or_manual_import",
+  "role": "visual_designer",
+  "run_id": "run-f284048dc6dd5461b5f15e92666b09c5",
+  "scope": {
+    "id": "ep001",
+    "type": "episode"
+  },
+  "segment": null,
+  "stage": "visual"
+}

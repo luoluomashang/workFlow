@@ -1,0 +1,227 @@
+{
+  "panels": [
+    {
+      "action": "不可读的粉蓝抽取光由流动状态收束并定格为达妮娅影像，玩家认出结果后兴奋前倾并抬手。",
+      "camera_intent": "用稳定的坐姿广角第一视角同时建立屏幕结果、玩家可见反应和右侧床铺空间；不切反打，不出现玩家脸或反射中的脸。",
+      "character_positions": "达妮娅只作为显示器内的二转三全身动态角色影像出现；玩家只露出下方前景的双手与少量前臂，一手轻抬向屏幕、一手靠近桌沿；现实床铺为空。",
+      "composition": "16:9 写实夜间卧室坐姿第一视角；单台显示器占左侧近景，书桌形成下方前景，床与床上方完整负空间位于右侧，冷蓝窗光、暖色台灯和粉蓝屏幕光形成三层光区。",
+      "continuity_state": "段落入口：床铺平整且空着，床上方无裂缝；显示器由不可读粉蓝光效收束为达妮娅影像；桌床布局、冷暖照明保持规范资产关系。",
+      "expression": "达妮娅的屏内影像保持温柔自信；玩家不露脸，以前倾幅度、抬手和张开的手指表现惊喜。",
+      "image_artifact_id": "artifact-c48e769fcd5f5839896769d6d5b6de7f",
+      "image_path": "panels/panel_001.v01.png",
+      "image_sha256": "0eacf1617fd5678bd1c9bf454c97b113b827f692dddb25c1c466c914ee13694a",
+      "panel_id": "panel-001",
+      "sequence_index": 1,
+      "story_beat": "第一视角坐在书桌前，显示器的不可读粉蓝抽取光效定格为达妮娅动态角色影像，玩家兴奋前倾。",
+      "temporal_plan": {
+        "end_seconds": 2.0,
+        "information_points": [
+          {
+            "audio_visual_link": "电子光效的音色随屏内光束收束而变窄，声音有明确屏幕光源。",
+            "causal_link": "抽取流程到达结果阶段，屏幕光效因此开始收束。",
+            "end_seconds": 0.5,
+            "information_point_id": "seg001-ip-001",
+            "phase": "setup",
+            "progress_state": {
+              "direction_changes": false,
+              "distance_changes": false,
+              "movement_continues": false,
+              "object_state_changes": true,
+              "obstacle_changes": false,
+              "posture_changes": false,
+              "relationship_changes": false
+            },
+            "start_seconds": 0.0,
+            "visible_change": "显示器内不可读的粉蓝抽取光由扩散流动转为向中央收束。"
+          },
+          {
+            "audio_visual_link": "短促确认音与达妮娅影像定格同步，声源仍来自显示器。",
+            "causal_link": "屏幕光效完成收束，抽取成功结果由此显现为达妮娅。",
+            "end_seconds": 1.0,
+            "information_point_id": "seg001-ip-002",
+            "phase": "result",
+            "progress_state": {
+              "direction_changes": false,
+              "distance_changes": false,
+              "movement_continues": false,
+              "object_state_changes": true,
+              "obstacle_changes": false,
+              "posture_changes": false,
+              "relationship_changes": true
+            },
+            "start_seconds": 0.5,
+            "visible_change": "收束光效定格为清晰可辨但无可读界面的达妮娅动态角色影像。"
+          },
+          {
+            "audio_visual_link": "椅面和衣袖的轻响随可见前倾与抬手发生，玩家惊喜开口与姿态变化同步。",
+            "causal_link": "玩家认出屏幕中的达妮娅，抽取成功直接触发兴奋靠近。",
+            "end_seconds": 2.0,
+            "information_point_id": "seg001-ip-003",
+            "phase": "exit",
+            "progress_state": {
+              "direction_changes": false,
+              "distance_changes": true,
+              "movement_continues": false,
+              "object_state_changes": false,
+              "obstacle_changes": false,
+              "posture_changes": true,
+              "relationship_changes": false
+            },
+            "start_seconds": 1.0,
+            "visible_change": "玩家身体向显示器前倾，一只手从桌沿抬起并朝屏幕张开。"
+          }
+        ],
+        "intentional_hold": null,
+        "result_information_point_id": "seg001-ip-002",
+        "start_seconds": 0.0
+      },
+      "visual_asset_hashes": [
+        "20799cbcad21be79453e913a7b85442af78aed7a19eadbba892a52d25bc7341f",
+        "26c7ea1059a4ea46e826f8019d3c73f105e62cff0d83d26d3468db7b929b5205"
+      ]
+    },
+    {
+      "action": "玩家收回兴奋抬起的手并让双手按住桌沿，保持靠近屏幕的距离，以放慢的后半句对达妮娅作出一定会找到她的承诺。",
+      "camera_intent": "保持同轴静稳画面，让双手姿态变化承担情绪转折，并持续保留右侧空床与无异常的床上方负空间。",
+      "character_positions": "达妮娅继续仅存在于显示器内且造型不变；玩家双手由一抬一靠改为分置桌沿两侧并按稳，只有手和局部前臂可见；现实空间无人。",
+      "composition": "延续同一 16:9 坐姿第一视角和不越轴机位；显示器仍在左侧、床仍在右侧，双手分别压住下方桌沿，稳定的水平桌线强化郑重感。",
+      "continuity_state": "显示器持续显示同一达妮娅二转三影像；桌床布局、床品和冷暖光不变；床上方仍完全正常，没有粉蓝回音或黑色核心。",
+      "expression": "玩家不露脸，情绪从张开的惊喜手势转为按稳桌沿的郑重；屏内达妮娅保持同一温柔自信神态。",
+      "image_artifact_id": "artifact-583183ca664b5612b7280fb59fdfecf1",
+      "image_path": "panels/panel_002.v02.png",
+      "image_sha256": "a1ca7f2b8584d6d1a4453be8519179aed1162e4227b8444826e9e80a16068813",
+      "panel_id": "panel-002",
+      "sequence_index": 2,
+      "story_beat": "玩家的手按住桌沿，从抽取成功的惊喜转为认真，对屏幕说出一定会找到达妮娅的承诺。",
+      "temporal_plan": {
+        "end_seconds": 4.5,
+        "information_points": [
+          {
+            "audio_visual_link": "手掌接触木桌的轻响与落手动作同步，语气由快而亮转为放缓。",
+            "causal_link": "第一句惊喜落下后，玩家将注意从抽取结果转向寻找达妮娅的真实承诺。",
+            "end_seconds": 4.0,
+            "information_point_id": "seg001-ip-004",
+            "phase": "result",
+            "progress_state": {
+              "direction_changes": true,
+              "distance_changes": false,
+              "movement_continues": false,
+              "object_state_changes": false,
+              "obstacle_changes": false,
+              "posture_changes": true,
+              "relationship_changes": false
+            },
+            "start_seconds": 2.0,
+            "visible_change": "玩家抬起的手落回桌面，双手分别移到桌沿并逐渐按稳，前倾姿态从兴奋转为克制。"
+          },
+          {
+            "audio_visual_link": "后半句不抢拍，语音重音与指节收紧同步，显示器持续微光提供对话朝向。",
+            "causal_link": "郑重承诺落到核心词句，玩家以收紧的手指把意图落实为可见决心。",
+            "end_seconds": 4.5,
+            "information_point_id": "seg001-ip-005",
+            "phase": "exit",
+            "progress_state": {
+              "direction_changes": false,
+              "distance_changes": false,
+              "movement_continues": false,
+              "object_state_changes": false,
+              "obstacle_changes": false,
+              "posture_changes": true,
+              "relationship_changes": true
+            },
+            "start_seconds": 4.0,
+            "visible_change": "说到一定会找到达妮娅时，按住桌沿的手指明显收紧并稳定不移。"
+          }
+        ],
+        "intentional_hold": null,
+        "result_information_point_id": "seg001-ip-004",
+        "start_seconds": 2.0
+      },
+      "visual_asset_hashes": [
+        "20799cbcad21be79453e913a7b85442af78aed7a19eadbba892a52d25bc7341f",
+        "26c7ea1059a4ea46e826f8019d3c73f105e62cff0d83d26d3468db7b929b5205"
+      ]
+    },
+    {
+      "action": "承诺结束后显示器瞬间转为近黑，玩家手部动作被打断并把注意转向床铺；床上方仅聚起稀薄、断续、可透出墙面的粉蓝回音细线。",
+      "camera_intent": "用同一机位内的屏幕暗变、手部停顿和右侧微弱回音建立因果链，结尾明确停在完整裂缝形成之前。",
+      "character_positions": "达妮娅不再出现在已暗的屏幕，也尚未进入现实；玩家一手仍触桌沿，另一手仅抬起数厘米并停顿，只有双手与少量前臂可见；床铺保持空且平整。",
+      "composition": "同一 16:9 坐姿第一视角略把视觉重心由左侧黑掉的显示器引向右侧床上方；桌、床、窗与灯的位置不变，淡弱粉蓝细线只占床上方负空间的小部分。",
+      "continuity_state": "段落出口：显示器刚闪暗；玩家仍坐在书桌前但停止前倾；床铺空且平整；床上方只有第一缕粉蓝断续回音，无黑心、无闭合椭圆、无通道；达妮娅尚未进入现实。",
+      "expression": "玩家不露脸，以一手僵停、一手微抬和手指分开的防备姿态表现异常惊觉；现实中没有达妮娅表情。",
+      "image_artifact_id": "artifact-b66e1279dd1f5d9c8663a6e1acb13191",
+      "image_path": "panels/panel_003.v03.png",
+      "image_sha256": "41caaeddac3da340b03c1d58ca95387ddea9a3f7481e287157dac157a287fc96",
+      "panel_id": "panel-003",
+      "sequence_index": 3,
+      "story_beat": "承诺落下后显示器骤暗，玩家的注意力被异常打断，床铺上方开始聚起第一缕粉蓝回音。",
+      "temporal_plan": {
+        "end_seconds": 6.0,
+        "information_points": [
+          {
+            "audio_visual_link": "屏幕电子声随画面暗下同步截断，声音变化具有可见的屏幕状态原因。",
+            "causal_link": "玩家完成承诺后，屏幕异常断光成为现实异变的第一项可见征兆。",
+            "end_seconds": 5.0,
+            "information_point_id": "seg001-ip-006",
+            "phase": "setup",
+            "progress_state": {
+              "direction_changes": false,
+              "distance_changes": false,
+              "movement_continues": false,
+              "object_state_changes": true,
+              "obstacle_changes": false,
+              "posture_changes": false,
+              "relationship_changes": false
+            },
+            "start_seconds": 4.5,
+            "visible_change": "承诺落下的瞬间，显示器由达妮娅影像骤然变为近黑。"
+          },
+          {
+            "audio_visual_link": "衣袖摩擦与手指离桌轻响对应可见停顿和微抬，随后短暂安静强化转向。",
+            "causal_link": "显示器异常变黑打断原有注意，玩家本能停止前倾并转向异常来源。",
+            "end_seconds": 5.5,
+            "information_point_id": "seg001-ip-007",
+            "phase": "obstacle",
+            "progress_state": {
+              "direction_changes": true,
+              "distance_changes": false,
+              "movement_continues": false,
+              "object_state_changes": false,
+              "obstacle_changes": true,
+              "posture_changes": true,
+              "relationship_changes": false
+            },
+            "start_seconds": 5.0,
+            "visible_change": "玩家按桌的手势骤停，右手仅抬起数厘米并朝床铺方向张开，注意方向从屏幕转向右侧。"
+          },
+          {
+            "audio_visual_link": "极轻的回音脉冲随每一缕可见粉蓝细线亮起，音量与尚未成形的微弱效果匹配。",
+            "causal_link": "屏幕异常之后，粉蓝回音从数字媒介转移到现实空间并开始聚集，但尚未形成通道。",
+            "end_seconds": 6.0,
+            "information_point_id": "seg001-ip-008",
+            "phase": "result",
+            "progress_state": {
+              "direction_changes": false,
+              "distance_changes": false,
+              "movement_continues": false,
+              "object_state_changes": true,
+              "obstacle_changes": false,
+              "posture_changes": false,
+              "relationship_changes": true
+            },
+            "start_seconds": 5.5,
+            "visible_change": "床铺上方空气中出现第一缕稀薄粉蓝光丝和少量不闭合回音弧，墙面仍清晰可见。"
+          }
+        ],
+        "intentional_hold": null,
+        "result_information_point_id": "seg001-ip-008",
+        "start_seconds": 4.5
+      },
+      "visual_asset_hashes": [
+        "26c7ea1059a4ea46e826f8019d3c73f105e62cff0d83d26d3468db7b929b5205",
+        "e2a576a2543274427eaa914f387d14708e1b50ec6701db3998fa727f40efd6af"
+      ]
+    }
+  ],
+  "segment_id": "seg-001"
+}

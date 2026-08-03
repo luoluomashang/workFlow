@@ -1,0 +1,89 @@
+{
+  "panels": [
+    {
+      "action": "糯糯踮脚把原帽以正确前向朝向端正戴回菲比啾比头顶，并扶正前帽檐；菲比啾比仍双手抱住已稳定竹签。",
+      "camera_intent": "与 s04 末格同一桌面高度、同一斜向相机方向和同一近中景，不发生空间跳切。",
+      "character_positions": "菲比啾比仍在桌面左中、空盘后方；糯糯仍在其后方偏右；两人均保持约20–30厘米高度，绝不切到桌下地面。",
+      "composition": "严格续接 ep001-s04 的正式末格：同一桌面高度的斜向近景，前方空盘与竹签、左前竹椅、右后红油锅和蒸汽均保留；糯糯在桌面右后侧为菲比啾比戴帽。",
+      "continuity_state": "跨段起点锁定：空盘位于桌面前方内侧，竹签稳定，角色全在桌面，暖色店灯、冷色街光、红油锅和后景蒸汽方向均延续 s04 末格。",
+      "expression": "糯糯安静专注；菲比啾比在帽子落位时自然安静。",
+      "image_artifact_id": "artifact-649553cc47eb51c2ab1ee73df6469c09",
+      "image_path": "panels/panel_001.v01.png",
+      "image_sha256": "2e5404bcb45832d659f5de5db4b13c6a7019430fdddb0e732e28340f9b86dc24",
+      "panel_id": "ep001-s05-p001",
+      "sequence_index": 1,
+      "story_beat": "糯糯在同一桌椅位置踮脚，将帽子按原朝向端正戴回并扶正帽檐。",
+      "visual_asset_hashes": [
+        "503c856a6659be334bffadd8c6f81005afda20b84ee955fb9a98dc3cfccdd519",
+        "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+        "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+        "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+        "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b"
+      ]
+    },
+    {
+      "action": "菲比啾比松开稳定竹签，恢复克制的礼貌站姿，以眼神环顾帽子、竹签和周围。",
+      "camera_intent": "固定桌面高度和相机方向，以人物脸部表演为重点，同时保留前景空盘与竹签作连续性证据。",
+      "character_positions": "菲比啾比在原桌面位置略向前站直，糯糯仍在其后右侧；两人的尺度和左右关系不变。",
+      "composition": "相同桌面斜向近景：空盘和竹签仍在桌面前方内侧，菲比啾比位于左中，糯糯位于右后，红油锅与蒸汽仍在右后景。",
+      "continuity_state": "帽子已端正前向；角色、空盘、竹签、桌面、竹椅、锅、蒸汽和暖冷光向均与首格连续。",
+      "expression": "菲比啾比露出可爱疑惑，仿佛完全不知道此前发生过什么；糯糯温柔平静。",
+      "image_artifact_id": "artifact-b659441992bf511f8229071524d35f42",
+      "image_path": "panels/panel_002.v02.png",
+      "image_sha256": "120ed50d8a0e3b663c241b240307ac21c406249a9992bc1b205a34e0055b8b32",
+      "panel_id": "ep001-s05-p002",
+      "sequence_index": 2,
+      "story_beat": "菲比啾比松开稳定竹签，恢复礼貌站姿，环顾帽子、竹签和四周，露出可爱疑惑表情，仿佛完全不知道刚才发生过什么。",
+      "visual_asset_hashes": [
+        "503c856a6659be334bffadd8c6f81005afda20b84ee955fb9a98dc3cfccdd519",
+        "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+        "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+        "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+        "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b"
+      ]
+    },
+    {
+      "action": "新锅蒸汽由右后景自然飘来，菲比啾比被香味吸引，右手刚碰自己端正前向帽子的前帽檐；糯糯安静观察。",
+      "camera_intent": "固定在 s04 末格延续的桌面高度近中景，右手碰帽檐与后景蒸汽均清晰可读。",
+      "character_positions": "菲比啾比仍在桌面左中位置，糯糯仍在后方偏右；高度、左右关系和与空盘的距离保持一致。",
+      "composition": "同一桌面高度、同一斜向构图；前景空盘和稳定竹签保持原位，右后红油锅的自然蒸汽稍微增强。",
+      "continuity_state": "桌面、空盘、竹签、锅、椅、光向和角色站位不动；只有自然蒸汽增强和菲比啾比右手抬起。",
+      "expression": "菲比啾比显得好奇而无辜；糯糯维持温柔、克制的半垂眼神态。",
+      "image_artifact_id": "artifact-fc8efe6ae1835b119f835e217e63efa7",
+      "image_path": "panels/panel_003.v03.png",
+      "image_sha256": "bfad8fdf4284a58d5dcd0e1227b4d754a4d8852fc332e8c6e723cc4f8e27098d",
+      "panel_id": "ep001-s05-p003",
+      "sequence_index": 3,
+      "story_beat": "新锅蒸汽飘来，菲比啾比被香味吸引，右手刚碰帽檐。",
+      "visual_asset_hashes": [
+        "503c856a6659be334bffadd8c6f81005afda20b84ee955fb9a98dc3cfccdd519",
+        "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+        "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+        "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+        "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b"
+      ]
+    },
+    {
+      "action": "糯糯温柔按住菲比啾比抬起的右手，使其停在帽檐前；稳定物件和自然环境保持定格。",
+      "camera_intent": "保持桌面高度和原相机方向，以交叠的双手、端正帽子和无辜笑容完成静止收尾。",
+      "character_positions": "菲比啾比在桌面左中，右手停在帽檐前；糯糯在后方偏右、轻按该手。两人未离开桌面。",
+      "composition": "同一桌面斜向近中景收束；空盘和竹签仍置于前景桌面，锅与蒸汽仍在右后，角色保持 s04 延续的桌面位置。",
+      "continuity_state": "出口状态：菲比啾比帽子端正、礼貌人格保持，右手停在帽檐前并被糯糯温柔按住；空盘、竹签、桌椅、锅、蒸汽和光向稳定，角色仍处桌面。",
+      "expression": "菲比啾比保持无辜笑容；糯糯带一点早有预料的无奈，同时仍然温柔。",
+      "image_artifact_id": "artifact-e0ab3366bd9b5a50a3a4dbba185fd7b2",
+      "image_path": "panels/panel_004.v04.png",
+      "image_sha256": "5ce93885829dba7cf1243bd9af2760e41890a76c3b9460a995e346fe57bcd4df",
+      "panel_id": "ep001-s05-p004",
+      "sequence_index": 4,
+      "story_beat": "菲比啾比保持无辜笑容，糯糯温柔按住她的手并带一点早有预料的无奈；两人在稳定物件与自然环境音中定格。",
+      "visual_asset_hashes": [
+        "503c856a6659be334bffadd8c6f81005afda20b84ee955fb9a98dc3cfccdd519",
+        "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+        "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+        "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+        "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b"
+      ]
+    }
+  ],
+  "segment_id": "ep001-s05"
+}

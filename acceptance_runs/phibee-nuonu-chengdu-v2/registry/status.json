@@ -1,0 +1,890 @@
+{
+  "commands": {
+    "chengdu-v2-brief-reuse-001": [
+      "95ba83e2-52a1-445b-b093-a021581610f2",
+      "2077b485-886c-45f7-ac7a-d05e93044b81"
+    ],
+    "chengdu-v2-episode-init-001": [
+      "9e0bb34c-d6b3-4c28-ae2e-c5fd08107a15"
+    ],
+    "chengdu-v2-project-gate-pass-001": [
+      "98fa5a2f-773a-4d06-8c2e-ec625b3d0851",
+      "e144b769-010c-467d-97f4-816c10383826",
+      "ef4d7f34-8da5-4ae9-a268-e6388132bb0a"
+    ],
+    "chengdu-v2-project-init-001": [
+      "fe07279e-ebbc-4387-9de4-ec1eead10a4c"
+    ],
+    "chengdu-v2-ref-nuonu-002": [
+      "a80ab737-7742-4388-9d66-94c70ad373da"
+    ],
+    "chengdu-v2-ref-phibee-002": [
+      "2a8c7851-a751-455d-9215-2ea9f539b86a"
+    ],
+    "chengdu-v2-ref-style-002": [
+      "b3185aad-8cc5-4cd5-9cef-230c3cc49988"
+    ],
+    "chengdu-v2-reuse-chuanchuan-001": [
+      "1942ec3c-9785-409b-84f9-e889b2ccebac"
+    ],
+    "chengdu-v2-reuse-duo-001": [
+      "8dd55b02-d1bd-40b5-99e2-8ad9b2e6df77"
+    ],
+    "chengdu-v2-reuse-hat-001": [
+      "b3a819d3-3203-4a1a-96c5-448931be8c6c"
+    ],
+    "chengdu-v2-reuse-kuanzhai-001": [
+      "13384394-667f-44f4-80aa-c28b8e01f018"
+    ],
+    "chengdu-v2-reuse-nuonu-001": [
+      "ea3a75c2-4862-4d51-b218-053b7012a2bd"
+    ],
+    "chengdu-v2-reuse-panda-001": [
+      "9325b319-3a16-4b75-a164-d5f34d22e3a7"
+    ],
+    "chengdu-v2-reuse-phibee-001": [
+      "77d2be15-6d51-46c1-882e-17b91a8a6073"
+    ],
+    "chengdu-v2-script-gate-pass-001": [
+      "27664372-ae90-423c-bd85-3088d6fb325b",
+      "bfa87d23-d460-4e32-a4bf-49177c6955b8"
+    ],
+    "chengdu-v2-script-review-complete-001": [
+      "3cd2a920-6526-41c2-a02e-e4589c731cf4",
+      "930ea1b4-76a0-4088-b278-d5b3e0641f0c",
+      "68dc9a0f-164e-4915-b8b6-173c8778ecce",
+      "fbacd0e8-d9b6-444c-abb9-c8b018feb63a",
+      "dfb42d5e-bb91-43ba-a912-e095fa0eb73d",
+      "a74a7ff9-2f0a-4ef3-947d-6eaa44af226b",
+      "1d168322-e84d-411d-9677-1320ea34b2dd"
+    ],
+    "chengdu-v2-script-review-prepare-001": [
+      "60a18825-7d3b-498c-a17c-58a203168f14"
+    ],
+    "chengdu-v2-seedance-pack-ep001-s01-build-001": [
+      "6b265ec4-7247-44dd-b430-a48c9dc46e82",
+      "f38d42c3-b97c-4170-a1bf-5006db71f68a"
+    ],
+    "chengdu-v2-seedance-pack-ep001-s02-build-001": [
+      "59a1c6d2-82cb-4c01-b767-34c50ced7473",
+      "be975157-7f22-443a-b255-e263f1611425"
+    ],
+    "chengdu-v2-seedance-pack-ep001-s03-build-001": [
+      "88504f6f-b418-4f7d-83e3-e8910eab9e64",
+      "8fdc32ad-49d0-4e7e-ae3e-e0a32f3d974b"
+    ],
+    "chengdu-v2-seedance-pack-ep001-s04-build-001": [
+      "f788d448-b718-45dc-be03-1fcbf5ff8a2a",
+      "b59ecc20-d02a-430e-a29b-87cd8f64ade6"
+    ],
+    "chengdu-v2-seedance-pack-ep001-s05-build-001": [
+      "15fdf77f-d90e-40b7-99db-104707317e23",
+      "afafe663-f1ad-4368-9653-23903816c5c1"
+    ],
+    "chengdu-v2-seedance-prompt-ep001-s01-complete-002": [
+      "8e0e5581-f197-4d30-bf9e-bf5995e9efb9",
+      "f546454a-0ee6-4d28-b20f-a7022536a130",
+      "799c3f17-0cbe-4576-b6eb-713f9dcdfd8a",
+      "0ff42774-ccb2-40fc-a4a8-b3d7ffeae824",
+      "8624b1be-f430-4c60-9f03-4139836c8037",
+      "24dc7a61-66a2-41e9-9a79-573b4766621b"
+    ],
+    "chengdu-v2-seedance-prompt-ep001-s01-complete-003": [
+      "78257084-e243-4e1c-806f-8f014b1e2a9f",
+      "c79764d9-7aa6-41af-8994-011aac52a3b6",
+      "1d391c24-8dce-4ad7-b069-38f284a92c76",
+      "1e57554d-3661-425b-ab88-4e9a5c832abc",
+      "2b1f28af-8923-4e7c-8bf5-c0e0b2a07c4b"
+    ],
+    "chengdu-v2-seedance-prompt-ep001-s01-prepare-002": [
+      "b2e58c83-542f-4315-af28-90de8b0f1863"
+    ],
+    "chengdu-v2-seedance-prompt-ep001-s01-prepare-003": [
+      "b0bc2ed8-a18b-4386-8fea-00ca599a1944"
+    ],
+    "chengdu-v2-seedance-prompt-ep001-s02-complete-002": [
+      "7429427c-f0bd-4896-8752-f03ee8333f01",
+      "e03bdfb5-09be-41f9-96c0-e9b47c0bb1b8",
+      "bc975731-4c33-45e8-9a74-8f70139f5631",
+      "1f00ed70-0059-429e-8d96-886e302850f7",
+      "99c50e57-1a24-4944-9208-8fba0596dd44",
+      "22b67447-4b27-483f-887a-7622a199138d"
+    ],
+    "chengdu-v2-seedance-prompt-ep001-s02-complete-003": [
+      "1b471e66-1380-46be-822e-e651648f76e6",
+      "9498abcf-9f1e-4f9f-a962-1901d5a41e1f",
+      "b61d37af-7ede-448f-b072-93127e664884",
+      "818ec42f-096a-40e1-aea4-9ceb52c8caae",
+      "24451e7c-6708-4af8-9c2c-c19df0bc02ef"
+    ],
+    "chengdu-v2-seedance-prompt-ep001-s02-prepare-002": [
+      "2ee107b5-b7a7-40ba-8243-3e7e4d69184a"
+    ],
+    "chengdu-v2-seedance-prompt-ep001-s02-prepare-003": [
+      "7892ee0c-5620-45e6-80b0-b13ca23ef7ac"
+    ],
+    "chengdu-v2-seedance-prompt-ep001-s03-complete-002": [
+      "1f46e722-abc5-484c-b376-e7f72130d24b",
+      "d7940ca2-ab43-4dd1-9dd0-43ae3318e181",
+      "2e6432a0-8916-4e6a-81ed-0803eb77a07c",
+      "2dcd08b9-ca56-4ef8-bfd8-c206e5e1cdbd",
+      "25e36d2b-890d-4470-99e8-18e0088307e3",
+      "486cb20f-78cd-4eb3-8bf3-589c3966df34"
+    ],
+    "chengdu-v2-seedance-prompt-ep001-s03-complete-003": [
+      "6f3b52c3-c97e-4954-9a9e-c803f9c03566",
+      "c700b6f1-4b82-434d-b0c3-19b7cb53a784",
+      "0492a912-7cb5-4e12-8667-0140d21b0598",
+      "ea6b19e0-8100-44e5-bfab-ee421738faf5",
+      "aeb539e9-1c57-46f8-adff-1e38f61a9517"
+    ],
+    "chengdu-v2-seedance-prompt-ep001-s03-prepare-002": [
+      "0e80e3d1-885e-4ec5-bfa0-3688b1983694"
+    ],
+    "chengdu-v2-seedance-prompt-ep001-s03-prepare-003": [
+      "93607658-7b1d-4573-9a9e-f417a4469cbf"
+    ],
+    "chengdu-v2-seedance-prompt-ep001-s04-complete-002": [
+      "b856f419-c77f-4a30-a5dc-e1ab3d3f563c",
+      "0968646f-fe3b-43fd-816e-37163ff5b685",
+      "d9c30483-0668-4512-a0c9-6774d4505374",
+      "59e14e60-e51a-4ada-bc29-a9d235153d64",
+      "73b2b79c-804b-477e-a7f5-5062429722c5",
+      "76eb917c-dbc0-4c45-8e82-b8d7cc9904dd"
+    ],
+    "chengdu-v2-seedance-prompt-ep001-s04-complete-003": [
+      "997ceade-fc06-4d0a-975d-d705897ada6d",
+      "990c3932-0bad-473a-95dd-4090faa927db",
+      "0a15e501-61ff-4e3c-b804-5c3afbb2031a",
+      "d186e4bd-a3f9-4201-946b-234ed39c0283",
+      "69d4d35b-ddec-4af2-b553-e298f0fca99a"
+    ],
+    "chengdu-v2-seedance-prompt-ep001-s04-prepare-002": [
+      "f898aae2-d910-4cdb-8dcc-470c1037f8f0"
+    ],
+    "chengdu-v2-seedance-prompt-ep001-s04-prepare-003": [
+      "702996f2-418a-4fac-8f3b-6c68e3945b17"
+    ],
+    "chengdu-v2-seedance-prompt-ep001-s05-complete-002": [
+      "50b19c18-8546-4d52-9c41-05c1a2a6dca2",
+      "c50d8694-24db-4a03-850c-1c9345e4d032",
+      "b2e90e89-6acf-4a1d-be28-9da0d773af8b",
+      "4102852a-7982-455a-bd40-b95fe2aa7f68",
+      "32a10320-2b5f-4b7b-8bdb-6b4548846fb9",
+      "e0ea580b-d9c8-4f03-8c8f-bbd231613403"
+    ],
+    "chengdu-v2-seedance-prompt-ep001-s05-complete-003": [
+      "7bbbeee5-0767-40ef-b8f1-978161dd0fae",
+      "fa4192bd-04f8-46aa-a455-d2e2e9fdc037",
+      "b7853031-ff7c-4dbb-b336-a6f44b99ba7e",
+      "24f4e4b4-858e-4771-9d89-a26fcfea482d",
+      "77ff622b-945f-47b5-99b9-90444200159f"
+    ],
+    "chengdu-v2-seedance-prompt-ep001-s05-prepare-002": [
+      "1b606b5c-c686-4dd4-bd8d-5d2b2a42cd3d"
+    ],
+    "chengdu-v2-seedance-prompt-ep001-s05-prepare-003": [
+      "38aa3a30-856e-46ad-bd03-044205db355b"
+    ],
+    "chengdu-v2-seedance-prompt-s01-complete-001": [
+      "3a81500d-d0c6-4cf8-a1ae-3a24ddc462e7",
+      "f1a975d4-60b1-47b8-a779-8ab54897bb1c",
+      "1dd94cba-99e0-4f4a-a2a6-d455b4043699"
+    ],
+    "chengdu-v2-seedance-prompt-s01-prepare-001": [
+      "cd2aee9e-3a25-4085-a6d1-4ba0d89ac28c"
+    ],
+    "chengdu-v2-seedance-prompt-s02-complete-001": [
+      "fafd086b-1a45-45fd-8f9b-2ca5d8f3c31f",
+      "0858e557-d2f5-44b2-a447-12e61637b8a3",
+      "31eb54b7-9302-4311-bd80-d39845aed3d2"
+    ],
+    "chengdu-v2-seedance-prompt-s02-prepare-001": [
+      "8fbb7d82-dfbd-46ae-b386-276ff10bfca1"
+    ],
+    "chengdu-v2-seedance-prompt-s03-complete-001": [
+      "5aabdca0-97ef-4ccf-8b6c-94b173e76374",
+      "7b0c79d3-af9f-4be8-9062-475c820be23b",
+      "be83e485-6f90-4542-bca4-9fdbdab9a0fb"
+    ],
+    "chengdu-v2-seedance-prompt-s03-prepare-001": [
+      "67942c9c-f8a1-4a09-bba0-03c4006be993"
+    ],
+    "chengdu-v2-seedance-prompt-s04-complete-001": [
+      "08da621f-671c-4831-8d25-ec64a70bb0f7",
+      "ed1ddac7-f5f6-4a16-84f9-569a5d2d3df2",
+      "08bc9df6-0a88-4230-8b27-8aaba96241e2"
+    ],
+    "chengdu-v2-seedance-prompt-s04-prepare-001": [
+      "8c24a314-65fa-4bca-a54a-f1e71745d027"
+    ],
+    "chengdu-v2-seedance-prompt-s05-complete-001": [
+      "d683a0f3-968c-46da-9ba1-8db859f2f7ac",
+      "2c36383f-43ff-489e-8caf-a52fc6ca6275",
+      "619ddc30-24c6-402a-bcf1-91e693eba49a"
+    ],
+    "chengdu-v2-seedance-prompt-s05-prepare-001": [
+      "77c6ca9b-dfca-454a-88a4-68e4c49c0cb6"
+    ],
+    "chengdu-v2-seedance-review-ep001-s01-complete-002": [
+      "43ee90f5-a100-402e-b6c2-108738824531",
+      "2af2951d-5189-4e0b-ae15-800aa5ae8271"
+    ],
+    "chengdu-v2-seedance-review-ep001-s01-complete-003": [
+      "14468e9a-d512-41bf-9208-7cfd8b33c535",
+      "297184bc-fe79-4eb1-9509-9a5f70b530b3"
+    ],
+    "chengdu-v2-seedance-review-ep001-s01-prepare-002": [
+      "005a3d29-bb2c-4cc2-9449-af0b17b91eed"
+    ],
+    "chengdu-v2-seedance-review-ep001-s01-prepare-003": [
+      "05261e3f-b359-4419-bb15-0a16f0ac8969"
+    ],
+    "chengdu-v2-seedance-review-ep001-s02-complete-002": [
+      "cec50e20-efb8-4232-af70-dccfdd562031",
+      "887993d4-6b52-4815-b594-49753b8adf7a"
+    ],
+    "chengdu-v2-seedance-review-ep001-s02-complete-003": [
+      "88b6a97a-ad4a-4432-8a8c-365ae3aa1958",
+      "2092a5d0-d4f5-45b5-9a58-0b43137aa739"
+    ],
+    "chengdu-v2-seedance-review-ep001-s02-prepare-002": [
+      "ea5d1587-aade-452c-a1c0-3c7517599a0e"
+    ],
+    "chengdu-v2-seedance-review-ep001-s02-prepare-003": [
+      "b99ed23e-38eb-4252-9195-be072db3bc95"
+    ],
+    "chengdu-v2-seedance-review-ep001-s03-complete-002": [
+      "81fcc1c8-1af6-40b8-b8fc-ee9cf63013be",
+      "bb6a3639-ab1c-44f5-b7da-33a5e5370cab"
+    ],
+    "chengdu-v2-seedance-review-ep001-s03-complete-003": [
+      "6376f53f-6a72-4a24-a835-038450b495c7",
+      "2c10dd49-c34d-4b01-9dc8-51b2845acd0d"
+    ],
+    "chengdu-v2-seedance-review-ep001-s03-prepare-002": [
+      "345249dd-dcbb-49d2-92e0-42685f0115be"
+    ],
+    "chengdu-v2-seedance-review-ep001-s03-prepare-003": [
+      "42aaf502-a256-4f04-a1f0-d7d819538075"
+    ],
+    "chengdu-v2-seedance-review-ep001-s04-complete-002": [
+      "9450add0-53d0-42ff-8887-a0cd6a4a6cb4",
+      "da549567-c496-4639-a2d1-98ddd23d004b"
+    ],
+    "chengdu-v2-seedance-review-ep001-s04-complete-003": [
+      "173e36ac-4e16-44a3-a088-36757543d2fd",
+      "6b5d39c3-ef7d-4cea-92ef-9263bc203156"
+    ],
+    "chengdu-v2-seedance-review-ep001-s04-prepare-002": [
+      "c188a19a-63ed-44a5-ab8b-d7084c32f01b"
+    ],
+    "chengdu-v2-seedance-review-ep001-s04-prepare-003": [
+      "1ebe85b9-12bc-4692-840a-676e9a4144b7"
+    ],
+    "chengdu-v2-seedance-review-ep001-s05-complete-002": [
+      "cbad976e-3891-4fbd-a733-1753e3408aae",
+      "e2a28feb-2646-41dc-9bdc-f84eaf1b5379"
+    ],
+    "chengdu-v2-seedance-review-ep001-s05-complete-003": [
+      "4a63df1a-fd98-4b29-84d7-ceb6eba4c05b",
+      "df51de42-6b3b-420b-8216-1c96bed55835"
+    ],
+    "chengdu-v2-seedance-review-ep001-s05-prepare-002": [
+      "f4388673-9441-4fee-85ef-2a011a09dd88"
+    ],
+    "chengdu-v2-seedance-review-ep001-s05-prepare-003": [
+      "9f3042ad-d0bb-46cc-9153-e13f8d38d869"
+    ],
+    "chengdu-v2-seedance-review-s01-complete-001": [
+      "4415f887-acd8-46f1-81c2-2975822555fc",
+      "162f39b8-9ecd-4679-ba71-42bcd6dbc36c"
+    ],
+    "chengdu-v2-seedance-review-s01-prepare-001": [
+      "f382cb82-4859-4eb7-8c15-8b04ae1b61a5"
+    ],
+    "chengdu-v2-seedance-review-s02-complete-001": [
+      "31567832-3075-4d92-b778-84b026d23718",
+      "cfbf13cf-03bf-4281-827e-802dc1169416"
+    ],
+    "chengdu-v2-seedance-review-s02-prepare-001": [
+      "640fb58e-e1b7-4f38-8f33-876a0f533ce4"
+    ],
+    "chengdu-v2-seedance-review-s03-complete-001": [
+      "ec806956-5434-44be-83b7-a166eea4ffc1",
+      "0b271db0-a088-498b-9aa5-6a29a86c0200"
+    ],
+    "chengdu-v2-seedance-review-s03-prepare-001": [
+      "1f9453ef-7d31-405a-b8de-8837e4ee0496"
+    ],
+    "chengdu-v2-seedance-review-s04-complete-001": [
+      "2f35bda9-73ee-4509-b117-6cdff8d89ab7",
+      "17459d34-3c74-442a-9185-a4af9978eae4"
+    ],
+    "chengdu-v2-seedance-review-s04-prepare-001": [
+      "6c6b5e5f-df7e-48a2-8286-774d7f5b2bc2"
+    ],
+    "chengdu-v2-seedance-review-s05-complete-001": [
+      "73de1779-b49f-4e2d-ae00-c1a73caa2ee0",
+      "ce606bac-aa68-41e1-b2fb-272a96955c15"
+    ],
+    "chengdu-v2-seedance-review-s05-prepare-001": [
+      "ccd641a4-9fe8-4b06-b49f-83e7401f6211"
+    ],
+    "chengdu-v2-segment-gate-pass-001": [
+      "a40e21ca-736a-472a-9d86-43d15cd9b23f",
+      "dfad9ffc-0036-48f4-ba20-28db4ee23156"
+    ],
+    "chengdu-v2-segment-plan-complete-001": [
+      "da46afae-ecfd-4fc3-9f21-23f8b8798d51",
+      "5e7412f2-6ac1-4e7f-8c89-f7df5217a9f0",
+      "df3cafba-9f60-42eb-a530-54c2f829b382",
+      "c58bbd4d-e780-4db7-89d6-fb25ecc2e1a2",
+      "ff0644d6-fdb7-49f1-a650-65caa0639687",
+      "05f4f3eb-f1ba-408b-991e-00b3af8455f8",
+      "d2dc9d1f-1928-49eb-a2c1-dda3a244fd51",
+      "33754e0c-578e-43cb-95f3-1dac1b06366e",
+      "dfdf92f6-32ab-4101-81b4-f04a4b18a98f",
+      "c0f83298-bc19-448e-92d5-1512ff046899"
+    ],
+    "chengdu-v2-segment-plan-prepare-001": [
+      "a83f87ef-4e97-494b-863e-f45f130b30ed"
+    ],
+    "chengdu-v2-storyboard-gate-ep001-s01-pass-001": [
+      "08304b70-0b5b-4350-b6f5-38785b16ee13",
+      "fbea16c1-e4cc-47b1-9965-1e2943b40813"
+    ],
+    "chengdu-v2-storyboard-gate-ep001-s02-pass-001": [
+      "ec863812-cdd5-4421-8692-b97717b1c7f8",
+      "0d3aca94-1e6f-4319-9347-e0e39bc18fbc"
+    ],
+    "chengdu-v2-storyboard-gate-ep001-s03-pass-001": [
+      "7c22f7f2-17ef-426a-924e-d8b4f17054ea",
+      "876387e6-9278-4d70-a35b-50d92fd3ab9e"
+    ],
+    "chengdu-v2-storyboard-gate-ep001-s04-pass-001": [
+      "4a6a648b-ca00-47f8-95de-a81fb5da9d8d",
+      "a4a8e41a-7d5d-40ca-8b9c-5ba0f8a0d329"
+    ],
+    "chengdu-v2-storyboard-gate-ep001-s05-pass-001": [
+      "a1b7376b-882a-4d15-beab-22093e85e9f6",
+      "b48678bf-633f-46f8-9720-1d8683be90ff"
+    ],
+    "chengdu-v2-storyboard-redraw-s04-p02-complete-002": [
+      "62f3c806-eb38-400f-ac94-03e371fced0e",
+      "c172a7b3-f980-4548-95db-928b6463ed35",
+      "0d1dc1f9-a0c3-430f-9890-b038e8b14bc6",
+      "18a568a2-ad3f-48b7-99c2-14f475f49cbf",
+      "1f08d717-bd7f-47e5-83aa-8df72b1df838",
+      "0d16a38f-c30e-45ba-9200-f4aa2bf04e35",
+      "e6d4d703-2e51-421a-8a4b-6d278560aa34",
+      "275882a6-84c1-4414-980f-6079d5d9aa9c"
+    ],
+    "chengdu-v2-storyboard-redraw-s04-p02-prepare-002": [
+      "77c8f01f-0a2d-4d63-8280-e646b58e59a4"
+    ],
+    "chengdu-v2-storyboard-redraw-s04-p02-prepare-002-reserve": [
+      "61f188f1-8d7c-4fa8-9053-0c432c64405e"
+    ],
+    "chengdu-v2-storyboard-review-s01-complete-001": [
+      "9e3db99f-552f-4db4-99ba-51cf590e5e1b",
+      "8c6796f3-22b9-4144-8148-00310858d913",
+      "3e66ec52-c33c-4ad5-93a2-c0b39dab167c"
+    ],
+    "chengdu-v2-storyboard-review-s01-prepare-001": [
+      "b54eb7a5-2169-4ff3-9b49-3a04d9a1dfed"
+    ],
+    "chengdu-v2-storyboard-review-s02-complete-001": [
+      "185f794a-e0cc-4fe5-9195-196525bf2553",
+      "accc8ff4-d6a0-4d6a-b66b-cff9087025d6",
+      "2603a8cb-3e80-4427-b01b-0480dd839b50"
+    ],
+    "chengdu-v2-storyboard-review-s02-prepare-001": [
+      "9ef89697-b087-4dd8-aba1-610588b33e3b"
+    ],
+    "chengdu-v2-storyboard-review-s03-complete-001": [
+      "8e552a69-4a36-4ed6-83c4-f7aca872596c",
+      "ed076d4e-144b-47d1-a489-03b0614791ab",
+      "d658fbc3-0090-42ce-a24d-7f466764988e"
+    ],
+    "chengdu-v2-storyboard-review-s03-prepare-001": [
+      "4a980429-63e6-4331-8960-c456c4c8536e"
+    ],
+    "chengdu-v2-storyboard-review-s04-complete-001": [
+      "e07116c5-616a-43e0-ae54-90ebb225de70",
+      "6635dfa8-3d82-4fe8-8875-fc1d17fa3841",
+      "babe1668-1ad6-46d7-a31f-04a3acce0d8f"
+    ],
+    "chengdu-v2-storyboard-review-s04-complete-003": [
+      "d3db4ce3-1f59-4d34-808e-66369aceaaf2",
+      "1dd03354-3850-4bfe-8868-d75cebf94d34",
+      "d8ea5efb-cc87-4311-bfd4-de59f6fdffc5"
+    ],
+    "chengdu-v2-storyboard-review-s04-complete-004": [
+      "88db9c40-bfb1-46dd-8907-d763f827d8e7",
+      "2545801f-804b-4b11-8276-5f0e603e5bd4",
+      "309e0299-86d5-4dca-a850-221284f0fa20"
+    ],
+    "chengdu-v2-storyboard-review-s04-prepare-001": [
+      "b68abd4a-f951-499b-8a3f-ee94d38546a2"
+    ],
+    "chengdu-v2-storyboard-review-s04-prepare-002": [
+      "a460a576-f1a5-49dc-9b24-636e2243b3be"
+    ],
+    "chengdu-v2-storyboard-review-s04-prepare-003": [
+      "f23edf48-0a9f-4e98-a3df-21ee37fe915d"
+    ],
+    "chengdu-v2-storyboard-review-s04-prepare-004": [
+      "a712a8a2-29d3-4bf8-9ae2-ee9d4af594c5"
+    ],
+    "chengdu-v2-storyboard-review-s05-complete-001": [
+      "a9f3da75-44e9-42ae-81f2-638912115b46",
+      "fc7bc3b0-7a67-4fc0-9a1c-9a8438f466d0",
+      "35e7b0a6-fd80-4d25-b343-e1aa6da65e35"
+    ],
+    "chengdu-v2-storyboard-review-s05-prepare-001": [
+      "a1108a4f-7e62-4905-a038-39829ec73cd5"
+    ],
+    "chengdu-v2-storyboard-s01-complete-001": [
+      "9b7f2414-c245-4669-878a-dec934a53128",
+      "5864da6d-794c-4f8f-b50d-f099c4739e67",
+      "d4ed1823-3576-4f43-be09-c5cddb16d87d",
+      "dc9274f1-407f-416c-92cd-de9084aeec94",
+      "d814b812-0ab6-473b-b4ef-7365eeb3f74b",
+      "1a308c3e-7b83-4378-8693-a8ca2f7651cd",
+      "e480f259-d5d8-497b-ba76-888c2465eb84"
+    ],
+    "chengdu-v2-storyboard-s01-prepare-001": [
+      "39a8d96d-2a25-4560-8092-6ecee5d1186d"
+    ],
+    "chengdu-v2-storyboard-s02-complete-001": [
+      "99d22dab-e93b-478b-bd20-e85264420cf1",
+      "a3434cef-b3b8-4814-8a7d-b462265a2641",
+      "db2c0f29-3cb2-4bea-a6a6-7ea78783c4b8",
+      "32dcad95-e949-48ed-8112-b502fe1b4d3a",
+      "cb5dae1c-b18d-49d3-8080-37252b6117ba",
+      "26342172-39d2-44bb-84dd-a820b14a45b6",
+      "957358d6-002f-4475-820c-d67ae2720c97"
+    ],
+    "chengdu-v2-storyboard-s02-prepare-001": [
+      "44974a56-b8d9-467d-aec5-7f49ffc64833"
+    ],
+    "chengdu-v2-storyboard-s03-complete-001": [
+      "2cef058a-b609-42dc-a508-5d8ab935014d",
+      "a56b3042-363e-40ba-832e-a5ecb47f92e4",
+      "0f069fc7-479b-4392-bd75-37dc6f174040",
+      "011cd077-92c4-46b3-9107-bd2b1cb5c989",
+      "9c0cfe66-1a02-4b4b-8b11-b4919347494a",
+      "0a345aa2-b09c-4111-88a5-bb9bcf5df265",
+      "41299f3a-d114-470c-921e-1ce828182010"
+    ],
+    "chengdu-v2-storyboard-s03-prepare-001": [
+      "5aba53b2-6c90-4437-a28a-96c8b466ee11"
+    ],
+    "chengdu-v2-storyboard-s04-complete-001": [
+      "13c35989-6f83-4105-ab53-f156c54dbac2",
+      "7bde3d38-6f3e-48b2-92ab-17a47b2297f2",
+      "087db946-a672-4211-8a33-18433ef666de",
+      "88bf5208-bbf5-4c29-b6b0-48ca9ea5ea99",
+      "622da1a5-b679-4f95-aafa-7b9362993345",
+      "0c99021a-ca9c-4094-b0da-5a5e714f43e1",
+      "b183678b-c964-4e94-a54b-99815ee15801"
+    ],
+    "chengdu-v2-storyboard-s04-p02-redraw-complete-001": [
+      "4b10162f-4bd0-494f-ac2e-0314acd219b0",
+      "dc882b34-0ef1-4e0c-b191-777151feaa69",
+      "fdf5bd70-b759-4840-96dc-3ae03a3fe721",
+      "ad05cd9c-eb8d-4ee2-a8bf-76683da8fe49",
+      "df4ca66b-acd5-4e7e-9e07-3a1feadca571",
+      "930eaa78-451a-4a6f-b59e-3d055e86210f",
+      "a8e2b1d5-a9d0-4b7b-b5af-2c0a6c8d4a05",
+      "718cfb2e-910c-4929-8ece-a736e787ea8b"
+    ],
+    "chengdu-v2-storyboard-s04-p02-redraw-prepare-001": [
+      "29140e15-7d78-4f13-bf9e-dc45d9da542e"
+    ],
+    "chengdu-v2-storyboard-s04-p02-redraw-prepare-001-reserve": [
+      "8f1e4ea3-e4f1-470f-b2fe-c3f71561619f"
+    ],
+    "chengdu-v2-storyboard-s04-prepare-001": [
+      "1d8ce406-c638-4db9-ac50-602076b652d2"
+    ],
+    "chengdu-v2-storyboard-s05-complete-001": [
+      "3d6f6aa7-3b36-4ac5-b5d8-89b12394c254",
+      "f89740ee-35a0-4cf4-94b7-c45194f0513f",
+      "c769c342-dbd5-4d9d-9bc7-1fdbf35992a6",
+      "d49d2537-a45f-4784-9e1a-26535496dc47",
+      "101a5ea9-042b-4a89-bc0e-4433057b1969",
+      "e8854a3a-2084-4d31-8eb8-89f2f541c3e7",
+      "20202fc5-5192-46b0-b18f-754adeb5158c"
+    ],
+    "chengdu-v2-storyboard-s05-prepare-001": [
+      "f86ad3b3-fd1c-4f1f-b67f-291eba75c928"
+    ],
+    "chengdu-v2-visual-complete-001": [
+      "d18539dc-2cb4-4b9d-bb75-a4f2db23cbaf",
+      "36ea78c4-ab56-48f8-b9b6-d2481cbd239c",
+      "7253af23-460f-480f-ae7c-6c58984e5804",
+      "699782d7-1973-4f06-91e4-1519f8fd22f5",
+      "84d096c4-32be-4534-8dfc-f0b4f72836a2",
+      "c48ed0e1-48f8-48f4-a767-f875a62718aa",
+      "eb471539-129c-42e4-bd75-2507223a9429",
+      "5b739aeb-c18b-4fa3-8005-3cb14e6e4a6d",
+      "4c3557a1-600b-438d-869e-fb0296cfc853",
+      "c772cfbc-50d2-4513-b0e2-99be171f3b67"
+    ],
+    "chengdu-v2-visual-gate-pass-001": [
+      "bbb8f029-33d3-41bf-8e21-09ef7de1f79a",
+      "ead77125-5ada-4e74-a639-6631e5126ba2"
+    ],
+    "chengdu-v2-visual-prepare-001": [
+      "226dd231-e5ba-40e7-8e68-2b162cc740ee"
+    ],
+    "chengdu-v2-writer-complete-001": [
+      "9fb54a71-2425-4516-a403-2d53ffa79f6e",
+      "82ecab97-cc17-4724-af3a-7f69aca6e2c8",
+      "ddc85524-e6b0-4dbe-b5fc-efbeeef956b1",
+      "29dee82e-524a-4307-97c1-c3734fc7f55c"
+    ],
+    "chengdu-v2-writer-prepare-001": [
+      "6336904d-30a4-4251-af70-ca7938e38983"
+    ],
+    "prompt-v2-complete-s01-001": [
+      "d71cc64f-5bf1-45ee-844d-87046f9e8ad4",
+      "33583ed7-b837-4cc5-9d9f-63d0cdc6ca90",
+      "628c2c8c-c978-4e04-bca2-d4c25af73917",
+      "3fb97152-471e-435e-9586-abb108ee1142",
+      "0f63d1c9-16a4-4be9-a424-4d6d3a0ddeed"
+    ],
+    "prompt-v2-complete-s02-001": [
+      "7ea58368-7fcc-4bf9-bc30-82ffc7fedec5",
+      "24a0f979-a717-484f-ade6-0d747b4b318b",
+      "807a5405-a041-4fcb-929c-a85903db9339",
+      "25e5cba5-2a2d-4583-aa1a-e445e11a80cb",
+      "7cd56743-c1e5-4863-a168-540b804caa0b"
+    ],
+    "prompt-v2-complete-s03-001": [
+      "6d708d9d-03f2-46b7-844a-d4e284e9c935",
+      "403c7e36-969c-4fd3-a88a-9251a8747d2c",
+      "4a8757ea-5772-459d-a2b1-cc66f6fe1339",
+      "c68a7305-6439-43d2-85dd-2f0b1899f237",
+      "db7f10fb-02f3-4db8-9ef9-a2ccc33053a6"
+    ],
+    "prompt-v2-complete-s04-001": [
+      "5fcad917-1240-4dfb-a42a-7d6d56c848e0",
+      "2f3c96f1-9bf0-4242-a2aa-21b080d41a89",
+      "f87cb555-aa97-4491-9aaf-627cc3440603",
+      "9fc9c37f-fbe5-4c3c-b619-438841224986",
+      "42f122ce-0a81-4736-bdaa-590bf6dc5494"
+    ],
+    "prompt-v2-complete-s05-001": [
+      "76b8e914-1f61-4d89-803a-73a987e8bf4b",
+      "ecd219e4-6cee-49bf-aed0-5eef876b7c2e",
+      "209b1b74-b81f-4a07-808c-e2d6a6a37590",
+      "c069b35f-3a87-4f07-8271-a23d8f4a607c",
+      "ed7216d9-b278-41b4-b4fa-5e6d69c72518"
+    ],
+    "prompt-v2-prepare-ep001-s01-001": [
+      "2cdb3e01-3667-44da-bfd7-11fcb545cb4a"
+    ],
+    "prompt-v2-prepare-ep001-s02-001": [
+      "221322d0-5d98-41ef-a068-881bf92aa5cd"
+    ],
+    "prompt-v2-prepare-ep001-s03-001": [
+      "d994daa4-5b5d-453b-a448-1be6eb9c5e73"
+    ],
+    "prompt-v2-prepare-ep001-s04-001": [
+      "c0c7f399-ea58-47ab-8bc4-b7f566b130f5"
+    ],
+    "prompt-v2-prepare-ep001-s05-001": [
+      "813b0d1c-85de-497c-8226-7b5493a7c36a"
+    ],
+    "prompt-v2-review-complete-s01-001": [
+      "e47eb486-65fa-4f43-a174-6e45088016eb",
+      "5d4ff1da-7f16-490e-b7ae-81084a894791"
+    ],
+    "prompt-v2-review-complete-s02-001": [
+      "8ddd244a-c4d1-4793-afeb-b161005e1615",
+      "3df57b46-1ebe-41aa-a47b-0642cba52c13"
+    ],
+    "prompt-v2-review-complete-s03-001": [
+      "9e62ddef-4990-4589-9e68-a970805c245a",
+      "7ad25ed2-5c96-4eb7-b070-83c55dac39e3"
+    ],
+    "prompt-v2-review-complete-s04-001": [
+      "148677ae-b6f1-465b-9a56-e701fce03b44",
+      "d8bf8585-8de6-487c-a0a4-765abf8254f6"
+    ],
+    "prompt-v2-review-complete-s05-001": [
+      "c61c5fd0-acce-46c8-9e36-228f0aafff3b",
+      "480e1072-ec27-499e-862c-34506e3d1bda"
+    ],
+    "prompt-v2-review-prepare-ep001-s01-001": [
+      "bccdb28d-4b98-4bc4-9ae8-279454d828e7"
+    ],
+    "prompt-v2-review-prepare-ep001-s02-001": [
+      "633864c8-f68c-4940-b1e7-123c4a4f4bcd"
+    ],
+    "prompt-v2-review-prepare-ep001-s03-001": [
+      "c0e27749-10ae-4f40-8b3c-235e8a9531db"
+    ],
+    "prompt-v2-review-prepare-ep001-s04-001": [
+      "7b6dfe4b-0dcd-4c83-8820-65f9f81731a7"
+    ],
+    "prompt-v2-review-prepare-ep001-s05-001": [
+      "f4e31fac-3333-455d-8c8f-b114a685dd9d"
+    ],
+    "seedance-pack-v04-ep001-s01-001": [
+      "89eaf87e-6560-4dfe-8ad0-4684ed53f40b",
+      "4c30e1eb-c46b-4280-8ded-9ed33098877e"
+    ],
+    "seedance-pack-v04-ep001-s02-001": [
+      "f5acb4c9-e9f0-496a-a04e-8c2c3a112ad8",
+      "0e0692b7-24a5-42d4-9c50-27e360bb4896"
+    ],
+    "seedance-pack-v04-ep001-s03-001": [
+      "12996dc1-fd18-4093-9f1d-e4ab87e4cd63",
+      "18fd63bd-5164-4bfb-acb0-248e18ed8698"
+    ],
+    "seedance-pack-v04-ep001-s04-001": [
+      "cee67fd2-a4aa-446b-aac0-a3d5af2ca677",
+      "c2923641-6c53-4c32-ab2c-1b2e4dc282a6"
+    ],
+    "seedance-pack-v04-ep001-s05-001": [
+      "b146232c-f477-48e4-b2f8-ee785212a468",
+      "1a17c4ed-b21d-4ae6-b233-11289210e0a7"
+    ],
+    "storyboard-gate-v04-ep001-s01-001": [
+      "297eff91-4f56-4610-9f61-3f4ab833ea51",
+      "787b5b47-6ac8-4d68-bf51-03a8d9b81276"
+    ],
+    "storyboard-gate-v04-ep001-s02-001": [
+      "9e7e91fe-1650-4b32-8ec6-b333f3dc5e58",
+      "69ddb811-a20e-4628-8206-ed49e93e1021"
+    ],
+    "storyboard-gate-v04-ep001-s03-001": [
+      "115a4a74-3ee0-4a82-8418-d84d8e83744c",
+      "c3613ccf-49d6-40c8-9c6e-89f4074b41c5"
+    ],
+    "storyboard-gate-v04-ep001-s04-001": [
+      "f893962a-69b7-4a2f-9fdd-b32d3cc6c4b7",
+      "cfebd0e2-1cbc-4358-9f59-a4274e4266f5"
+    ],
+    "storyboard-gate-v04-ep001-s05-001": [
+      "570594d1-440a-4227-8560-3b5513823bc5",
+      "6f70b167-da6a-4573-b760-0559fa124146"
+    ]
+  },
+  "episodes": {
+    "ep001": {
+      "active_script_artifact_id": null,
+      "created_at": "2026-07-30T15:22:31+00:00",
+      "current_phase": "VIDEO_PRODUCTION",
+      "episode_id": "ep001",
+      "episode_number": 1,
+      "logline": "在成都旅行时，菲比啾比的帽子被风吹走；失去帽子后，她从礼貌行动派切换为鲁莽爱恶作剧的状态，一路追帽又被串串香诱惑，最终由温柔安静的糯糯替她戴回帽子并阻止下一次主动摘帽。",
+      "project_id": "phibee-nuonu-chengdu-v2",
+      "segment_order": [
+        "ep001-s01",
+        "ep001-s02",
+        "ep001-s03",
+        "ep001-s04",
+        "ep001-s05"
+      ],
+      "target_duration_seconds": 75,
+      "title": "成都篇：帽子飞走以后",
+      "updated_at": "2026-07-30T15:44:23+00:00"
+    }
+  },
+  "project": {
+    "created_at": "2026-07-30T15:22:30+00:00",
+    "default_aspect_ratio": "16:9",
+    "default_resolution": "1280x720",
+    "format": "75秒城市单元轻喜剧",
+    "genre": "轻松幽默旅行单元剧",
+    "project_id": "phibee-nuonu-chengdu-v2",
+    "schema_version": "2.0",
+    "seedance_allowed_durations_seconds": [
+      15.0
+    ],
+    "target_audience": "全年龄短视频观众",
+    "title": "菲比啾比与糯糯环游中国（新版验收）",
+    "updated_at": "2026-07-30T15:22:30+00:00",
+    "video_duration_tolerance_seconds": 1.0,
+    "visual_style": "Q版角色置入摄影级真实世界，玩偶尺度20至30厘米"
+  },
+  "segments": {
+    "ep001-s01": {
+      "active_approved_video_artifact_id": null,
+      "active_raw_video_artifact_id": null,
+      "active_seedance_task_artifact_id": null,
+      "active_storyboard_artifact_id": null,
+      "character_asset_ids": [
+        "phibee-character",
+        "nuonu-character"
+      ],
+      "current_phase": "VIDEO_TASK_PRECHECKED",
+      "dialogue_intent": "无旁白、无背景音乐、无字幕；仅竹叶和游客环境声、风声、脚步声。菲比啾比在礼让与追帽时以名字发声“菲比啾比／菲比啾比！”，糯糯在跟上时轻声“糯糯”。",
+      "entry_state": "熊猫基地游客竹林步道；菲比啾比戴着唯一的帽子，糯糯在其后侧；两人面向前方，准备沿安全游客动线同行。",
+      "episode_id": "ep001",
+      "exit_state": "熊猫基地游客竹林步道；唯一帽子已飞在两人前方的前景外；菲比啾比无帽并向前起跑，糯糯在后方同向追随。",
+      "full_auto_redraws_used": 0,
+      "location_asset_ids": [
+        "panda-base-location"
+      ],
+      "order": 1,
+      "panel_auto_redraws_used": {},
+      "panel_count": 3,
+      "prop_asset_ids": [
+        "phibee-hat"
+      ],
+      "segment_id": "ep001-s01",
+      "story_beats": [
+        "0-5s：戴帽的菲比啾比在熊猫基地游客竹林步道礼貌侧身让路，示意糯糯同行。",
+        "5-10s：阵风掀起帽檐；菲比啾比按帽失败，单一帽子向前翻飞，糯糯抬眼跟随。",
+        "10-15s：帽子飞出前景；无帽菲比啾比俯身向前起跑，糯糯停顿后同向追上。"
+      ],
+      "target_duration_seconds": 15.0,
+      "time_range": "1",
+      "visual_continuity": "低机位表现20–30厘米玩偶尺度，保持接触阴影和环境反光；帽子从菲比啾比头上被风卷至前方，角色与帽子均向前运动。"
+    },
+    "ep001-s02": {
+      "active_approved_video_artifact_id": null,
+      "active_raw_video_artifact_id": null,
+      "active_seedance_task_artifact_id": null,
+      "active_storyboard_artifact_id": null,
+      "character_asset_ids": [
+        "phibee-character",
+        "nuonu-character"
+      ],
+      "current_phase": "VIDEO_TASK_PRECHECKED",
+      "dialogue_intent": "无旁白、无背景音乐、无字幕；风声、落叶摩擦、落地声、木牌轻响和脚步声承接追逐。糯糯扶牌时“糯糯”，菲比啾比扑空时“菲比啾比！”。",
+      "entry_state": "熊猫基地游客竹林步道；唯一帽子已飞在两人前方的前景外；菲比啾比无帽并向前起跑，糯糯在后方同向追随。",
+      "episode_id": "ep001",
+      "exit_state": "熊猫基地游客步道；唯一帽子被上升气流带在菲比啾比与糯糯前方；菲比啾比无帽坐起后指向前方，糯糯已到其身边；三者继续同向向前。",
+      "full_auto_redraws_used": 0,
+      "location_asset_ids": [
+        "panda-base-location"
+      ],
+      "order": 2,
+      "panel_auto_redraws_used": {},
+      "panel_count": 3,
+      "prop_asset_ids": [
+        "phibee-hat"
+      ],
+      "segment_id": "ep001-s02",
+      "story_beats": [
+        "15-20s：帽子越过低矮护栏，菲比啾比借落叶垫脚跃上石沿，落地关系清晰。",
+        "20-25s：菲比啾比继续向前冲过被游客碰歪的空白小木牌；糯糯停下扶正木牌。",
+        "25-30s：菲比啾比扑向将落地帽子而扑空；上升气流把帽子带往前方，糯糯追到她身边。"
+      ],
+      "target_duration_seconds": 15.0,
+      "time_range": "2",
+      "visual_continuity": "承接s01的同向追逐和无帽状态；同一顶帽子始终在前方，空白木牌不得出现可读文字。结尾以帽子、菲比啾比、糯糯从后向前的运动为遮挡转场预备。"
+    },
+    "ep001-s03": {
+      "active_approved_video_artifact_id": null,
+      "active_raw_video_artifact_id": null,
+      "active_seedance_task_artifact_id": null,
+      "active_storyboard_artifact_id": null,
+      "character_asset_ids": [
+        "phibee-character",
+        "nuonu-character"
+      ],
+      "current_phase": "VIDEO_TASK_PRECHECKED",
+      "dialogue_intent": "无旁白、无背景音乐、无字幕；转场掠过声、风声、脚步、轻微瓷响、热气与椅子微响。菲比啾比在起跳前“菲比啾比！”，糯糯扶椅时“糯糯”。",
+      "entry_state": "熊猫基地游客步道；唯一帽子被上升气流带在菲比啾比与糯糯前方；菲比啾比无帽坐起后指向前方，糯糯已到其身边；三者继续同向向前。",
+      "episode_id": "ep001",
+      "exit_state": "宽窄巷子院落巷口；唯一帽子在热气中上扬至前方遮棚方向；菲比啾比无帽站在被糯糯从后扶稳的竹椅边缘，二人均面向前方。",
+      "full_auto_redraws_used": 0,
+      "location_asset_ids": [
+        "kuanzhai-location"
+      ],
+      "order": 3,
+      "panel_auto_redraws_used": {},
+      "panel_count": 3,
+      "prop_asset_ids": [
+        "phibee-hat"
+      ],
+      "segment_id": "ep001-s03",
+      "story_beats": [
+        "30-35s：以前景空白纸伞、竹叶和灰砖纹理同向掠过遮挡切开；镜头在宽窄巷子入口接上帽子在前、两人紧随的前向运动。",
+        "35-40s：菲比啾比沿灰砖墙根追跑，帽子擦过半掩木门；糯糯绕过竹椅并避开盖碗茶桌。",
+        "40-45s：帽子借热气上扬向巷口；菲比啾比踩竹椅边缘预备跃起，糯糯从后扶稳竹椅。"
+      ],
+      "target_duration_seconds": 15.0,
+      "time_range": "3",
+      "visual_continuity": "s02→s03严格使用验证剧本的同向遮挡转场：遮挡前后帽子均在前、菲比啾比与糯糯均从后向前；不反轴、不停顿。宽窄巷子保持无文字前景与川西院落特征。"
+    },
+    "ep001-s04": {
+      "active_approved_video_artifact_id": null,
+      "active_raw_video_artifact_id": null,
+      "active_seedance_task_artifact_id": null,
+      "active_storyboard_artifact_id": null,
+      "character_asset_ids": [
+        "phibee-character",
+        "nuonu-character"
+      ],
+      "current_phase": "VIDEO_TASK_PRECHECKED",
+      "dialogue_intent": "无旁白、无背景音乐、无字幕；街巷环境、轻沸、竹签摩擦和布料轻响。菲比啾比闻香与拖签时“菲比啾比…／菲比啾比！”，糯糯接帽时“糯糯”。",
+      "entry_state": "宽窄巷子院落巷口；唯一帽子在热气中上扬至前方遮棚方向；菲比啾比无帽站在被糯糯从后扶稳的竹椅边缘，二人均面向前方。",
+      "episode_id": "ep001",
+      "exit_state": "串串香店安全空处；唯一帽子由糯糯拿在手中，菲比啾比仍无帽并被锅中香气吸引；糯糯同时稳住竹签，二人面向锅具。",
+      "full_auto_redraws_used": 0,
+      "location_asset_ids": [
+        "chuanchuan-location"
+      ],
+      "order": 4,
+      "panel_auto_redraws_used": {
+        "ep001-s04-p02": 2
+      },
+      "panel_count": 3,
+      "prop_asset_ids": [
+        "phibee-hat"
+      ],
+      "segment_id": "ep001-s04",
+      "story_beats": [
+        "45-50s：帽子停在无文字遮棚边缘；串串锅蒸汽飘来，菲比啾比由追帽转为闻香。",
+        "50-55s：菲比啾比忘记帽子，双手拖住远大于自身的串串竹签向安全锅边移动，锅具稳定。",
+        "55-60s：糯糯一手稳住竹签，另一手接住从遮棚飘下的同一顶帽子；菲比啾比仍看着锅。"
+      ],
+      "target_duration_seconds": 15.0,
+      "time_range": "4",
+      "visual_continuity": "承接s03：同一帽子从前方热气轨迹落至无文字遮棚边缘，再由糯糯接住；菲比啾比全程无帽。串串锅不被碰翻，角色活动于安全空处。"
+    },
+    "ep001-s05": {
+      "active_approved_video_artifact_id": null,
+      "active_raw_video_artifact_id": null,
+      "active_seedance_task_artifact_id": null,
+      "active_storyboard_artifact_id": null,
+      "character_asset_ids": [
+        "phibee-character",
+        "nuonu-character"
+      ],
+      "current_phase": "VIDEO_TASK_PRECHECKED",
+      "dialogue_intent": "无旁白、无背景音乐、无字幕；维持锅中轻沸、环境声和布料声。糯糯戴帽时“糯糯”，菲比啾比疑惑时“菲比啾比？”，结尾菲比啾比“菲比啾比…”，糯糯“糯糯”。",
+      "entry_state": "串串香店安全空处；唯一帽子由糯糯拿在手中，菲比啾比仍无帽并被锅中香气吸引；糯糯同时稳住竹签，二人面向锅具。",
+      "episode_id": "ep001",
+      "exit_state": "串串香店安全空处；唯一帽子已戴回菲比啾比头上；菲比啾比欲摸帽檐摘帽的手被糯糯按住，二人在蒸汽与接触阴影中定格。",
+      "full_auto_redraws_used": 0,
+      "location_asset_ids": [
+        "chuanchuan-location"
+      ],
+      "order": 5,
+      "panel_auto_redraws_used": {},
+      "panel_count": 3,
+      "prop_asset_ids": [
+        "phibee-hat"
+      ],
+      "segment_id": "ep001-s05",
+      "story_beats": [
+        "60-65s：糯糯从菲比啾比身后将同一顶帽子轻轻戴回并整理帽檐，菲比啾比动作停住。",
+        "65-70s：戴帽后的菲比啾比恢复端正，回头看见糯糯，露出可爱疑惑。",
+        "70-75s：新锅蒸汽飘来，菲比啾比伸手摸帽檐想主动摘下；糯糯温柔而坚定地按住她的手，两人在蒸汽和接触阴影中定格。"
+      ],
+      "target_duration_seconds": 15.0,
+      "time_range": "5",
+      "visual_continuity": "承接s04的糯糯持帽与两人面向锅具状态；帽子只从糯糯手中回到菲比啾比头上。结尾帽子仍被佩戴，糯糯按住的是菲比啾比欲摘帽的手。"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "allowed_input_paths": [
+    "episodes/ep001/01_script/verified_script.v02.json",
+    "episodes/ep001/01_script/verified_script.v02.md",
+    "episodes/ep001/03_visual_assets/references/live-action-composite.v03.mp4",
+    "episodes/ep001/03_visual_assets/references/nuonu.v02.jpeg",
+    "episodes/ep001/03_visual_assets/references/phibee.v01.jpeg"
+  ],
+  "allowed_output_root": "staging/agent-runs/run-72ac81624bbe5eee849d676c77f1e9e3",
+  "created_at": "2026-07-27T11:59:59+00:00",
+  "locked_input_artifact_ids": {
+    "episodes/ep001/01_script/verified_script.v02.json": "artifact-5e5905ca741f5338873ee1aa6ec36d61",
+    "episodes/ep001/01_script/verified_script.v02.md": "artifact-5f29ab93b49653e58c3b82fa5dc94e9c",
+    "episodes/ep001/03_visual_assets/references/live-action-composite.v03.mp4": "artifact-c28d5a42cfb5454ca9da1ea795f965de",
+    "episodes/ep001/03_visual_assets/references/nuonu.v02.jpeg": "artifact-cea5ab273bc5461ca67bd87a08c17edf",
+    "episodes/ep001/03_visual_assets/references/phibee.v01.jpeg": "artifact-6a0e5751788b49ceabf59c46163d4973"
+  },
+  "locked_input_hashes": {
+    "episodes/ep001/01_script/verified_script.v02.json": "515bfbd8df4273a84caeb265a9bfc99489df407eb49d8cce5edcbc39c2669ef6",
+    "episodes/ep001/01_script/verified_script.v02.md": "72390347464248a6b62f79c317b9b39ca613b7dcab51de7250b80379c2321e85",
+    "episodes/ep001/03_visual_assets/references/live-action-composite.v03.mp4": "411fe06b464715e664310cbd56af6129cc5f71489b6b4ade9754625310d50180",
+    "episodes/ep001/03_visual_assets/references/nuonu.v02.jpeg": "1495db5774d9e93c8a631ede9c64137b3fd8c6ef75d6887499d47fa63f25e830",
+    "episodes/ep001/03_visual_assets/references/phibee.v01.jpeg": "ba0b5a60299b6c678e8f6ef65ff7050568b46d34a73838d3425685fd77d87df0"
+  },
+  "parent_episode_id": "ep001",
+  "required_outputs": [
+    "visual_catalog.json"
+  ],
+  "required_tool": "imagegen_or_manual_import",
+  "role": "visual_designer",
+  "run_id": "run-72ac81624bbe5eee849d676c77f1e9e3",
+  "scope": {
+    "id": "ep001",
+    "type": "episode"
+  },
+  "segment": null,
+  "stage": "visual"
+}

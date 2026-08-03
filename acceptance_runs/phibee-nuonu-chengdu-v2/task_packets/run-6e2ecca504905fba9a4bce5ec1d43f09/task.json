@@ -1,0 +1,31 @@
+{
+  "allowed_input_paths": [
+    "episodes/ep001/01_script/episode_script.v01.md",
+    "episodes/ep001/01_script/script.v01.json"
+  ],
+  "allowed_output_root": "staging/agent-runs/run-6e2ecca504905fba9a4bce5ec1d43f09",
+  "created_at": "2026-07-30T15:30:46+00:00",
+  "locked_input_artifact_ids": {
+    "episodes/ep001/01_script/episode_script.v01.md": "artifact-de09726881a350c1a4dac2b278299289",
+    "episodes/ep001/01_script/script.v01.json": "artifact-764e5b26a6cf55fbab369411bcd80585"
+  },
+  "locked_input_hashes": {
+    "episodes/ep001/01_script/episode_script.v01.md": "140e5c1b539052b5f52a2d1772c2a750de39df4ddf7b67385791d0e2d62064f2",
+    "episodes/ep001/01_script/script.v01.json": "70c8f19f590a4676a1327feadd1fbc562cde9e2f5fe7c443b7db999916f90201"
+  },
+  "parent_episode_id": "ep001",
+  "required_outputs": [
+    "script_review.md",
+    "verified_script.md",
+    "verified_script.json"
+  ],
+  "required_tool": null,
+  "role": "director_script_reviewer",
+  "run_id": "run-6e2ecca504905fba9a4bce5ec1d43f09",
+  "scope": {
+    "id": "ep001",
+    "type": "episode"
+  },
+  "segment": null,
+  "stage": "script_review"
+}

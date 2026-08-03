@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "prompt_artifact_id": "artifact-bb22175d71d9582cb44a9b13ba171fe1",
+  "prompt_sha256": "edfd37bb3c27655e22381af8d7e763913cd0da07e8487c3c64c80494504a7b2b",
+  "grid_artifact_id": "artifact-dfd64706687252b2b5fbb97b61e5b472",
+  "grid_sha256": "996816754f706883880f1c271a9f1b1d1b4d85547f29474de87390d7431d4317",
+  "character_hashes": {
+    "artifact-54e14fc5d058570490415008be0f4d7b": "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+    "artifact-057c846d102056ecadab10190928c653": "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d"
+  },
+  "shot_mappings": [
+    {
+      "shot_number": 1,
+      "panel_id": "ep001-s02-p01"
+    },
+    {
+      "shot_number": 2,
+      "panel_id": "ep001-s02-p02"
+    },
+    {
+      "shot_number": 3,
+      "panel_id": "ep001-s02-p03"
+    }
+  ]
+}

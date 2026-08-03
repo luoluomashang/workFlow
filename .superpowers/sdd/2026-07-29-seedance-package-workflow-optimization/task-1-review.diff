@@ -1,0 +1,1195 @@
+diff --git "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-1-base/ai_manga_workflow/kernel/models.py" "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-1-head/ai_manga_workflow/kernel/models.py"
+index 0fb70c7..b4a5299 100644
+--- "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-1-base/ai_manga_workflow/kernel/models.py"
++++ "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-1-head/ai_manga_workflow/kernel/models.py"
+@@ -1,13 +1,13 @@
+ from __future__ import annotations
+ 
+-from dataclasses import asdict, dataclass
++from dataclasses import asdict, dataclass, field
+ from math import isfinite
+ from pathlib import Path
+ from typing import Any
+ 
+ 
+ SCHEMA_VERSION = "2.0"
+ MAX_SEGMENT_SECONDS = 15.0
+ PANEL_COUNTS = frozenset({1, 2, 3, 4, 6, 9})
+ 
+ GATE_TYPES = (
+@@ -125,29 +125,30 @@ class EpisodeManifest:
+ @dataclass(frozen=True, slots=True)
+ class SegmentManifest:
+     segment_id: str
+     episode_id: str
+     order: int
+     time_range: str
+     target_duration_seconds: float
+     panel_count: int
+     story_beats: tuple[str, ...]
+     dialogue_intent: str
+-    audio_intent: dict[str, Any]
+     visual_continuity: str
+     entry_state: str
+     exit_state: str
+     active_storyboard_artifact_id: str | None
+     active_seedance_task_artifact_id: str | None
+     active_raw_video_artifact_id: str | None
+     active_approved_video_artifact_id: str | None
+     current_phase: str
++    full_auto_redraws_used: int = 0
++    panel_auto_redraws_used: dict[str, int] = field(default_factory=dict)
+ 
+     def __post_init__(self) -> None:
+         if not 0 < self.target_duration_seconds <= MAX_SEGMENT_SECONDS:
+             raise ValueError("target duration must be in (0, 15]")
+         if self.current_phase not in SEGMENT_PHASES:
+             raise ValueError(f"invalid segment phase: {self.current_phase}")
+         if self.panel_count not in PANEL_COUNTS:
+             raise ValueError(f"invalid panel count: {self.panel_count}")
+         if len(self.story_beats) != self.panel_count:
+             raise ValueError("story beat count must equal panel_count")
+diff --git "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-1-base/ai_manga_workflow/services/approvals.py" "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-1-head/ai_manga_workflow/services/approvals.py"
+index 8b05ed1..f576736 100644
+--- "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-1-base/ai_manga_workflow/services/approvals.py"
++++ "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-1-head/ai_manga_workflow/services/approvals.py"
+@@ -119,20 +119,21 @@ def _validate_visual_gate_catalog(
+         raise CommandFailure(
+             "GATE_NOT_PASSED",
+             "VISUAL_GATE must review every catalog asset one-to-one",
+         )
+     seen_ids: set[str] = set()
+     seen_paths: set[str] = set()
+     matched_ids: set[str] = set()
+     metadata_fields = (
+         "asset_id",
+         "asset_type",
++        "reference_name",
+         "fixed_traits",
+         "variable_traits",
+         "forbidden_drift",
+         "applicable_segments",
+     )
+     for entry in entries:
+         if not isinstance(entry, dict):
+             raise CommandFailure(
+                 "GATE_NOT_PASSED", "VISUAL_GATE catalog entry is invalid"
+             )
+diff --git "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-1-base/ai_manga_workflow/services/seedance.py" "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-1-head/ai_manga_workflow/services/seedance.py"
+index 8f638c8..9976936 100644
+--- "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-1-base/ai_manga_workflow/services/seedance.py"
++++ "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-1-head/ai_manga_workflow/services/seedance.py"
+@@ -12,21 +12,20 @@ from ai_manga_workflow.kernel.hashing import file_sha256, json_sha256
+ from ai_manga_workflow.kernel.models import (
+     ArtifactRecord,
+     CommandResult,
+     EventDraft,
+     PreparedFile,
+     ValidationIssue,
+     ValidationReport,
+     record_to_dict,
+ )
+ from ai_manga_workflow.kernel.store import ProjectStore
+-from ai_manga_workflow.services.segments import validate_audio_intent
+ from ai_manga_workflow.services.storyboards import _storyboard_bundle
+ 
+ 
+ NO_TEXT_CONSTRAINT = (
+     "禁止生成任何字幕、标题、文字、字母、数字、对话框、台词卡、标志、Logo 或水印；"
+     "画面内不得出现可读文本。"
+ )
+ 
+ PACKAGE_NAMES = (
+     "segment.json",
+@@ -242,40 +241,20 @@ def _segment_plan(
+         if artifact["artifact_type"] == "SEGMENT_PLAN"
+     ]
+     if len(plans) != 1:
+         raise CommandFailure(
+             "GATE_NOT_PASSED",
+             "exactly one approved segment plan is required",
+         )
+     return plans[0]
+ 
+ 
+-def _validate_audio(audio: Any) -> dict[str, Any]:
+-    return validate_audio_intent(
+-        audio,
+-        allow_safe_legacy_mode_inference=True,
+-    )
+-
+-
+-def _audio_hard_constraint(audio: dict[str, Any]) -> str | None:
+-    if (
+-        audio.get("generated_background_music") is False
+-        and audio.get("subtitles") is False
+-        and audio.get("narration") is False
+-    ):
+-        return (
+-            "音频硬性要求：不生成背景音乐，不生成字幕，不生成旁白；"
+-            "仅生成 audio_intent 中声明的环境音、动作音效和限定角色发声。"
+-        )
+-    return None
+-
+-
+ def _package_context(
+     store: ProjectStore,
+     segment_id: str,
+ ) -> dict[str, Any]:
+     (
+         segment,
+         storyboard,
+         storyboard_data,
+         panel_artifacts,
+         inherited_gate_artifacts,
+@@ -290,30 +269,28 @@ def _package_context(
+         key: segment_record[key]
+         for key in (
+             "segment_id",
+             "episode_id",
+             "order",
+             "time_range",
+             "target_duration_seconds",
+             "panel_count",
+             "story_beats",
+             "dialogue_intent",
+-            "audio_intent",
+             "visual_continuity",
+             "entry_state",
+             "exit_state",
+             "character_asset_ids",
+             "location_asset_ids",
+             "prop_asset_ids",
+         )
+     }
+-    audio = _validate_audio(segment.audio_intent)
+     panel_bindings = [
+         {
+             "panel_id": panel["panel_id"],
+             "sequence_index": panel["sequence_index"],
+             "artifact_id": artifact["artifact_id"],
+             "path": artifact["relative_path"],
+             "sha256": artifact["sha256"],
+         }
+         for panel, artifact in zip(storyboard_data["panels"], panel_artifacts)
+     ]
+@@ -341,53 +318,46 @@ def _package_context(
+         },
+     }
+     package = {
+         "segment_id": segment_id,
+         "episode_id": segment.episode_id,
+         "target_duration_seconds": segment.target_duration_seconds,
+         "segment_plan": bindings["segment_plan"],
+         "segment_manifest_sha256": bindings["segment_manifest_sha256"],
+         "storyboard": bindings["storyboard"],
+         "panel_ids": [item["panel_id"] for item in panel_bindings],
+-        "audio_intent": audio,
+     }
+-    audio_hard_constraint = _audio_hard_constraint(audio)
+     prompt_parts = [
+         f"叙事目标：{segment.visual_continuity}；{segment.dialogue_intent}",
+         "视觉锚点：严格使用 references.csv 中已批准素材。",
+         f"定时表演：{segment.target_duration_seconds} 秒，按连续面板顺序完成故事节拍。",
+         "镜头：保持连续构图和运动。",
+-        f"原生音画：{json.dumps(audio, ensure_ascii=False, sort_keys=True)}",
+     ]
+-    if audio_hard_constraint is not None:
+-        prompt_parts.append(audio_hard_constraint)
+     prompt_parts.extend(
+         (
+             f"连续性：从 {segment.entry_state} 到 {segment.exit_state}。",
+             f"硬性禁止：{NO_TEXT_CONSTRAINT}",
+         )
+     )
+     prompt = (
+         "\n\n".join(prompt_parts)
+         + "\n"
+     )
+     continuity = (
+         f"入口：{segment.entry_state}\n"
+         f"出口：{segment.exit_state}\n"
+         f"连续性：{segment.visual_continuity}\n"
+     )
+     operator_guide = (
+         "这是本地任务包。CLI 不会提交到 Seedance；"
+         "操作员应在外部工具中人工导入，且不得生成字幕或独立 TTS。\n"
+     )
+-    if audio_hard_constraint is not None:
+-        operator_guide += audio_hard_constraint + "\n"
+     all_inputs: dict[str, dict[str, Any]] = {}
+     for artifact in (
+         storyboard,
+         *panel_artifacts,
+         *inherited_gate_artifacts,
+         *storyboard_gate_artifacts,
+     ):
+         all_inputs[artifact["artifact_id"]] = artifact
+     return {
+         "segment": segment,
+diff --git "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-1-base/ai_manga_workflow/services/segments.py" "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-1-head/ai_manga_workflow/services/segments.py"
+index 09bd801..78da60e 100644
+--- "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-1-base/ai_manga_workflow/services/segments.py"
++++ "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-1-head/ai_manga_workflow/services/segments.py"
+@@ -34,90 +34,20 @@ def _fail(code: str, message: str, **data: Any) -> None:
+ 
+ def _approved_asset_ids(project: dict[str, Any]) -> set[str]:
+     values = project.get(
+         "approved_visual_assets", project.get("approved_asset_ids", ())
+     )
+     if isinstance(values, dict):
+         return set(values)
+     return set(values)
+ 
+ 
+-def _nonempty_string_list(value: Any) -> bool:
+-    return (
+-        isinstance(value, list)
+-        and bool(value)
+-        and all(isinstance(item, str) and item.strip() for item in value)
+-    )
+-
+-
+-def _structured_audio_intent(audio: dict[str, Any]) -> bool:
+-    vocalizations = audio.get("allowed_character_vocalizations")
+-    return (
+-        _nonempty_string_list(audio.get("environment_sound"))
+-        and _nonempty_string_list(audio.get("action_sound"))
+-        and isinstance(vocalizations, dict)
+-        and bool(vocalizations)
+-        and all(
+-            isinstance(character, str)
+-            and character.strip()
+-            and _nonempty_string_list(lines)
+-            for character, lines in vocalizations.items()
+-        )
+-        and isinstance(audio.get("prohibited_sound"), list)
+-        and all(
+-            isinstance(item, str) and item.strip()
+-            for item in audio["prohibited_sound"]
+-        )
+-        and audio.get("generated_background_music") is False
+-        and audio.get("subtitles") is False
+-        and audio.get("narration") is False
+-    )
+-
+-
+-def validate_audio_intent(
+-    value: Any,
+-    *,
+-    allow_safe_legacy_mode_inference: bool = False,
+-) -> dict[str, Any]:
+-    if not isinstance(value, dict):
+-        _fail("INVALID_AUDIO_INTENT", "audio_intent must be an object")
+-    audio = dict(value)
+-    mode = audio.get("mode")
+-    if mode is None and allow_safe_legacy_mode_inference:
+-        if not _structured_audio_intent(audio):
+-            _fail(
+-                "INVALID_AUDIO_INTENT",
+-                "legacy audio_intent can infer native mode only from a complete "
+-                "no-music, no-subtitles structured contract",
+-            )
+-        audio["mode"] = "native_audio_video"
+-        return audio
+-    if mode != "native_audio_video":
+-        _fail(
+-            "INVALID_AUDIO_INTENT",
+-            "audio_intent mode must be native_audio_video",
+-        )
+-    flat_fields = ("dialogue", "environment", "sfx", "music")
+-    if all(
+-        isinstance(audio.get(field), str) and audio[field].strip()
+-        for field in flat_fields
+-    ):
+-        return audio
+-    if _structured_audio_intent(audio):
+-        return audio
+-    _fail(
+-        "INVALID_AUDIO_INTENT",
+-        "audio_intent must provide either dialogue/environment/sfx/music "
+-        "strings or a complete structured no-music, no-subtitles contract",
+-    )
+-
+-
+ def validate_segment_plan(data: dict, project: dict) -> tuple[SegmentManifest, ...]:
+     if (
+         not isinstance(data, dict)
+         or not isinstance(data.get("episode_id"), str)
+         or not data["episode_id"].strip()
+     ):
+         _fail("INVALID_INPUT", "segments.json requires episode_id")
+     rows = data.get("segments")
+     if not isinstance(rows, list) or not rows:
+         _fail("INVALID_INPUT", "segments.json requires ordered segments")
+@@ -129,21 +59,20 @@ def validate_segment_plan(data: dict, project: dict) -> tuple[SegmentManifest, .
+     seen_ids: set[str] = set()
+     seen_orders: set[int] = set()
+     previous_exit: str | None = None
+     required = (
+         "segment_id",
+         "order",
+         "target_duration_seconds",
+         "panel_count",
+         "story_beats",
+         "dialogue_intent",
+-        "audio_intent",
+         "visual_continuity",
+         "entry_state",
+         "exit_state",
+         "character_asset_ids",
+         "location_asset_ids",
+         "prop_asset_ids",
+     )
+     for position, row in enumerate(rows, 1):
+         if not isinstance(row, dict) or any(key not in row for key in required):
+             _fail("INVALID_INPUT", "segment is missing required fields", index=position)
+@@ -190,21 +119,20 @@ def validate_segment_plan(data: dict, project: dict) -> tuple[SegmentManifest, .
+         if (
+             not isinstance(beats, list)
+             or len(beats) != count
+             or any(not isinstance(beat, str) or not beat.strip() for beat in beats)
+         ):
+             _fail(
+                 "INVALID_BEAT_COUNT",
+                 "story_beats must exactly match panel_count",
+                 segment_id=segment_id,
+             )
+-        audio_intent = validate_audio_intent(row["audio_intent"])
+         asset_ids: list[str] = []
+         for key in ("character_asset_ids", "location_asset_ids", "prop_asset_ids"):
+             values = row[key]
+             if not isinstance(values, list) or any(
+                 not isinstance(value, str) or not value for value in values
+             ):
+                 _fail("INVALID_INPUT", f"{key} must be a list of asset ids")
+             asset_ids.extend(values)
+         if not set(asset_ids).issubset(approved):
+             _fail(
+@@ -221,21 +149,20 @@ def validate_segment_plan(data: dict, project: dict) -> tuple[SegmentManifest, .
+         now = utc_now()
+         manifest = SegmentManifest(
+             segment_id,
+             data["episode_id"],
+             order,
+             f"{order}",
+             float(duration),
+             count,
+             tuple(beats),
+             row["dialogue_intent"],
+-            audio_intent,
+             row["visual_continuity"],
+             row["entry_state"],
+             row["exit_state"],
+             None,
+             None,
+             None,
+             None,
+             "PLANNED",
+         )
+         value = record_to_dict(manifest)
+diff --git "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-1-base/ai_manga_workflow/services/stages.py" "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-1-head/ai_manga_workflow/services/stages.py"
+index 03c7bd9..821ac35 100644
+--- "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-1-base/ai_manga_workflow/services/stages.py"
++++ "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-1-head/ai_manga_workflow/services/stages.py"
+@@ -17,21 +17,20 @@ SEGMENT_PLAN_OUTPUT_CONTRACT = {
+     "segments.json": {
+         "type": "object",
+         "required_root_fields": ["episode_id", "segments"],
+         "required_segment_fields": [
+             "segment_id",
+             "order",
+             "target_duration_seconds",
+             "panel_count",
+             "story_beats",
+             "dialogue_intent",
+-            "audio_intent",
+             "visual_continuity",
+             "entry_state",
+             "exit_state",
+             "character_asset_ids",
+             "location_asset_ids",
+             "prop_asset_ids",
+         ],
+         "constraints": {
+             "segment_order": "unique integers starting at 1 with no gaps",
+             "target_duration_seconds": (
+@@ -39,36 +38,30 @@ SEGMENT_PLAN_OUTPUT_CONTRACT = {
+             ),
+             "allowed_panel_counts": [1, 2, 3, 4, 6, 9],
+             "story_beats": "length must exactly equal panel_count",
+             "adjacent_continuity": (
+                 "next.entry_state must exactly equal previous.exit_state"
+             ),
+             "asset_ids": (
+                 "use only asset_id values from the locked approved "
+                 "visual_catalog input"
+             ),
+-            "audio_intent": (
+-                "object with mode=native_audio_video describing allowed "
+-                "character vocalizations, environment and action sound; "
+-                "generated background music, narration, and subtitles must "
+-                "be false"
+-            ),
+         },
+     },
+     "segment_review.md": {
+         "type": "markdown",
+         "required_checks": [
+             "duration",
+             "continuity",
+             "approved_asset_ids",
+             "dialogue",
+-            "audio",
++            "dialogue_feasibility",
+             "location_specificity",
+         ],
+     },
+ }
+ 
+ STORYBOARD_OUTPUT_CONTRACT = {
+     "storyboard.json": {
+         "type": "object",
+         "required_root_fields": ["segment_id", "panels"],
+         "required_panel_fields": [
+@@ -660,37 +653,62 @@ def prepare_stage(store: ProjectStore, stage: str, scope_type: str, scope_id: st
+     store.commit(
+         command_id,
+         actor,
+         (EventDraft("AGENT_RUN_RECORDED", "agent_run", run_id, {"agent_run": run}),),
+         (PreparedFile(staged_packet, packet_relative),),
+         expected_hashes=locked,
+     )
+     return CommandResult("prepared bounded local task packet", {"run_id": run_id, "task_packet_path": packet_relative, "allowed_output_root": output_root})
+ 
+ 
++def _visual_asset_metadata(value: dict[str, Any]) -> dict[str, Any]:
++    metadata = {
++        key: value[key]
++        for key in (
++            "asset_id",
++            "asset_type",
++            "fixed_traits",
++            "variable_traits",
++            "forbidden_drift",
++            "applicable_segments",
++        )
++    }
++    if value["asset_type"] == "character":
++        metadata["reference_name"] = value["reference_name"]
++    return metadata
++
++
+ def _visual_asset_relatives(root: Path, catalog: Path) -> list[str]:
+     try:
+         data = json.loads(catalog.read_text(encoding="utf-8"))
+     except json.JSONDecodeError as exc:
+         raise CommandFailure("INVALID_INPUT", "visual catalog must be valid JSON") from exc
+     values = data.get("assets", []) if isinstance(data, dict) else []
+     if not isinstance(values, list) or not values:
+         raise CommandFailure("INVALID_INPUT", "visual catalog requires canonical assets")
+     root = root.resolve()
+     relatives: list[str] = []
+     asset_ids: set[str] = set()
+     canonical_paths: set[str] = set()
+     for value in values:
+         if not isinstance(value, dict) or any(key not in value for key in ("asset_id", "asset_type", "canonical_file", "fixed_traits", "variable_traits", "forbidden_drift", "applicable_segments")):
+             raise CommandFailure("INVALID_INPUT", "visual catalog assets must use the Task 3 canonical schema")
+         if not isinstance(value["asset_id"], str) or not value["asset_id"].strip() or value["asset_id"] in asset_ids:
+             raise CommandFailure("INVALID_INPUT", "visual catalog asset_id must be unique")
++        if value["asset_type"] == "character" and (
++            not isinstance(value.get("reference_name"), str)
++            or not value["reference_name"].strip()
++        ):
++            raise CommandFailure(
++                "INVALID_INPUT",
++                "character visual assets require a non-empty reference_name",
++            )
+         if not isinstance(value["canonical_file"], str):
+             raise CommandFailure("INVALID_INPUT", "visual catalog canonical_file must be a local path")
+         relative = value.get("source_file", value["canonical_file"])
+         candidate = Path(relative)
+         if (
+             not relative
+             or candidate.is_absolute()
+             or candidate.as_posix() != relative
+             or any(part in {"", ".", ".."} for part in candidate.parts)
+             or any(character in relative for character in "*?[]")
+@@ -829,31 +847,21 @@ def _recover_task3_completion(
+         )
+     metadata_by_relative: dict[str, dict[str, Any]] = {}
+     if visual_catalog is not None:
+         for item in visual_catalog["assets"]:
+             source_file = item.get("source_file")
+             if not isinstance(source_file, str):
+                 raise CommandFailure(
+                     "CONFLICT",
+                     "formal visual catalog omits canonical source mapping",
+                 )
+-            metadata_by_relative[source_file] = {
+-                key: item[key]
+-                for key in (
+-                    "asset_id",
+-                    "asset_type",
+-                    "fixed_traits",
+-                    "variable_traits",
+-                    "forbidden_drift",
+-                    "applicable_segments",
+-                )
+-            }
++            metadata_by_relative[source_file] = _visual_asset_metadata(item)
+     allocated_versions: dict[str, int] = {}
+     artifacts: list[dict[str, Any]] = []
+     files: list[PreparedFile] = []
+     artifacts_by_relative: dict[str, dict[str, Any]] = {}
+     output_file_hashes: dict[str, str] = {}
+     for relative in sorted(relatives):
+         artifact_type = OUTPUT_ARTIFACT_TYPES[stage].get(
+             relative,
+             "STORYBOARD_PANEL"
+             if stage == "storyboard" and relative.startswith("panels/")
+@@ -914,32 +922,21 @@ def _recover_task3_completion(
+         output_file_hashes[relative] = artifact["sha256"]
+         files.append(PreparedFile(expected_root / relative, destination))
+     if visual_catalog is not None:
+         for item in visual_catalog["assets"]:
+             artifact = artifacts_by_relative.get(item["source_file"])
+             if (
+                 artifact is None
+                 or item.get("canonical_file") != artifact["relative_path"]
+                 or item.get("artifact_id") != artifact["artifact_id"]
+                 or item.get("sha256") != artifact["sha256"]
+-                or artifact["media_metadata"]
+-                != {
+-                    key: item[key]
+-                    for key in (
+-                        "asset_id",
+-                        "asset_type",
+-                        "fixed_traits",
+-                        "variable_traits",
+-                        "forbidden_drift",
+-                        "applicable_segments",
+-                    )
+-                }
++                or artifact["media_metadata"] != _visual_asset_metadata(item)
+             ):
+                 raise CommandFailure(
+                     "CONFLICT",
+                     "formal visual catalog bijection changed during recovery",
+                 )
+     storyboard_data: dict[str, Any] | None = None
+     if stage == "storyboard":
+         storyboard_artifact = artifacts_by_relative["storyboard.json"]
+         try:
+             storyboard_data = json.loads(
+@@ -1870,21 +1867,24 @@ def complete_stage(store: ProjectStore, run_id: str, result_root: str | Path, co
+                     {"segment_id": manifest.segment_id},
+                 )
+     artifacts: list[dict[str, Any]] = []
+     files: list[PreparedFile] = []
+     artifacts_by_output: dict[str, dict[str, Any]] = {}
+     allocated_versions: dict[str, int] = {}
+     segment_episode_id = snapshot["segments"].get(scope["id"], {}).get("episode_id") if scope["type"] == "segment" else None
+     visual_metadata: dict[str, dict[str, Any]] = {}
+     if stage == "visual":
+         catalog_data = json.loads((supplied_root / "visual_catalog.json").read_text(encoding="utf-8"))
+-        visual_metadata = {item["canonical_file"]: {key: item[key] for key in ("asset_id", "asset_type", "fixed_traits", "variable_traits", "forbidden_drift", "applicable_segments")} for item in catalog_data["assets"]}
++        visual_metadata = {
++            item["canonical_file"]: _visual_asset_metadata(item)
++            for item in catalog_data["assets"]
++        }
+     storyboard_data: dict[str, Any] | None = None
+     if stage == "storyboard":
+         try:
+             storyboard_data = json.loads((supplied_root / "storyboard.json").read_text(encoding="utf-8"))
+         except json.JSONDecodeError as exc:
+             raise CommandFailure("INVALID_INPUT", "storyboard.json must be valid JSON") from exc
+         if storyboard_data.get("segment_id") not in {None, scope["id"]}:
+             raise CommandFailure("INVALID_STORYBOARD_SEQUENCE", "storyboard must bind the prepared segment")
+         storyboard_data["segment_id"] = scope["id"]
+         from ai_manga_workflow.services.storyboards import _segment, validate_storyboard
+diff --git "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-1-base/ai_manga_workflow/services/storyboards.py" "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-1-head/ai_manga_workflow/services/storyboards.py"
+index b099f4a..63e05c6 100644
+--- "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-1-base/ai_manga_workflow/services/storyboards.py"
++++ "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-1-head/ai_manga_workflow/services/storyboards.py"
+@@ -115,21 +115,20 @@ def _segment(store: ProjectStore, segment_id: str) -> SegmentManifest:
+         )
+     keys = (
+         "segment_id",
+         "episode_id",
+         "order",
+         "time_range",
+         "target_duration_seconds",
+         "panel_count",
+         "story_beats",
+         "dialogue_intent",
+-        "audio_intent",
+         "visual_continuity",
+         "entry_state",
+         "exit_state",
+         "active_storyboard_artifact_id",
+         "active_seedance_task_artifact_id",
+         "active_raw_video_artifact_id",
+         "active_approved_video_artifact_id",
+         "current_phase",
+     )
+     return SegmentManifest(**{key: value[key] for key in keys})
+diff --git "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-1-base/tests/helpers.py" "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-1-head/tests/helpers.py"
+index a802ced..e31adae 100644
+--- "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-1-base/tests/helpers.py"
++++ "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-1-head/tests/helpers.py"
+@@ -97,27 +97,20 @@ def segment_plan(episode_id: str = "ep001") -> dict:
+     return {
+         "episode_id": episode_id,
+         "segments": [
+             {
+                 "segment_id": "seg-001",
+                 "order": 1,
+                 "target_duration_seconds": 3,
+                 "panel_count": 2,
+                 "story_beats": ["enter", "look"],
+                 "dialogue_intent": "警惕",
+-                "audio_intent": {
+-                    "mode": "native_audio_video",
+-                    "dialogue": "谁在那",
+-                    "environment": "雨",
+-                    "sfx": "脚步",
+-                    "music": "紧张",
+-                },
+                 "visual_continuity": "雨夜",
+                 "entry_state": "street",
+                 "exit_state": "alley",
+                 "character_asset_ids": ["hero"],
+                 "location_asset_ids": ["street"],
+                 "prop_asset_ids": [],
+             }
+         ],
+     }
+ 
+@@ -176,20 +169,21 @@ def approved_visual_project(tmp_path: Path) -> WorkflowFixture:
+     (output / "assets").mkdir(parents=True)
+     write_valid_png_fixture(output / "assets" / "hero.png")
+     write_valid_png_fixture(output / "assets" / "street.png")
+     (output / "visual_catalog.json").write_text(
+         json.dumps(
+             {
+                 "assets": [
+                     {
+                         "asset_id": "hero",
+                         "asset_type": "character",
++                        "reference_name": "菲比啾比",
+                         "canonical_file": "assets/hero.png",
+                         "fixed_traits": ["coat"],
+                         "variable_traits": ["pose"],
+                         "forbidden_drift": ["hair"],
+                         "applicable_segments": ["seg-001"],
+                     },
+                     {
+                         "asset_id": "street",
+                         "asset_type": "location",
+                         "canonical_file": "assets/street.png",
+diff --git "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-1-base/tests/test_kernel.py" "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-1-head/tests/test_kernel.py"
+index 87eefb4..6b5409b 100644
+--- "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-1-base/tests/test_kernel.py"
++++ "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-1-head/tests/test_kernel.py"
+@@ -76,21 +76,20 @@ def test_event_hash_tampering_is_reported_with_stable_exit_code(tmp_path):
+ def make_segment(duration: float) -> SegmentManifest:
+     return SegmentManifest(
+         segment_id="seg001",
+         episode_id="ep001",
+         order=1,
+         time_range="00:00-00:05",
+         target_duration_seconds=duration,
+         panel_count=1,
+         story_beats=("beat",),
+         dialogue_intent="",
+-        audio_intent={},
+         visual_continuity="",
+         entry_state="",
+         exit_state="",
+         active_storyboard_artifact_id=None,
+         active_seedance_task_artifact_id=None,
+         active_raw_video_artifact_id=None,
+         active_approved_video_artifact_id=None,
+         current_phase="PLANNED",
+     )
+ 
+diff --git "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-1-base/tests/test_segments_storyboards_seedance.py" "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-1-head/tests/test_segments_storyboards_seedance.py"
+index 977ea62..cb43625 100644
+--- "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-1-base/tests/test_segments_storyboards_seedance.py"
++++ "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-1-head/tests/test_segments_storyboards_seedance.py"
+@@ -61,36 +61,60 @@ def _project() -> dict:
+ 
+ 
+ def _segment(panel_count: int = 2) -> dict:
+     return {
+         "segment_id": "seg-001",
+         "order": 1,
+         "target_duration_seconds": 3,
+         "panel_count": panel_count,
+         "story_beats": [f"beat-{i}" for i in range(panel_count)],
+         "dialogue_intent": "短句",
+-        "audio_intent": {
+-            "mode": "native_audio_video",
+-            "dialogue": "一句台词",
+-            "environment": "雨声",
+-            "sfx": "脚步",
+-            "music": "紧张",
+-        },
+         "visual_continuity": "雨夜",
+         "entry_state": "街头",
+         "exit_state": "巷口",
+         "character_asset_ids": ["char-1"],
+         "location_asset_ids": ["loc-1"],
+         "prop_asset_ids": [],
+     }
+ 
+ 
++def test_segment_plan_needs_no_audio_plan_and_accepts_variable_duration():
++    project = {
++        "seedance_allowed_durations_seconds": [9.0],
++        "approved_visual_assets": {"character-phibee", "location-panda"},
++    }
++    data = {
++        "episode_id": "ep001",
++        "segments": [{
++            "segment_id": "seg-001",
++            "order": 1,
++            "target_duration_seconds": 9.0,
++            "panel_count": 2,
++            "story_beats": ["建立场景", "角色反应"],
++            "dialogue_intent": "菲比啾比只说自己的名字",
++            "visual_continuity": "真实熊猫基地，二维角色保持原画风",
++            "entry_state": "戴帽",
++            "exit_state": "摘帽",
++            "character_asset_ids": ["character-phibee"],
++            "location_asset_ids": ["location-panda"],
++            "prop_asset_ids": [],
++        }],
++    }
++
++    (segment,) = validate_segment_plan(data, project)
++
++    assert segment.target_duration_seconds == 9.0
++    assert not hasattr(segment, "audio_intent")
++    assert segment.full_auto_redraws_used == 0
++    assert segment.panel_auto_redraws_used == {}
++
++
+ def _panel(index: int, *, image_index: int | None = None) -> dict:
+     return {
+         "panel_id": f"p{index}",
+         "sequence_index": index,
+         "story_beat": f"beat-{index - 1}",
+         "composition": "mid",
+         "character_positions": "center",
+         "action": "move",
+         "expression": "alert",
+         "camera_intent": "hold",
+@@ -129,20 +153,21 @@ def _write_visual_outputs(
+     entries: list[dict] | None = None,
+ ) -> None:
+     (root / "assets").mkdir(parents=True, exist_ok=True)
+     write_valid_png_fixture(root / "assets" / "hero.png")
+     write_valid_png_fixture(root / "assets" / "street.png")
+     if entries is None:
+         entries = [
+             {
+                 "asset_id": "hero",
+                 "asset_type": "character",
++                "reference_name": "菲比啾比",
+                 "canonical_file": "assets/hero.png",
+                 "fixed_traits": ["coat"],
+                 "variable_traits": ["pose"],
+                 "forbidden_drift": ["hair"],
+                 "applicable_segments": ["seg-001"],
+             },
+             {
+                 "asset_id": "street",
+                 "asset_type": "location",
+                 "canonical_file": "assets/street.png",
+@@ -383,37 +408,36 @@ def test_segment_plan_task_packet_includes_machine_readable_output_contract(
+         "episode_id",
+         "segments",
+     }
+     assert set(contract["segments.json"]["required_segment_fields"]) == {
+         "segment_id",
+         "order",
+         "target_duration_seconds",
+         "panel_count",
+         "story_beats",
+         "dialogue_intent",
+-        "audio_intent",
+         "visual_continuity",
+         "entry_state",
+         "exit_state",
+         "character_asset_ids",
+         "location_asset_ids",
+         "prop_asset_ids",
+     }
+     assert contract["segments.json"]["constraints"][
+         "adjacent_continuity"
+     ] == "next.entry_state must exactly equal previous.exit_state"
+     assert contract["segment_review.md"]["required_checks"] == [
+         "duration",
+         "continuity",
+         "approved_asset_ids",
+         "dialogue",
+-        "audio",
++        "dialogue_feasibility",
+         "location_specificity",
+     ]
+ 
+ 
+ def test_storyboard_task_packet_binds_segment_assets_and_output_contract(
+     approved_segment_project: WorkflowFixture,
+ ):
+     fixture = approved_segment_project
+     run = prepare_stage(
+         fixture.store,
+@@ -713,20 +737,21 @@ def test_visual_catalog_rejects_noncanonical_or_glob_path(
+     canonical_file: str,
+ ):
+     root, store = _approve_script_for_visual(tmp_path)
+     run = prepare_stage(
+         store, "visual", "episode", "ep001", "red-visual-path-prepare", "test"
+     )
+     output = root / run.data["allowed_output_root"]
+     entry = {
+         "asset_id": "hero",
+         "asset_type": "character",
++        "reference_name": "菲比啾比",
+         "canonical_file": canonical_file,
+         "fixed_traits": [],
+         "variable_traits": [],
+         "forbidden_drift": [],
+         "applicable_segments": [],
+     }
+     _write_visual_outputs(output, entries=[entry])
+     if canonical_file == "assets/../hero.png":
+         write_valid_png_fixture(output / "hero.png")
+ 
+@@ -747,20 +772,21 @@ def test_visual_catalog_rejects_duplicate_bijection_key(
+ ):
+     root, store = _approve_script_for_visual(tmp_path)
+     run = prepare_stage(
+         store, "visual", "episode", "ep001", f"red-visual-{duplicate}", "test"
+     )
+     output = root / run.data["allowed_output_root"]
+     entries = [
+         {
+             "asset_id": "hero",
+             "asset_type": "character",
++            "reference_name": "菲比啾比",
+             "canonical_file": "assets/hero.png",
+             "fixed_traits": [],
+             "variable_traits": [],
+             "forbidden_drift": [],
+             "applicable_segments": [],
+         },
+         {
+             "asset_id": "hero" if duplicate == "asset_id" else "street",
+             "asset_type": "location",
+             "canonical_file": (
+@@ -818,20 +844,22 @@ def test_formal_visual_catalog_is_exact_versioned_bijection(
+         ]
+         for field in (
+             "asset_id",
+             "asset_type",
+             "fixed_traits",
+             "variable_traits",
+             "forbidden_drift",
+             "applicable_segments",
+         ):
+             assert artifact["media_metadata"][field] == item[field]
++        if item["asset_type"] == "character":
++            assert artifact["media_metadata"]["reference_name"] == item["reference_name"]
+ 
+ 
+ def test_visual_gate_rejects_partial_catalog_review(tmp_path: Path):
+     root, store = _approve_script_for_visual(tmp_path)
+     run = prepare_stage(
+         store, "visual", "episode", "ep001", "red-partial-visual-prepare", "test"
+     )
+     output = root / run.data["allowed_output_root"]
+     _write_visual_outputs(output)
+     completed = complete_stage(
+@@ -1470,186 +1498,20 @@ def test_animatic_ffmpeg_failure_is_atomic(
+     assert not (
+         fixture.episode_root / "04_storyboards" / "seg-001" / "animatic.mp4"
+     ).exists()
+     assert not [
+         artifact
+         for artifact in fixture.store.snapshot()["artifacts"].values()
+         if artifact["artifact_type"] in {"ANIMATIC", "FFMPEG_REPORT"}
+     ]
+ 
+ 
+-@pytest.mark.parametrize("dry_run", [False, True])
+-def test_seedance_invalid_audio_precheck_is_atomic(
+-    prechecked_storyboard_project: WorkflowFixture,
+-    dry_run: bool,
+-):
+-    from ai_manga_workflow.kernel.models import EventDraft
+-
+-    fixture = prechecked_storyboard_project
+-    snapshot = fixture.store.snapshot()
+-    segment = dict(snapshot["segments"]["seg-001"])
+-    segment["audio_intent"] = {
+-        "mode": "separate_tts",
+-        "dialogue": "",
+-        "environment": "雨",
+-        "sfx": "脚步",
+-        "music": "紧张",
+-    }
+-    fixture.store.commit(
+-        f"red-invalid-audio-segment-{dry_run}",
+-        "test",
+-        (
+-            EventDraft(
+-                "SEGMENT_REGISTERED",
+-                "segment",
+-                "seg-001",
+-                {"segment": segment},
+-            ),
+-        ),
+-    )
+-    before = fixture.store.snapshot()
+-    command_id = f"red-invalid-audio-package-{dry_run}"
+-    with pytest.raises(CommandFailure, match="INVALID_AUDIO_INTENT|INVALID_INPUT"):
+-        build_seedance_package(
+-            fixture.store,
+-            "seg-001",
+-            command_id,
+-            "test",
+-            dry_run=dry_run,
+-        )
+-    after = ProjectStore(fixture.root).snapshot()
+-    assert not _events_for(fixture.root, command_id)
+-    assert not (
+-        fixture.episode_root / "05_seedance_tasks" / "seg-001"
+-    ).exists()
+-    assert after["segments"]["seg-001"]["current_phase"] == before["segments"][
+-        "seg-001"
+-    ]["current_phase"]
+-    assert not [
+-        artifact
+-        for artifact in after["artifacts"].values()
+-        if artifact["artifact_type"] == "SEEDANCE_TASK"
+-    ]
+-
+-
+-def test_segment_plan_rejects_missing_native_audio_mode():
+-    row = _segment()
+-    row["audio_intent"].pop("mode")
+-    with pytest.raises(CommandFailure, match="INVALID_AUDIO_INTENT"):
+-        validate_segment_plan(
+-            {"episode_id": "ep001", "segments": [row]},
+-            {
+-                **_project(),
+-                "approved_asset_ids": ["char-1", "loc-1"],
+-            },
+-        )
+-
+-
+-def test_seedance_package_safely_infers_legacy_structured_native_audio(
+-    prechecked_storyboard_project: WorkflowFixture,
+-):
+-    fixture = prechecked_storyboard_project
+-    snapshot = fixture.store.snapshot()
+-    segment = dict(snapshot["segments"]["seg-001"])
+-    segment["audio_intent"] = {
+-        "environment_sound": ["雨声"],
+-        "action_sound": ["脚步"],
+-        "allowed_character_vocalizations": {"hero": ["嗯"]},
+-        "prohibited_sound": ["额外对白"],
+-        "generated_background_music": False,
+-        "subtitles": False,
+-        "narration": False,
+-    }
+-    fixture.store.commit(
+-        "red-legacy-structured-audio-segment",
+-        "test",
+-        (
+-            EventDraft(
+-                "SEGMENT_REGISTERED",
+-                "segment",
+-                "seg-001",
+-                {"segment": segment},
+-            ),
+-        ),
+-    )
+-
+-    result = build_seedance_package(
+-        fixture.store,
+-        "seg-001",
+-        "red-legacy-structured-audio-package",
+-        "test",
+-    )
+-
+-    package = json.loads(
+-        (
+-            fixture.root
+-            / result.data["package_root"]
+-            / "segment.json"
+-        ).read_text(encoding="utf-8")
+-    )
+-    assert package["audio_intent"]["mode"] == "native_audio_video"
+-    assert package["audio_intent"]["generated_background_music"] is False
+-    assert package["audio_intent"]["subtitles"] is False
+-    assert package["audio_intent"]["narration"] is False
+-    prompt = (
+-        fixture.root
+-        / result.data["package_root"]
+-        / "prompt.md"
+-    ).read_text(encoding="utf-8")
+-    operator_guide = (
+-        fixture.root
+-        / result.data["package_root"]
+-        / "operator_guide.md"
+-    ).read_text(encoding="utf-8")
+-    for text in (prompt, operator_guide):
+-        assert "不生成背景音乐" in text
+-        assert "不生成字幕" in text
+-        assert "不生成旁白" in text
+-        assert "仅生成 audio_intent 中声明的环境音、动作音效和限定角色发声" in text
+-
+-
+-def test_seedance_package_rejects_incomplete_legacy_audio_intent(
+-    prechecked_storyboard_project: WorkflowFixture,
+-):
+-    fixture = prechecked_storyboard_project
+-    snapshot = fixture.store.snapshot()
+-    segment = dict(snapshot["segments"]["seg-001"])
+-    segment["audio_intent"] = {
+-        "environment_sound": ["雨声"],
+-        "action_sound": ["脚步"],
+-        "allowed_character_vocalizations": {"hero": ["嗯"]},
+-        "prohibited_sound": ["额外对白"],
+-        "generated_background_music": False,
+-        "subtitles": False,
+-    }
+-    fixture.store.commit(
+-        "red-incomplete-legacy-audio-segment",
+-        "test",
+-        (
+-            EventDraft(
+-                "SEGMENT_REGISTERED",
+-                "segment",
+-                "seg-001",
+-                {"segment": segment},
+-            ),
+-        ),
+-    )
+-
+-    with pytest.raises(CommandFailure, match="INVALID_AUDIO_INTENT"):
+-        build_seedance_package(
+-            fixture.store,
+-            "seg-001",
+-            "red-incomplete-legacy-audio-package",
+-            "test",
+-        )
+-
+-
+ def test_seedance_package_manifest_binds_exact_six_files_and_all_inputs(
+     prechecked_storyboard_project: WorkflowFixture,
+ ):
+     fixture = prechecked_storyboard_project
+     result = build_seedance_package(
+         fixture.store,
+         "seg-001",
+         "red-package-manifest",
+         "test",
+     )
+diff --git "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-1-base/tests/test_visual_references.py" "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-1-head/tests/test_visual_references.py"
+index 970426a..656f121 100644
+--- "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-1-base/tests/test_visual_references.py"
++++ "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-1-head/tests/test_visual_references.py"
+@@ -234,20 +234,21 @@ def test_visual_run_prepared_before_reference_import_becomes_stale(
+     output = project / prepared_body["allowed_output_root"]
+     (output / "assets").mkdir(parents=True)
+     write_valid_png_fixture(output / "assets" / "hero.png")
+     (output / "visual_catalog.json").write_text(
+         json.dumps(
+             {
+                 "assets": [
+                     {
+                         "asset_id": "hero",
+                         "asset_type": "character",
++                        "reference_name": "菲比啾比",
+                         "canonical_file": "assets/hero.png",
+                         "fixed_traits": ["identity"],
+                         "variable_traits": ["pose"],
+                         "forbidden_drift": ["face"],
+                         "applicable_segments": ["seg-001"],
+                     }
+                 ]
+             },
+             ensure_ascii=False,
+         ),
+@@ -260,10 +261,65 @@ def test_visual_run_prepared_before_reference_import_becomes_stale(
+         "--run-id",
+         prepared_body["run_id"],
+         "--result-root",
+         str(output),
+         "--command-id",
+         "stale-visual-complete",
+         "--json",
+     )
+     assert completed.returncode != 0
+     assert json_stdout(completed)["error_code"] == "TASK_PACKET_STALE"
++
++
++def test_visual_catalog_requires_character_reference_name(tmp_path: Path):
++    project = _script_approved_project(tmp_path)
++    prepared = run_cli(
++        "stage-prepare",
++        "--project", str(project),
++        "--stage", "visual",
++        "--scope", "episode",
++        "--scope-id", "ep001",
++        "--command-id", "reference-name-prepare",
++        "--json",
++    )
++    assert prepared.returncode == 0, prepared.stderr
++    output = project / json_stdout(prepared)["allowed_output_root"]
++    (output / "assets").mkdir(parents=True)
++    write_valid_png_fixture(output / "assets" / "hero.png")
++    catalog = {
++        "assets": [{
++            "asset_id": "character-phibee",
++            "asset_type": "character",
++            "canonical_file": "assets/hero.png",
++            "fixed_traits": ["identity"],
++            "variable_traits": ["expression"],
++            "forbidden_drift": ["hair", "costume"],
++            "applicable_segments": ["seg-001"],
++        }],
++    }
++    (output / "visual_catalog.json").write_text(
++        json.dumps(catalog, ensure_ascii=False), encoding="utf-8"
++    )
++    missing_name = run_cli(
++        "stage-complete",
++        "--project", str(project),
++        "--run-id", json_stdout(prepared)["run_id"],
++        "--result-root", str(output),
++        "--command-id", "reference-name-missing",
++        "--json",
++    )
++    assert missing_name.returncode != 0
++    assert json_stdout(missing_name)["error_code"] == "INVALID_INPUT"
++
++    catalog["assets"][0]["reference_name"] = "菲比啾比"
++    (output / "visual_catalog.json").write_text(
++        json.dumps(catalog, ensure_ascii=False), encoding="utf-8"
++    )
++    completed = run_cli(
++        "stage-complete",
++        "--project", str(project),
++        "--run-id", json_stdout(prepared)["run_id"],
++        "--result-root", str(output),
++        "--command-id", "reference-name-complete",
++        "--json",
++    )
++    assert completed.returncode == 0, completed.stderr

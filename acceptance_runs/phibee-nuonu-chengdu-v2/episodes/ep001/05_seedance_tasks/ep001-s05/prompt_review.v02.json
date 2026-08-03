@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "segment_id": "ep001-s05",
+  "status": "NEEDS_PROMPT_REVISION",
+  "reviewed_artifacts": {
+    "seedance_prompt": {"artifact_id": "artifact-5a0d08bfccfe5d1cab50f23f34682548", "sha256": "1804f1f7c9329a8b89058933aefe836589d820462ab4d34c56162aa22a4643da"},
+    "storyboard_grid": {"artifact_id": "artifact-0cf0a661691257c4b177cec52d070f38", "sha256": "cbde490385a93515387fd1d4d68089e690c246d144212a64ca6a558800f44ed4"},
+    "character_images": [{"name": "菲比啾比", "artifact_id": "artifact-54e14fc5d058570490415008be0f4d7b", "sha256": "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704"}, {"name": "糯糯", "artifact_id": "artifact-057c846d102056ecadab10190928c653", "sha256": "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d"}]
+  },
+  "shot_mappings": [{"shot_number": 1, "panel_id": "ep001-s05-p01", "time_range_seconds": [0, 5]}, {"shot_number": 2, "panel_id": "ep001-s05-p02", "time_range_seconds": [5, 10]}, {"shot_number": 3, "panel_id": "ep001-s05-p03", "time_range_seconds": [10, 15]}],
+  "issues": [{"severity": "major", "code": "GLOBAL_VISUAL_STYLE_SCOPE", "detail": "提示词须明确角色保持Q版2D原画、平面材质与描边；成都环境保持摄影级真实材质、自然光、景深、反光，并以接触阴影融合；禁止背景卡通化或角色写实化。"}],
+  "content_quality_conclusion": "三格准确交代戴帽、回头疑惑和按住欲摘帽之手，帽子全程唯一且状态连续，对白短且同步；只需修正全局视觉风格表述。"
+}

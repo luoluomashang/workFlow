@@ -1,0 +1,31 @@
+{
+  "allowed_input_paths": [
+    "episodes/ep001/00_brief/episode_brief.v02.json",
+    "episodes/ep001/00_brief/episode_brief.v02.md"
+  ],
+  "allowed_output_root": "staging/agent-runs/run-e78efdd77c2f5e229073db4bddad5601",
+  "created_at": "2026-08-02T12:30:36+00:00",
+  "locked_input_artifact_ids": {
+    "episodes/ep001/00_brief/episode_brief.v02.json": "artifact-3ccb25dc9d3146a8a8bb7c931ca974d0",
+    "episodes/ep001/00_brief/episode_brief.v02.md": "artifact-486909d2f9fd45eba8805823c6051759"
+  },
+  "locked_input_hashes": {
+    "episodes/ep001/00_brief/episode_brief.v02.json": "915861f71d4cbc51c3df9b478c26c2d22a3e4d4ae2ed4e52cd47c9ba1880cb81",
+    "episodes/ep001/00_brief/episode_brief.v02.md": "1bf826a24d795fbe980c55742c72c17a3e0467b47e736107ca47bcf7eda55ee4"
+  },
+  "parent_episode_id": "ep001",
+  "path_resolution": "Resolve allowed_input_paths and allowed_output_root relative to the project root containing task_packets; from an absolute task.json path, the project root is Path(task_json).parents[2].",
+  "required_outputs": [
+    "episode_script.md",
+    "script.json"
+  ],
+  "required_tool": null,
+  "role": "episode_writer",
+  "run_id": "run-e78efdd77c2f5e229073db4bddad5601",
+  "scope": {
+    "id": "ep001",
+    "type": "episode"
+  },
+  "segment": null,
+  "stage": "writer"
+}

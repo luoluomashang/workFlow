@@ -1,0 +1,598 @@
+{
+  "commands": {
+    "fight-prompt-lab-brief-20260802": [
+      "e90e18ca-c7fa-4ba2-9d8f-df787fc612ad",
+      "a414a17a-bcd1-479a-b64e-144db35b955c"
+    ],
+    "fight-prompt-lab-decision-20260802": [
+      "35578a28-caf3-42be-9b8b-19891ae85bf0"
+    ],
+    "fight-prompt-lab-discussion-20260802": [
+      "bff61849-dca2-4cb5-8f97-674cf95b50e4"
+    ],
+    "fight-prompt-lab-ep001-init-20260802": [
+      "fedb83cc-bed5-4665-afe4-90214d27677b"
+    ],
+    "fight-prompt-lab-project-gate-ep001-pass-20260802": [
+      "2d34d68e-a119-4232-8da6-8b0449b74054",
+      "12b789d5-8ecf-498b-bed5-35fa625465ca",
+      "ee577556-94c4-4d97-a12f-c697d6f48448"
+    ],
+    "fight-prompt-lab-project-init-20260802": [
+      "6f799f66-127c-40b1-af83-1b6efd2d5765"
+    ],
+    "fight-prompt-lab-script-gate-ep001-pass-20260802": [
+      "eca21ed5-3763-4907-8b0d-cb0983407305",
+      "efb8829e-f163-4036-8365-72062edbe7dd"
+    ],
+    "fight-prompt-lab-script-review-complete-20260802": [
+      "5618b731-d00b-490a-87ca-199f4eb3560f",
+      "4b201fd9-ae1d-4a49-94fc-f52aa8b6b1b4",
+      "71453e89-b659-4b9b-a666-b602dc5968b5",
+      "1cbb085c-6a01-49ef-b109-b19f7ea7cd94",
+      "5c78cc5d-3efd-4a0e-9353-f6985b586ec3",
+      "1fb2a1e0-0077-4330-8c25-ed2d304d8379",
+      "18304cc3-3a92-4ec2-aef2-209cc8be612a"
+    ],
+    "fight-prompt-lab-script-review-prepare-20260802": [
+      "8ed5165a-c81e-47a4-a0c8-bc54e11c2be8"
+    ],
+    "fight-prompt-lab-segment-gate-ep001-pass-20260802": [
+      "d7f58002-fbc8-49cf-afc3-086471be4ac8",
+      "b6ffc384-bcf8-444c-ac86-00503f1c8620"
+    ],
+    "fight-prompt-lab-segment-plan-complete-20260802": [
+      "a8320db9-d7b9-4b43-a436-0bc5b7817282",
+      "0f839999-6934-4f73-8da2-1bb6246447a9",
+      "6ed8264f-42be-4b0f-849f-836b9cb49141",
+      "50bb59f3-7f82-4673-a697-cdffbe98cc5b",
+      "b2c272d9-077d-4130-9965-7e6dd51bec95",
+      "ae0d5825-2b37-4426-957f-171e3ff06edf",
+      "e88848bd-f13b-4cbe-8f1e-3e9965815aa1",
+      "9d44f006-514e-4bb0-a166-a91435c2c0e3",
+      "ada1441c-52d6-40a1-9cfa-64d30fc4d975",
+      "66991a36-bfb5-4106-b4a7-1909f3b61091"
+    ],
+    "fight-prompt-lab-segment-plan-prepare-20260802": [
+      "1c21f519-c912-4356-9129-17733f13d0f8"
+    ],
+    "fight-prompt-lab-visual-complete-20260802": [
+      "4598fba6-a534-49e0-8caf-714090e9ea57",
+      "793e898a-9e88-4966-a505-fe0b0c4a5eb8",
+      "f67de044-0d39-42a3-98fe-b665b499784f",
+      "ae4aca9a-054b-427d-ad2a-bf214f88c8f0",
+      "bc12ea87-6a99-4595-aac0-e6bbb9f8382f"
+    ],
+    "fight-prompt-lab-visual-gate-ep001-pass-20260802": [
+      "582959c1-70dc-48a1-a510-a1e88daa9ff7",
+      "454405ad-65e9-4d8b-b789-69deb96f0f93"
+    ],
+    "fight-prompt-lab-visual-prepare-20260802": [
+      "8c994959-f5dc-4267-a958-a7408804d453"
+    ],
+    "fight-prompt-lab-writer-complete-20260802": [
+      "0ef4051d-dd9f-44c6-98c9-1b54eedff068",
+      "3e627944-eff3-4629-bb9b-77937c5fb57a",
+      "693dcd17-507d-483e-aeda-db18eab90d77",
+      "d08b717e-283d-4c3a-ac57-57f534ff61a6"
+    ],
+    "fight-prompt-lab-writer-prepare-20260802": [
+      "a9bde624-7561-4933-8c17-4a8c4d9a87c4"
+    ],
+    "preflight-a1-complete-001": [
+      "79c10ed3-0d42-4a02-97c8-772e7ff6f60e",
+      "d4aa3bc8-1d0b-460c-8ece-b6f3af88c4af",
+      "8f72dc6d-ed51-441a-b9a4-958ccd0e32b5",
+      "2e97b6d3-cde8-492f-9985-aca60a9f674d"
+    ],
+    "preflight-a1-prepare-001": [
+      "585c2190-2551-4bde-a447-d3124c2e5232"
+    ],
+    "preflight-a1-prepare-002": [
+      "ff4bc21f-1f53-43c1-a023-3d47492a5089"
+    ],
+    "preflight-a2-complete-001": [
+      "6727b25a-48cd-4ea5-a112-fd21dab73dfa",
+      "88d5b424-dc3b-47f7-ae3c-6f29871a6d61",
+      "aa9daf71-ae33-44d4-a645-f516ef1068c8",
+      "d58635b9-588a-4efb-b7fa-80bfe2a8546e"
+    ],
+    "preflight-a2-prepare-001": [
+      "25abe167-2d7e-46b2-b4ea-c729948c193b"
+    ],
+    "preflight-a2-prepare-002": [
+      "92b8d73f-3155-4c61-8b6c-43dbbf8f8c9d"
+    ],
+    "preflight-b1-complete-001": [
+      "f298ca0a-da2c-4918-a660-9b8af5bea759",
+      "89aedf48-0d82-426e-908e-507a047d92fa",
+      "f14ef3a8-96c3-4a1d-9b56-251cc3719cfd",
+      "bb22b814-01c0-495f-a781-762320ae737e"
+    ],
+    "preflight-b1-prepare-001": [
+      "8082a3e0-b0a7-4822-9598-3fc4e415ff78"
+    ],
+    "preflight-b2-complete-001": [
+      "b7a7fe19-df5b-4069-ab85-f13d1f2a122f",
+      "a7a35817-c495-44bf-bd4a-a9d77852648c",
+      "fc56f8fb-f97d-4a8b-a30a-83507c46ae63",
+      "be066c0e-f50d-49d7-87e2-1eff8ef7bc06"
+    ],
+    "preflight-b2-prepare-001": [
+      "110e8509-fb4c-4380-bbbe-73351efad553"
+    ]
+  },
+  "episodes": {
+    "ep001": {
+      "active_script_artifact_id": null,
+      "created_at": "2026-08-02T06:34:04+00:00",
+      "current_phase": "STORYBOARD_DRAFT",
+      "episode_id": "ep001",
+      "episode_number": 1,
+      "logline": "两名成年格斗者在现代拳馆完成同一套九节拍徒手攻防，通过四种动作与运镜提示词组合检验视频生成效果。",
+      "project_id": "fight-prompt-lab",
+      "segment_order": [
+        "A1",
+        "A2",
+        "B1",
+        "B2"
+      ],
+      "target_duration_seconds": 60,
+      "title": "拳馆九节拍徒手近战实验",
+      "updated_at": "2026-08-02T07:09:55+00:00"
+    }
+  },
+  "project": {
+    "created_at": "2026-08-02T06:34:04+00:00",
+    "default_aspect_ratio": "16:9",
+    "default_resolution": "1920x1080",
+    "format": "视频生成提示词实验短片",
+    "genre": "真人写实动作实验",
+    "project_id": "fight-prompt-lab",
+    "schema_version": "2.0",
+    "seedance_allowed_durations_seconds": [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.0,
+      8.0,
+      9.0,
+      10.0,
+      11.0,
+      12.0,
+      13.0,
+      14.0,
+      15.0
+    ],
+    "target_audience": "AI 视频创作者与提示词研究者",
+    "title": "格斗镜头提示词实验室",
+    "updated_at": "2026-08-02T06:34:04+00:00",
+    "video_duration_tolerance_seconds": 1.0,
+    "visual_style": "真人电影写实，现代拳馆，稳定电影灯光，双人格斗全身动作清晰可见"
+  },
+  "segments": {
+    "A1": {
+      "active_approved_video_artifact_id": null,
+      "active_raw_video_artifact_id": null,
+      "active_seedance_task_artifact_id": null,
+      "active_storyboard_artifact_id": null,
+      "character_asset_ids": [
+        "character-red-fighter",
+        "character-blue-fighter"
+      ],
+      "current_phase": "STORYBOARD_DRAFT",
+      "dialogue_intent": [],
+      "entry_state": "现代拳馆；稳定电影灯光；红方位于画面左侧、蓝方位于画面右侧，相距约两臂；双方全身与双脚可见，徒手、赤脚、双手护架、重心稳定、面向彼此对峙；角色外观、服装、护具均与批准参考一致；双方无可见伤害。",
+      "episode_id": "ep001",
+      "exit_state": "现代拳馆；稳定电影灯光；红方位于画面左侧、蓝方位于画面右侧，相距约两臂；双方全身与双脚可见，徒手、赤脚、双手护架、重心稳定、面向彼此对峙；角色外观、服装、护具均与批准参考一致；双方无可见伤害。",
+      "full_auto_redraws_used": 0,
+      "location_asset_ids": [],
+      "order": 1,
+      "panel_auto_redraws_used": {},
+      "panel_count": 9,
+      "prop_asset_ids": [],
+      "rhythm_plan": [
+        {
+          "duration_seconds": 1.5,
+          "intentional_hold": null,
+          "narrative_function": "试探并首次改变蓝方躯干姿态",
+          "required_information_points": 2,
+          "result_target_phase": "late"
+        },
+        {
+          "duration_seconds": 1.5,
+          "intentional_hold": null,
+          "narrative_function": "连续进攻并改变拳路方向",
+          "required_information_points": 2,
+          "result_target_phase": "late"
+        },
+        {
+          "duration_seconds": 1.5,
+          "intentional_hold": null,
+          "narrative_function": "攻守权转换并形成高位格挡接触",
+          "required_information_points": 2,
+          "result_target_phase": "end"
+        },
+        {
+          "duration_seconds": 1.5,
+          "intentional_hold": null,
+          "narrative_function": "低位攻击迫使红方由双脚支撑转为单腿提膝防守",
+          "required_information_points": 2,
+          "result_target_phase": "end"
+        },
+        {
+          "duration_seconds": 2.0,
+          "intentional_hold": null,
+          "narrative_function": "红方防守腿落地站稳后换另一腿前踢，蓝方后退改变双方距离",
+          "required_information_points": 3,
+          "result_target_phase": "late"
+        },
+        {
+          "duration_seconds": 1.5,
+          "intentional_hold": null,
+          "narrative_function": "红方前压追击，蓝方降低重心使摆拳落空",
+          "required_information_points": 3,
+          "result_target_phase": "end"
+        },
+        {
+          "duration_seconds": 1.5,
+          "intentional_hold": null,
+          "narrative_function": "蓝方由低位起身反击，红方向外侧步并转开躯干卸力",
+          "required_information_points": 3,
+          "result_target_phase": "end"
+        },
+        {
+          "duration_seconds": 2.0,
+          "intentional_hold": null,
+          "narrative_function": "红方承接既有侧步旋身送肘，蓝方合拢双臂格挡并在护架处止住接触",
+          "required_information_points": 3,
+          "result_target_phase": "end"
+        },
+        {
+          "duration_seconds": 2.0,
+          "intentional_hold": null,
+          "narrative_function": "双方退开、恢复护架与稳定重心，重建开场同向对峙状态",
+          "required_information_points": 3,
+          "result_target_phase": "end"
+        }
+      ],
+      "segment_id": "A1",
+      "story_beats": [
+        "红方刺拳试探，蓝方后仰闪避。",
+        "红方接右直拳，蓝方外侧拨挡。",
+        "蓝方左勾拳反击，红方抬臂格挡。",
+        "蓝方低扫腿，红方提膝防守。",
+        "红方落脚后换腿前踢，逼退蓝方。",
+        "红方追击摆拳，蓝方下潜躲过。",
+        "蓝方起身接身体勾拳，红方侧步卸力。",
+        "红方承接侧步转身肘击，停在蓝方格挡处。",
+        "两人迅速拉开距离，重新建立与开场方向一致的对峙架势。"
+      ],
+      "target_duration_seconds": 15.0,
+      "time_range": "1",
+      "visual_continuity": {
+        "camera_mode": "固定全景",
+        "rules": "摄影机在拳馆一侧平视固定；焦段、构图、机位、景别锁定；两人全身和双脚始终同框；不推拉、不摇移、不跟拍、不变焦、不切镜。",
+        "transition": "本段第9拍在镜内恢复规范化开场状态；下一段从完全相同状态独立重置。"
+      }
+    },
+    "A2": {
+      "active_approved_video_artifact_id": null,
+      "active_raw_video_artifact_id": null,
+      "active_seedance_task_artifact_id": null,
+      "active_storyboard_artifact_id": null,
+      "character_asset_ids": [
+        "character-red-fighter",
+        "character-blue-fighter"
+      ],
+      "current_phase": "STORYBOARD_DRAFT",
+      "dialogue_intent": [],
+      "entry_state": "现代拳馆；稳定电影灯光；红方位于画面左侧、蓝方位于画面右侧，相距约两臂；双方全身与双脚可见，徒手、赤脚、双手护架、重心稳定、面向彼此对峙；角色外观、服装、护具均与批准参考一致；双方无可见伤害。",
+      "episode_id": "ep001",
+      "exit_state": "现代拳馆；稳定电影灯光；红方位于画面左侧、蓝方位于画面右侧，相距约两臂；双方全身与双脚可见，徒手、赤脚、双手护架、重心稳定、面向彼此对峙；角色外观、服装、护具均与批准参考一致；双方无可见伤害。",
+      "full_auto_redraws_used": 0,
+      "location_asset_ids": [],
+      "order": 2,
+      "panel_auto_redraws_used": {},
+      "panel_count": 9,
+      "prop_asset_ids": [],
+      "rhythm_plan": [
+        {
+          "duration_seconds": 1.5,
+          "intentional_hold": null,
+          "narrative_function": "试探并首次改变蓝方躯干姿态",
+          "required_information_points": 2,
+          "result_target_phase": "late"
+        },
+        {
+          "duration_seconds": 1.5,
+          "intentional_hold": null,
+          "narrative_function": "连续进攻并改变拳路方向",
+          "required_information_points": 2,
+          "result_target_phase": "late"
+        },
+        {
+          "duration_seconds": 1.5,
+          "intentional_hold": null,
+          "narrative_function": "攻守权转换并形成高位格挡接触",
+          "required_information_points": 2,
+          "result_target_phase": "end"
+        },
+        {
+          "duration_seconds": 1.5,
+          "intentional_hold": null,
+          "narrative_function": "低位攻击迫使红方由双脚支撑转为单腿提膝防守",
+          "required_information_points": 2,
+          "result_target_phase": "end"
+        },
+        {
+          "duration_seconds": 2.0,
+          "intentional_hold": null,
+          "narrative_function": "红方防守腿落地站稳后换另一腿前踢，蓝方后退改变双方距离",
+          "required_information_points": 3,
+          "result_target_phase": "late"
+        },
+        {
+          "duration_seconds": 1.5,
+          "intentional_hold": null,
+          "narrative_function": "红方前压追击，蓝方降低重心使摆拳落空",
+          "required_information_points": 3,
+          "result_target_phase": "end"
+        },
+        {
+          "duration_seconds": 1.5,
+          "intentional_hold": null,
+          "narrative_function": "蓝方由低位起身反击，红方向外侧步并转开躯干卸力",
+          "required_information_points": 3,
+          "result_target_phase": "end"
+        },
+        {
+          "duration_seconds": 2.0,
+          "intentional_hold": null,
+          "narrative_function": "红方承接既有侧步旋身送肘，蓝方合拢双臂格挡并在护架处止住接触",
+          "required_information_points": 3,
+          "result_target_phase": "end"
+        },
+        {
+          "duration_seconds": 2.0,
+          "intentional_hold": null,
+          "narrative_function": "双方退开、恢复护架与稳定重心，重建开场同向对峙状态",
+          "required_information_points": 3,
+          "result_target_phase": "end"
+        }
+      ],
+      "segment_id": "A2",
+      "story_beats": [
+        "红方前脚轻进半步，以前手刺拳直取蓝方面部作试探；蓝方重心移向后腿，上身沿拳路向后仰开，双脚位置基本不变，让拳锋从面前掠过。",
+        "红方顺势转髋送肩打出后手右直拳；蓝方向自身右侧略偏头，同时用前臂由内向外拨开来拳，使拳路越过其左肩外侧。",
+        "蓝方借拨挡后的回转踏近，左臂屈肘划短弧打出左勾拳；红方收下巴、抬右前臂贴近太阳穴，以肘臂承接并封住拳路。",
+        "蓝方上身保持警戒，转髋以右腿向红方前腿外侧低扫；红方及时把受击侧膝盖提至腰前、小腿斜收，用胫骨外侧完成硬朗但克制的防守接触。",
+        "红方防守腿落地站稳后立刻提起另一膝，髋部向前送出直线前踢，脚掌控制性顶向蓝方躯干；蓝方双臂护身并连续后退两步卸力。",
+        "红方随蓝方退势前压一步，肩髋同转打出横向摆拳；蓝方屈膝降重心，上身从拳弧下方下潜穿过，摆拳明确落空。",
+        "蓝方从下潜位置沿红方近侧起身，收紧左肘打出短促身体勾拳；红方将躯干转开并向外侧移一步，让接触被侧移和旋身化解，不夸张受伤。",
+        "红方借侧步旋转躯干，回头确认距离后送出水平转身肘；蓝方双前臂在头侧合拢格挡，红方肘尖在护架处受控停住，形成清晰接触但不造成伤害。",
+        "两人立即各退一步半，恢复安全距离，双手回到护架，重心稳定，再次形成与开场方向一致的对峙姿态。"
+      ],
+      "target_duration_seconds": 15.0,
+      "time_range": "2",
+      "visual_continuity": {
+        "camera_mode": "固定全景",
+        "rules": "摄影机在拳馆一侧平视固定；焦段、构图、机位、景别锁定；两人全身和双脚始终同框；不推拉、不摇移、不跟拍、不变焦、不切镜。",
+        "transition": "本段第9拍在镜内恢复规范化开场状态；下一段从完全相同状态独立重置。"
+      }
+    },
+    "B1": {
+      "active_approved_video_artifact_id": null,
+      "active_raw_video_artifact_id": null,
+      "active_seedance_task_artifact_id": null,
+      "active_storyboard_artifact_id": null,
+      "character_asset_ids": [
+        "character-red-fighter",
+        "character-blue-fighter"
+      ],
+      "current_phase": "STORYBOARD_DRAFT",
+      "dialogue_intent": [],
+      "entry_state": "现代拳馆；稳定电影灯光；红方位于画面左侧、蓝方位于画面右侧，相距约两臂；双方全身与双脚可见，徒手、赤脚、双手护架、重心稳定、面向彼此对峙；角色外观、服装、护具均与批准参考一致；双方无可见伤害。",
+      "episode_id": "ep001",
+      "exit_state": "现代拳馆；稳定电影灯光；红方位于画面左侧、蓝方位于画面右侧，相距约两臂；双方全身与双脚可见，徒手、赤脚、双手护架、重心稳定、面向彼此对峙；角色外观、服装、护具均与批准参考一致；双方无可见伤害。",
+      "full_auto_redraws_used": 0,
+      "location_asset_ids": [],
+      "order": 3,
+      "panel_auto_redraws_used": {},
+      "panel_count": 9,
+      "prop_asset_ids": [],
+      "rhythm_plan": [
+        {
+          "duration_seconds": 1.5,
+          "intentional_hold": null,
+          "narrative_function": "试探并首次改变蓝方躯干姿态",
+          "required_information_points": 2,
+          "result_target_phase": "late"
+        },
+        {
+          "duration_seconds": 1.5,
+          "intentional_hold": null,
+          "narrative_function": "连续进攻并改变拳路方向",
+          "required_information_points": 2,
+          "result_target_phase": "late"
+        },
+        {
+          "duration_seconds": 1.5,
+          "intentional_hold": null,
+          "narrative_function": "攻守权转换并形成高位格挡接触",
+          "required_information_points": 2,
+          "result_target_phase": "end"
+        },
+        {
+          "duration_seconds": 1.5,
+          "intentional_hold": null,
+          "narrative_function": "低位攻击迫使红方由双脚支撑转为单腿提膝防守",
+          "required_information_points": 2,
+          "result_target_phase": "end"
+        },
+        {
+          "duration_seconds": 2.0,
+          "intentional_hold": null,
+          "narrative_function": "红方防守腿落地站稳后换另一腿前踢，蓝方后退改变双方距离",
+          "required_information_points": 3,
+          "result_target_phase": "late"
+        },
+        {
+          "duration_seconds": 1.5,
+          "intentional_hold": null,
+          "narrative_function": "红方前压追击，蓝方降低重心使摆拳落空",
+          "required_information_points": 3,
+          "result_target_phase": "end"
+        },
+        {
+          "duration_seconds": 1.5,
+          "intentional_hold": null,
+          "narrative_function": "蓝方由低位起身反击，红方向外侧步并转开躯干卸力",
+          "required_information_points": 3,
+          "result_target_phase": "end"
+        },
+        {
+          "duration_seconds": 2.0,
+          "intentional_hold": null,
+          "narrative_function": "红方承接既有侧步旋身送肘，蓝方合拢双臂格挡并在护架处止住接触",
+          "required_information_points": 3,
+          "result_target_phase": "end"
+        },
+        {
+          "duration_seconds": 2.0,
+          "intentional_hold": null,
+          "narrative_function": "双方退开、恢复护架与稳定重心，重建开场同向对峙状态",
+          "required_information_points": 3,
+          "result_target_phase": "end"
+        }
+      ],
+      "segment_id": "B1",
+      "story_beats": [
+        "红方刺拳试探，蓝方后仰闪避。",
+        "红方接右直拳，蓝方外侧拨挡。",
+        "蓝方左勾拳反击，红方抬臂格挡。",
+        "蓝方低扫腿，红方提膝防守。",
+        "红方落脚后换腿前踢，逼退蓝方。",
+        "红方追击摆拳，蓝方下潜躲过。",
+        "蓝方起身接身体勾拳，红方侧步卸力。",
+        "红方承接侧步转身肘击，停在蓝方格挡处。",
+        "两人迅速拉开距离，重新建立与开场方向一致的对峙架势。"
+      ],
+      "target_duration_seconds": 15.0,
+      "time_range": "3",
+      "visual_continuity": {
+        "camera_mode": "动态跟拍",
+        "rules": "稳定平视中全景连续跟拍；沿交锋方向平滑横移并轻微前后补位；距离缩短时缓慢靠近、拉开时缓慢后退；转身肘时仅小幅弧绕；始终保持两人全身与双脚同框，维持开场左右关系，不切镜、不跳轴、不甩镜、不变焦、不遮挡关键接触。",
+        "transition": "本段第9拍随双方拉开缓慢后退并回到开场中全景，在镜内恢复规范化开场状态；下一段从完全相同状态独立重置。"
+      }
+    },
+    "B2": {
+      "active_approved_video_artifact_id": null,
+      "active_raw_video_artifact_id": null,
+      "active_seedance_task_artifact_id": null,
+      "active_storyboard_artifact_id": null,
+      "character_asset_ids": [
+        "character-red-fighter",
+        "character-blue-fighter"
+      ],
+      "current_phase": "STORYBOARD_DRAFT",
+      "dialogue_intent": [],
+      "entry_state": "现代拳馆；稳定电影灯光；红方位于画面左侧、蓝方位于画面右侧，相距约两臂；双方全身与双脚可见，徒手、赤脚、双手护架、重心稳定、面向彼此对峙；角色外观、服装、护具均与批准参考一致；双方无可见伤害。",
+      "episode_id": "ep001",
+      "exit_state": "现代拳馆；稳定电影灯光；红方位于画面左侧、蓝方位于画面右侧，相距约两臂；双方全身与双脚可见，徒手、赤脚、双手护架、重心稳定、面向彼此对峙；角色外观、服装、护具均与批准参考一致；双方无可见伤害。",
+      "full_auto_redraws_used": 0,
+      "location_asset_ids": [],
+      "order": 4,
+      "panel_auto_redraws_used": {},
+      "panel_count": 9,
+      "prop_asset_ids": [],
+      "rhythm_plan": [
+        {
+          "duration_seconds": 1.5,
+          "intentional_hold": null,
+          "narrative_function": "试探并首次改变蓝方躯干姿态",
+          "required_information_points": 2,
+          "result_target_phase": "late"
+        },
+        {
+          "duration_seconds": 1.5,
+          "intentional_hold": null,
+          "narrative_function": "连续进攻并改变拳路方向",
+          "required_information_points": 2,
+          "result_target_phase": "late"
+        },
+        {
+          "duration_seconds": 1.5,
+          "intentional_hold": null,
+          "narrative_function": "攻守权转换并形成高位格挡接触",
+          "required_information_points": 2,
+          "result_target_phase": "end"
+        },
+        {
+          "duration_seconds": 1.5,
+          "intentional_hold": null,
+          "narrative_function": "低位攻击迫使红方由双脚支撑转为单腿提膝防守",
+          "required_information_points": 2,
+          "result_target_phase": "end"
+        },
+        {
+          "duration_seconds": 2.0,
+          "intentional_hold": null,
+          "narrative_function": "红方防守腿落地站稳后换另一腿前踢，蓝方后退改变双方距离",
+          "required_information_points": 3,
+          "result_target_phase": "late"
+        },
+        {
+          "duration_seconds": 1.5,
+          "intentional_hold": null,
+          "narrative_function": "红方前压追击，蓝方降低重心使摆拳落空",
+          "required_information_points": 3,
+          "result_target_phase": "end"
+        },
+        {
+          "duration_seconds": 1.5,
+          "intentional_hold": null,
+          "narrative_function": "蓝方由低位起身反击，红方向外侧步并转开躯干卸力",
+          "required_information_points": 3,
+          "result_target_phase": "end"
+        },
+        {
+          "duration_seconds": 2.0,
+          "intentional_hold": null,
+          "narrative_function": "红方承接既有侧步旋身送肘，蓝方合拢双臂格挡并在护架处止住接触",
+          "required_information_points": 3,
+          "result_target_phase": "end"
+        },
+        {
+          "duration_seconds": 2.0,
+          "intentional_hold": null,
+          "narrative_function": "双方退开、恢复护架与稳定重心，重建开场同向对峙状态",
+          "required_information_points": 3,
+          "result_target_phase": "end"
+        }
+      ],
+      "segment_id": "B2",
+      "story_beats": [
+        "红方前脚轻进半步，以前手刺拳直取蓝方面部作试探；蓝方重心移向后腿，上身沿拳路向后仰开，双脚位置基本不变，让拳锋从面前掠过。",
+        "红方顺势转髋送肩打出后手右直拳；蓝方向自身右侧略偏头，同时用前臂由内向外拨开来拳，使拳路越过其左肩外侧。",
+        "蓝方借拨挡后的回转踏近，左臂屈肘划短弧打出左勾拳；红方收下巴、抬右前臂贴近太阳穴，以肘臂承接并封住拳路。",
+        "蓝方上身保持警戒，转髋以右腿向红方前腿外侧低扫；红方及时把受击侧膝盖提至腰前、小腿斜收，用胫骨外侧完成硬朗但克制的防守接触。",
+        "红方防守腿落地站稳后立刻提起另一膝，髋部向前送出直线前踢，脚掌控制性顶向蓝方躯干；蓝方双臂护身并连续后退两步卸力。",
+        "红方随蓝方退势前压一步，肩髋同转打出横向摆拳；蓝方屈膝降重心，上身从拳弧下方下潜穿过，摆拳明确落空。",
+        "蓝方从下潜位置沿红方近侧起身，收紧左肘打出短促身体勾拳；红方将躯干转开并向外侧移一步，让接触被侧移和旋身化解，不夸张受伤。",
+        "红方借侧步旋转躯干，回头确认距离后送出水平转身肘；蓝方双前臂在头侧合拢格挡，红方肘尖在护架处受控停住，形成清晰接触但不造成伤害。",
+        "两人立即各退一步半，恢复安全距离，双手回到护架，重心稳定，再次形成与开场方向一致的对峙姿态。"
+      ],
+      "target_duration_seconds": 15.0,
+      "time_range": "4",
+      "visual_continuity": {
+        "camera_mode": "动态跟拍",
+        "rules": "稳定平视中全景连续跟拍；沿交锋方向平滑横移并轻微前后补位；距离缩短时缓慢靠近、拉开时缓慢后退；转身肘时仅小幅弧绕；始终保持两人全身与双脚同框，维持开场左右关系，不切镜、不跳轴、不甩镜、不变焦、不遮挡关键接触。",
+        "transition": "本段第9拍随双方拉开缓慢后退并回到开场中全景，在镜内恢复规范化开场状态；下一段从完全相同状态独立重置。"
+      }
+    }
+  }
+}

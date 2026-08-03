@@ -1,0 +1,1265 @@
+# Review package: Task 2 filesystem baseline..head
+
+## Base snapshot
+C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean
+
+## Head snapshot
+C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean
+
+## Commits
+None (workspace is not a Git repository).
+
+## Files changed
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/AGENTS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/AGENTS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/agent.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/agent.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/agent_runs.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/agent_runs.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/cli.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/cli.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/audio_subtitle_pack.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/audio_subtitle_pack.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/build_seedance_pack.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/build_seedance_pack.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/confirm_episode.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/confirm_episode.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/director_precheck.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/director_precheck.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/director_review.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/director_review.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/episode_writer.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/episode_writer.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/generate_storyboard_grid.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/generate_storyboard_grid.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/import_external_assets.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/import_external_assets.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/init_project.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/init_project.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/init_project_intake.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/init_project_intake.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/keyframes_to_jimeng_tasks.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/keyframes_to_jimeng_tasks.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/new_episode.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/new_episode.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/plan_series.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/plan_series.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/publish_pack.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/publish_pack.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/qc_to_repair_tasks.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/qc_to_repair_tasks.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/repair_images.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/repair_images.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/roughcut_ffmpeg.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/roughcut_ffmpeg.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/script_to_shots.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/script_to_shots.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/select_raw_videos.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/select_raw_videos.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/select_storyboard_grid.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/select_storyboard_grid.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/shots_to_image_prompts.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/shots_to_image_prompts.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/shots_to_keyframes.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/shots_to_keyframes.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/status.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/status.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/validate.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/validate.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/constants.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/constants.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/csv_contracts.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/csv_contracts.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/domain.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/domain.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/kernel/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/kernel/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/kernel/errors.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/kernel/errors.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/kernel/hashing.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/kernel/hashing.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/kernel/models.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/kernel/models.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/kernel/projections.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/kernel/projections.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/kernel/store.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/kernel/store.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/manifests.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/manifests.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/prechecks.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/prechecks.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/scaffolder.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/scaffolder.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/seedance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/seedance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/series_contracts.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/series_contracts.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/services/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/services/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/services/project.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/services/project.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/templates.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/templates.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/validators.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/validators.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/workflow.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/workflow.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/docs/ai_manga_drama_codex_workflow.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/docs/ai_manga_drama_codex_workflow.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/docs/ai_manga_drama_goal_design_dev_manual.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/docs/ai_manga_drama_goal_design_dev_manual.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/docs/references/README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/docs/references/README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/docs/references/seedance_official_reference.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/docs/references/seedance_official_reference.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/docs/references/即梦视频模型创作手册整合 (1).md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/docs/references/即梦视频模型创作手册整合 (1).md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/docs/superpowers/plans/2026-07-05-series-seedance-workflow.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/docs/superpowers/plans/2026-07-05-series-seedance-workflow.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/docs/superpowers/plans/2026-07-22-segment-production-kernel.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/docs/superpowers/plans/2026-07-22-segment-production-kernel.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/docs/superpowers/specs/2026-07-05-series-seedance-workflow-design.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/docs/superpowers/specs/2026-07-05-series-seedance-workflow-design.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/docs/superpowers/specs/2026-07-22-segment-production-kernel-design.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/docs/superpowers/specs/2026-07-22-segment-production-kernel-design.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/pyproject.toml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/pyproject.toml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/bibles/character_bible.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/bibles/character_bible.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/bibles/continuity_rules.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/bibles/continuity_rules.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/bibles/location_bible.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/bibles/location_bible.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/bibles/story_bible.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/bibles/story_bible.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/bibles/visual_style_bible.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/bibles/visual_style_bible.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/episodes/ep001/00_brief/production_brief.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/episodes/ep001/00_brief/production_brief.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/episodes/ep001/01_script/dialogue_table.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/episodes/ep001/01_script/dialogue_table.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/episodes/ep001/01_script/episode_script.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/episodes/ep001/01_script/episode_script.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/episodes/ep001/01_script/narration_table.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/episodes/ep001/01_script/narration_table.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/episodes/ep001/02_shots/shot_difficulty_report.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/episodes/ep001/02_shots/shot_difficulty_report.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/episodes/ep001/02_shots/shots.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/episodes/ep001/02_shots/shots.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/episodes/ep001/02_shots/storyboard_notes.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/episodes/ep001/02_shots/storyboard_notes.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/episodes/ep001/03_visual/image_generation_log.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/episodes/ep001/03_visual/image_generation_log.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/episodes/ep001/03_visual/image_prompts.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/episodes/ep001/03_visual/image_prompts.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/episodes/ep001/03_visual/image_quality_standard.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/episodes/ep001/03_visual/image_quality_standard.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/episodes/ep001/03_visual/visual_review_report.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/episodes/ep001/03_visual/visual_review_report.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/episodes/ep001/06_keyframes/keyframe_review.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/episodes/ep001/06_keyframes/keyframe_review.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/episodes/ep001/06_keyframes/keyframe_tasks.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/episodes/ep001/06_keyframes/keyframe_tasks.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/episodes/ep001/07_video_tasks/jimeng_prompts.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/episodes/ep001/07_video_tasks/jimeng_prompts.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/episodes/ep001/07_video_tasks/video_generation_log.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/episodes/ep001/07_video_tasks/video_generation_log.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/episodes/ep001/07_video_tasks/video_tasks.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/episodes/ep001/07_video_tasks/video_tasks.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/episodes/ep001/10_audio/audio_script.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/episodes/ep001/10_audio/audio_script.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/episodes/ep001/10_audio/subtitle_style.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/episodes/ep001/10_audio/subtitle_style.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/episodes/ep001/10_audio/subtitles.srt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/episodes/ep001/10_audio/subtitles.srt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/episodes/ep001/10_audio/voice_cast.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/episodes/ep001/10_audio/voice_cast.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/episodes/ep001/13_final/publish_notes.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/episodes/ep001/13_final/publish_notes.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/inbox/grid_selection.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/inbox/grid_selection.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/production_brief.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/production_brief.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/project_manifest.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/project_manifest.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/series_demo_project/inbox/grid_selection.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/series_demo_project/inbox/grid_selection.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/series_demo_project/project_intake.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/series_demo_project/project_intake.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/series_demo_project/season_plan.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/series_demo_project/season_plan.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/tests/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/tests/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/tests/helpers.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/tests/helpers.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/tests/test_kernel.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/tests/test_kernel.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/services/approvals.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/services/discussions.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/services/stages.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/tests/test_discussion_and_stages.py', LF will be replaced by CRLF the next time Git touches it
+ .../ai_manga_workflow/cli.py"                      | 121 ++++++++++++++++
+ .../ai_manga_workflow/kernel/projections.py"       |  12 ++
+ .../ai_manga_workflow/services/approvals.py"       | 156 +++++++++++++++++++++
+ .../ai_manga_workflow/services/discussions.py"     | 117 ++++++++++++++++
+ .../ai_manga_workflow/services/stages.py"          | 142 +++++++++++++++++++
+ .../tests/helpers.py"                              | 105 ++++++++++++++
+ .../tests/test_discussion_and_stages.py"           |  61 ++++++++
+ 7 files changed, 714 insertions(+)
+
+## Diff
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/AGENTS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/AGENTS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/agent.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/agent.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/agent_runs.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/agent_runs.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/cli.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/cli.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/audio_subtitle_pack.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/audio_subtitle_pack.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/build_seedance_pack.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/build_seedance_pack.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/confirm_episode.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/confirm_episode.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/director_precheck.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/director_precheck.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/director_review.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/director_review.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/episode_writer.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/episode_writer.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/generate_storyboard_grid.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/generate_storyboard_grid.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/import_external_assets.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/import_external_assets.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/init_project.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/init_project.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/init_project_intake.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/init_project_intake.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/keyframes_to_jimeng_tasks.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/keyframes_to_jimeng_tasks.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/new_episode.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/new_episode.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/plan_series.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/plan_series.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/publish_pack.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/publish_pack.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/qc_to_repair_tasks.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/qc_to_repair_tasks.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/repair_images.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/repair_images.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/roughcut_ffmpeg.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/roughcut_ffmpeg.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/script_to_shots.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/script_to_shots.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/select_raw_videos.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/select_raw_videos.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/select_storyboard_grid.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/select_storyboard_grid.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/shots_to_image_prompts.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/shots_to_image_prompts.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/shots_to_keyframes.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/shots_to_keyframes.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/status.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/status.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/commands/validate.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/commands/validate.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/constants.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/constants.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/csv_contracts.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/csv_contracts.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/domain.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/domain.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/kernel/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/kernel/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/kernel/errors.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/kernel/errors.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/kernel/hashing.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/kernel/hashing.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/kernel/models.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/kernel/models.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/kernel/projections.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/kernel/projections.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/kernel/store.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/kernel/store.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/manifests.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/manifests.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/prechecks.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/prechecks.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/scaffolder.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/scaffolder.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/seedance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/seedance.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/series_contracts.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/series_contracts.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/services/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/services/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/services/project.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/services/project.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/templates.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/templates.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/validators.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/validators.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/ai_manga_workflow/workflow.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/workflow.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/docs/ai_manga_drama_codex_workflow.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/docs/ai_manga_drama_codex_workflow.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/docs/ai_manga_drama_goal_design_dev_manual.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/docs/ai_manga_drama_goal_design_dev_manual.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/docs/references/README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/docs/references/README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/docs/references/seedance_official_reference.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/docs/references/seedance_official_reference.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/docs/references/即梦视频模型创作手册整合 (1).md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/docs/references/即梦视频模型创作手册整合 (1).md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/docs/superpowers/plans/2026-07-05-series-seedance-workflow.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/docs/superpowers/plans/2026-07-05-series-seedance-workflow.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/docs/superpowers/plans/2026-07-22-segment-production-kernel.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/docs/superpowers/plans/2026-07-22-segment-production-kernel.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/docs/superpowers/specs/2026-07-05-series-seedance-workflow-design.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/docs/superpowers/specs/2026-07-05-series-seedance-workflow-design.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/docs/superpowers/specs/2026-07-22-segment-production-kernel-design.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/docs/superpowers/specs/2026-07-22-segment-production-kernel-design.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/pyproject.toml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/pyproject.toml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/bibles/character_bible.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/bibles/character_bible.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/bibles/continuity_rules.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/bibles/continuity_rules.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/bibles/location_bible.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/bibles/location_bible.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/bibles/story_bible.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/bibles/story_bible.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/bibles/visual_style_bible.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/bibles/visual_style_bible.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/episodes/ep001/00_brief/production_brief.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/episodes/ep001/00_brief/production_brief.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/episodes/ep001/01_script/dialogue_table.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/episodes/ep001/01_script/dialogue_table.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/episodes/ep001/01_script/episode_script.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/episodes/ep001/01_script/episode_script.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/episodes/ep001/01_script/narration_table.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/episodes/ep001/01_script/narration_table.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/episodes/ep001/02_shots/shot_difficulty_report.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/episodes/ep001/02_shots/shot_difficulty_report.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/episodes/ep001/02_shots/shots.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/episodes/ep001/02_shots/shots.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/episodes/ep001/02_shots/storyboard_notes.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/episodes/ep001/02_shots/storyboard_notes.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/episodes/ep001/03_visual/image_generation_log.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/episodes/ep001/03_visual/image_generation_log.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/episodes/ep001/03_visual/image_prompts.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/episodes/ep001/03_visual/image_prompts.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/episodes/ep001/03_visual/image_quality_standard.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/episodes/ep001/03_visual/image_quality_standard.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/episodes/ep001/03_visual/visual_review_report.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/episodes/ep001/03_visual/visual_review_report.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/episodes/ep001/06_keyframes/keyframe_review.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/episodes/ep001/06_keyframes/keyframe_review.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/episodes/ep001/06_keyframes/keyframe_tasks.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/episodes/ep001/06_keyframes/keyframe_tasks.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/episodes/ep001/07_video_tasks/jimeng_prompts.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/episodes/ep001/07_video_tasks/jimeng_prompts.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/episodes/ep001/07_video_tasks/video_generation_log.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/episodes/ep001/07_video_tasks/video_generation_log.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/episodes/ep001/07_video_tasks/video_tasks.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/episodes/ep001/07_video_tasks/video_tasks.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/episodes/ep001/10_audio/audio_script.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/episodes/ep001/10_audio/audio_script.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/episodes/ep001/10_audio/subtitle_style.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/episodes/ep001/10_audio/subtitle_style.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/episodes/ep001/10_audio/subtitles.srt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/episodes/ep001/10_audio/subtitles.srt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/episodes/ep001/10_audio/voice_cast.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/episodes/ep001/10_audio/voice_cast.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/episodes/ep001/13_final/publish_notes.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/episodes/ep001/13_final/publish_notes.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/inbox/grid_selection.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/inbox/grid_selection.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/production_brief.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/production_brief.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/new_manga_project/project_manifest.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/new_manga_project/project_manifest.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/series_demo_project/inbox/grid_selection.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/series_demo_project/inbox/grid_selection.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/series_demo_project/project_intake.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/series_demo_project/project_intake.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/sample_projects/series_demo_project/season_plan.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/sample_projects/series_demo_project/season_plan.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/tests/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/tests/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/tests/helpers.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/tests/helpers.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-base-clean/tests/test_kernel.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/tests/test_kernel.py', LF will be replaced by CRLF the next time Git touches it
+diff --git "a/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\\task-2-base-clean/ai_manga_workflow/cli.py" "b/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\\task-2-head-clean/ai_manga_workflow/cli.py"
+index ce8dcc8..b1bbdd7 100644
+--- "a/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\\task-2-base-clean/ai_manga_workflow/cli.py"
++++ "b/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\\task-2-head-clean/ai_manga_workflow/cli.py"
+@@ -11,20 +11,23 @@ from ai_manga_workflow.kernel.errors import CommandFailure
+ from ai_manga_workflow.kernel.models import CommandResult, record_to_dict
+ from ai_manga_workflow.kernel.store import ProjectStore
+ from ai_manga_workflow.services.project import (
+     create_episode,
+     get_next_action,
+     get_status,
+     initialize_project,
+     preview_episode,
+     preview_project_initialization,
+ )
++from ai_manga_workflow.services.discussions import create_brief, record_decision, record_discussion
++from ai_manga_workflow.services.stages import complete_stage, prepare_stage
++from ai_manga_workflow.services.approvals import create_repair, record_approval, submit_repair
+ 
+ 
+ class WorkflowArgumentParser(argparse.ArgumentParser):
+     def error(self, message: str) -> None:
+         raise CommandFailure("INVALID_INPUT", message)
+ 
+ 
+ def _add_output_options(parser: argparse.ArgumentParser) -> None:
+     parser.add_argument("--json", action="store_true", help="emit one JSON object")
+     parser.add_argument("--debug", action="store_true", help="include traceback for unexpected failures")
+@@ -70,20 +73,106 @@ def build_parser() -> argparse.ArgumentParser:
+     _add_project_option(episode_init)
+     episode_init.add_argument("--episode", required=True)
+     episode_init.add_argument("--title", required=True)
+     episode_init.add_argument("--duration", required=True, type=float)
+     episode_init.add_argument("--command-id", required=True)
+     episode_init.add_argument("--actor", default="user")
+     episode_init.add_argument("--dry-run", action="store_true")
+     _add_output_options(episode_init)
+     episode_init.set_defaults(handler=_handle_episode_init)
+ 
++    discussion = subparsers.add_parser("discussion-record", help="record local discussion evidence")
++    _add_project_option(discussion)
++    discussion.add_argument("--scope", required=True, choices=("project", "episode"))
++    discussion.add_argument("--scope-id", required=True)
++    discussion.add_argument("--source", required=True)
++    discussion.add_argument("--command-id", required=True)
++    discussion.add_argument("--actor", default="user")
++    _add_output_options(discussion)
++    discussion.set_defaults(handler=_handle_discussion_record)
++
++    decision = subparsers.add_parser("discussion-decide", help="record local decision evidence")
++    _add_project_option(decision)
++    decision.add_argument("--scope", required=True, choices=("project", "episode"))
++    decision.add_argument("--scope-id", required=True)
++    decision.add_argument("--source", required=True)
++    decision.add_argument("--command-id", required=True)
++    decision.add_argument("--actor", default="user")
++    _add_output_options(decision)
++    decision.set_defaults(handler=_handle_discussion_decide)
++
++    brief = subparsers.add_parser("brief-create", help="create a versioned approved-brief candidate")
++    _add_project_option(brief)
++    brief.add_argument("--scope", required=True, choices=("project", "episode"))
++    brief.add_argument("--scope-id", required=True)
++    brief.add_argument("--markdown", required=True)
++    brief.add_argument("--data", required=True)
++    brief.add_argument("--command-id", required=True)
++    brief.add_argument("--actor", default="user")
++    _add_output_options(brief)
++    brief.set_defaults(handler=_handle_brief_create)
++
++    prepare = subparsers.add_parser("stage-prepare", help="prepare a bounded local specialist task packet")
++    _add_project_option(prepare)
++    prepare.add_argument("--stage", required=True)
++    prepare.add_argument("--scope", required=True, choices=("project", "episode"))
++    prepare.add_argument("--scope-id", required=True)
++    prepare.add_argument("--command-id", required=True)
++    prepare.add_argument("--actor", default="user")
++    _add_output_options(prepare)
++    prepare.set_defaults(handler=_handle_stage_prepare)
++
++    complete = subparsers.add_parser("stage-complete", help="verify and record bounded local stage outputs")
++    _add_project_option(complete)
++    complete.add_argument("--run-id", required=True)
++    complete.add_argument("--result-root", required=True)
++    complete.add_argument("--command-id", required=True)
++    complete.add_argument("--actor", default="user")
++    _add_output_options(complete)
++    complete.set_defaults(handler=_handle_stage_complete)
++
++    approve = subparsers.add_parser("approve", help="record an explicit human gate decision")
++    _add_project_option(approve)
++    approve.add_argument("--gate", required=True)
++    approve.add_argument("--scope", required=True, choices=("project", "episode"))
++    approve.add_argument("--scope-id", required=True)
++    approve.add_argument("--decision", required=True)
++    approve.add_argument("--artifact-id", action="append", default=[])
++    approve.add_argument("--note", default="")
++    approve.add_argument("--command-id", required=True)
++    approve.add_argument("--actor", default="user")
++    _add_output_options(approve)
++    approve.set_defaults(handler=_handle_approve)
++
++    repair_create = subparsers.add_parser("repair-create", help="create a blocking repair task")
++    _add_project_option(repair_create)
++    repair_create.add_argument("--scope", required=True, choices=("project", "episode"))
++    repair_create.add_argument("--scope-id", required=True)
++    repair_create.add_argument("--severity", required=True)
++    repair_create.add_argument("--problem", required=True)
++    repair_create.add_argument("--required-change", action="append", default=[])
++    repair_create.add_argument("--locked-artifact-id", action="append", default=[])
++    repair_create.add_argument("--source-approval-id")
++    repair_create.add_argument("--command-id", required=True)
++    repair_create.add_argument("--actor", default="user")
++    _add_output_options(repair_create)
++    repair_create.set_defaults(handler=_handle_repair_create)
++
++    repair_submit = subparsers.add_parser("repair-submit", help="submit a repair for a new human review")
++    _add_project_option(repair_submit)
++    repair_submit.add_argument("--repair-id", required=True)
++    repair_submit.add_argument("--artifact-id", action="append", default=[])
++    repair_submit.add_argument("--command-id", required=True)
++    repair_submit.add_argument("--actor", default="user")
++    _add_output_options(repair_submit)
++    repair_submit.set_defaults(handler=_handle_repair_submit)
++
+     status = subparsers.add_parser("status", help="show event-derived status")
+     _add_project_option(status)
+     status.add_argument("--episode")
+     _add_output_options(status)
+     status.set_defaults(handler=_handle_status)
+ 
+     next_action = subparsers.add_parser("next-action", help="show the next truthful workflow action")
+     _add_project_option(next_action)
+     next_action.add_argument("--episode")
+     _add_output_options(next_action)
+@@ -143,20 +232,52 @@ def _handle_episode_init(args: argparse.Namespace) -> CommandResult:
+     return create_episode(
+         ProjectStore(Path(args.project)),
+         args.episode,
+         args.title,
+         args.duration,
+         args.command_id,
+         args.actor,
+     )
+ 
+ 
++def _handle_discussion_record(args: argparse.Namespace) -> CommandResult:
++    return record_discussion(ProjectStore(Path(args.project)), args.scope, args.scope_id, args.source, args.command_id, args.actor)
++
++
++def _handle_discussion_decide(args: argparse.Namespace) -> CommandResult:
++    return record_decision(ProjectStore(Path(args.project)), args.scope, args.scope_id, args.source, args.command_id, args.actor)
++
++
++def _handle_brief_create(args: argparse.Namespace) -> CommandResult:
++    return create_brief(ProjectStore(Path(args.project)), args.scope, args.scope_id, args.markdown, args.data, args.command_id, args.actor)
++
++
++def _handle_stage_prepare(args: argparse.Namespace) -> CommandResult:
++    return prepare_stage(ProjectStore(Path(args.project)), args.stage, args.scope, args.scope_id, args.command_id, args.actor)
++
++
++def _handle_stage_complete(args: argparse.Namespace) -> CommandResult:
++    return complete_stage(ProjectStore(Path(args.project)), args.run_id, args.result_root, args.command_id, args.actor)
++
++
++def _handle_approve(args: argparse.Namespace) -> CommandResult:
++    return record_approval(ProjectStore(Path(args.project)), args.gate, args.scope, args.scope_id, args.decision, args.artifact_id, args.note, args.command_id, args.actor)
++
++
++def _handle_repair_create(args: argparse.Namespace) -> CommandResult:
++    return create_repair(ProjectStore(Path(args.project)), args.scope, args.scope_id, args.severity, args.problem, args.required_change, args.locked_artifact_id, args.source_approval_id, args.command_id, args.actor)
++
++
++def _handle_repair_submit(args: argparse.Namespace) -> CommandResult:
++    return submit_repair(ProjectStore(Path(args.project)), args.repair_id, args.artifact_id, args.command_id, args.actor)
++
++
+ def _handle_status(args: argparse.Namespace) -> CommandResult:
+     data = get_status(ProjectStore(Path(args.project)), args.episode)
+     return CommandResult("status rebuilt from events", data)
+ 
+ 
+ def _handle_next_action(args: argparse.Namespace) -> CommandResult:
+     data = get_next_action(ProjectStore(Path(args.project)), args.episode)
+     return CommandResult("next action derived from current phase", data)
+ 
+ 
+diff --git "a/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\\task-2-base-clean/ai_manga_workflow/kernel/projections.py" "b/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\\task-2-head-clean/ai_manga_workflow/kernel/projections.py"
+index 7234773..111a575 100644
+--- "a/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\\task-2-base-clean/ai_manga_workflow/kernel/projections.py"
++++ "b/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\\task-2-head-clean/ai_manga_workflow/kernel/projections.py"
+@@ -46,30 +46,42 @@ def apply_event(snapshot: dict[str, Any], event: dict[str, Any]) -> None:
+ 
+     if event_type == "PROJECT_INITIALIZED":
+         snapshot["project"] = _record(payload, "project")
+     elif event_type == "PROJECT_CONFIGURED":
+         if snapshot["project"] is None:
+             snapshot["project"] = {}
+         snapshot["project"].update(_record(payload, "project"))
+     elif event_type == "EPISODE_CREATED":
+         episode = _record(payload, "episode")
+         snapshot["episodes"][episode["episode_id"]] = episode
++    elif event_type == "EPISODE_CONFIGURED":
++        episode_id = payload.get("episode_id", event["aggregate_id"])
++        if episode_id in snapshot["episodes"]:
++            update = _record(payload, "episode")
++            snapshot["episodes"][episode_id].update(update)
+     elif event_type == "ARTIFACT_REGISTERED":
+         artifact = _record(payload, "artifact")
+         snapshot["artifacts"][artifact["artifact_id"]] = artifact
+     elif event_type == "ARTIFACT_SUPERSEDED":
+         artifact_id = payload.get("artifact_id", payload.get("superseded_artifact_id", event["aggregate_id"]))
+         artifact = snapshot["artifacts"].get(artifact_id)
+         if artifact is not None:
+             artifact["status"] = "SUPERSEDED"
+             if artifact.get("sha256"):
+                 _invalidate_dependents(snapshot, artifact["sha256"])
++    elif event_type == "ARTIFACT_REJECTED":
++        artifact_id = payload.get("artifact_id", event["aggregate_id"])
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/services/approvals.py', LF will be replaced by CRLF the next time Git touches it
++        artifact = snapshot["artifacts"].get(artifact_id)
++        if artifact is not None:
++            artifact["status"] = "REJECTED"
++            if artifact.get("sha256"):
++                _invalidate_dependents(snapshot, artifact["sha256"])
+     elif event_type == "APPROVAL_RECORDED":
+         approval = _record(payload, "approval")
+         snapshot["approvals"][approval["approval_id"]] = approval
+     elif event_type == "APPROVAL_STALE":
+         approval_id = payload.get("approval_id", event["aggregate_id"])
+         if approval_id in snapshot["approvals"]:
+             snapshot["approvals"][approval_id]["status"] = "STALE"
+     elif event_type == "REPAIR_RECORDED":
+         repair = _record(payload, "repair")
+         snapshot["repairs"][repair["repair_id"]] = repair
+diff --git "a/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\\task-2-head-clean/ai_manga_workflow/services/approvals.py" "b/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\\task-2-head-clean/ai_manga_workflow/services/approvals.py"
+new file mode 100644
+index 0000000..d6a12f1
+--- /dev/null
++++ "b/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\\task-2-head-clean/ai_manga_workflow/services/approvals.py"
+@@ -0,0 +1,156 @@
++from __future__ import annotations
++
++import uuid
++from pathlib import Path
++from typing import Any, Sequence
++
++from ai_manga_workflow.kernel.errors import CommandFailure
++from ai_manga_workflow.kernel.hashing import file_sha256
++from ai_manga_workflow.kernel.models import ApprovalRecord, CommandResult, EventDraft, RepairTask, record_to_dict
++from ai_manga_workflow.kernel.store import ProjectStore
++from ai_manga_workflow.services.project import utc_now
++
++
++GATE_RULES = {
++    "PROJECT_GATE": {"required_type_sets": (frozenset({"PROJECT_BRIEF", "PROJECT_BRIEF_DATA"}), frozenset({"EPISODE_BRIEF", "EPISODE_BRIEF_DATA"})), "pass_phase": "SCRIPT_DRAFT"},
++    "SCRIPT_GATE": {"required_type_sets": (frozenset({"SCRIPT", "SCRIPT_REVIEW"}),), "pass_phase": "VISUAL_DRAFT"},
++    "VISUAL_GATE": {"required_type_sets": (frozenset({"VISUAL_CATALOG", "VISUAL_ASSET"}),), "pass_phase": "SEGMENT_DRAFT"},
++    "SEGMENT_GATE": {"required_type_sets": (frozenset({"SEGMENT_PLAN"}),), "pass_phase": "STORYBOARD_DRAFT"},
++    "STORYBOARD_GATE": {"required_type_sets": (frozenset({"STORYBOARD", "ANIMATIC", "STORYBOARD_REVIEW"}),), "pass_phase": "VIDEO_PRODUCTION"},
++    "VIDEO_GATE": {"required_type_sets": (frozenset({"RAW_VIDEO", "VIDEO_REVIEW"}),), "pass_phase": "VIDEO_PRODUCTION"},
++    "ROUGH_CUT_GATE": {"required_type_sets": (frozenset({"ROUGH_CUT"}),), "pass_phase": "CAPCUT"},
++    "FINAL_GATE": {"required_type_sets": (frozenset({"FINAL_VIDEO"}),), "pass_phase": "FINAL_APPROVED"},
++}
++
++
++def _scope(snapshot: dict[str, Any], scope_type: str, scope_id: str) -> None:
++    if scope_type == "project" and snapshot["project"] and snapshot["project"]["project_id"] == scope_id:
++        return
++    if scope_type == "episode" and scope_id in snapshot["episodes"]:
++        return
++    raise CommandFailure("INVALID_INPUT", "scope does not exist")
++
++
++def _approval(approval_id: str, gate_type: str, scope_type: str, scope_id: str, decision: str, hashes: tuple[str, ...], actor: str, note: str) -> dict[str, Any]:
++    status = "APPROVED" if decision == "PASS" else ("REJECTED" if decision == "REJECT" else "REVIEWED_NOT_APPROVED")
++    return record_to_dict(ApprovalRecord(approval_id, gate_type, scope_type, scope_id, decision, hashes, actor, note, status, utc_now(), None))
++
++
++def _open_repairs(snapshot: dict[str, Any], scope_type: str, scope_id: str) -> list[dict[str, Any]]:
++    return [item for item in snapshot["repairs"].values() if item["scope_type"] == scope_type and item["scope_id"] == scope_id and item["status"] in {"OPEN", "IN_PROGRESS", "SUBMITTED"}]
++
++
++def _current_artifacts(snapshot: dict[str, Any], artifact_ids: Sequence[str], scope_type: str, scope_id: str) -> list[dict[str, Any]]:
++    if not artifact_ids:
++        raise CommandFailure("INVALID_INPUT", "at least one artifact_id is required")
++    results: list[dict[str, Any]] = []
++    for artifact_id in artifact_ids:
++        artifact = snapshot["artifacts"].get(artifact_id)
++        if not artifact or artifact["owner_type"] != scope_type or artifact["owner_id"] != scope_id:
++            raise CommandFailure("INVALID_INPUT", "artifact does not belong to review scope", {"artifact_id": artifact_id})
++        if artifact["status"] in {"STALE", "SUPERSEDED", "REJECTED"}:
++            raise CommandFailure("APPROVAL_STALE", "artifact is not a current registered version", {"artifact_id": artifact_id})
++        path = Path(artifact["relative_path"])
++        # Path resolution is deliberately rooted at ProjectStore and checked by caller.
++        results.append(artifact)
++    return results
++
++
++def create_repair(store: ProjectStore, scope_type: str, scope_id: str, severity: str, problem_statement: str, required_changes: Sequence[str], locked_unaffected_artifact_ids: Sequence[str], source_approval_id: str | None, command_id: str, actor: str) -> CommandResult:
++    snapshot = store.snapshot()
++    _scope(snapshot, scope_type, scope_id)
++    if not problem_statement.strip() or not required_changes:
++        raise CommandFailure("INVALID_INPUT", "repair problem and required changes are required")
++    if source_approval_id is not None and source_approval_id not in snapshot["approvals"]:
++        raise CommandFailure("INVALID_INPUT", "source approval does not exist")
++    locked: list[str] = []
++    for artifact_id in locked_unaffected_artifact_ids:
++        artifact = snapshot["artifacts"].get(artifact_id)
++        if not artifact or artifact["owner_type"] != scope_type or artifact["owner_id"] != scope_id:
++            raise CommandFailure("INVALID_INPUT", "locked artifact does not belong to repair scope")
++        locked.append(artifact_id)
++    repair_id, now = f"repair-{uuid.uuid4().hex}", utc_now()
++    repair = record_to_dict(RepairTask(repair_id, scope_type, scope_id, source_approval_id, severity, problem_statement, tuple(required_changes), tuple(locked), "OPEN", (), now, now))
++    store.commit(command_id, actor, (EventDraft("REPAIR_RECORDED", "repair", repair_id, {"repair": repair}),))
++    return CommandResult("created blocking repair", {"repair_id": repair_id, "repair_status": "OPEN", "repair": repair})
++
++
++def submit_repair(store: ProjectStore, repair_id: str, artifact_ids: Sequence[str], command_id: str, actor: str) -> CommandResult:
++    snapshot = store.snapshot()
++    repair = snapshot["repairs"].get(repair_id)
++    if not repair:
++        raise CommandFailure("INVALID_INPUT", "repair_id does not exist")
++    if repair["status"] not in {"OPEN", "IN_PROGRESS"}:
++        raise CommandFailure("CONFLICT", "repair cannot be submitted in its current state")
++    _current_artifacts(snapshot, artifact_ids, repair["scope_type"], repair["scope_id"])
++    update = {"repair_id": repair_id, "status": "SUBMITTED", "submitted_artifact_ids": list(artifact_ids), "updated_at": utc_now()}
++    store.commit(command_id, actor, (EventDraft("REPAIR_UPDATED", "repair", repair_id, update),))
++    return CommandResult("submitted repair for human review", {"repair_id": repair_id, "repair_status": "SUBMITTED"})
++
++
++def record_approval(store: ProjectStore, gate_type: str, scope_type: str, scope_id: str, decision: str, artifact_ids: Sequence[str], note: str, command_id: str, actor: str) -> CommandResult:
++    if gate_type not in GATE_RULES or decision not in {"PASS", "MINOR_FIX", "MAJOR_FIX", "REJECT"}:
++        raise CommandFailure("INVALID_INPUT", "invalid gate or decision")
++    if decision != "PASS" and not note.strip():
++        raise CommandFailure("INVALID_INPUT", "note is required for non-PASS decisions")
++    snapshot = store.snapshot()
++    _scope(snapshot, scope_type, scope_id)
++    artifacts = _current_artifacts(snapshot, artifact_ids, scope_type, scope_id)
++    for artifact in artifacts:
++        path = (store.root / artifact["relative_path"]).resolve()
++        if not path.is_relative_to(store.root) or not path.is_file() or file_sha256(path) != artifact["sha256"]:
++            raise CommandFailure("ARTIFACT_HASH_MISMATCH", "registered artifact bytes changed", {"artifact_id": artifact["artifact_id"]})
++    types = {item["artifact_type"] for item in artifacts}
++    # A review artifact carries the hashes of its locked inputs.  Treat those
++    # registered inputs as part of the review set for gate prerequisite checks,
++    # while the approval itself remains bound only to the explicitly reviewed
++    # artifact versions.
++    reviewed_inputs = {source_hash for item in artifacts for source_hash in item.get("input_artifact_hashes", ())}
++    types.update(item["artifact_type"] for item in snapshot["artifacts"].values() if item.get("sha256") in reviewed_inputs)
++    if not any(required.issubset(types) for required in GATE_RULES[gate_type]["required_type_sets"]):
++        raise CommandFailure("GATE_NOT_PASSED", "reviewed artifacts do not meet gate prerequisites", {"artifact_types": sorted(types)})
++    if decision == "PASS" and _open_repairs(snapshot, scope_type, scope_id):
++        raise CommandFailure("OPEN_BLOCKING_REPAIR", "open repair blocks gate PASS")
++    hashes = tuple(item["sha256"] for item in artifacts)
++    approval_id = f"approval-{uuid.uuid4().hex}"
++    approval = _approval(approval_id, gate_type, scope_type, scope_id, decision, hashes, actor, note)
++    drafts: list[EventDraft] = [EventDraft("APPROVAL_RECORDED", "approval", approval_id, {"approval": approval})]
++    affected_approvals = [item for item in snapshot["approvals"].values() if item["status"] == "APPROVED" and set(item["reviewed_artifact_hashes"]).intersection(hashes)]
++    if decision != "PASS":
++        for prior in affected_approvals:
++            drafts.append(EventDraft("APPROVAL_STALE", "approval", prior["approval_id"], {"approval_id": prior["approval_id"]}))
++        if decision in {"MAJOR_FIX", "REJECT"}:
++            for artifact in artifacts:
++                drafts.append(EventDraft("ARTIFACT_SUPERSEDED", "artifact", artifact["artifact_id"], {"artifact_id": artifact["artifact_id"]}))
++        severity = "MINOR" if decision == "MINOR_FIX" else "MAJOR" if decision == "MAJOR_FIX" else "BLOCKER"
++        now = utc_now()
++        repair_id = f"repair-{uuid.uuid4().hex}"
++        repair = record_to_dict(RepairTask(repair_id, scope_type, scope_id, approval_id, severity, note, (note,), (), "OPEN", (), now, now))
++        drafts.append(EventDraft("REPAIR_RECORDED", "repair", repair_id, {"repair": repair}))
++    else:
++        for repair in _open_repairs(snapshot, scope_type, scope_id):
++            drafts.append(EventDraft("REPAIR_UPDATED", "repair", repair["repair_id"], {"repair_id": repair["repair_id"], "status": "VERIFIED", "updated_at": utc_now()}))
++        if gate_type == "PROJECT_GATE" and scope_type == "project":
++            structured = next((item for item in artifacts if item["artifact_type"] == "PROJECT_BRIEF_DATA"), None)
++            if structured:
++                import json
++                data = json.loads((store.root / structured["relative_path"]).read_text(encoding="utf-8"))
++                project = {**snapshot["project"], "target_audience": data["audience"], "genre": data["genre"], "visual_style": data["visual_style"], "updated_at": utc_now()}
++                drafts.append(EventDraft("PROJECT_CONFIGURED", "project", scope_id, {"project": project}))
++        if scope_type == "episode":
++            if gate_type == "PROJECT_GATE":
++                structured = next((item for item in artifacts if item["artifact_type"] == "EPISODE_BRIEF_DATA"), None)
++                if structured:
++                    import json
++                    data = json.loads((store.root / structured["relative_path"]).read_text(encoding="utf-8"))
++                    episode = {"episode_id": scope_id, "logline": data["logline"], "target_duration_seconds": data["target_duration_seconds"], "updated_at": utc_now()}
++                    drafts.append(EventDraft("EPISODE_CONFIGURED", "episode", scope_id, {"episode": episode, "episode_id": scope_id}))
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/services/discussions.py', LF will be replaced by CRLF the next time Git touches it
++            drafts.append(EventDraft("EPISODE_PHASE_SET", "episode", scope_id, {"episode_id": scope_id, "current_phase": GATE_RULES[gate_type]["pass_phase"]}))
++    store.commit(command_id, actor, tuple(drafts))
++    current_phase = snapshot["episodes"].get(scope_id, {}).get("current_phase")
++    if decision == "PASS" and scope_type == "episode":
++        current_phase = GATE_RULES[gate_type]["pass_phase"]
++    result = {"approval_id": approval_id, "approval_status": approval["status"], "artifact_hashes": list(hashes), "current_phase": current_phase}
++    if decision != "PASS":
++        result["repair_status"] = "OPEN"
++    return CommandResult("recorded human gate decision", result)
+diff --git "a/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\\task-2-head-clean/ai_manga_workflow/services/discussions.py" "b/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\\task-2-head-clean/ai_manga_workflow/services/discussions.py"
+new file mode 100644
+index 0000000..1de7f1d
+--- /dev/null
++++ "b/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\\task-2-head-clean/ai_manga_workflow/services/discussions.py"
+@@ -0,0 +1,117 @@
++from __future__ import annotations
++
++import json
++import shutil
++import uuid
++from pathlib import Path
++from typing import Any
++
++from ai_manga_workflow.kernel.errors import CommandFailure
++from ai_manga_workflow.kernel.hashing import file_sha256
++from ai_manga_workflow.kernel.models import ArtifactRecord, CommandResult, EventDraft, PreparedFile, record_to_dict
++from ai_manga_workflow.kernel.store import ProjectStore
++from ai_manga_workflow.services.project import utc_now
++
++
++BRIEF_KEYS = {
++    "logline", "audience", "genre", "visual_style", "aspect_ratio",
++    "target_duration_seconds", "prohibitions", "open_questions",
++}
++
++
++def next_versioned_path(root: Path, directory: str, stem: str, suffix: str, existing_versions: set[int]) -> str:
++    version = max(existing_versions, default=0) + 1
++    return f"{directory}/{stem}.v{version:02d}{suffix}"
++
++
++def _scope(store: ProjectStore, scope_type: str, scope_id: str) -> None:
++    snapshot = store.snapshot()
++    if scope_type == "project" and snapshot["project"] and scope_id == snapshot["project"]["project_id"]:
++        return
++    if scope_type == "episode" and scope_id in snapshot["episodes"]:
++        return
++    raise CommandFailure("INVALID_INPUT", "scope does not exist", {"scope_type": scope_type, "scope_id": scope_id})
++
++
++def _versions(snapshot: dict[str, Any], owner_type: str, owner_id: str, artifact_type: str) -> set[int]:
++    return {
++        int(item.get("version", 0)) for item in snapshot["artifacts"].values()
++        if item.get("owner_type") == owner_type and item.get("owner_id") == owner_id
++        and item.get("artifact_type") == artifact_type
++    }
++
++
++def _staged_copy(store: ProjectStore, source: Path, label: str) -> Path:
++    if not source.is_file():
++        raise CommandFailure("ARTIFACT_MISSING", "source file is missing", {"path": str(source)})
++    target = store.root / "staging" / "service-inputs" / f"{label}-{uuid.uuid4().hex}{source.suffix}"
++    target.parent.mkdir(parents=True, exist_ok=True)
++    shutil.copyfile(source, target)
++    return target
++
++
++def _artifact(
++    artifact_type: str, scope_type: str, scope_id: str, version: int, relative_path: str,
++    source: Path, inputs: tuple[str, ...] = (), producer_run_id: str | None = None,
++) -> dict[str, Any]:
++    return record_to_dict(ArtifactRecord(
++        artifact_id=f"artifact-{uuid.uuid4().hex}", artifact_type=artifact_type,
++        owner_type=scope_type, owner_id=scope_id, version=version, relative_path=relative_path,
++        sha256=file_sha256(source), byte_size=source.stat().st_size, media_metadata={},
++        producer_run_id=producer_run_id, input_artifact_hashes=inputs, status="VALIDATED", created_at=utc_now(),
++    ))
++
++
++def _record_source(
++    store: ProjectStore, scope_type: str, scope_id: str, source: Path, command_id: str, actor: str,
++    *, artifact_type: str, directory: str, stem: str,
++) -> CommandResult:
++    _scope(store, scope_type, scope_id)
++    snapshot = store.snapshot()
++    version = max(_versions(snapshot, scope_type, scope_id, artifact_type), default=0) + 1
++    staged = _staged_copy(store, source, artifact_type.lower())
++    relative = next_versioned_path(store.root, directory, stem, staged.suffix or ".md", {version - 1})
++    artifact = _artifact(artifact_type, scope_type, scope_id, version, relative, staged)
++    store.commit(command_id, actor, (EventDraft("ARTIFACT_REGISTERED", "artifact", artifact["artifact_id"], {"artifact": artifact}),), (PreparedFile(staged, relative),))
++    return CommandResult("recorded local discussion evidence", {"artifact_id": artifact["artifact_id"], "artifact": artifact})
++
++
++def record_discussion(store: ProjectStore, scope_type: str, scope_id: str, source: str | Path, command_id: str, actor: str) -> CommandResult:
++    return _record_source(store, scope_type, scope_id, Path(source), command_id, actor,
++        artifact_type="DISCUSSION", directory=f"discussions/{scope_type}/{scope_id}", stem="discussion")
++
++
++def record_decision(store: ProjectStore, scope_type: str, scope_id: str, source: str | Path, command_id: str, actor: str) -> CommandResult:
++    return _record_source(store, scope_type, scope_id, Path(source), command_id, actor,
++        artifact_type="DECISION", directory="discussions/decisions", stem=f"{scope_type}_{scope_id}_decision")
++
++
++def create_brief(store: ProjectStore, scope_type: str, scope_id: str, markdown_source: str | Path, json_source: str | Path, command_id: str, actor: str) -> CommandResult:
++    _scope(store, scope_type, scope_id)
++    markdown_source, json_source = Path(markdown_source), Path(json_source)
++    if not markdown_source.is_file() or not markdown_source.read_text(encoding="utf-8").strip():
++        raise CommandFailure("INVALID_INPUT", "brief markdown must be non-empty")
++    try:
++        data = json.loads(json_source.read_text(encoding="utf-8"))
++    except (OSError, json.JSONDecodeError) as exc:
++        raise CommandFailure("INVALID_INPUT", "brief data must be valid JSON") from exc
++    if not isinstance(data, dict) or not BRIEF_KEYS.issubset(data) or not isinstance(data["open_questions"], list):
++        raise CommandFailure("INVALID_INPUT", "brief data is missing required keys")
++    if data["open_questions"]:
++        raise CommandFailure("INVALID_INPUT", "open_questions must be empty before PROJECT_GATE PASS")
++    snapshot = store.snapshot()
++    prefix = "PROJECT" if scope_type == "project" else "EPISODE"
++    directory = "discussions/project" if scope_type == "project" else f"episodes/{scope_id}/00_brief"
++    stem = "project_brief" if scope_type == "project" else "episode_brief"
++    md_type, data_type = f"{prefix}_BRIEF", f"{prefix}_BRIEF_DATA"
++    version = max(_versions(snapshot, scope_type, scope_id, md_type) | _versions(snapshot, scope_type, scope_id, data_type), default=0) + 1
++    staged_md, staged_data = _staged_copy(store, markdown_source, "brief"), _staged_copy(store, json_source, "brief-data")
++    md_relative = next_versioned_path(store.root, directory, stem, ".md", {version - 1})
++    data_relative = next_versioned_path(store.root, directory, stem, ".json", {version - 1})
++    input_hashes = tuple(item["sha256"] for item in snapshot["artifacts"].values() if item["owner_type"] == scope_type and item["owner_id"] == scope_id and item["artifact_type"] in {"DISCUSSION", "DECISION"} and item["status"] not in {"STALE", "SUPERSEDED", "REJECTED"})
++    artifacts = (
++        _artifact(md_type, scope_type, scope_id, version, md_relative, staged_md, input_hashes),
++        _artifact(data_type, scope_type, scope_id, version, data_relative, staged_data, input_hashes),
++    )
++    store.commit(command_id, actor, tuple(EventDraft("ARTIFACT_REGISTERED", "artifact", item["artifact_id"], {"artifact": item}) for item in artifacts), (PreparedFile(staged_md, md_relative), PreparedFile(staged_data, data_relative)))
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/ai_manga_workflow/services/stages.py', LF will be replaced by CRLF the next time Git touches it
++    return CommandResult("created versioned brief", {"artifact_ids": [item["artifact_id"] for item in artifacts], "artifacts": {item["artifact_id"]: item for item in artifacts}})
+diff --git "a/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\\task-2-head-clean/ai_manga_workflow/services/stages.py" "b/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\\task-2-head-clean/ai_manga_workflow/services/stages.py"
+new file mode 100644
+index 0000000..61d70a8
+--- /dev/null
++++ "b/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\\task-2-head-clean/ai_manga_workflow/services/stages.py"
+@@ -0,0 +1,142 @@
++from __future__ import annotations
++
++import json
++import shutil
++import uuid
++from pathlib import Path
++from typing import Any
++
++from ai_manga_workflow.kernel.errors import CommandFailure
++from ai_manga_workflow.kernel.hashing import file_sha256
++from ai_manga_workflow.kernel.models import AgentRunRecord, ArtifactRecord, CommandResult, EventDraft, PreparedFile, record_to_dict
++from ai_manga_workflow.kernel.store import ProjectStore
++from ai_manga_workflow.services.project import utc_now
++
++
++STAGE_CONTRACTS = {
++    "writer": {"role": "episode_writer", "required_gates": ("PROJECT_GATE",), "required_outputs": ("episode_script.md", "script.json"), "next_phase": "SCRIPT_REVIEW"},
++    "script_review": {"role": "director_script_reviewer", "required_gates": ("PROJECT_GATE",), "required_outputs": ("script_review.md", "verified_script.md", "verified_script.json"), "next_phase": "SCRIPT_REVIEW"},
++    "visual": {"role": "visual_designer", "required_gates": ("SCRIPT_GATE",), "required_outputs": ("visual_catalog.json",), "next_phase": "VISUAL_DRAFT", "required_tool": "imagegen_or_manual_import"},
++}
++OUTPUT_ARTIFACT_TYPES = {
++    "writer": {"episode_script.md": "SCRIPT", "script.json": "SCRIPT_DATA"},
++    "script_review": {"script_review.md": "SCRIPT_REVIEW", "verified_script.md": "SCRIPT", "verified_script.json": "SCRIPT_DATA"},
++    "visual": {"visual_catalog.json": "VISUAL_CATALOG"},
++}
++
++
++def _scope(store: ProjectStore, scope_type: str, scope_id: str) -> None:
++    snapshot = store.snapshot()
++    if scope_type == "project" and snapshot["project"] and scope_id == snapshot["project"]["project_id"]:
++        return
++    if scope_type == "episode" and scope_id in snapshot["episodes"]:
++        return
++    raise CommandFailure("INVALID_INPUT", "scope does not exist")
++
++
++def _gate_passed(snapshot: dict[str, Any], gate: str, scope_type: str, scope_id: str) -> bool:
++    return any(item["gate_type"] == gate and item["scope_type"] == scope_type and item["scope_id"] == scope_id and item["status"] == "APPROVED" for item in snapshot["approvals"].values())
++
++
++def _version(snapshot: dict[str, Any], scope_type: str, scope_id: str, artifact_type: str) -> int:
++    return 1 + max((int(value["version"]) for value in snapshot["artifacts"].values() if value["owner_type"] == scope_type and value["owner_id"] == scope_id and value["artifact_type"] == artifact_type), default=0)
++
++
++def _destination(scope_type: str, scope_id: str, artifact_type: str, version: int, filename: str) -> str:
++    if scope_type == "episode":
++        directory = {"SCRIPT": "01_script", "SCRIPT_DATA": "01_script", "SCRIPT_REVIEW": "01_script", "VISUAL_CATALOG": "03_visual_assets", "VISUAL_ASSET": "03_visual_assets"}.get(artifact_type, "reports")
++        return f"episodes/{scope_id}/{directory}/{Path(filename).stem}.v{version:02d}{Path(filename).suffix}"
++    return f"reports/{Path(filename).stem}.v{version:02d}{Path(filename).suffix}"
++
++
++def prepare_stage(store: ProjectStore, stage: str, scope_type: str, scope_id: str, command_id: str, actor: str) -> CommandResult:
++    if stage not in STAGE_CONTRACTS:
++        raise CommandFailure("INVALID_INPUT", "unsupported stage", {"stage": stage})
++    _scope(store, scope_type, scope_id)
++    snapshot, contract = store.snapshot(), STAGE_CONTRACTS[stage]
++    if any(not _gate_passed(snapshot, gate, scope_type, scope_id) for gate in contract["required_gates"]):
++        raise CommandFailure("GATE_NOT_PASSED", "required gate has not passed", {"required_gates": contract["required_gates"]})
++    if any(item["scope_type"] == scope_type and item["scope_id"] == scope_id and item["status"] in {"OPEN", "IN_PROGRESS", "SUBMITTED"} for item in snapshot["repairs"].values()):
++        raise CommandFailure("OPEN_BLOCKING_REPAIR", "open repair blocks stage preparation")
++    run_id = f"run-{uuid.uuid4().hex}"
++    inputs = [item for item in snapshot["artifacts"].values() if item["owner_type"] == scope_type and item["owner_id"] == scope_id and item["status"] not in {"STALE", "SUPERSEDED", "REJECTED"}]
++    locked = {item["relative_path"]: item["sha256"] for item in inputs}
++    output_root = f"staging/agent-runs/{run_id}"
++    packet_relative = f"task_packets/{run_id}/task.json"
++    packet = {"run_id": run_id, "stage": stage, "role": contract["role"], "scope": {"type": scope_type, "id": scope_id}, "allowed_input_paths": sorted(locked), "allowed_output_root": output_root, "locked_input_hashes": locked, "required_outputs": list(contract["required_outputs"]), "required_tool": contract.get("required_tool"), "created_at": utc_now()}
++    packet_path = store.root / packet_relative
++    packet_path.parent.mkdir(parents=True, exist_ok=True)
++    packet_path.write_text(json.dumps(packet, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
++    run = record_to_dict(AgentRunRecord(run_id, contract["role"], stage, packet_relative, tuple(sorted(locked)), output_root, locked, tuple(contract["required_outputs"]), packet["created_at"], None, "PREPARED", (), None, "Local task packet; no remote identity claim."))
++    store.commit(command_id, actor, (EventDraft("AGENT_RUN_RECORDED", "agent_run", run_id, {"agent_run": run}),))
++    return CommandResult("prepared bounded local task packet", {"run_id": run_id, "task_packet_path": packet_relative, "allowed_output_root": output_root})
++
++
++def _visual_assets(root: Path, catalog: Path) -> list[Path]:
++    try:
++        data = json.loads(catalog.read_text(encoding="utf-8"))
++    except json.JSONDecodeError as exc:
++        raise CommandFailure("INVALID_INPUT", "visual catalog must be valid JSON") from exc
++    values = data.get("assets", []) if isinstance(data, dict) else []
++    files: list[Path] = []
++    for value in values:
++        relative = value.get("path") if isinstance(value, dict) else value
++        if not isinstance(relative, str):
++            raise CommandFailure("INVALID_INPUT", "visual catalog assets must name local paths")
++        path = (root / relative).resolve()
++        if not path.is_relative_to(root.resolve()) or not path.is_file():
++            raise CommandFailure("ARTIFACT_MISSING", "visual catalog refers to missing local asset", {"path": relative})
++        files.append(path)
++    return files
++
++
++def complete_stage(store: ProjectStore, run_id: str, result_root: str | Path, command_id: str, actor: str) -> CommandResult:
++    snapshot = store.snapshot()
++    run = snapshot["agent_runs"].get(run_id)
++    if not run:
++        raise CommandFailure("INVALID_INPUT", "run_id does not exist")
++    packet_path = store.root / run["task_packet_path"]
++    try:
++        packet = json.loads(packet_path.read_text(encoding="utf-8"))
++    except (OSError, json.JSONDecodeError) as exc:
++        raise CommandFailure("TASK_PACKET_STALE", "task packet is missing or invalid") from exc
++    expected_root = (store.root / packet["allowed_output_root"]).resolve()
++    supplied_root = Path(result_root).resolve()
++    for relative, expected_hash in packet["locked_input_hashes"].items():
++        path = (store.root / relative).resolve()
++        if not path.is_file() or file_sha256(path) != expected_hash:
++            raise CommandFailure("TASK_PACKET_STALE", "locked input changed after preparation", {"path": relative})
++    if supplied_root != expected_root:
++        raise CommandFailure("OUTPUT_SCOPE_VIOLATION", "result root differs from task packet output root")
++    stage, scope = packet["stage"], packet["scope"]
++    if run["result_status"] == "COMPLETED":
++        raise CommandFailure("CONFLICT", "run_id is already completed")
++    if not supplied_root.is_dir():
++        raise CommandFailure("ARTIFACT_MISSING", "result root is missing")
++    required = set(packet["required_outputs"])
++    actual = {item.relative_to(supplied_root).as_posix() for item in supplied_root.rglob("*") if item.is_file()}
++    if not required.issubset(actual):
++        raise CommandFailure("ARTIFACT_MISSING", "required stage outputs are missing", {"missing": sorted(required - actual)})
++    allowed = set(required)
++    extras: list[Path] = []
++    if stage == "visual":
++        extras = _visual_assets(supplied_root, supplied_root / "visual_catalog.json")
++        allowed.update(path.relative_to(supplied_root).as_posix() for path in extras)
++    if actual - allowed:
++        raise CommandFailure("OUTPUT_SCOPE_VIOLATION", "result contains undeclared output files", {"extra": sorted(actual - allowed)})
++    artifacts: list[dict[str, Any]] = []
++    files: list[PreparedFile] = []
++    for relative in sorted(allowed):
++        source = supplied_root / relative
++        artifact_type = OUTPUT_ARTIFACT_TYPES[stage].get(relative, "VISUAL_ASSET")
++        version = _version(snapshot, scope["type"], scope["id"], artifact_type)
++        destination = _destination(scope["type"], scope["id"], artifact_type, version, relative)
++        artifact = record_to_dict(ArtifactRecord(f"artifact-{uuid.uuid4().hex}", artifact_type, scope["type"], scope["id"], version, destination, file_sha256(source), source.stat().st_size, {}, run_id, tuple(packet["locked_input_hashes"].values()), "VALIDATED", utc_now()))
++        artifacts.append(artifact)
++        files.append(PreparedFile(source, destination))
++    completed = {**run, "completed_at": utc_now(), "result_status": "COMPLETED", "output_artifact_hashes": [item["sha256"] for item in artifacts]}
++    drafts = [*(EventDraft("ARTIFACT_REGISTERED", "artifact", item["artifact_id"], {"artifact": item}) for item in artifacts), EventDraft("AGENT_RUN_RECORDED", "agent_run", run_id, {"agent_run": completed})]
++    if scope["type"] == "episode":
++        drafts.append(EventDraft("EPISODE_PHASE_SET", "episode", scope["id"], {"episode_id": scope["id"], "current_phase": STAGE_CONTRACTS[stage]["next_phase"]}))
++    store.commit(command_id, actor, tuple(drafts), tuple(files), expected_hashes=packet["locked_input_hashes"])
++    return CommandResult("recorded verified local stage outputs", {"run_id": run_id, "artifacts": {item["artifact_id"]: item for item in artifacts}, "current_phase": STAGE_CONTRACTS[stage]["next_phase"]})
+diff --git "a/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\\task-2-base-clean/tests/helpers.py" "b/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\\task-2-head-clean/tests/helpers.py"
+index 3540c67..268553c 100644
+--- "a/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\\task-2-base-clean/tests/helpers.py"
++++ "b/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\\task-2-head-clean/tests/helpers.py"
+@@ -22,10 +22,115 @@ def json_stdout(result: subprocess.CompletedProcess[str]) -> dict:
+ 
+ 
+ def init_project(tmp_path: Path, name: str = "p") -> Path:
+     root = tmp_path / "projects"
+     result = run_cli(
+         "project-init", "--root", str(root), "--name", name, "--title", "测试项目",
+         "--command-id", f"init-{name}", "--json",
+     )
+     assert result.returncode == 0, result.stderr
+     return root / name
++
++
++def initialized_episode(tmp_path: Path) -> Path:
++    project = init_project(tmp_path)
++    result = run_cli(
++        "episode-init", "--project", str(project), "--episode", "ep001", "--title", "第一集",
++        "--duration", "90", "--command-id", "episode-1", "--json",
++    )
++    assert result.returncode == 0, result.stderr
++    return project
++
++
++def write_approved_brief_sources(tmp_path: Path) -> tuple[Path, Path]:
++    markdown = tmp_path / "brief.md"
++    data = tmp_path / "brief.json"
++    markdown.write_text("# 第一集\n\n雨夜的清道夫接到一份危险委托。\n", encoding="utf-8")
++    data.write_text(json.dumps({
++        "logline": "雨夜的清道夫接到一份危险委托。",
++        "audience": "悬疑短剧观众",
++        "genre": "悬疑",
++        "visual_style": "黑白漫画",
++        "aspect_ratio": "9:16",
++        "target_duration_seconds": 90,
++        "prohibitions": ["不使用字幕"],
++        "open_questions": [],
++    }, ensure_ascii=False), encoding="utf-8")
++    return markdown, data
++
++
++def _approve_project_brief(project: Path, md: Path, data: Path) -> None:
++    created = run_cli(
++        "brief-create", "--project", str(project), "--scope", "episode", "--scope-id", "ep001",
++        "--markdown", str(md), "--data", str(data), "--command-id", "brief-1", "--json",
++    )
++    assert created.returncode == 0, created.stderr
++    args = [
++        "approve", "--project", str(project), "--gate", "PROJECT_GATE", "--scope", "episode",
++        "--scope-id", "ep001", "--decision", "PASS", "--note", "可执行",
++        "--command-id", "brief-gate", "--json",
++    ]
++    for artifact_id in json_stdout(created)["artifact_ids"]:
++        args.extend(["--artifact-id", artifact_id])
++    result = run_cli(*args)
++    assert result.returncode == 0, result.stderr
++
++
++def prepared_writer_stage(tmp_path: Path) -> tuple[Path, str, Path]:
++    project = initialized_episode(tmp_path)
++    md, data = write_approved_brief_sources(tmp_path)
++    _approve_project_brief(project, md, data)
++    prepared = run_cli(
++        "stage-prepare", "--project", str(project), "--stage", "writer", "--scope", "episode",
++        "--scope-id", "ep001", "--command-id", "writer-prepare", "--json",
++    )
++    assert prepared.returncode == 0, prepared.stderr
++    body = json_stdout(prepared)
++    return project, body["run_id"], project / body["task_packet_path"]
++
++
++def mutate_registered_brief(project: Path) -> None:
++    from ai_manga_workflow.kernel.store import ProjectStore
++
++    artifact = next(
++        value for value in ProjectStore(project).snapshot()["artifacts"].values()
++        if value["artifact_type"] == "EPISODE_BRIEF"
++    )
++    path = project / artifact["relative_path"]
++    path.write_text(path.read_text(encoding="utf-8") + "\n已在包外修改。\n", encoding="utf-8")
++
++
++def project_with_script_review_artifact(tmp_path: Path) -> tuple[Path, str]:
++    project, run_id, packet = prepared_writer_stage(tmp_path)
++    packet_data = json.loads(packet.read_text(encoding="utf-8"))
++    root = project / packet_data["allowed_output_root"]
++    root.mkdir(parents=True, exist_ok=True)
++    (root / "episode_script.md").write_text("# 剧本\n", encoding="utf-8")
++    (root / "script.json").write_text("{}\n", encoding="utf-8")
++    completed = run_cli(
++        "stage-complete", "--project", str(project), "--run-id", run_id, "--result-root", str(root),
++        "--command-id", "writer-complete", "--json",
++    )
++    assert completed.returncode == 0, completed.stderr
++    review = run_cli(
++        "stage-prepare", "--project", str(project), "--stage", "script_review", "--scope", "episode",
++        "--scope-id", "ep001", "--command-id", "review-prepare", "--json",
++    )
++    assert review.returncode == 0, review.stderr
++    review_body = json_stdout(review)
++    review_packet = project / review_body["task_packet_path"]
++    review_data = json.loads(review_packet.read_text(encoding="utf-8"))
++    review_root = project / review_data["allowed_output_root"]
++    review_root.mkdir(parents=True, exist_ok=True)
++    (review_root / "script_review.md").write_text("# 审核\n", encoding="utf-8")
++    (review_root / "verified_script.md").write_text("# 已核验剧本\n", encoding="utf-8")
++    (review_root / "verified_script.json").write_text("{}\n", encoding="utf-8")
++    done = run_cli(
+warning: in the working copy of 'C:\Users\qwert147\AppData\Local\Temp\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\task-2-head-clean/tests/test_discussion_and_stages.py', LF will be replaced by CRLF the next time Git touches it
++        "stage-complete", "--project", str(project), "--run-id", review_body["run_id"],
++        "--result-root", str(review_root), "--command-id", "review-complete", "--json",
++    )
++    assert done.returncode == 0, done.stderr
++    artifact_id = next(
++        artifact_id for artifact_id, value in json_stdout(done)["artifacts"].items()
++        if value["artifact_type"] == "SCRIPT_REVIEW"
++    )
++    return project, artifact_id
+diff --git "a/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\\task-2-head-clean/tests/test_discussion_and_stages.py" "b/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\\task-2-head-clean/tests/test_discussion_and_stages.py"
+new file mode 100644
+index 0000000..2102123
+--- /dev/null
++++ "b/C:\\Users\\qwert147\\AppData\\Local\\Temp\\codex-workflow-sdd-20260723-e508ab5bfa2247ddad3324b21622cd26\\task-2-head-clean/tests/test_discussion_and_stages.py"
+@@ -0,0 +1,61 @@
++from __future__ import annotations
++
++import json
++
++from tests.helpers import (
++    initialized_episode,
++    json_stdout,
++    mutate_registered_brief,
++    prepared_writer_stage,
++    project_with_script_review_artifact,
++    run_cli,
++    write_approved_brief_sources,
++)
++
++
++def test_project_gate_binds_both_brief_files(tmp_path):
++    project = initialized_episode(tmp_path)
++    md, data = write_approved_brief_sources(tmp_path)
++    created = run_cli(
++        "brief-create", "--project", str(project), "--scope", "episode", "--scope-id", "ep001",
++        "--markdown", str(md), "--data", str(data), "--command-id", "brief-1", "--json",
++    )
++    assert created.returncode == 0, created.stderr
++    artifact_ids = json_stdout(created)["artifact_ids"]
++    approve_args = [
++        "approve", "--project", str(project), "--gate", "PROJECT_GATE", "--scope", "episode",
++        "--scope-id", "ep001", "--decision", "PASS", "--note", "目标明确",
++        "--command-id", "approve-brief", "--json",
++    ]
++    for artifact_id in artifact_ids:
++        approve_args.extend(["--artifact-id", artifact_id])
++    approved = run_cli(*approve_args)
++    assert approved.returncode == 0, approved.stderr
++    assert json_stdout(approved)["current_phase"] == "SCRIPT_DRAFT"
++
++
++def test_minor_fix_creates_open_repair_and_never_advances(tmp_path):
++    project, artifact_id = project_with_script_review_artifact(tmp_path)
++    result = run_cli(
++        "approve", "--project", str(project), "--gate", "SCRIPT_GATE", "--scope", "episode",
++        "--scope-id", "ep001", "--artifact-id", artifact_id, "--decision", "MINOR_FIX",
++        "--note", "压缩第二场台词", "--command-id", "script-minor", "--json",
++    )
++    assert result.returncode == 0, result.stderr
++    body = json_stdout(result)
++    assert body["current_phase"] == "SCRIPT_REVIEW"
++    assert body["repair_status"] == "OPEN"
++    assert body["approval_status"] != "APPROVED"
++
++
++def test_stage_completion_rejects_stale_inputs_and_output_escape(tmp_path):
++    project, run_id, packet = prepared_writer_stage(tmp_path)
++    packet_data = json.loads(packet.read_text(encoding="utf-8"))
++    assert packet_data["allowed_output_root"].startswith("staging/")
++    mutate_registered_brief(project)
++    result = run_cli(
++        "stage-complete", "--project", str(project), "--run-id", run_id,
++        "--result-root", str(tmp_path / "outside"), "--command-id", "complete-writer", "--json",
++    )
++    assert result.returncode == 5
++    assert json_stdout(result)["error_code"] in {"TASK_PACKET_STALE", "CONFLICT"}

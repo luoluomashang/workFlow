@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "episode_id": "ep001",
+  "title": "拳馆九节拍徒手近战实验",
+  "logline": "两名成年格斗者在现代拳馆完成同一套九节拍徒手攻防，通过四种动作与运镜提示词组合检验视频生成效果。",
+  "audience": "AI 视频创作者与提示词研究者",
+  "genre": "真人写实动作实验",
+  "visual_style": "真人电影写实，现代拳馆，稳定电影灯光，双人格斗全身动作清晰可见",
+  "review_status": "PASS",
+  "review_note": "无实质修订；核验版保留锁定输入的剧情、节拍、时间、动作和运镜。",
+  "target_duration_seconds": 60,
+  "segment_duration_seconds": 15,
+  "aspect_ratio": "16:9",
+  "resolution": "1920x1080",
+  "continuity": {
+    "characters": "同一两名成年虚构格斗者，红方与蓝方外貌、体型、服装和护具四段一致",
+    "location": "同一间现代拳馆",
+    "lighting": "同一套稳定电影灯光",
+    "opening_positions": "红方画面左侧、蓝方画面右侧，相距约两臂，双方对峙架势",
+    "performance": "真人电影写实徒手近战，动作快速但可读，接触和受力可信，肢体结构稳定",
+    "single_take_per_segment": true,
+    "reset_before_each_segment": true
+  },
+  "prohibitions": [
+    "武器",
+    "血液、开放性伤口或残肢",
+    "慢动作、跳切或蒙太奇",
+    "字幕、标题、可读文字、Logo 或水印",
+    "更换人物、服装、拳馆、灯光或开场站位",
+    "分屏、画中画或把九格分镜表现为候选动作",
+    "九节拍之外的额外攻击、倒地、庆祝或剧情动作"
+  ],
+  "timing_template": [
+    {"beat": 1, "start_seconds": 0.0, "end_seconds": 1.5},
+    {"beat": 2, "start_seconds": 1.5, "end_seconds": 3.0},
+    {"beat": 3, "start_seconds": 3.0, "end_seconds": 4.5},
+    {"beat": 4, "start_seconds": 4.5, "end_seconds": 6.0},
+    {"beat": 5, "start_seconds": 6.0, "end_seconds": 7.75},
+    {"beat": 6, "start_seconds": 7.75, "end_seconds": 9.5},
+    {"beat": 7, "start_seconds": 9.5, "end_seconds": 11.25},
+    {"beat": 8, "start_seconds": 11.25, "end_seconds": 13.25},
+    {"beat": 9, "start_seconds": 13.25, "end_seconds": 15.0}
+  ],
+  "camera_prompts": {
+    "fixed_wide": "摄影机固定在拳馆一侧的平视全景机位，焦段、构图、机位和景别全程锁定；两名格斗者始终以全身同框，脚部不出画，不推拉、不摇移、不跟拍、不变焦。",
+    "dynamic_tracking": "摄影机以稳定的平视中全景连续跟拍，开场居中纳入两人全身；沿双方交锋方向平滑横移并轻微前后补位，随距离缩短缓慢靠近、随拉开缓慢后退，转身肘时小幅弧绕，结尾回到开场中全景。始终保持两人和脚部同框，不切镜、不跳轴、不甩镜、不变焦，不遮挡关键接触。"
+  },
+  "action_prompt_sets": {
+    "brief": [
+      {"beat": 1, "action": "红方刺拳试探，蓝方后仰闪避。"},
+      {"beat": 2, "action": "红方接右直拳，蓝方外侧拨挡。"},
+      {"beat": 3, "action": "蓝方左勾拳反击，红方抬臂格挡。"},
+      {"beat": 4, "action": "蓝方低扫腿，红方提膝防守。"},
+      {"beat": 5, "action": "红方落脚后前踢，逼退蓝方。"},
+      {"beat": 6, "action": "红方追击摆拳，蓝方下潜躲过。"},
+      {"beat": 7, "action": "蓝方起身接身体勾拳，红方侧步卸力。"},
+      {"beat": 8, "action": "红方转身肘击，停在蓝方格挡处。"},
+      {"beat": 9, "action": "两人迅速拉开距离，重新建立对峙架势。"}
+    ],
+    "detailed": [
+      {"beat": 1, "action": "红方前脚轻进半步，以前手刺拳直取蓝方面部作试探；蓝方重心移向后腿，上身沿拳路向后仰开，双脚位置基本不变，让拳锋从面前掠过。"},
+      {"beat": 2, "action": "红方顺势转髋送肩打出后手右直拳；蓝方向自身右侧略偏头，同时用前臂由内向外拨开来拳，使拳路越过其左肩外侧。"},
+      {"beat": 3, "action": "蓝方借拨挡后的回转踏近，左臂屈肘划短弧打出左勾拳；红方收下巴、抬右前臂贴近太阳穴，以肘臂承接并封住拳路。"},
+      {"beat": 4, "action": "蓝方上身保持警戒，转髋以右腿向红方前腿外侧低扫；红方及时把受击侧膝盖提至腰前、小腿斜收，用胫骨外侧完成硬朗但克制的防守接触。"},
+      {"beat": 5, "action": "红方防守腿落地站稳后立刻提起另一膝，髋部向前送出直线前踢，脚掌控制性顶向蓝方躯干；蓝方双臂护身并连续后退两步卸力。"},
+      {"beat": 6, "action": "红方随蓝方退势前压一步，肩髋同转打出横向摆拳；蓝方屈膝降重心，上身从拳弧下方下潜穿过，摆拳明确落空。"},
+      {"beat": 7, "action": "蓝方从下潜位置沿红方近侧起身，收紧左肘打出短促身体勾拳；红方将躯干转开并向外侧移一步，让接触被侧移和旋身化解，不夸张受伤。"},
+      {"beat": 8, "action": "红方借侧步旋转躯干，回头确认距离后送出水平转身肘；蓝方双前臂在头侧合拢格挡，红方肘尖在护架处受控停住，形成清晰接触但不造成伤害。"},
+      {"beat": 9, "action": "两人立即各退一步半，恢复安全距离，双手回到护架，重心稳定，再次形成与开场方向一致的对峙姿态。"}
+    ]
+  },
+  "segments": [
+    {"id": "A1", "episode_start_seconds": 0, "episode_end_seconds": 15, "duration_seconds": 15, "action_prompt_level": "brief", "action_prompt_ref": "#/action_prompt_sets/brief", "camera_mode": "fixed_wide", "camera_prompt_ref": "#/camera_prompts/fixed_wide", "timing_template_ref": "#/timing_template", "beat_count": 9},
+    {"id": "A2", "episode_start_seconds": 15, "episode_end_seconds": 30, "duration_seconds": 15, "action_prompt_level": "detailed", "action_prompt_ref": "#/action_prompt_sets/detailed", "camera_mode": "fixed_wide", "camera_prompt_ref": "#/camera_prompts/fixed_wide", "timing_template_ref": "#/timing_template", "beat_count": 9},
+    {"id": "B1", "episode_start_seconds": 30, "episode_end_seconds": 45, "duration_seconds": 15, "action_prompt_level": "brief", "action_prompt_ref": "#/action_prompt_sets/brief", "camera_mode": "dynamic_tracking", "camera_prompt_ref": "#/camera_prompts/dynamic_tracking", "timing_template_ref": "#/timing_template", "beat_count": 9},
+    {"id": "B2", "episode_start_seconds": 45, "episode_end_seconds": 60, "duration_seconds": 15, "action_prompt_level": "detailed", "action_prompt_ref": "#/action_prompt_sets/detailed", "camera_mode": "dynamic_tracking", "camera_prompt_ref": "#/camera_prompts/dynamic_tracking", "timing_template_ref": "#/timing_template", "beat_count": 9}
+  ],
+  "evaluation_dimensions": [
+    "九节拍指令完成度",
+    "动作连续性",
+    "接触与受力可信度",
+    "肢体结构稳定性",
+    "角色一致性",
+    "运镜服从度",
+    "打斗可读性"
+  ]
+}

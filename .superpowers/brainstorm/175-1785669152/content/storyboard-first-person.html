@@ -1,0 +1,61 @@
+<style>
+  .story-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+  .shot{background:#111421;border:1px solid #30354d;border-radius:16px;overflow:hidden;box-shadow:0 14px 35px rgba(0,0,0,.22)}
+  .frame{aspect-ratio:16/9;position:relative;overflow:hidden;background:linear-gradient(160deg,#20263a 0%,#121725 60%,#2a202d 100%)}
+  .room-line{position:absolute;inset:0;background:linear-gradient(90deg,transparent 69%,rgba(255,180,205,.08) 70%),linear-gradient(0deg,rgba(0,0,0,.48) 0 25%,transparent 26%)}
+  .desk{position:absolute;left:0;right:55%;bottom:15%;height:18%;background:#473d45;transform:skewY(-4deg);box-shadow:0 -5px 20px rgba(0,0,0,.3)}
+  .monitor{position:absolute;left:8%;bottom:31%;width:35%;height:43%;background:#080a10;border:8px solid #2c2e38;border-radius:5px;box-shadow:0 0 30px rgba(113,178,255,.25)}
+  .monitor:after{content:"达妮娅 · 获得";position:absolute;inset:6%;display:grid;place-items:end center;color:#f6d8e8;font-size:12px;background:radial-gradient(circle at 50% 30%,#f1b7d5 0 13%,#7389cb 14% 25%,#252945 26%);padding-bottom:9px}
+  .bed{position:absolute;right:3%;bottom:11%;width:47%;height:30%;background:linear-gradient(145deg,#e9e4e3,#a8aec1);border-radius:45% 10% 8% 10%;box-shadow:inset 0 -12px 0 rgba(58,60,78,.16),0 16px 30px rgba(0,0,0,.35)}
+  .rift{position:absolute;right:16%;top:6%;width:28%;height:58%;border-radius:50%;background:radial-gradient(ellipse,#03030b 0 36%,#4a345f 38% 46%,#ef9cc7 48% 51%,#83baff 54% 58%,transparent 63%);filter:drop-shadow(0 0 14px #ef9cc7);transform:rotate(12deg)}
+  .pov-hands{position:absolute;left:34%;bottom:-8%;width:38%;height:25%}
+  .pov-hands:before,.pov-hands:after{content:"";position:absolute;bottom:0;width:30%;height:100%;background:linear-gradient(#f4c9b6,#bc7b69);border-radius:50% 50% 18% 18%;box-shadow:0 0 0 8px #26303d}
+  .pov-hands:before{left:4%;transform:rotate(-24deg)} .pov-hands:after{right:4%;transform:rotate(24deg)}
+  .dania{position:absolute;right:16%;bottom:9%;height:76%;width:24%;background:linear-gradient(180deg,#f3d5e8 0 20%,#fff 21% 48%,#e9a7c8 49% 80%,#17204d 81%);border-radius:46% 46% 18% 18%;filter:drop-shadow(0 9px 14px rgba(0,0,0,.45))}
+  .dania:before{content:"";position:absolute;left:-25%;top:5%;width:150%;height:35%;border-radius:50%;background:linear-gradient(90deg,#f4d0e2,#c5d9ff,#f0b7d4);z-index:-1}
+  .dania.close{right:31%;bottom:-5%;height:104%;width:35%}
+  .dania.screenlook{right:4%;bottom:8%;transform:rotate(-5deg)}
+  .caption{padding:14px 15px 16px}
+  .caption strong{display:block;color:#f4d6e6;font-size:15px;margin-bottom:5px}
+  .caption span{color:#adb5ce;font-size:13px;line-height:1.55}
+  .shot-no{position:absolute;left:12px;top:10px;z-index:5;background:rgba(8,9,15,.74);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:5px 9px;font-size:11px;letter-spacing:.08em}
+  .dialogue{position:absolute;left:5%;right:5%;bottom:5%;z-index:6;text-align:center;color:white;font-weight:650;text-shadow:0 2px 7px #000;background:linear-gradient(90deg,transparent,rgba(0,0,0,.62),transparent);padding:7px}
+  .screen-glow{position:absolute;left:3%;top:8%;width:45%;height:73%;border:6px solid #2f3038;background:radial-gradient(circle at 50% 37%,#f0bcd6 0 12%,#aabfea 13% 25%,#222743 26%);box-shadow:0 0 40px rgba(120,174,255,.35)}
+  .hold{position:absolute;left:36%;bottom:0;width:28%;height:33%;background:linear-gradient(135deg,#26303d 0 30%,#f4c9b6 31% 63%,#d64246 64%);border-radius:50% 50% 20% 20%;transform:rotate(-8deg);filter:drop-shadow(0 8px 10px #000)}
+  @media(max-width:780px){.story-grid{grid-template-columns:1fr}}
+</style>
+
+<h2>《屏幕之外，第一次见面》关键构图</h2>
+<p class="subtitle">16:9 · 玩家第一视角 · 写实卧室 + 二转三达妮娅。重点检查：空间关系、距离变化与沉浸感。</p>
+
+<div class="story-grid">
+  <div class="shot">
+    <div class="frame"><div class="shot-no">01 · 0–8s</div><div class="room-line"></div><div class="desk"></div><div class="monitor"></div><div class="bed"></div><div class="dialogue">“终于抽到达妮娅了……我一定会找到你的。”</div></div>
+    <div class="caption"><strong>桌前静态开场</strong><span>镜头就是玩家双眼；显示器在左、床在右，同一构图预先交代裂缝落点。</span></div>
+  </div>
+  <div class="shot">
+    <div class="frame"><div class="shot-no">02 · 8–15s</div><div class="room-line"></div><div class="bed"></div><div class="rift"></div><div class="dania" style="transform:rotate(62deg);bottom:22%;right:22%"></div><div class="pov-hands"></div><div class="dialogue">裂缝撕开，达妮娅跌到床上</div></div>
+    <div class="caption"><strong>迅速转头看床</strong><span>裂缝悬在床铺上方，粉蓝回音包裹黑色虚空；床垫下陷证明她真实进入房间。</span></div>
+  </div>
+  <div class="shot">
+    <div class="frame"><div class="shot-no">03 · 15–27s</div><div class="room-line"></div><div class="bed"></div><div class="dania close"></div><div class="pov-hands"></div><div class="dialogue">“你是……漂泊者？这里是哪儿？”</div></div>
+    <div class="caption"><strong>她冲到镜头前确认</strong><span>从床边快速靠近，脸和眼神进入近景；玩家举起双手，震惊与空间压迫同时成立。</span></div>
+  </div>
+  <div class="shot">
+    <div class="frame"><div class="shot-no">04 · 27–40s</div><div class="screen-glow"></div><div class="dania screenlook"></div><div class="dialogue">“这是……我？”</div></div>
+    <div class="caption"><strong>并肩看向显示器</strong><span>玩家视线跟随她回到桌前；现实中的达妮娅与屏幕角色同框，形成“另一个我”的喜剧点。</span></div>
+  </div>
+  <div class="shot">
+    <div class="frame"><div class="shot-no">05 · 40–50s</div><div class="room-line"></div><div class="monitor"></div><div class="dania close" style="right:11%;height:94%"></div><div class="dialogue">“原来漂泊者这么希望我来到你身边？”</div></div>
+    <div class="caption"><strong>回收“终于抽到”</strong><span>她从屏幕转身贴近玩家，略带玩笑地追问；这是全片最轻松、最暧昧的距离。</span></div>
+  </div>
+  <div class="shot">
+    <div class="frame"><div class="shot-no">06 · 50–60s</div><div class="room-line"></div><div class="bed"></div><div class="dania close" style="height:93%;right:34%;opacity:.95"></div><div class="hold"></div><div class="dialogue">“至于漂泊者……不用努力，我已经喜欢上了。”</div></div>
+    <div class="caption"><strong>握手收尾</strong><span>裂缝消失后的暖色近景；她主动握住镜头前的手，直视玩家完成“喜欢”的主题落点。</span></div>
+  </div>
+</div>
+
+<div class="section" style="margin-top:24px">
+  <h3>请重点看三个判断</h3>
+  <p>① 床与电脑同处一个卧室空间；② 达妮娅从全身远景逐步走到亲密近景；③ 玩家始终不露脸，只用视线、手部和画外音参与。</p>
+</div>

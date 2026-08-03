@@ -1,0 +1,50 @@
+{
+  "audio_intent": {
+    "action_sound": [
+      "急停摩擦",
+      "竹签刮空盘",
+      "空盘滑动",
+      "掸帽"
+    ],
+    "allowed_character_vocalizations": {
+      "nuonu": [
+        "糯糯"
+      ],
+      "phibee": [
+        "菲比啾比"
+      ]
+    },
+    "environment_sound": [
+      "锅中轻沸",
+      "蒸汽",
+      "店内远处模糊交谈",
+      "街巷底噪"
+    ],
+    "generated_background_music": false,
+    "mode": "native_audio_video",
+    "narration": false,
+    "prohibited_sound": [
+      "额外对白",
+      "音乐"
+    ],
+    "subtitles": false
+  },
+  "episode_id": "ep001",
+  "panel_ids": [
+    "p001",
+    "p002",
+    "p003",
+    "p004"
+  ],
+  "segment_id": "ep001-s04",
+  "segment_manifest_sha256": "49b75a207ffc40c425164c9a1db66f5816815eac839a278e10ae56dcad33bc6a",
+  "segment_plan": {
+    "artifact_id": "artifact-9c6ba54e345a5814a08e32ac386e98ea",
+    "sha256": "5bbe05c8f38094019bcc697ec973d0ab117d4c296925a0c3400246657f31b659"
+  },
+  "storyboard": {
+    "artifact_id": "artifact-7116ca293a3c50c6b5ebf50ed92fe623",
+    "sha256": "3df7c754cf8aeeb9a280073a686531ad14c3fc4715336ae2b5ff74d53b3601a3"
+  },
+  "target_duration_seconds": 15.0
+}

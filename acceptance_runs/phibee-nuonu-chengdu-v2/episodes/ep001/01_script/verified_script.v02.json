@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "episode_id": "ep001",
+  "title": "帽子飞走以后",
+  "language": "zh-CN",
+  "aspect_ratio": "16:9",
+  "target_duration_seconds": 75,
+  "review_decision": "MINOR_FIX",
+  "review_note": "已明确段2至段3的无文字前景遮挡转场；所有时码均为全片绝对时码。",
+  "segments": [
+    {"id":"s01","title":"竹林步道，帽子飞走","duration_seconds":15,"location":"成都大熊猫繁育研究基地游客竹林步道","panel_count":3,"beats":[{"start_seconds":0,"end_seconds":5,"action":"戴帽的菲比啾比礼貌带糯糯游览。","dialogue":["菲比啾比"]},{"start_seconds":5,"end_seconds":10,"action":"阵风将菲比啾比的帽子卷走。","dialogue":["菲比啾比！"]},{"start_seconds":10,"end_seconds":15,"action":"无帽的菲比啾比转为冲动状态起跑，糯糯跟上。","dialogue":["菲比啾比！","糯糯"]}]},
+    {"id":"s02","title":"游客步道，追帽跑酷","duration_seconds":15,"location":"成都大熊猫繁育研究基地游客步道","panel_count":3,"beats":[{"start_seconds":15,"end_seconds":20,"action":"帽子越过护栏，菲比啾比借落叶跃上石沿追赶。","dialogue":[]},{"start_seconds":20,"end_seconds":25,"action":"菲比啾比冲过空白小木牌，糯糯将其扶正。","dialogue":["糯糯"]},{"start_seconds":25,"end_seconds":30,"action":"菲比啾比扑空，帽子再被气流带走。","dialogue":["菲比啾比！"]}]},
+    {"id":"s03","title":"宽窄巷子，追逐进院落","duration_seconds":15,"location":"宽窄巷子川西院落","panel_count":3,"beats":[{"start_seconds":30,"end_seconds":35,"action":"帽子越过空白纸伞、竹叶和灰砖纹理等无文字前景；前景遮挡切开后，在宽窄巷子入口接上同一向前运动，帽子在前，两人紧随。","dialogue":[]},{"start_seconds":35,"end_seconds":40,"action":"两人穿过灰砖墙、木门和盖碗茶桌旁的院落。","dialogue":[]},{"start_seconds":40,"end_seconds":45,"action":"帽子随热气飘向巷口，糯糯扶稳菲比啾比踩到的竹椅。","dialogue":["菲比啾比！","糯糯"]}]},
+    {"id":"s04","title":"串串香店，香味打断追帽","duration_seconds":15,"location":"奎星楼街市井串串香店","panel_count":3,"beats":[{"start_seconds":45,"end_seconds":50,"action":"帽子停在无文字遮棚边缘，菲比啾比被串串香气吸引。","dialogue":["菲比啾比…"]},{"start_seconds":50,"end_seconds":55,"action":"菲比啾比放弃追帽，冲动拖动一根巨大的串串竹签，不碰翻锅具。","dialogue":["菲比啾比！"]},{"start_seconds":55,"end_seconds":60,"action":"糯糯稳住竹签并接住落下的帽子。","dialogue":["糯糯"]}]},
+    {"id":"s05","title":"帽子归位，冲动被按住","duration_seconds":15,"location":"奎星楼街市井串串香店安全空处","panel_count":3,"beats":[{"start_seconds":60,"end_seconds":65,"action":"糯糯将帽子戴回菲比啾比头上。","dialogue":["糯糯"]},{"start_seconds":65,"end_seconds":70,"action":"菲比啾比恢复礼貌，露出不知情的疑惑表情。","dialogue":["菲比啾比？"]},{"start_seconds":70,"end_seconds":75,"action":"新锅香气引得菲比啾比摸向帽檐，糯糯温柔按住她的手，画面定格。","dialogue":["菲比啾比…","糯糯"]}]}
+  ],
+  "audio_policy":{"narration":false,"explanatory_dialogue":false,"background_music":false,"allowed":["角色名字发声","环境音","动作音效"]},
+  "visual_policy":{"style":"Q版角色置入摄影级真实成都环境，以低机位、接触阴影、环境反光和前景遮挡融合","no_readable_text":true,"no_logo":true,"no_watermark":true,"panda_interaction":"禁止触摸、投喂或惊扰真实熊猫"}
+}

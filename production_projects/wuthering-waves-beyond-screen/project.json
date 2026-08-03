@@ -1,0 +1,31 @@
+{
+  "project_id": "wuthering-waves-beyond-screen",
+  "title": "鸣潮：屏幕之外",
+  "format": "鸣潮二创第一视角单元短片",
+  "target_audience": "《鸣潮》玩家、角色向二创观众、第一视角恋爱短片观众",
+  "genre": "角色驱动的奇幻、恋爱与轻喜剧",
+  "visual_style": "写实傍晚或夜间卧室，二转三游戏 CG 质感角色，沉浸式玩家第一视角",
+  "default_aspect_ratio": "16:9",
+  "default_resolution": "1920x1080",
+  "seedance_allowed_durations_seconds": [
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    6.0,
+    7.0,
+    8.0,
+    9.0,
+    10.0,
+    11.0,
+    12.0,
+    13.0,
+    14.0,
+    15.0
+  ],
+  "video_duration_tolerance_seconds": 1.0,
+  "created_at": "2026-08-02T11:27:30+00:00",
+  "updated_at": "2026-08-02T11:27:30+00:00",
+  "schema_version": "2.0"
+}

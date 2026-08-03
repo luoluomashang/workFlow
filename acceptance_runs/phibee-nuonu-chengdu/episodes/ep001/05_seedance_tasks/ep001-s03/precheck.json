@@ -1,0 +1,98 @@
+{
+  "bindings": {
+    "panels": [
+      {
+        "artifact_id": "artifact-cc2d6857250851448def8cb178310b71",
+        "panel_id": "ep001-s03-panel-001",
+        "path": "episodes/ep001/04_storyboards/ep001-s03/panels/panel_001.v05.png",
+        "sequence_index": 1,
+        "sha256": "0163ebb801e5a63c05e2b6f3306a7469853a23fd8d112bdf09766f96a05a37c2"
+      },
+      {
+        "artifact_id": "artifact-e2f8974572615c238e9203ed5a14fa56",
+        "panel_id": "ep001-s03-panel-002",
+        "path": "episodes/ep001/04_storyboards/ep001-s03/panels/panel_002.v06.png",
+        "sequence_index": 2,
+        "sha256": "4ad2c77bc705ecc079f57ca18e49394834db20b5b6cb76c91cd71eac774b15f1"
+      },
+      {
+        "artifact_id": "artifact-aa11fccaed1d59188d1bf3b7f8a6495d",
+        "panel_id": "ep001-s03-panel-003",
+        "path": "episodes/ep001/04_storyboards/ep001-s03/panels/panel_003.v07.png",
+        "sequence_index": 3,
+        "sha256": "2d84108df884b76f39ab1dc2cd3ed1b71dce98a756a9e855584e2f53f397ddca"
+      },
+      {
+        "artifact_id": "artifact-03867c3513af53ccb201c66862c080e8",
+        "panel_id": "ep001-s03-panel-004",
+        "path": "episodes/ep001/04_storyboards/ep001-s03/panels/panel_004.v08.png",
+        "sequence_index": 4,
+        "sha256": "17495b90f6d2c1f68fbb0df7701bbc8e8808c62523b84361c50ddfcd9665839b"
+      }
+    ],
+    "segment_manifest_sha256": "19cd3bb044e6554fccb8d01a238863d2cfe6fa9848dc0aff808dc96f123382e3",
+    "segment_plan": {
+      "artifact_id": "artifact-9c6ba54e345a5814a08e32ac386e98ea",
+      "sha256": "5bbe05c8f38094019bcc697ec973d0ab117d4c296925a0c3400246657f31b659"
+    },
+    "storyboard": {
+      "artifact_id": "artifact-5f548d3d3553540e8a7299b07deb64c1",
+      "sha256": "22e01068eef74f78f7646846a14fc3143775a19311af099c8557108080109d92"
+    },
+    "storyboard_approval": {
+      "approval_id": "approval-c7cc2813326749ea9c83da4fe550e4d6",
+      "reviewed_artifacts": [
+        {
+          "artifact_id": "artifact-5d29d31be3de503ba74ad0a78aa24af6",
+          "sha256": "8ca70ba8c86691cc5bb612361cfc41b1b4c5766cc3c6211490dbcf7ec5741320"
+        },
+        {
+          "artifact_id": "artifact-5f548d3d3553540e8a7299b07deb64c1",
+          "sha256": "22e01068eef74f78f7646846a14fc3143775a19311af099c8557108080109d92"
+        },
+        {
+          "artifact_id": "artifact-f1fc1e42db025a6791f8470a79b33b18",
+          "sha256": "d0282d1620e36288ff1bd439f89ca9c27bcf6ccf5b2e3f59338722b7de04236a"
+        }
+      ]
+    }
+  },
+  "checks": [
+    "exact_six_files",
+    "native_audio_video",
+    "exact_no_text_constraint",
+    "sequential_registered_panels",
+    "hash_bound_storyboard_approval"
+  ],
+  "package_manifest": {
+    "aggregate_sha256": "3bd9a23ff16c6adcd175d24ba40b6d239b98d1508c21f35ac16f6641e0e4a204",
+    "files": {
+      "continuity.md": {
+        "hash_scope": "file",
+        "sha256": "7f44020aa7b2d6236933493703897e1f3cf1a74899206b33d5deb2062bfcc856"
+      },
+      "operator_guide.md": {
+        "hash_scope": "file",
+        "sha256": "0126778eab7257f68779dc1e539fdabd5f274b238497831b31e0c2a857c192d9"
+      },
+      "precheck.json": {
+        "hash_scope": "canonical_precheck_core",
+        "sha256": "29e9ba1653b80b88531a89b2ab93b4ae7484400e143e23be3b3ee34c1836e6d5"
+      },
+      "prompt.md": {
+        "hash_scope": "file",
+        "sha256": "eb69307ad5147776944192854256ebba8b05823509898863dfa6415aaa3278e2"
+      },
+      "references.csv": {
+        "hash_scope": "file",
+        "sha256": "3cb436f6088607f2d9ff80fe55b615b3db90780120ad006fb4a4d4824473c7da"
+      },
+      "segment.json": {
+        "hash_scope": "file",
+        "sha256": "346be8ed9eb7a3c0215e513cb5d8a82ae7150b091d5d56eb1cbc4d233538ad49"
+      }
+    }
+  },
+  "segment_id": "ep001-s03",
+  "status": "PASS"
+}

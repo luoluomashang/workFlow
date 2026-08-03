@@ -1,0 +1,138 @@
+{
+  "allowed_input_paths": [
+    "episodes/ep001/02_segments/segments.v01.json",
+    "episodes/ep001/04_storyboards/ep001-s04/contact_sheet.v04.png",
+    "episodes/ep001/04_storyboards/ep001-s04/panels/panel_001.v13.png",
+    "episodes/ep001/04_storyboards/ep001-s04/panels/panel_002.v14.png",
+    "episodes/ep001/04_storyboards/ep001-s04/panels/panel_003.v15.png",
+    "episodes/ep001/04_storyboards/ep001-s04/panels/panel_004.v16.png",
+    "episodes/ep001/04_storyboards/ep001-s04/storyboard.v04.json"
+  ],
+  "allowed_output_root": "staging/agent-runs/run-a217ab3b1dfc5f99b2249a40afbe9127",
+  "created_at": "2026-07-29T11:23:12+00:00",
+  "locked_input_artifact_ids": {
+    "episodes/ep001/02_segments/segments.v01.json": "artifact-9c6ba54e345a5814a08e32ac386e98ea",
+    "episodes/ep001/04_storyboards/ep001-s04/contact_sheet.v04.png": "artifact-c060916c4e835f2887debd959672328c",
+    "episodes/ep001/04_storyboards/ep001-s04/panels/panel_001.v13.png": "artifact-6f7c720133a3599dbc1a7d002ec891c1",
+    "episodes/ep001/04_storyboards/ep001-s04/panels/panel_002.v14.png": "artifact-0b54448f67c955e88a98f0d442350bf0",
+    "episodes/ep001/04_storyboards/ep001-s04/panels/panel_003.v15.png": "artifact-94218ec6316a58bfb02f9c013fb64383",
+    "episodes/ep001/04_storyboards/ep001-s04/panels/panel_004.v16.png": "artifact-de7e6c9df46553faa647fc718a797cc0",
+    "episodes/ep001/04_storyboards/ep001-s04/storyboard.v04.json": "artifact-7116ca293a3c50c6b5ebf50ed92fe623"
+  },
+  "locked_input_hashes": {
+    "episodes/ep001/02_segments/segments.v01.json": "5bbe05c8f38094019bcc697ec973d0ab117d4c296925a0c3400246657f31b659",
+    "episodes/ep001/04_storyboards/ep001-s04/contact_sheet.v04.png": "7f24ef7cc74c008d5bd7e7ed166a073646252b3630cbafded4e7056992f8626a",
+    "episodes/ep001/04_storyboards/ep001-s04/panels/panel_001.v13.png": "904de5611a1265289115b7d44881494b0ebac79572c271e0b934abc008ad04d1",
+    "episodes/ep001/04_storyboards/ep001-s04/panels/panel_002.v14.png": "8294a79f10cee12d1b3782c0944befa6ccf7790c0564ee188a07f0f453652c16",
+    "episodes/ep001/04_storyboards/ep001-s04/panels/panel_003.v15.png": "600b2daa5a48d6490a11626ea8e2ddcc9d969859934e43e610434824efcb9f2b",
+    "episodes/ep001/04_storyboards/ep001-s04/panels/panel_004.v16.png": "4ec62adde35f89f198a9aa8aff3d953d76ddfdd279934498ecc83a37ed0d09cc",
+    "episodes/ep001/04_storyboards/ep001-s04/storyboard.v04.json": "3df7c754cf8aeeb9a280073a686531ad14c3fc4715336ae2b5ff74d53b3601a3"
+  },
+  "output_contract": {
+    "storyboard_review.md": {
+      "constraints": "report evidence from the locked storyboard JSON, contact sheet and every panel; do not claim a human gate decision",
+      "decision_values": [
+        "PASS",
+        "REVISE"
+      ],
+      "required_checks": [
+        "sequential_story_beats",
+        "character_identity",
+        "spatial_and_prop_continuity",
+        "approved_visual_assets",
+        "text_logo_watermark_absence",
+        "safe_16_9_crop"
+      ],
+      "type": "markdown"
+    }
+  },
+  "parent_episode_id": "ep001",
+  "required_outputs": [
+    "storyboard_review.md"
+  ],
+  "required_tool": null,
+  "role": "storyboard_director",
+  "run_id": "run-a217ab3b1dfc5f99b2249a40afbe9127",
+  "scope": {
+    "id": "ep001-s04",
+    "type": "segment"
+  },
+  "segment": {
+    "active_approved_video_artifact_id": null,
+    "active_raw_video_artifact_id": null,
+    "active_seedance_task_artifact_id": null,
+    "active_storyboard_artifact_id": null,
+    "audio_intent": {
+      "action_sound": [
+        "急停摩擦",
+        "竹签刮空盘",
+        "空盘滑动",
+        "掸帽"
+      ],
+      "allowed_character_vocalizations": {
+        "nuonu": [
+          "糯糯"
+        ],
+        "phibee": [
+          "菲比啾比"
+        ]
+      },
+      "environment_sound": [
+        "锅中轻沸",
+        "蒸汽",
+        "店内远处模糊交谈",
+        "街巷底噪"
+      ],
+      "generated_background_music": false,
+      "narration": false,
+      "prohibited_sound": [
+        "额外对白",
+        "音乐"
+      ],
+      "subtitles": false
+    },
+    "character_asset_ids": [
+      "phibee-character",
+      "nuonu-character",
+      "duo-composite-style"
+    ],
+    "current_phase": "STORYBOARD_DRAFT",
+    "dialogue_intent": {
+      "allowed_vocalizations": {
+        "nuonu": [
+          "糯糯"
+        ],
+        "phibee": [
+          "菲比啾比"
+        ]
+      },
+      "no_other_dialogue": true,
+      "planned_order": [
+        "phibee",
+        "nuonu"
+      ]
+    },
+    "entry_state": "帽子越过前景木柱并朝市井街巷飞去；菲比啾比仍摘帽冲动、先行离场；糯糯已稳住木门和盖碗并随后跟出。",
+    "episode_id": "ep001",
+    "exit_state": "菲比啾比仍摘帽、双手抱住已稳定竹签；空盘稳定停在桌面内侧；糯糯手持帽子站在菲比啾比身后半步。",
+    "location_asset_ids": [
+      "chuanchuan-location"
+    ],
+    "order": 4,
+    "panel_count": 4,
+    "prop_asset_ids": [
+      "phibee-hat"
+    ],
+    "segment_id": "ep001-s04",
+    "story_beats": [
+      "帽子承接木柱遮挡飞入奎星楼街串串香店，落在空竹椅靠背顶端，菲比啾比准备扑帽。",
+      "热锅蒸汽使菲比啾比转向空盘上的串串竹签，抱住竹签拖拉并忘掉帽子。",
+      "空盘滑向桌沿；糯糯按稳盘沿并托住竹签中段抵消拉力。",
+      "菲比啾比抱签闻香不再拖动；糯糯确认空盘稳定后取帽掸尘。"
+    ],
+    "target_duration_seconds": 15.0,
+    "time_range": "4",
+    "visual_continuity": "木柱遮挡转入同向低机位的奎星楼街市井串串香店；真实桌椅腿、蒸汽和冷暖反光保持角色尺度，规避店招、菜单和价签。"
+  },
+  "stage": "storyboard_review"
+}

@@ -1,0 +1,22 @@
+{
+  "approval-0daefb38aebc40a99c4f1a76637e8149": {
+    "approval_id": "approval-0daefb38aebc40a99c4f1a76637e8149",
+    "created_at": "2026-08-02T05:24:53+00:00",
+    "decision": "PASS",
+    "gate_type": "PROJECT_GATE",
+    "review_notes": "用户已显式批准 v3 PROJECT_GATE，仅绑定当前 EPISODE_BRIEF 与 EPISODE_BRIEF_DATA",
+    "reviewed_artifact_hashes": [
+      "b108130e1ada4076621840ec9e6bdc59217e7f633760256669e6549b9fadb313",
+      "3bc660e864b13086d1d3cf977d2afbd42aa520a019d45686c28368e983a46cfa"
+    ],
+    "reviewed_artifact_ids": [
+      "artifact-95acf5dd68bb4b1295e4f944823a2392",
+      "artifact-bb4005dd07924229a110ea503c6267cd"
+    ],
+    "reviewer": "codex",
+    "scope_id": "ep001",
+    "scope_type": "episode",
+    "status": "APPROVED",
+    "superseded_by": null
+  }
+}

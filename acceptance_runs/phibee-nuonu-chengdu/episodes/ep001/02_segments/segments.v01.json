@@ -1,0 +1,105 @@
+{
+  "episode_id": "ep001",
+  "segments": [
+    {
+      "segment_id": "ep001-s01",
+      "order": 1,
+      "target_duration_seconds": 15.0,
+      "panel_count": 4,
+      "story_beats": [
+        "低机位竹林步道中，戴帽菲比啾比礼貌让出栏杆前观察位，糯糯在其右后方半步点头。",
+        "穿竹风吹动衣发，菲比啾比压住帽檐并示意糯糯站稳。",
+        "第二阵风将原帽擦过竹叶、沿游客步道前方低空吹走。",
+        "菲比啾比由礼貌转为顽皮，摘帽伏低冲刺；糯糯惊讶后快步跟随。"
+      ],
+      "dialogue_intent": {"allowed_vocalizations": {"phibee": ["菲比啾比"], "nuonu": ["糯糯"]}, "planned_order": ["phibee", "nuonu", "phibee"], "no_other_dialogue": true},
+      "audio_intent": {"generated_background_music": false, "subtitles": false, "narration": false, "allowed_character_vocalizations": {"phibee": ["菲比啾比"], "nuonu": ["糯糯"]}, "environment_sound": ["竹林风", "远处模糊游客人声", "稀疏鸟鸣"], "action_sound": ["轻脚步", "衣料和竹叶摩擦", "帽子掠叶", "蹬地"], "prohibited_sound": ["熊猫叫声", "惊扰动物的呼喊"]},
+      "visual_continuity": "摄影级真实成都大熊猫基地游客竹林步道，20至30厘米平面Q版2D角色以贴地阴影、冷绿色反光和竹叶前景融入；熊猫只在远处安静活动。",
+      "entry_state": "菲比啾比戴原帽、礼貌自信；糯糯在其右后方半步安静跟随；两人位于熊猫基地游客竹林步道。",
+      "exit_state": "帽子在游客步道前方低空飞行；菲比啾比摘帽、处于顽皮冲刺状态并在前；糯糯在后跟随；二人均在游客步道内。",
+      "character_asset_ids": ["phibee-character", "nuonu-character", "duo-composite-style"],
+      "location_asset_ids": ["panda-base-location"],
+      "prop_asset_ids": ["phibee-hat"]
+    },
+    {
+      "segment_id": "ep001-s02",
+      "order": 2,
+      "target_duration_seconds": 15.0,
+      "panel_count": 4,
+      "story_beats": [
+        "帽子以低空飞行和冲刺顺序入画；菲比啾比越过石阶边缘与长椅横撑。",
+        "回旋风托高帽子；菲比啾比轻碰无文字竹编摆件并险些撞到椅脚。",
+        "菲比啾比抱椅脚旋转借势；糯糯停下将摆件扶正拍稳。",
+        "帽子先穿入近景竹叶遮挡，菲比啾比钻入，糯糯确认物件稳定后跟入。"
+      ],
+      "dialogue_intent": {"allowed_vocalizations": {"phibee": ["菲比啾比"], "nuonu": ["糯糯"]}, "planned_order": ["phibee", "nuonu"], "no_other_dialogue": true},
+      "audio_intent": {"generated_background_music": false, "subtitles": false, "narration": false, "allowed_character_vocalizations": {"phibee": ["菲比啾比"], "nuonu": ["糯糯"]}, "environment_sound": ["竹林风", "远处模糊人声", "鸟鸣"], "action_sound": ["石面急促脚步", "起跳落地", "竹编摩擦", "竹叶拂过"], "prohibited_sound": ["熊猫叫声", "额外对白"]},
+      "visual_continuity": "同一熊猫基地游客步道和低机位，帽子运动方向、角色先后和玩偶尺度保持不变；不触摸、投喂或惊扰熊猫。",
+      "entry_state": "帽子在游客步道前方低空飞行；菲比啾比摘帽、处于顽皮冲刺状态并在前；糯糯在后跟随；二人均在游客步道内。",
+      "exit_state": "帽子先进入近景绿色竹叶遮挡；菲比啾比摘帽且紧跟帽子；糯糯已扶正摆件并随后进入同一遮挡；现场物件稳定。",
+      "character_asset_ids": ["phibee-character", "nuonu-character", "duo-composite-style"],
+      "location_asset_ids": ["panda-base-location"],
+      "prop_asset_ids": ["phibee-hat"]
+    },
+    {
+      "segment_id": "ep001-s03",
+      "order": 3,
+      "target_duration_seconds": 15.0,
+      "panel_count": 4,
+      "story_beats": [
+        "绿色竹叶满画面掠开，帽子以相同方向和速度沿宽窄巷子灰砖墙滑翔，菲比啾比抓空。",
+        "帽子穿过半开木门，菲比啾比挤门缝并加速门扇，糯糯轻接门扇。",
+        "帽子擦竹椅并越盖碗茶桌；菲比啾比经椅座跳向桌沿，盖碗盖轻晃。",
+        "糯糯稳住盖碗并示意方向；菲比啾比跳下追出，帽子在前景木柱后一闪。"
+      ],
+      "dialogue_intent": {"allowed_vocalizations": {"phibee": ["菲比啾比"], "nuonu": ["糯糯"]}, "planned_order": ["phibee", "nuonu"], "no_other_dialogue": true},
+      "audio_intent": {"generated_background_music": false, "subtitles": false, "narration": false, "allowed_character_vocalizations": {"phibee": ["菲比啾比"], "nuonu": ["糯糯"]}, "environment_sound": ["院落穿堂风", "远处巷中模糊人声", "树叶轻响"], "action_sound": ["石面脚步", "门轴", "竹椅轻吱", "盖碗盖瓷响"], "prohibited_sound": ["额外对白", "文字提示音"]},
+      "visual_continuity": "以竹叶遮挡从熊猫步道自然转入宽窄巷子川西院落；灰砖、半开木门、竹椅、盖碗茶桌与前景木柱均无可读文字。",
+      "entry_state": "帽子先进入近景绿色竹叶遮挡；菲比啾比摘帽且紧跟帽子；糯糯已扶正摆件并随后进入同一遮挡；现场物件稳定。",
+      "exit_state": "帽子越过前景木柱并朝市井街巷飞去；菲比啾比仍摘帽冲动、先行离场；糯糯已稳住木门和盖碗并随后跟出。",
+      "character_asset_ids": ["phibee-character", "nuonu-character", "duo-composite-style"],
+      "location_asset_ids": ["kuanzhai-location"],
+      "prop_asset_ids": ["phibee-hat"]
+    },
+    {
+      "segment_id": "ep001-s04",
+      "order": 4,
+      "target_duration_seconds": 15.0,
+      "panel_count": 4,
+      "story_beats": [
+        "帽子承接木柱遮挡飞入奎星楼街串串香店，落在空竹椅靠背顶端，菲比啾比准备扑帽。",
+        "热锅蒸汽使菲比啾比转向空盘上的串串竹签，抱住竹签拖拉并忘掉帽子。",
+        "空盘滑向桌沿；糯糯按稳盘沿并托住竹签中段抵消拉力。",
+        "菲比啾比抱签闻香不再拖动；糯糯确认空盘稳定后取帽掸尘。"
+      ],
+      "dialogue_intent": {"allowed_vocalizations": {"phibee": ["菲比啾比"], "nuonu": ["糯糯"]}, "planned_order": ["phibee", "nuonu"], "no_other_dialogue": true},
+      "audio_intent": {"generated_background_music": false, "subtitles": false, "narration": false, "allowed_character_vocalizations": {"phibee": ["菲比啾比"], "nuonu": ["糯糯"]}, "environment_sound": ["锅中轻沸", "蒸汽", "店内远处模糊交谈", "街巷底噪"], "action_sound": ["急停摩擦", "竹签刮空盘", "空盘滑动", "掸帽"], "prohibited_sound": ["额外对白", "音乐"]},
+      "visual_continuity": "木柱遮挡转入同向低机位的奎星楼街市井串串香店；真实桌椅腿、蒸汽和冷暖反光保持角色尺度，规避店招、菜单和价签。",
+      "entry_state": "帽子越过前景木柱并朝市井街巷飞去；菲比啾比仍摘帽冲动、先行离场；糯糯已稳住木门和盖碗并随后跟出。",
+      "exit_state": "菲比啾比仍摘帽、双手抱住已稳定竹签；空盘稳定停在桌面内侧；糯糯手持帽子站在菲比啾比身后半步。",
+      "character_asset_ids": ["phibee-character", "nuonu-character", "duo-composite-style"],
+      "location_asset_ids": ["chuanchuan-location"],
+      "prop_asset_ids": ["phibee-hat"]
+    },
+    {
+      "segment_id": "ep001-s05",
+      "order": 5,
+      "target_duration_seconds": 15.0,
+      "panel_count": 4,
+      "story_beats": [
+        "糯糯在同一桌椅位置踮脚，将帽子按原朝向端正戴回并扶正帽檐。",
+        "菲比啾比松开稳定竹签，恢复礼貌站姿，环顾帽子、竹签和四周，露出可爱疑惑表情，仿佛完全不知道刚才发生过什么。",
+        "新锅蒸汽飘来，菲比啾比被香味吸引，右手刚碰帽檐。",
+        "菲比啾比保持无辜笑容，糯糯温柔按住她的手并带一点早有预料的无奈；两人在稳定物件与自然环境音中定格。"
+      ],
+      "dialogue_intent": {"allowed_vocalizations": {"phibee": ["菲比啾比"], "nuonu": ["糯糯"]}, "planned_order": ["nuonu", "phibee"], "no_other_dialogue": true},
+      "audio_intent": {"generated_background_music": false, "subtitles": false, "narration": false, "allowed_character_vocalizations": {"phibee": ["菲比啾比"], "nuonu": ["糯糯"]}, "environment_sound": ["锅中轻沸", "蒸汽", "店内远处模糊交谈", "街巷底噪"], "action_sound": ["帽子落发", "扶帽檐", "松签轻震", "衣袖与双手轻触"], "prohibited_sound": ["额外对白", "音乐", "结尾文字"]},
+      "visual_continuity": "同一串串香店、同一桌椅与光向，蒸汽从后景缓慢上升；角色比例、空盘和竹签位置保持连续且无任何可读文字。菲比啾比恢复礼貌后的可爱疑惑、末尾无辜笑容，以及糯糯温柔按手时带一点早有预料的无奈均为锁定表演。",
+      "entry_state": "菲比啾比仍摘帽、双手抱住已稳定竹签；空盘稳定停在桌面内侧；糯糯手持帽子站在菲比啾比身后半步。",
+      "exit_state": "菲比啾比帽子端正、礼貌人格保持，右手停在帽檐前并被糯糯温柔按住；糯糯站在她身侧；空盘、竹签和周围器物稳定。",
+      "character_asset_ids": ["phibee-character", "nuonu-character", "duo-composite-style"],
+      "location_asset_ids": ["chuanchuan-location"],
+      "prop_asset_ids": ["phibee-hat"]
+    }
+  ]
+}

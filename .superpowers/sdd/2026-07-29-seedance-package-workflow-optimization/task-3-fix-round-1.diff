@@ -1,0 +1,196 @@
+diff --git "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-3-head/ai_manga_workflow/services/seedance_prompts.py" "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-3-fix-1-head/ai_manga_workflow/services/seedance_prompts.py"
+index 52fa3c8..de63d5b 100644
+--- "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-3-head/ai_manga_workflow/services/seedance_prompts.py"
++++ "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-3-fix-1-head/ai_manga_workflow/services/seedance_prompts.py"
+@@ -1,13 +1,14 @@
+ from __future__ import annotations
+ 
+ from collections.abc import Iterable
++import math
+ from typing import Any
+ 
+ from ai_manga_workflow.kernel.models import ValidationIssue, ValidationReport
+ 
+ 
+ BEAT_KINDS = frozenset({"action", "dialogue", "reaction", "event"})
+ PROMPT_RECOMMENDED_MAX_CHARS = 4_000
+ APPROVED_GENERATION_LIMITS = (
+     "禁止生成任何字幕、标题、文字、字母、数字、对话框、台词卡、标志、Logo 或水印；"
+     "画面内不得出现可读文本。不得新增未声明角色；保持角色身份、比例和服装连续；"
+@@ -37,21 +38,42 @@ def _strings(value: Any) -> Iterable[str]:
+ 
+ 
+ def _contains_forbidden_reference(value: Any) -> bool:
+     return any("@图片" in text for text in _strings(value))
+ 
+ 
+ def _contains_braces(value: Any) -> bool:
+     return any("{" in text or "}" in text for text in _strings(value))
+ 
+ 
+-def _clock(seconds: float) -> str:
++def _is_whole_second(value: Any) -> bool:
++    return (
++        isinstance(value, (int, float))
++        and not isinstance(value, bool)
++        and math.isfinite(value)
++        and float(value).is_integer()
++    )
++
++
++def _has_valid_shot_timing(start: Any, end: Any, duration: Any) -> bool:
++    return (
++        _is_whole_second(start)
++        and _is_whole_second(end)
++        and isinstance(duration, (int, float))
++        and not isinstance(duration, bool)
++        and math.isfinite(duration)
++        and 0 <= start < end <= duration
++    )
++
++
++def _clock(seconds: int | float) -> str:
++    """Format a validator-approved integral timepoint without rounding."""
+     whole = int(seconds)
+     return f"{whole // 60:02d}:{whole % 60:02d}"
+ 
+ 
+ def _compile_dialogue(beat: dict[str, Any]) -> str:
+     return (
+         f'{beat["speaker"]}以{beat["tone"]}说：'
+         f'{{{beat["text"]}}}，说话时{beat["synchronous_action"]}'
+     )
+ 
+@@ -59,20 +81,27 @@ def _compile_dialogue(beat: dict[str, Any]) -> str:
+ def _compile_beat(beat: dict[str, Any]) -> str:
+     if beat["kind"] == "dialogue":
+         return _compile_dialogue(beat)
+     subject = beat.get("character", "")
+     description = beat.get("description", "")
+     return "：".join(part for part in (subject, description) if part)
+ 
+ 
+ def compile_seedance_prompt(source: dict[str, Any]) -> str:
+     """Compile one deterministic, local-only Seedance prompt from validated data."""
++    for shot in source["shots"]:
++        if not _has_valid_shot_timing(
++            shot.get("start_seconds"),
++            shot.get("end_seconds"),
++            source.get("duration_seconds"),
++        ):
++            raise ValueError("compile_seedance_prompt requires validated whole-second shot timing")
+     characters = "\n".join(
+         f"- {item['name']}：{item['persistent_rule']}"
+         for item in source["characters"]
+     )
+     shots = "\n\n".join(
+         "\n".join(
+             (
+                 f"分镜{shot['shot_number']}｜{_clock(shot['start_seconds'])}-{_clock(shot['end_seconds'])}",
+                 f"构图：{shot['framing_and_composition']}；镜头：{shot['camera']}",
+                 f"画面内容：{'；'.join(_compile_beat(beat) for beat in shot['beats'])}",
+@@ -145,22 +174,22 @@ def validate_prompt_source(
+         for index, shot in enumerate(source["shots"]):
+             path = f"shots[{index}]"
+             if not isinstance(shot, dict):
+                 errors.append(_issue("INVALID_INPUT", "shot must be an object", path))
+                 continue
+             expected_number = index + 1
+             expected_panel = panel_ids[index] if index < len(panel_ids) else None
+             if shot.get("shot_number") != expected_number or shot.get("panel_id") != expected_panel:
+                 errors.append(_issue("INVALID_STORYBOARD_SEQUENCE", "shots must bind exact ordered storyboard panels", path))
+             start, end = shot.get("start_seconds"), shot.get("end_seconds")
+-            if not isinstance(start, (int, float)) or not isinstance(end, (int, float)) or start >= end or end > source["duration_seconds"]:
+-                errors.append(_issue("INVALID_PROMPT", "shot timing must be ordered, positive and within duration", path))
++            if not _has_valid_shot_timing(start, end, source["duration_seconds"]):
++                errors.append(_issue("INVALID_PROMPT", "shot timing must use finite whole seconds within duration", path))
+             elif previous_end is not None and start < previous_end:
+                 errors.append(_issue("INVALID_PROMPT", "shot ranges must be ordered and may not overlap", path))
+             if isinstance(end, (int, float)):
+                 previous_end = float(end)
+             for field in ("framing_and_composition", "camera"):
+                 if not isinstance(shot.get(field), str) or not shot[field]:
+                     errors.append(_issue("INVALID_INPUT", f"shot requires {field}", path))
+             if _contains_braces({key: value for key, value in shot.items() if key != "beats"}) or _contains_forbidden_reference(shot):
+                 errors.append(_issue("INVALID_PROMPT", "shot metadata may not use braces or @图片 references", path))
+             beats = shot.get("beats")
+diff --git "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-3-head/tests/test_seedance_prompts.py" "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-3-fix-1-head/tests/test_seedance_prompts.py"
+index 9429844..5af9094 100644
+--- "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-3-head/tests/test_seedance_prompts.py"
++++ "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-3-fix-1-head/tests/test_seedance_prompts.py"
+@@ -1,13 +1,16 @@
+ from __future__ import annotations
+ 
+ from copy import deepcopy
++import math
++
++import pytest
+ 
+ from ai_manga_workflow.services.seedance_prompts import (
+     compile_seedance_prompt,
+     validate_prompt_review,
+     validate_prompt_source,
+ )
+ 
+ 
+ def _source() -> dict:
+     return {
+@@ -93,34 +96,58 @@ def test_source_validator_rejects_invalid_shot_and_dialogue_contracts():
+     cases.append(too_few)
+     unordered = _source()
+     unordered["shots"][1]["shot_number"] = 3
+     cases.append(unordered)
+     backwards = _source()
+     backwards["shots"][0]["end_seconds"] = 0.0
+     cases.append(backwards)
+     over_duration = _source()
+     over_duration["shots"][1]["end_seconds"] = 9.1
+     cases.append(over_duration)
++    negative_start = _source()
++    negative_start["shots"][0]["start_seconds"] = -1
++    cases.append(negative_start)
++    fractional_start = _source()
++    fractional_start["shots"][0]["start_seconds"] = 0.5
++    cases.append(fractional_start)
++    fractional_end = _source()
++    fractional_end["shots"][0]["end_seconds"] = 1.5
++    cases.append(fractional_end)
++    non_finite_start = _source()
++    non_finite_start["shots"][0]["start_seconds"] = math.nan
++    cases.append(non_finite_start)
++    non_finite_end = _source()
++    non_finite_end["shots"][0]["end_seconds"] = math.inf
++    cases.append(non_finite_end)
+     incomplete_dialogue = _source()
+     del incomplete_dialogue["shots"][1]["beats"][0]["tone"]
+     cases.append(incomplete_dialogue)
+     braces = _source()
+     braces["scene"] = "{forbidden}"
+     cases.append(braces)
+     image_tag = _source()
+     image_tag["shots"][0]["camera"] = "参考@图片1"
+     cases.append(image_tag)
+ 
+     for source in cases:
+         assert not validate_prompt_source(source, _segment(), _storyboard(), _assets()).ok
+ 
+ 
++def test_compiler_rejects_unvalidated_fractional_timepoints_without_truncating():
++    source = _source()
++    source["shots"][0]["start_seconds"] = 0.5
++
++    assert not validate_prompt_source(source, _segment(), _storyboard(), _assets()).ok
++    with pytest.raises(ValueError, match="validated whole-second"):
++        compile_seedance_prompt(source)
++
++
+ def test_prompt_review_pass_requires_current_hashes_and_one_mapping_per_shot():
+     source_artifact = {
+         "artifact_id": "source",
+         "sha256": "source-hash",
+         "media_metadata": {"shot_bindings": [
+             {"shot_number": 1, "panel_id": "panel-001"},
+             {"shot_number": 2, "panel_id": "panel-002"},
+         ]},
+     }
+     prompt_artifact = {"artifact_id": "prompt", "sha256": "prompt-hash"}

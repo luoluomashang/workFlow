@@ -1,0 +1,65 @@
+{
+  "panels": [
+    {
+      "action": "帽子在遮棚边缘暂时停住；稳定锅具的蒸汽飘向安全空处，菲比啾比停止追帽转而闻香。",
+      "camera_intent": "以低机位保留s03的前向方向，将遮棚帽子、蒸汽和锅具分置于清晰的安全景深层次中。",
+      "character_positions": "唯一帽子稳在右上方空白遮棚边缘；无帽菲比啾比在前中景向右侧锅具俯身闻香；无帽糯糯在其后一步观察。",
+      "composition": "16:9低机位中广景；无文字遮棚占右上方，稳定串串锅位于右侧中后景，安全空地位于前中景。",
+      "continuity_state": "承接s03：同一顶帽子从前方热气轨迹落到无文字遮棚；菲比啾比全程无帽；两位角色均在与锅具分离的安全空处。",
+      "expression": "菲比啾比陶醉而好奇；糯糯平静关切。",
+      "image_artifact_id": "artifact-777e6189ee1552529b8eedbf598061ad",
+      "image_path": "panels/panel_001.v01.png",
+      "image_sha256": "a7251f9f84b47016816e219f6aed79793f35eb4770490cf8f7ea1f3eef0ce12a",
+      "panel_id": "ep001-s04-p01",
+      "sequence_index": 1,
+      "story_beat": "45-50s：帽子停在无文字遮棚边缘；串串锅蒸汽飘来，菲比啾比由追帽转为闻香。",
+      "visual_asset_hashes": [
+        "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+        "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+        "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b",
+        "503c856a6659be334bffadd8c6f81005afda20b84ee955fb9a98dc3cfccdd519"
+      ]
+    },
+    {
+      "action": "菲比啾比因闻香忘记帽子，双手张开并刚接近远大于自身的竹签而未触碰；糯糯在后方观察且尚未介入；锅具、桌椅和食物均保持稳定且未被触碰。",
+      "camera_intent": "用低机位夸张竹签与玩偶尺度差，同时把锅具维持在远景安全位置，强调稳定而非危险。",
+      "character_positions": "无帽菲比啾比位于前中景、双手张开并刚接近超大竹签但未触碰；无帽糯糯在左后方安全观察且双手未触碰竹签；唯一帽子仍在上方无文字遮棚边缘。",
+      "composition": "16:9低机位中广景；超大单根串串竹签横贯前中景，稳定锅具在右后景且与竹签端保持明确距离，遮棚帽子位于上方。",
+      "continuity_state": "同一顶帽子仍停在无文字遮棚；菲比啾比无帽并被香气吸引、仅刚接近竹签；糯糯保持后方安全观察且未触碰竹签，介入留给panel_003；锅具无倾倒、无飞溅。",
+      "expression": "菲比啾比兴奋专注于锅具香气；糯糯警觉而关切。",
+      "image_artifact_id": "artifact-a134b8963d6358749320f1e70cf53492",
+      "image_path": "panels/panel_002.v04.png",
+      "image_sha256": "6acc7d0db0ac6f27e98038576a3549b1916ce58391322d3912b234375b7547c6",
+      "panel_id": "ep001-s04-p02",
+      "sequence_index": 2,
+      "story_beat": "50-55s：菲比啾比忘记帽子，双手拖住远大于自身的串串竹签向安全锅边移动，锅具稳定。",
+      "visual_asset_hashes": [
+        "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+        "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+        "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b",
+        "503c856a6659be334bffadd8c6f81005afda20b84ee955fb9a98dc3cfccdd519"
+      ]
+    },
+    {
+      "action": "同一顶帽子从遮棚轻落并被糯糯接住；糯糯同步稳住竹签；菲比啾比仍被锅中香气吸引。",
+      "camera_intent": "以低机位把帽子、糯糯的双手和安全竹签关系置于前景，同时保留菲比啾比与稳定锅具的视线关系。",
+      "character_positions": "无帽糯糯在左前景，左手稳住竹签、右手接住帽子；无帽菲比啾比在其右侧，仍看向远处锅具；锅具在右后景稳定。",
+      "composition": "16:9低机位中广景；糯糯位于左前景，一手稳定横向竹签、另一手举起唯一帽子；菲比啾比位于中景朝右侧稳定锅具注视。",
+      "continuity_state": "结束状态：唯一帽子由糯糯手持；菲比啾比仍无帽且面向锅具；糯糯同时稳定竹签；二人位于串串香店安全空处，锅具保持稳定。",
+      "expression": "糯糯冷静可靠；菲比啾比好奇沉醉。",
+      "image_artifact_id": "artifact-e5c479e6686d5f8abab70f699891cc8d",
+      "image_path": "panels/panel_003.v03.png",
+      "image_sha256": "d98195e1c27c8ba4d5e2ac10ad7f0cc137d3a61e5cdd2bb2df34ae9c0d274cbc",
+      "panel_id": "ep001-s04-p03",
+      "sequence_index": 3,
+      "story_beat": "55-60s：糯糯一手稳住竹签，另一手接住从遮棚飘下的同一顶帽子；菲比啾比仍看着锅。",
+      "visual_asset_hashes": [
+        "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+        "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+        "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b",
+        "503c856a6659be334bffadd8c6f81005afda20b84ee955fb9a98dc3cfccdd519"
+      ]
+    }
+  ],
+  "segment_id": "ep001-s04"
+}

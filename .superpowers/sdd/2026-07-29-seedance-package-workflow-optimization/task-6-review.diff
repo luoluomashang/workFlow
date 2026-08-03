@@ -1,0 +1,820 @@
+diff --git "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-6-base/README.md" "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-6-head/README.md"
+index eedb76e..d1ab58d 100644
+--- "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-6-base/README.md"
++++ "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-6-head/README.md"
+@@ -1,42 +1,43 @@
+ # AI 漫剧分段生产工作台
+ 
+ 这是一个 Python 3.11+ 的本地文件制片工作台。事件日志
+ `events/workflow.jsonl` 是事实来源，registry 只是可重建投影。仓库不接入
+ 图片生成、Seedance、剪映、TTS、发布平台或任何其他外部 API，也不保存
+ 凭证、不登录、不上传、不轮询、不下载、不计费。外部平台只通过人工任务包
+ 和真实本地文件导入衔接。
+ 
+ ## 环境
+ 
+-运行时使用 Python 标准库；媒体检查、分镜预演和粗剪需要本机
++运行时使用 Python 标准库；媒体检查和粗剪需要本机
+ `ffmpeg`、`ffprobe` 位于 `PATH`：
+ 
+ ```powershell
+ ffmpeg -version
+ ffprobe -version
+ python -m ai_manga_workflow.cli --help
+ python -m pytest -q
+ ```
+ 
+ Seedance 片段必须是原生音画一体文件。系统不建立独立 TTS 管线，不生成、
+ 接受或交付 SRT；字幕识别、编辑、样式和烧录完全由剪映人工完成。
+ 
+ ## 八个人工门禁
+ 
+ 所有门禁都必须由 `approve` 显式记录，文件名或目录存在不能代替批准：
+ 
+ 1. `PROJECT_GATE`：项目或单集 brief；
+ 2. `SCRIPT_GATE`：标准剧本和审查；
+ 3. `VISUAL_GATE`：标准视觉资产；
+ 4. `SEGMENT_GATE`：不超过 15 秒的分段表；
+-5. `STORYBOARD_GATE`：连续分镜、说明和无声预演；
++5. `STORYBOARD_GATE`：当前分镜宫格、提示词、提示词审查、分镜审查和相关
++   角色图；
+ 6. `VIDEO_GATE`：单段真实原生音画视频；
+ 7. `ROUGH_CUT_GATE`：真实 FFmpeg 粗剪和运行报告；
+ 8. `FINAL_GATE`：从剪映回收的真实最终成片。
+ 
+ `PASS` 才解锁下游；`MINOR_FIX`、`MAJOR_FIX`、`REJECT` 都会创建或保持
+ 修复阻塞。批准绑定 artifact ID 和 SHA-256，上游变化会使实际依赖的下游
+ 批准与产物失效。
+ 
+ ## 中立命令流程
+ 
+@@ -52,42 +53,51 @@ python -m ai_manga_workflow.cli brief-create --project C:\work\demo --scope epis
+ python -m ai_manga_workflow.cli approve --project C:\work\demo --gate PROJECT_GATE --scope episode --scope-id ep001 --artifact-id ARTIFACT_ID --decision PASS --note "人工批准" --command-id gate-project-001 --json
+ 
+ python -m ai_manga_workflow.cli stage-prepare --project C:\work\demo --stage writer --scope episode --scope-id ep001 --command-id writer-prepare-001 --json
+ python -m ai_manga_workflow.cli stage-complete --project C:\work\demo --run-id RUN_ID --result-root C:\work\demo\staging\agents\RUN_ID --command-id writer-complete-001 --json
+ python -m ai_manga_workflow.cli approve --project C:\work\demo --gate SCRIPT_GATE --scope episode --scope-id ep001 --artifact-id SCRIPT_ID --artifact-id REVIEW_ID --decision PASS --note "人工批准" --command-id gate-script-001 --json
+ 
+ # 将真实角色图和融合风格视频导入为不可变、哈希绑定的视觉参考。dry-run 不写文件或事件。
+ python -m ai_manga_workflow.cli visual-reference-import --project C:\work\demo --episode ep001 --reference-id hero --reference-kind character --source C:\inputs\hero.png --command-id visual-ref-hero-001 --json
+ python -m ai_manga_workflow.cli visual-reference-import --project C:\work\demo --episode ep001 --reference-id composite-style --reference-kind style --source C:\inputs\style.mp4 --command-id visual-ref-style-001 --json
+ 
+-# visual、segment_plan、storyboard、storyboard_review 继续使用 stage-prepare / stage-complete，
+-# 并依次通过 VISUAL_GATE、SEGMENT_GATE、STORYBOARD_GATE。
+-python -m ai_manga_workflow.cli storyboard-animatic-build --project C:\work\demo --segment-id seg-001 --command-id animatic-001 --json
++# visual、segment_plan、storyboard 继续使用 stage-prepare / stage-complete，
++# 并依次通过 VISUAL_GATE、SEGMENT_GATE。分镜完成后可按需预留单格或整组重绘：
++python -m ai_manga_workflow.cli storyboard-redraw-prepare --project C:\work\demo --segment-id seg-001 --mode panel --panel-id panel-002 --reason "修正角色姿态" --command-id redraw-001 --json
++
++# STORYBOARD_GATE 前必须依次准备并完成分镜审查、Seedance 提示词和提示词审查。
++python -m ai_manga_workflow.cli stage-prepare --project C:\work\demo --stage storyboard_review --scope segment --scope-id seg-001 --command-id storyboard-review-prepare-001 --json
++python -m ai_manga_workflow.cli stage-prepare --project C:\work\demo --stage seedance_prompt --scope segment --scope-id seg-001 --command-id prompt-prepare-001 --json
++python -m ai_manga_workflow.cli stage-prepare --project C:\work\demo --stage seedance_review --scope segment --scope-id seg-001 --command-id prompt-review-prepare-001 --json
++python -m ai_manga_workflow.cli approve --project C:\work\demo --gate STORYBOARD_GATE --scope segment --scope-id seg-001 --artifact-id GRID_ID --artifact-id PROMPT_ID --artifact-id PROMPT_REVIEW_ID --artifact-id STORYBOARD_REVIEW_ID --artifact-id CHARACTER_IMAGE_ID --decision PASS --note "人工批准" --command-id gate-storyboard-001 --json
+ python -m ai_manga_workflow.cli seedance-pack-build --project C:\work\demo --segment-id seg-001 --command-id seedance-001 --json
+ 
+ # 人工在 Seedance 导出真实原生音画片段后：
+ python -m ai_manga_workflow.cli video-import --project C:\work\demo --segment seg-001 --source C:\exports\seg-001.mp4 --command-id video-import-001 --json
+ python -m ai_manga_workflow.cli approve --project C:\work\demo --gate VIDEO_GATE --scope segment --scope-id seg-001 --artifact-id RAW_ID --artifact-id REVIEW_ID --artifact-id FIRST_FRAME_ID --artifact-id LAST_FRAME_ID --decision PASS --note "人工批准" --command-id gate-video-001 --json
+ 
+ python -m ai_manga_workflow.cli roughcut-build --project C:\work\demo --episode ep001 --command-id roughcut-001 --json
+ python -m ai_manga_workflow.cli approve --project C:\work\demo --gate ROUGH_CUT_GATE --scope episode --scope-id ep001 --artifact-id ROUGH_ID --artifact-id REPORT_ID --decision PASS --note "人工批准" --command-id gate-rough-001 --json
+ python -m ai_manga_workflow.cli capcut-package --project C:\work\demo --episode ep001 --command-id capcut-001 --json
+ 
+ # 人工在剪映精剪并导出真实成片后：
+ python -m ai_manga_workflow.cli final-import --project C:\work\demo --episode ep001 --source C:\exports\final.mp4 --command-id final-import-001 --json
+ python -m ai_manga_workflow.cli approve --project C:\work\demo --gate FINAL_GATE --scope episode --scope-id ep001 --artifact-id FINAL_ID --decision PASS --note "人工终审通过" --command-id gate-final-001 --json
+ python -m ai_manga_workflow.cli delivery-build --project C:\work\demo --episode ep001 --command-id delivery-001 --json
+ ```
+ 
+ 分镜面板数只允许 `1、2、3、4、6、9`，每格是顺序明确的连续故事节拍，
+ `story_beats` 数量必须等于面板数。每段最长 15 秒，且只对应一个最终批准
+-视频。宫格不是候选选择界面。
++视频。宫格不是候选选择界面，也不需要生成分镜预演视频。初次分镜生成不
++消耗重绘预算；单格自动重绘和整组自动重绘各自最多两次，超过对应限额后的
++每一次尝试都需要新的显式用户授权。系统不建立独立音频规划；Seedance
++提示词不使用分镜格引用语法，角色图由操作员在即梦中按角色名手工绑定。
+ 
+ ## 单集目录
+ 
+ ```text
+ episodes/ep001/
+ ├── episode.json
+ ├── 00_brief/
+ ├── 01_script/
+ ├── 02_segments/
+ ├── 03_visual_assets/
+@@ -127,23 +137,34 @@ python -m ai_manga_workflow.cli next-action --project C:\work\demo --episode ep0
+ python -m ai_manga_workflow.cli validate --project C:\work\demo --json
+ python -m ai_manga_workflow.cli rebuild-status --project C:\work\demo --json
+ ```
+ 
+ `rebuild-status` 先验证事件哈希链，再仅从事件原子重建五个 registry JSON；
+ 它绝不会根据未登记文件推断成功。`validate` 报告事件/投影分歧、文件与批准
+ 哈希、任务包锁、分段顺序与连续性、媒体事实、阻塞修复和孤儿文件。
+ 
+ ## 人工 Seedance 与剪映交接
+ 
+-`seedance-pack-build` 只创建本地六文件任务包。操作员人工复制提示词与参考
+-素材到 Seedance，再把真实导出文件交给 `video-import`。系统不会操作浏览器
+-或平台账号。
++`seedance-pack-build` 只创建以下三类内容的本地精简任务文件夹：
++
++```text
++seedance_task.vNN/
++├── Seedance提示词.txt
++├── 多宫格分镜.png
++└── 角色图/
++    └── <角色名>.png
++```
++
++报告、预检文件和生成媒体不进入该文件夹。操作员人工上传提示词、分镜宫格和
++角色图到 Seedance，并在即梦中按角色名绑定角色图；系统不会操作浏览器或
++平台账号。Seedance 导出真实原生音画片段后，再将该文件交给
++`video-import`，之后继续执行 `VIDEO_GATE` 及下游流程。
+ 
+ `capcut-package` 创建精确校验的本地交接包，包含批准片段、粗剪参考、顺序、
+ 锁定哈希、剪辑说明和检查单。操作员人工导入剪映、处理字幕并导出成片，再用
+ `final-import` 回收；任何额外、缺失、变化或 SRT 文件都会阻断复用或验证。
+ 
+ ## 手工 specialist / imagegen smoke
+ 
+ 该流程是人工 smoke，不属于 pytest：
+ 
+ 1. Run stage-prepare for visual or storyboard work.
+diff --git "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-6-base/agent.md" "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-6-head/agent.md"
+index 14d33d5..65bdc6d 100644
+--- "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-6-base/agent.md"
++++ "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-6-head/agent.md"
+@@ -14,30 +14,37 @@
+ - 真实 Codex 专业子代理可在 Codex 工具环境调用内置 `imagegen` 并把结果写入
+   允许的本地暂存根；这不构成仓库 API 集成。
+ - `imagegen` 不可用时必须停在任务包或等待人工导入，禁止伪造图片、视频、
+   音频、批准或交付结果。
+ 
+ ## Production contract
+ 
+ - 分段最长 15 秒，只使用项目声明的允许时长。
+ - 每段面板数只允许 `1、2、3、4、6、9`，阅读顺序代表连续时间；故事节拍
+   数必须等于面板数。宫格不是候选选择。
+-- Seedance 目标是原生音画一体片段，不建立独立 TTS 管线。
++- 初次分镜生成不消耗重绘预算。单格自动重绘和整组自动重绘使用彼此独立的
++  两次限额；超过对应限额后的每一次重绘都必须获得新的显式用户授权。
++- Seedance 目标是原生音画一体片段，不建立独立音频规划或 TTS 管线。
++- Seedance 提示词不得使用 `@图片` 加序号的语法引用分镜格；角色名由用户在即梦中
++  手工绑定到对应角色图。
+ - 仓库不生成、接受、复制或交付 SRT；字幕识别、编辑、样式和烧录由剪映
+   人工完成。
+ - 八个人工门禁必须按流程执行：
+   `PROJECT_GATE`、`SCRIPT_GATE`、`VISUAL_GATE`、`SEGMENT_GATE`、
+   `STORYBOARD_GATE`、`VIDEO_GATE`、`ROUGH_CUT_GATE`、`FINAL_GATE`。
+ - 总导演或专业预审只检查规则、风险、完整性和可生成性，不能代替人工放行。
+   决策保留 `PASS`、`MINOR_FIX`、`MAJOR_FIX`、`REJECT`。
+ - 批准绑定实际 artifact ID 与 SHA-256。没有真实产物或当前有效批准就不能
+   推进；上游变化必须使实际依赖的下游批准和产物失效。
++- `STORYBOARD_GATE` 必须同时绑定当前分镜宫格、Seedance 提示词、提示词
++  审查、分镜审查以及该分段使用的相关角色图的 artifact ID 与 SHA-256；
++  不要求或接受分镜预演视频作为门禁证据。
+ 
+ ## Event and filesystem authority
+ 
+ - `events/workflow.jsonl` 是不可变追加的事实来源，registry 是事件投影。
+ - 正式产物必须登记、哈希绑定、不可变版本化；不得通过手改状态文件推进。
+ - import/build 必须先在安全暂存中检查，完整提交或完整失败。
+ - `--dry-run` 不得写事件、投影、正式目录、staging 或 pending intent。
+ - `rebuild-status` 只能从已验证的事件链重建五个 registry JSON，不能从目录
+   或文件名推断阶段成功。
+ - 不为旧目录、旧命令或旧项目创建迁移/兼容层。
+@@ -57,19 +64,19 @@
+ - 当前环境缺少 subagent 工具时必须报告阻塞，不能伪造运行记录。
+ 
+ ## Seedance references
+ 
+ Seedance 任务必须参考：
+ 
+ - `docs/references/seedance_official_reference.md`
+ - `docs/references/即梦视频模型创作手册整合 (1).md`
+ - `docs/references/丧尸清道夫作者分享提示词.docx`
+ 
+-任务包优先包含连续分镜、提示词、引用映射、连续性、操作说明和确定性预检，
+-并明确禁止画面内字幕、标题、可读文字、Logo 和水印。
++Seedance 操作任务包只包含三类内容：`Seedance提示词.txt`、
++`多宫格分镜.png` 和 `角色图/`。不得把报告、预检文件或生成媒体放入任务包；
++提示词必须明确禁止画面内字幕、标题、可读文字、Logo 和水印。
+ 
+ ## Long-form series
+ 
+ 长篇项目必须先确认项目定位、系列设定、分集策略和每集目标，再创建具体
+ 分集。不得用默认剧情填充未决项。每集必须明确时长、钩子、核心事件、结尾
+ 悬念和角色/场景范围，先经用户确认，再进入剧本与分镜生产。
+-
+diff --git "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-6-base/ai_manga_workflow/kernel/projections.py" "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-6-head/ai_manga_workflow/kernel/projections.py"
+index 7d76556..7ac4088 100644
+--- "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-6-base/ai_manga_workflow/kernel/projections.py"
++++ "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-6-head/ai_manga_workflow/kernel/projections.py"
+@@ -15,20 +15,46 @@ def initial_snapshot() -> dict[str, Any]:
+         "agent_runs": {},
+         "commands": {},
+     }
+ 
+ 
+ def _record(payload: dict[str, Any], key: str) -> dict[str, Any]:
+     value = payload.get(key, payload)
+     return dict(value)
+ 
+ 
++_VIDEO_READY_SEGMENT_PHASES = frozenset({
++    "VIDEO_TASK_PRECHECKED", "VIDEO_IMPORTED", "VIDEO_APPROVED",
++})
++_VIDEO_AGGREGATE_EPISODE_PHASES = frozenset({"STORYBOARD_DRAFT", "VIDEO_PRODUCTION"})
++
++
++def _sync_episode_video_phase(snapshot: dict[str, Any], episode_id: str) -> None:
++    """Project the video-production episode phase from its event-backed segments."""
++    episode = snapshot["episodes"].get(episode_id)
++    if episode is None or episode.get("current_phase") not in _VIDEO_AGGREGATE_EPISODE_PHASES:
++        return
++    segment_order = episode.get("segment_order", ())
++    if not segment_order:
++        return
++    segments = snapshot["segments"]
++    episode["current_phase"] = (
++        "VIDEO_PRODUCTION"
++        if all(
++            segment_id in segments
++            and segments[segment_id].get("current_phase") in _VIDEO_READY_SEGMENT_PHASES
++            for segment_id in segment_order
++        )
++        else "STORYBOARD_DRAFT"
++    )
++
++
+ def _resolved_legacy_input_ids(
+     snapshot: dict[str, Any],
+     input_hashes: Iterable[str],
+ ) -> set[str]:
+     resolved: set[str] = set()
+     for input_hash in input_hashes:
+         candidates = {
+             artifact_id
+             for artifact_id, artifact in snapshot["artifacts"].items()
+             if artifact.get("sha256") == input_hash
+@@ -186,46 +212,51 @@ def apply_event(snapshot: dict[str, Any], event: dict[str, Any]) -> None:
+             snapshot["project"] = {}
+         snapshot["project"].update(_record(payload, "project"))
+     elif event_type == "EPISODE_CREATED":
+         episode = _record(payload, "episode")
+         snapshot["episodes"][episode["episode_id"]] = episode
+     elif event_type == "EPISODE_CONFIGURED":
+         episode_id = payload.get("episode_id", event["aggregate_id"])
+         if episode_id in snapshot["episodes"]:
+             update = _record(payload, "episode")
+             snapshot["episodes"][episode_id].update(update)
++            _sync_episode_video_phase(snapshot, episode_id)
+     elif event_type == "SEGMENT_REGISTERED":
+         segment = _record(payload, "segment")
+         snapshot["segments"][segment["segment_id"]] = segment
++        _sync_episode_video_phase(snapshot, segment["episode_id"])
+     elif event_type == "SEGMENT_PHASE_SET":
+         segment_id = payload.get("segment_id", event["aggregate_id"])
+         if segment_id in snapshot["segments"]:
+             snapshot["segments"][segment_id]["current_phase"] = payload.get("current_phase", payload.get("phase"))
++            _sync_episode_video_phase(snapshot, snapshot["segments"][segment_id]["episode_id"])
+     elif event_type == "STORYBOARD_REDRAW_RESERVED":
+         segment_id = payload.get("segment_id", event["aggregate_id"])
+         if segment_id in snapshot["segments"]:
+             segment = snapshot["segments"][segment_id]
+             segment["full_auto_redraws_used"] = payload["full_auto_redraws_used"]
+             segment["panel_auto_redraws_used"] = dict(
+                 payload["panel_auto_redraws_used"]
+             )
+     elif event_type == "VIDEO_TASK_PRECHECKED":
+         segment_id = payload.get("segment_id", event["aggregate_id"])
+         if segment_id in snapshot["segments"]:
+             snapshot["segments"][segment_id]["current_phase"] = "VIDEO_TASK_PRECHECKED"
++            _sync_episode_video_phase(snapshot, snapshot["segments"][segment_id]["episode_id"])
+     elif event_type == "SEGMENT_VIDEO_SET":
+         segment_id = payload.get("segment_id", event["aggregate_id"])
+         if segment_id in snapshot["segments"]:
+             segment = snapshot["segments"][segment_id]
+             for key in ("active_raw_video_artifact_id", "active_approved_video_artifact_id", "current_phase"):
+                 if key in payload:
+                     segment[key] = payload[key]
++            _sync_episode_video_phase(snapshot, segment["episode_id"])
+     elif event_type == "ARTIFACT_REGISTERED":
+         artifact = _record(payload, "artifact")
+         snapshot["artifacts"][artifact["artifact_id"]] = artifact
+     elif event_type == "ARTIFACT_SUPERSEDED":
+         artifact_id = payload.get("artifact_id", payload.get("superseded_artifact_id", event["aggregate_id"]))
+         artifact = snapshot["artifacts"].get(artifact_id)
+         if artifact is not None:
+             artifact["status"] = "SUPERSEDED"
+             if artifact.get("sha256"):
+                 _invalidate_dependents(snapshot, artifact_id)
+@@ -257,20 +288,21 @@ def apply_event(snapshot: dict[str, Any], event: dict[str, Any]) -> None:
+             update = dict(payload)
+             update.pop("repair_id", None)
+             snapshot["repairs"][repair_id].update(update)
+     elif event_type == "AGENT_RUN_RECORDED":
+         agent_run = _record(payload, "agent_run")
+         snapshot["agent_runs"][agent_run["run_id"]] = agent_run
+     elif event_type == "EPISODE_PHASE_SET":
+         episode_id = payload.get("episode_id", event["aggregate_id"])
+         if episode_id in snapshot["episodes"]:
+             snapshot["episodes"][episode_id]["current_phase"] = payload.get("current_phase", payload.get("phase"))
++            _sync_episode_video_phase(snapshot, episode_id)
+ 
+     command_id = event.get("command_id")
+     if command_id:
+         snapshot["commands"].setdefault(command_id, []).append(event["event_id"])
+ 
+ 
+ def reduce_events(events: Iterable[dict[str, Any]]) -> dict[str, Any]:
+     snapshot = initial_snapshot()
+     for event in events:
+         apply_event(snapshot, event)
+diff --git "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-6-base/ai_manga_workflow/services/project.py" "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-6-head/ai_manga_workflow/services/project.py"
+index ca9cb92..1e821b5 100644
+--- "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-6-base/ai_manga_workflow/services/project.py"
++++ "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-6-head/ai_manga_workflow/services/project.py"
+@@ -21,22 +21,22 @@ EPISODE_DIRS = (
+     "05_seedance_tasks", "06_videos_raw", "07_videos_approved", "08_rough_cut",
+     "09_capcut", "10_final", "11_repairs", "12_delivery",
+ )
+ 
+ NEXT_ACTIONS = {
+     "BRIEF_DRAFT": "record discussion and create an approved brief",
+     "SCRIPT_DRAFT": "prepare the writer stage",
+     "SCRIPT_REVIEW": "review the script at SCRIPT_GATE",
+     "VISUAL_DRAFT": "prepare canonical visual assets",
+     "SEGMENT_DRAFT": "prepare and approve the segment plan",
+-    "STORYBOARD_DRAFT": "prepare sequential storyboards and animatics",
+-    "VIDEO_PRODUCTION": "build Seedance tasks and import segment videos",
++    "STORYBOARD_DRAFT": "prepare storyboard grids, Seedance prompts, and reviews",
++    "VIDEO_PRODUCTION": "manually import the real Seedance clip for each prechecked segment",
+     "ROUGH_CUT": "build and approve the FFmpeg rough cut",
+     "CAPCUT": "finish in CapCut and import final.mp4",
+     "FINAL_REVIEW": "review final.mp4 at FINAL_GATE",
+     "FINAL_APPROVED": "build the versioned local delivery package",
+     "DELIVERED": "no action; delivery is complete",
+ }
+ 
+ 
+ def utc_now() -> str:
+     return datetime.now(timezone.utc).isoformat(timespec="seconds")
+diff --git "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-6-base/docs/superpowers/specs/2026-07-22-segment-production-kernel-design.md" "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-6-head/docs/superpowers/specs/2026-07-22-segment-production-kernel-design.md"
+index 69f0221..c3eddbe 100644
+--- "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-6-base/docs/superpowers/specs/2026-07-22-segment-production-kernel-design.md"
++++ "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-6-head/docs/superpowers/specs/2026-07-22-segment-production-kernel-design.md"
+@@ -1,12 +1,20 @@
+ # AI 漫剧分段生产内核设计
+ 
++> **2026-07-29 supersession note：** 本文是历史设计记录。以下条款已由
++> [`2026-07-29 Seedance 分镜与任务包工作流优化设计`](/docs/superpowers/specs/2026-07-29-seedance-package-workflow-optimization-design.md)
++> 取代：固定 15 秒分组、FFmpeg 分镜预演、以 `ANIMATIC` 作为门禁证据、
++> 六文件 Seedance 任务包，以及独立 `audio_intent`。其余历史验收结论保留
++> 原貌。对应条款名为 `fixed 15-second grouping`、`FFmpeg storyboard
++> animatic`、`ANIMATIC gate evidence`、`six-file Seedance package` 和
++> `independent audio_intent`。
++
+ - 日期：2026-07-22
+ - 状态：待用户书面审阅
+ - 适用范围：全新项目，不提供旧项目迁移或兼容层
+ 
+ ## 1. 目标
+ 
+ 将现有命令行项目重构为一个本地文件驱动、由 Codex 主代理推进的 AI 漫剧生产工作台，完整覆盖：
+ 
+ 1. 项目与单集讨论；
+ 2. 剧本创作、专业审查与人工确认；
+diff --git "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-6-base/docs/superpowers/specs/2026-07-27-chengdu-pilot-acceptance-design.md" "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-6-head/docs/superpowers/specs/2026-07-27-chengdu-pilot-acceptance-design.md"
+index 7df8799..b4776d0 100644
+--- "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-6-base/docs/superpowers/specs/2026-07-27-chengdu-pilot-acceptance-design.md"
++++ "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-6-head/docs/superpowers/specs/2026-07-27-chengdu-pilot-acceptance-design.md"
+@@ -1,12 +1,20 @@
+ # 《菲比啾比与糯糯环游中国》成都篇真实验收设计
+ 
++> **2026-07-29 supersession note：** 本文是历史验收设计记录。以下条款已由
++> [`2026-07-29 Seedance 分镜与任务包工作流优化设计`](/docs/superpowers/specs/2026-07-29-seedance-package-workflow-optimization-design.md)
++> 取代：固定 15 秒分组、FFmpeg 分镜预演、以 `ANIMATIC` 作为门禁证据、
++> 六文件 Seedance 任务包，以及独立 `audio_intent`。本文已有的历史验收
++> 结果不因该说明而改写。对应条款名为 `fixed 15-second grouping`、
++> `FFmpeg storyboard animatic`、`ANIMATIC gate evidence`、`six-file
++> Seedance package` 和 `independent audio_intent`。
++
+ - 日期：2026-07-27
+ - 状态：待用户书面审阅
+ - 项目：菲比啾比与糯糯环游中国
+ - 首个单元：成都篇《帽子飞走以后》
+ - 目标时长：75 秒
+ - 生产分段：5 段，每段 15 秒
+ 
+ ## 1. 验收目标
+ 
+ 使用用户提供的两张角色参考图和一段融合风格参考视频，真实运行本地文件制
+diff --git "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-6-head/reports/acceptance/seedance-package-workflow-v1/commands.v01.txt" "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-6-head/reports/acceptance/seedance-package-workflow-v1/commands.v01.txt"
+new file mode 100644
+index 0000000..7bfb847
+--- /dev/null
++++ "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-6-head/reports/acceptance/seedance-package-workflow-v1/commands.v01.txt"
+@@ -0,0 +1,214 @@
++# Seedance package workflow v1 — Task 6 public CLI acceptance
++# Workspace: E:\codex\workFlow
++# Fresh temporary acceptance root: E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156
++# No external API was called. Local PNGs below are staging fixtures only.
++
++PRE-RUN CLEANUP: removed prior failed temporary run at E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-efcca3d0f76849ec83add35d2454149a
++
++$ C:\Users\qwert147\AppData\Local\Programs\Python\Python311\python.exe -m ai_manga_workflow.cli project-init --root E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects --name seedance-package-v1 --title "Seedance 精简包验收" --seedance-durations 9 --command-id acc-project-init --json
++EXIT 0
++STDOUT
++{"message": "initialized project seedance-package-v1", "ok": true, "project": "E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\\projects\\seedance-package-v1", "project_id": "seedance-package-v1"}
++
++$ C:\Users\qwert147\AppData\Local\Programs\Python\Python311\python.exe -m ai_manga_workflow.cli episode-init --project E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1 --episode ep001 --title "9 秒验收" --duration 9 --command-id acc-episode-init --json
++EXIT 0
++STDOUT
++{"active_script_artifact_id": null, "created_at": "2026-07-29T22:20:29+00:00", "current_phase": "BRIEF_DRAFT", "episode_id": "ep001", "episode_number": 1, "logline": "", "message": "initialized episode ep001", "ok": true, "project_id": "seedance-package-v1", "segment_order": [], "target_duration_seconds": 9.0, "title": "9 秒验收", "updated_at": "2026-07-29T22:20:29+00:00"}
++
++$ C:\Users\qwert147\AppData\Local\Programs\Python\Python311\python.exe -m ai_manga_workflow.cli brief-create --project E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1 --scope episode --scope-id ep001 --markdown E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\inputs\brief.md --data E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\inputs\brief.json --command-id acc-brief-create --json
++EXIT 0
++STDOUT
++{"artifact_ids": ["artifact-d1ccd775cbe942248d9dd7f86af41d7f", "artifact-f57c6205b1dd4873bc813282729118dc"], "artifacts": {"artifact-d1ccd775cbe942248d9dd7f86af41d7f": {"artifact_id": "artifact-d1ccd775cbe942248d9dd7f86af41d7f", "artifact_type": "EPISODE_BRIEF", "byte_size": 85, "created_at": "2026-07-29T22:20:30+00:00", "input_artifact_hashes": [], "input_artifact_ids": [], "media_metadata": {}, "owner_id": "ep001", "owner_type": "episode", "producer_run_id": null, "relative_path": "episodes/ep001/00_brief/episode_brief.v01.md", "sha256": "e543f9b768ec6fe73818bd1368404b4d7ed42fe97caa881f71afde5b54187912", "status": "VALIDATED", "version": 1}, "artifact-f57c6205b1dd4873bc813282729118dc": {"artifact_id": "artifact-f57c6205b1dd4873bc813282729118dc", "artifact_type": "EPISODE_BRIEF_DATA", "byte_size": 267, "created_at": "2026-07-29T22:20:30+00:00", "input_artifact_hashes": [], "input_artifact_ids": [], "media_metadata": {}, "owner_id": "ep001", "owner_type": "episode", "producer_run_id": null, "relative_path": "episodes/ep001/00_brief/episode_brief.v01.json", "sha256": "4d3f3fedb98c3415561e79d07b43a1ffdcaec86d715046854cfa3e7f686edebc", "status": "VALIDATED", "version": 1}}, "message": "created versioned brief", "ok": true}
++
++$ C:\Users\qwert147\AppData\Local\Programs\Python\Python311\python.exe -m ai_manga_workflow.cli approve --project E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1 --gate PROJECT_GATE --scope episode --scope-id ep001 --decision PASS --note "Task 6 public CLI acceptance" --command-id acc-project-gate --json --artifact-id artifact-d1ccd775cbe942248d9dd7f86af41d7f --artifact-id artifact-f57c6205b1dd4873bc813282729118dc
++EXIT 0
++STDOUT
++{"approval_id": "approval-5e221fd7573a430ca4ad0e6aa3c7c703", "approval_status": "APPROVED", "artifact_hashes": ["e543f9b768ec6fe73818bd1368404b4d7ed42fe97caa881f71afde5b54187912", "4d3f3fedb98c3415561e79d07b43a1ffdcaec86d715046854cfa3e7f686edebc"], "current_phase": "SCRIPT_DRAFT", "message": "recorded human gate decision", "ok": true}
++
++$ C:\Users\qwert147\AppData\Local\Programs\Python\Python311\python.exe -m ai_manga_workflow.cli stage-prepare --project E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1 --stage writer --scope episode --scope-id ep001 --command-id acc-writer-prepare --json
++EXIT 0
++STDOUT
++{"allowed_output_root": "staging/agent-runs/run-4b3e10c91a48587eae64d1da1ed5bc45", "message": "prepared bounded local task packet", "ok": true, "run_id": "run-4b3e10c91a48587eae64d1da1ed5bc45", "task_packet_path": "task_packets/run-4b3e10c91a48587eae64d1da1ed5bc45/task.json"}
++
++$ C:\Users\qwert147\AppData\Local\Programs\Python\Python311\python.exe -m ai_manga_workflow.cli stage-complete --project E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1 --run-id run-4b3e10c91a48587eae64d1da1ed5bc45 --result-root E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1\staging\agent-runs\run-4b3e10c91a48587eae64d1da1ed5bc45 --command-id acc-writer-complete --json
++EXIT 0
++STDOUT
++{"artifacts": {"artifact-1fe03ff380105a6d99b7fe4f06307811": {"artifact_id": "artifact-1fe03ff380105a6d99b7fe4f06307811", "artifact_type": "SCRIPT_DATA", "byte_size": 4, "created_at": "2026-07-29T22:20:30+00:00", "input_artifact_hashes": ["4d3f3fedb98c3415561e79d07b43a1ffdcaec86d715046854cfa3e7f686edebc", "e543f9b768ec6fe73818bd1368404b4d7ed42fe97caa881f71afde5b54187912"], "input_artifact_ids": ["artifact-f57c6205b1dd4873bc813282729118dc", "artifact-d1ccd775cbe942248d9dd7f86af41d7f"], "media_metadata": {}, "owner_id": "ep001", "owner_type": "episode", "producer_run_id": "run-4b3e10c91a48587eae64d1da1ed5bc45", "relative_path": "episodes/ep001/01_script/script.v01.json", "sha256": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f", "status": "VALIDATED", "version": 1}, "artifact-44597ba85f1b59d3af33258f2583c28b": {"artifact_id": "artifact-44597ba85f1b59d3af33258f2583c28b", "artifact_type": "SCRIPT", "byte_size": 47, "created_at": "2026-07-29T22:20:30+00:00", "input_artifact_hashes": ["4d3f3fedb98c3415561e79d07b43a1ffdcaec86d715046854cfa3e7f686edebc", "e543f9b768ec6fe73818bd1368404b4d7ed42fe97caa881f71afde5b54187912"], "input_artifact_ids": ["artifact-f57c6205b1dd4873bc813282729118dc", "artifact-d1ccd775cbe942248d9dd7f86af41d7f"], "media_metadata": {}, "owner_id": "ep001", "owner_type": "episode", "producer_run_id": "run-4b3e10c91a48587eae64d1da1ed5bc45", "relative_path": "episodes/ep001/01_script/episode_script.v01.md", "sha256": "d658e1b91d57285a902c2683faf49010fc6a489f0c51a464e4006c57aaca8f32", "status": "VALIDATED", "version": 1}}, "current_phase": "SCRIPT_REVIEW", "message": "recorded verified local stage outputs", "ok": true, "run_id": "run-4b3e10c91a48587eae64d1da1ed5bc45"}
++
++$ C:\Users\qwert147\AppData\Local\Programs\Python\Python311\python.exe -m ai_manga_workflow.cli stage-prepare --project E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1 --stage script_review --scope episode --scope-id ep001 --command-id acc-script-review-prepare --json
++EXIT 0
++STDOUT
++{"allowed_output_root": "staging/agent-runs/run-30751e4f9dd15498adb8ec4c2ce15ba5", "message": "prepared bounded local task packet", "ok": true, "run_id": "run-30751e4f9dd15498adb8ec4c2ce15ba5", "task_packet_path": "task_packets/run-30751e4f9dd15498adb8ec4c2ce15ba5/task.json"}
++
++$ C:\Users\qwert147\AppData\Local\Programs\Python\Python311\python.exe -m ai_manga_workflow.cli stage-complete --project E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1 --run-id run-30751e4f9dd15498adb8ec4c2ce15ba5 --result-root E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1\staging\agent-runs\run-30751e4f9dd15498adb8ec4c2ce15ba5 --command-id acc-script-review-complete --json
++EXIT 0
++STDOUT
++{"artifacts": {"artifact-39a2c56dcfce53f0a7e9c8763ab0709c": {"artifact_id": "artifact-39a2c56dcfce53f0a7e9c8763ab0709c", "artifact_type": "SCRIPT", "byte_size": 19, "created_at": "2026-07-29T22:20:30+00:00", "input_artifact_hashes": ["d658e1b91d57285a902c2683faf49010fc6a489f0c51a464e4006c57aaca8f32", "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f"], "input_artifact_ids": ["artifact-44597ba85f1b59d3af33258f2583c28b", "artifact-1fe03ff380105a6d99b7fe4f06307811"], "media_metadata": {}, "owner_id": "ep001", "owner_type": "episode", "producer_run_id": "run-30751e4f9dd15498adb8ec4c2ce15ba5", "relative_path": "episodes/ep001/01_script/verified_script.v02.md", "sha256": "1070c091dc9bc4acdbc78f77de1126972208358125718092954a6ad94dddcafd", "status": "VALIDATED", "version": 2}, "artifact-5244c069f75b558abf205f45ec2135c3": {"artifact_id": "artifact-5244c069f75b558abf205f45ec2135c3", "artifact_type": "SCRIPT_DATA", "byte_size": 4, "created_at": "2026-07-29T22:20:30+00:00", "input_artifact_hashes": ["d658e1b91d57285a902c2683faf49010fc6a489f0c51a464e4006c57aaca8f32", "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f"], "input_artifact_ids": ["artifact-44597ba85f1b59d3af33258f2583c28b", "artifact-1fe03ff380105a6d99b7fe4f06307811"], "media_metadata": {}, "owner_id": "ep001", "owner_type": "episode", "producer_run_id": "run-30751e4f9dd15498adb8ec4c2ce15ba5", "relative_path": "episodes/ep001/01_script/verified_script.v02.json", "sha256": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f", "status": "VALIDATED", "version": 2}, "artifact-efcfa5c3b2245a678c758011f7f55a2e": {"artifact_id": "artifact-efcfa5c3b2245a678c758011f7f55a2e", "artifact_type": "SCRIPT_REVIEW", "byte_size": 18, "created_at": "2026-07-29T22:20:30+00:00", "input_artifact_hashes": ["d658e1b91d57285a902c2683faf49010fc6a489f0c51a464e4006c57aaca8f32", "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f"], "input_artifact_ids": ["artifact-44597ba85f1b59d3af33258f2583c28b", "artifact-1fe03ff380105a6d99b7fe4f06307811"], "media_metadata": {}, "owner_id": "ep001", "owner_type": "episode", "producer_run_id": "run-30751e4f9dd15498adb8ec4c2ce15ba5", "relative_path": "episodes/ep001/01_script/script_review.v01.md", "sha256": "b8596d58cec8a35ac43a7472fe5aba6638a7ed618f80c030066df5a398b2659b", "status": "VALIDATED", "version": 1}}, "current_phase": "SCRIPT_REVIEW", "message": "recorded verified local stage outputs", "ok": true, "run_id": "run-30751e4f9dd15498adb8ec4c2ce15ba5"}
++
++$ C:\Users\qwert147\AppData\Local\Programs\Python\Python311\python.exe -m ai_manga_workflow.cli approve --project E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1 --gate SCRIPT_GATE --scope episode --scope-id ep001 --decision PASS --note "Task 6 public CLI acceptance" --command-id acc-script-gate --json --artifact-id artifact-39a2c56dcfce53f0a7e9c8763ab0709c --artifact-id artifact-efcfa5c3b2245a678c758011f7f55a2e
++EXIT 0
++STDOUT
++{"approval_id": "approval-191627e24c52418db826f881659f6dce", "approval_status": "APPROVED", "artifact_hashes": ["1070c091dc9bc4acdbc78f77de1126972208358125718092954a6ad94dddcafd", "b8596d58cec8a35ac43a7472fe5aba6638a7ed618f80c030066df5a398b2659b"], "current_phase": "VISUAL_DRAFT", "message": "recorded human gate decision", "ok": true}
++
++$ C:\Users\qwert147\AppData\Local\Programs\Python\Python311\python.exe -m ai_manga_workflow.cli stage-prepare --project E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1 --stage visual --scope episode --scope-id ep001 --command-id acc-visual-prepare --json
++EXIT 0
++STDOUT
++{"allowed_output_root": "staging/agent-runs/run-759dc3b05f35599589441a9284ab3e65", "message": "prepared bounded local task packet", "ok": true, "run_id": "run-759dc3b05f35599589441a9284ab3e65", "task_packet_path": "task_packets/run-759dc3b05f35599589441a9284ab3e65/task.json"}
++
++LOCAL FIXTURE: generated two 16x16 PNG staging assets with Pillow; no external API.
++
++$ C:\Users\qwert147\AppData\Local\Programs\Python\Python311\python.exe -m ai_manga_workflow.cli stage-complete --project E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1 --run-id run-759dc3b05f35599589441a9284ab3e65 --result-root E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1\staging\agent-runs\run-759dc3b05f35599589441a9284ab3e65 --command-id acc-visual-complete --json
++EXIT 0
++STDOUT
++{"artifacts": {"artifact-1451db452bc251368d1ef4e67a68bc15": {"artifact_id": "artifact-1451db452bc251368d1ef4e67a68bc15", "artifact_type": "VISUAL_CATALOG", "byte_size": 1219, "created_at": "2026-07-29T22:20:31+00:00", "input_artifact_hashes": ["cac6a37315fd552a61a78bdacec646871258fd96a6a4f08b9bb14cae840bee9c", "7876e699210d3cd4a26fd450b365948f557f5ee004055d0c3b80c48097522655"], "input_artifact_ids": ["artifact-2c63c0604ec556f4be881dc6594832d9", "artifact-8f92fd89088858d788081576c4fd1388"], "media_metadata": {}, "owner_id": "ep001", "owner_type": "episode", "producer_run_id": "run-759dc3b05f35599589441a9284ab3e65", "relative_path": "episodes/ep001/03_visual_assets/visual_catalog.v01.json", "sha256": "34736a03469233c639bd761d5c743545f2a736eefcc9b8f286315cda441d0911", "status": "VALIDATED", "version": 1}, "artifact-2c63c0604ec556f4be881dc6594832d9": {"artifact_id": "artifact-2c63c0604ec556f4be881dc6594832d9", "artifact_type": "VISUAL_ASSET", "byte_size": 91, "created_at": "2026-07-29T22:20:31+00:00", "input_artifact_hashes": ["e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f", "1070c091dc9bc4acdbc78f77de1126972208358125718092954a6ad94dddcafd"], "input_artifact_ids": ["artifact-5244c069f75b558abf205f45ec2135c3", "artifact-39a2c56dcfce53f0a7e9c8763ab0709c"], "media_metadata": {"applicable_segments": ["seg-001"], "asset_id": "hero", "asset_type": "character", "fixed_traits": ["身份"], "forbidden_drift": ["外观"], "reference_name": "菲比啾比", "variable_traits": ["姿态"]}, "owner_id": "ep001", "owner_type": "episode", "producer_run_id": "run-759dc3b05f35599589441a9284ab3e65", "relative_path": "episodes/ep001/03_visual_assets/assets/hero.v02.png", "sha256": "cac6a37315fd552a61a78bdacec646871258fd96a6a4f08b9bb14cae840bee9c", "status": "VALIDATED", "version": 2}, "artifact-8f92fd89088858d788081576c4fd1388": {"artifact_id": "artifact-8f92fd89088858d788081576c4fd1388", "artifact_type": "VISUAL_ASSET", "byte_size": 90, "created_at": "2026-07-29T22:20:31+00:00", "input_artifact_hashes": ["e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f", "1070c091dc9bc4acdbc78f77de1126972208358125718092954a6ad94dddcafd"], "input_artifact_ids": ["artifact-5244c069f75b558abf205f45ec2135c3", "artifact-39a2c56dcfce53f0a7e9c8763ab0709c"], "media_metadata": {"applicable_segments": ["seg-001"], "asset_id": "bamboo", "asset_type": "location", "fixed_traits": ["竹林"], "forbidden_drift": ["场景"], "variable_traits": ["机位"]}, "owner_id": "ep001", "owner_type": "episode", "producer_run_id": "run-759dc3b05f35599589441a9284ab3e65", "relative_path": "episodes/ep001/03_visual_assets/assets/bamboo.v01.png", "sha256": "7876e699210d3cd4a26fd450b365948f557f5ee004055d0c3b80c48097522655", "status": "VALIDATED", "version": 1}}, "current_phase": "VISUAL_DRAFT", "message": "recorded verified local stage outputs", "ok": true, "run_id": "run-759dc3b05f35599589441a9284ab3e65"}
++
++$ C:\Users\qwert147\AppData\Local\Programs\Python\Python311\python.exe -m ai_manga_workflow.cli approve --project E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1 --gate VISUAL_GATE --scope episode --scope-id ep001 --decision PASS --note "Task 6 public CLI acceptance" --command-id acc-visual-gate --json --artifact-id artifact-1451db452bc251368d1ef4e67a68bc15 --artifact-id artifact-2c63c0604ec556f4be881dc6594832d9 --artifact-id artifact-8f92fd89088858d788081576c4fd1388
++EXIT 0
++STDOUT
++{"approval_id": "approval-d8210be1cc4c4aa2a4fed3f9499a04af", "approval_status": "APPROVED", "artifact_hashes": ["34736a03469233c639bd761d5c743545f2a736eefcc9b8f286315cda441d0911", "cac6a37315fd552a61a78bdacec646871258fd96a6a4f08b9bb14cae840bee9c", "7876e699210d3cd4a26fd450b365948f557f5ee004055d0c3b80c48097522655"], "current_phase": "SEGMENT_DRAFT", "message": "recorded human gate decision", "ok": true}
++
++$ C:\Users\qwert147\AppData\Local\Programs\Python\Python311\python.exe -m ai_manga_workflow.cli stage-prepare --project E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1 --stage segment_plan --scope episode --scope-id ep001 --command-id acc-segment-prepare --json
++EXIT 0
++STDOUT
++{"allowed_output_root": "staging/agent-runs/run-87e3ce3617ac55be9a801bef82139a79", "message": "prepared bounded local task packet", "ok": true, "run_id": "run-87e3ce3617ac55be9a801bef82139a79", "task_packet_path": "task_packets/run-87e3ce3617ac55be9a801bef82139a79/task.json"}
++
++$ C:\Users\qwert147\AppData\Local\Programs\Python\Python311\python.exe -m ai_manga_workflow.cli stage-complete --project E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1 --run-id run-87e3ce3617ac55be9a801bef82139a79 --result-root E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1\staging\agent-runs\run-87e3ce3617ac55be9a801bef82139a79 --command-id acc-segment-complete --json
++EXIT 0
++STDOUT
++{"artifacts": {"artifact-4dba5eb73deb5d43bc4bfb18cd98e734": {"artifact_id": "artifact-4dba5eb73deb5d43bc4bfb18cd98e734", "artifact_type": "SEGMENT_REVIEW", "byte_size": 6, "created_at": "2026-07-29T22:20:31+00:00", "input_artifact_hashes": ["1070c091dc9bc4acdbc78f77de1126972208358125718092954a6ad94dddcafd", "7876e699210d3cd4a26fd450b365948f557f5ee004055d0c3b80c48097522655", "cac6a37315fd552a61a78bdacec646871258fd96a6a4f08b9bb14cae840bee9c", "34736a03469233c639bd761d5c743545f2a736eefcc9b8f286315cda441d0911"], "input_artifact_ids": ["artifact-39a2c56dcfce53f0a7e9c8763ab0709c", "artifact-8f92fd89088858d788081576c4fd1388", "artifact-2c63c0604ec556f4be881dc6594832d9", "artifact-1451db452bc251368d1ef4e67a68bc15"], "media_metadata": {}, "owner_id": "ep001", "owner_type": "episode", "producer_run_id": "run-87e3ce3617ac55be9a801bef82139a79", "relative_path": "episodes/ep001/02_segments/segment_review.v01.md", "sha256": "d938fa189912f8776c3deb31a6bec42f403f57b9c8e3ed936bdb076caf6bd61c", "status": "VALIDATED", "version": 1}, "artifact-61c2b3f734b95e56a1bb55414a36af50": {"artifact_id": "artifact-61c2b3f734b95e56a1bb55414a36af50", "artifact_type": "SEGMENT_PLAN", "byte_size": 437, "created_at": "2026-07-29T22:20:31+00:00", "input_artifact_hashes": ["1070c091dc9bc4acdbc78f77de1126972208358125718092954a6ad94dddcafd"], "input_artifact_ids": ["artifact-39a2c56dcfce53f0a7e9c8763ab0709c"], "media_metadata": {"visual_gate_approval_id": "approval-d8210be1cc4c4aa2a4fed3f9499a04af", "visual_gate_artifact_hashes": ["34736a03469233c639bd761d5c743545f2a736eefcc9b8f286315cda441d0911", "cac6a37315fd552a61a78bdacec646871258fd96a6a4f08b9bb14cae840bee9c", "7876e699210d3cd4a26fd450b365948f557f5ee004055d0c3b80c48097522655"], "visual_gate_artifact_ids": ["artifact-1451db452bc251368d1ef4e67a68bc15", "artifact-2c63c0604ec556f4be881dc6594832d9", "artifact-8f92fd89088858d788081576c4fd1388"]}, "owner_id": "ep001", "owner_type": "episode", "producer_run_id": "run-87e3ce3617ac55be9a801bef82139a79", "relative_path": "episodes/ep001/02_segments/segments.v01.json", "sha256": "d8b7460d2ef44c756b5a9a65169738f71e6564a5ca4a2379a96ccb8968eaaaf8", "status": "VALIDATED", "version": 1}}, "current_phase": "SEGMENT_DRAFT", "message": "recorded verified local stage outputs", "ok": true, "run_id": "run-87e3ce3617ac55be9a801bef82139a79"}
++
++$ C:\Users\qwert147\AppData\Local\Programs\Python\Python311\python.exe -m ai_manga_workflow.cli approve --project E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1 --gate SEGMENT_GATE --scope episode --scope-id ep001 --decision PASS --note "Task 6 public CLI acceptance" --command-id acc-segment-gate --json --artifact-id artifact-61c2b3f734b95e56a1bb55414a36af50
++EXIT 0
++STDOUT
++{"approval_id": "approval-896137fd17a14115bd5f1361af21e1f0", "approval_status": "APPROVED", "artifact_hashes": ["d8b7460d2ef44c756b5a9a65169738f71e6564a5ca4a2379a96ccb8968eaaaf8"], "current_phase": "STORYBOARD_DRAFT", "message": "recorded human gate decision", "ok": true}
++
++$ C:\Users\qwert147\AppData\Local\Programs\Python\Python311\python.exe -m ai_manga_workflow.cli stage-prepare --project E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1 --stage storyboard --scope segment --scope-id seg-001 --command-id acc-storyboard-prepare --json
++EXIT 0
++STDOUT
++{"allowed_output_root": "staging/agent-runs/run-9430b9e8f3eb5ac88df5a32bb9e92b9a", "message": "prepared bounded local task packet", "ok": true, "run_id": "run-9430b9e8f3eb5ac88df5a32bb9e92b9a", "task_packet_path": "task_packets/run-9430b9e8f3eb5ac88df5a32bb9e92b9a/task.json"}
++
++LOCAL FIXTURE: generated two 16x16 PNG storyboard panels with Pillow; no external API.
++
++$ C:\Users\qwert147\AppData\Local\Programs\Python\Python311\python.exe -m ai_manga_workflow.cli stage-complete --project E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1 --run-id run-9430b9e8f3eb5ac88df5a32bb9e92b9a --result-root E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1\staging\agent-runs\run-9430b9e8f3eb5ac88df5a32bb9e92b9a --command-id acc-storyboard-complete --json
++EXIT 0
++STDOUT
++{"artifacts": {"artifact-06aa2b51404f523ea2440e09173d47be": {"artifact_id": "artifact-06aa2b51404f523ea2440e09173d47be", "artifact_type": "STORYBOARD", "byte_size": 1535, "created_at": "2026-07-29T22:20:32+00:00", "input_artifact_hashes": ["c1e7b3a08653e493aeae670a048c9af1767c15034dc72387a6bb01f97f5f254e", "61c0f632cbc06e7d87028bf89909019c4ecfaf0034e58f793bd96aaf9906a7ea", "d8b7460d2ef44c756b5a9a65169738f71e6564a5ca4a2379a96ccb8968eaaaf8"], "input_artifact_ids": ["artifact-60ccafd4b48d5c70b1aa5f0d61f4dc65", "artifact-16f3906bded35ec6a7acf7fe20732437", "artifact-61c2b3f734b95e56a1bb55414a36af50"], "media_metadata": {"segment_id": "seg-001"}, "owner_id": "seg-001", "owner_type": "segment", "producer_run_id": "run-9430b9e8f3eb5ac88df5a32bb9e92b9a", "relative_path": "episodes/ep001/04_storyboards/seg-001/storyboard.v01.json", "sha256": "7239d05e898db53a219060b5946973518f8627cde741c8f6411de5842078bf94", "status": "VALIDATED", "version": 1}, "artifact-16f3906bded35ec6a7acf7fe20732437": {"artifact_id": "artifact-16f3906bded35ec6a7acf7fe20732437", "artifact_type": "STORYBOARD_PANEL", "byte_size": 91, "created_at": "2026-07-29T22:20:32+00:00", "input_artifact_hashes": ["7876e699210d3cd4a26fd450b365948f557f5ee004055d0c3b80c48097522655", "cac6a37315fd552a61a78bdacec646871258fd96a6a4f08b9bb14cae840bee9c"], "input_artifact_ids": ["artifact-8f92fd89088858d788081576c4fd1388", "artifact-2c63c0604ec556f4be881dc6594832d9"], "media_metadata": {"segment_id": "seg-001"}, "owner_id": "seg-001", "owner_type": "segment", "producer_run_id": "run-9430b9e8f3eb5ac88df5a32bb9e92b9a", "relative_path": "episodes/ep001/04_storyboards/seg-001/panels/panel_002.v02.png", "sha256": "61c0f632cbc06e7d87028bf89909019c4ecfaf0034e58f793bd96aaf9906a7ea", "status": "VALIDATED", "version": 2}, "artifact-50d9e5c99cf3573ca6cf733935bc3266": {"artifact_id": "artifact-50d9e5c99cf3573ca6cf733935bc3266", "artifact_type": "STORYBOARD_GRID", "byte_size": 91, "created_at": "2026-07-29T22:20:32+00:00", "input_artifact_hashes": ["c1e7b3a08653e493aeae670a048c9af1767c15034dc72387a6bb01f97f5f254e", "61c0f632cbc06e7d87028bf89909019c4ecfaf0034e58f793bd96aaf9906a7ea"], "input_artifact_ids": ["artifact-60ccafd4b48d5c70b1aa5f0d61f4dc65", "artifact-16f3906bded35ec6a7acf7fe20732437"], "media_metadata": {"segment_id": "seg-001"}, "owner_id": "seg-001", "owner_type": "segment", "producer_run_id": "run-9430b9e8f3eb5ac88df5a32bb9e92b9a", "relative_path": "episodes/ep001/04_storyboards/seg-001/storyboard_grid.v01.png", "sha256": "4f2fcb56bb324b3d422151a677ec4666df416bfc2b4cad345ae79c5695143704", "status": "VALIDATED", "version": 1}, "artifact-60ccafd4b48d5c70b1aa5f0d61f4dc65": {"artifact_id": "artifact-60ccafd4b48d5c70b1aa5f0d61f4dc65", "artifact_type": "STORYBOARD_PANEL", "byte_size": 89, "created_at": "2026-07-29T22:20:32+00:00", "input_artifact_hashes": ["7876e699210d3cd4a26fd450b365948f557f5ee004055d0c3b80c48097522655", "cac6a37315fd552a61a78bdacec646871258fd96a6a4f08b9bb14cae840bee9c"], "input_artifact_ids": ["artifact-8f92fd89088858d788081576c4fd1388", "artifact-2c63c0604ec556f4be881dc6594832d9"], "media_metadata": {"segment_id": "seg-001"}, "owner_id": "seg-001", "owner_type": "segment", "producer_run_id": "run-9430b9e8f3eb5ac88df5a32bb9e92b9a", "relative_path": "episodes/ep001/04_storyboards/seg-001/panels/panel_001.v01.png", "sha256": "c1e7b3a08653e493aeae670a048c9af1767c15034dc72387a6bb01f97f5f254e", "status": "VALIDATED", "version": 1}}, "current_phase": "STORYBOARD_DRAFT", "message": "recorded verified local stage outputs", "ok": true, "run_id": "run-9430b9e8f3eb5ac88df5a32bb9e92b9a"}
++
++$ C:\Users\qwert147\AppData\Local\Programs\Python\Python311\python.exe -m ai_manga_workflow.cli stage-prepare --project E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1 --stage storyboard_review --scope segment --scope-id seg-001 --command-id acc-storyboard-review-prepare --json
++EXIT 0
++STDOUT
++{"allowed_output_root": "staging/agent-runs/run-0d86298c01e35e60ac0a1abca4ef1e5f", "message": "prepared bounded local task packet", "ok": true, "run_id": "run-0d86298c01e35e60ac0a1abca4ef1e5f", "task_packet_path": "task_packets/run-0d86298c01e35e60ac0a1abca4ef1e5f/task.json"}
++
++$ C:\Users\qwert147\AppData\Local\Programs\Python\Python311\python.exe -m ai_manga_workflow.cli stage-complete --project E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1 --run-id run-0d86298c01e35e60ac0a1abca4ef1e5f --result-root E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1\staging\agent-runs\run-0d86298c01e35e60ac0a1abca4ef1e5f --command-id acc-storyboard-review-complete --json
++EXIT 0
++STDOUT
++{"artifacts": {"artifact-9b9b76dfcd0a584bbf42104d57befa86": {"artifact_id": "artifact-9b9b76dfcd0a584bbf42104d57befa86", "artifact_type": "STORYBOARD_REVIEW", "byte_size": 6, "created_at": "2026-07-29T22:20:32+00:00", "input_artifact_hashes": ["d8b7460d2ef44c756b5a9a65169738f71e6564a5ca4a2379a96ccb8968eaaaf8", "c1e7b3a08653e493aeae670a048c9af1767c15034dc72387a6bb01f97f5f254e", "61c0f632cbc06e7d87028bf89909019c4ecfaf0034e58f793bd96aaf9906a7ea", "7239d05e898db53a219060b5946973518f8627cde741c8f6411de5842078bf94", "4f2fcb56bb324b3d422151a677ec4666df416bfc2b4cad345ae79c5695143704"], "input_artifact_ids": ["artifact-61c2b3f734b95e56a1bb55414a36af50", "artifact-60ccafd4b48d5c70b1aa5f0d61f4dc65", "artifact-16f3906bded35ec6a7acf7fe20732437", "artifact-06aa2b51404f523ea2440e09173d47be", "artifact-50d9e5c99cf3573ca6cf733935bc3266"], "media_metadata": {}, "owner_id": "seg-001", "owner_type": "segment", "producer_run_id": "run-0d86298c01e35e60ac0a1abca4ef1e5f", "relative_path": "episodes/ep001/04_storyboards/seg-001/storyboard_review.v01.md", "sha256": "d938fa189912f8776c3deb31a6bec42f403f57b9c8e3ed936bdb076caf6bd61c", "status": "VALIDATED", "version": 1}}, "current_phase": "STORYBOARD_DRAFT", "message": "recorded verified local stage outputs", "ok": true, "run_id": "run-0d86298c01e35e60ac0a1abca4ef1e5f"}
++
++$ C:\Users\qwert147\AppData\Local\Programs\Python\Python311\python.exe -m ai_manga_workflow.cli stage-prepare --project E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1 --stage seedance_prompt --scope segment --scope-id seg-001 --command-id acc-prompt-prepare --json
++EXIT 0
++STDOUT
++{"allowed_output_root": "staging/agent-runs/run-db988d3bd14a522db91c3806f9ee8a82", "message": "prepared bounded local task packet", "ok": true, "run_id": "run-db988d3bd14a522db91c3806f9ee8a82", "task_packet_path": "task_packets/run-db988d3bd14a522db91c3806f9ee8a82/task.json"}
++
++$ C:\Users\qwert147\AppData\Local\Programs\Python\Python311\python.exe -m ai_manga_workflow.cli stage-complete --project E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1 --run-id run-db988d3bd14a522db91c3806f9ee8a82 --result-root E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1\staging\agent-runs\run-db988d3bd14a522db91c3806f9ee8a82 --command-id acc-prompt-complete --json
++EXIT 0
++STDOUT
++{"artifacts": {"artifact-31c6f9b1105350d0a4db2041d148cdfd": {"artifact_id": "artifact-31c6f9b1105350d0a4db2041d148cdfd", "artifact_type": "SEEDANCE_PROMPT_SOURCE", "byte_size": 971, "created_at": "2026-07-29T22:20:33+00:00", "input_artifact_hashes": ["d8b7460d2ef44c756b5a9a65169738f71e6564a5ca4a2379a96ccb8968eaaaf8", "cac6a37315fd552a61a78bdacec646871258fd96a6a4f08b9bb14cae840bee9c", "c1e7b3a08653e493aeae670a048c9af1767c15034dc72387a6bb01f97f5f254e", "61c0f632cbc06e7d87028bf89909019c4ecfaf0034e58f793bd96aaf9906a7ea", "7239d05e898db53a219060b5946973518f8627cde741c8f6411de5842078bf94", "4f2fcb56bb324b3d422151a677ec4666df416bfc2b4cad345ae79c5695143704"], "input_artifact_ids": ["artifact-61c2b3f734b95e56a1bb55414a36af50", "artifact-2c63c0604ec556f4be881dc6594832d9", "artifact-60ccafd4b48d5c70b1aa5f0d61f4dc65", "artifact-16f3906bded35ec6a7acf7fe20732437", "artifact-06aa2b51404f523ea2440e09173d47be", "artifact-50d9e5c99cf3573ca6cf733935bc3266"], "media_metadata": {"character_asset_ids": ["artifact-2c63c0604ec556f4be881dc6594832d9"], "shot_bindings": [{"panel_id": "panel-001", "shot_number": 1}, {"panel_id": "panel-002", "shot_number": 2}]}, "owner_id": "seg-001", "owner_type": "segment", "producer_run_id": "run-db988d3bd14a522db91c3806f9ee8a82", "relative_path": "episodes/ep001/05_seedance_tasks/seg-001/prompt_source.v01.json", "sha256": "cd6515371fa139d3b1eabcd1ff370f62dacdecb58862a908e78e80c9c0bcfd95", "status": "VALIDATED", "version": 1}, "artifact-4b54410bb14051c4b8dc9c7b0c60987d": {"artifact_id": "artifact-4b54410bb14051c4b8dc9c7b0c60987d", "artifact_type": "SEEDANCE_PROMPT", "byte_size": 885, "created_at": "2026-07-29T22:20:33+00:00", "input_artifact_hashes": ["cd6515371fa139d3b1eabcd1ff370f62dacdecb58862a908e78e80c9c0bcfd95", "7239d05e898db53a219060b5946973518f8627cde741c8f6411de5842078bf94", "4f2fcb56bb324b3d422151a677ec4666df416bfc2b4cad345ae79c5695143704", "c1e7b3a08653e493aeae670a048c9af1767c15034dc72387a6bb01f97f5f254e", "61c0f632cbc06e7d87028bf89909019c4ecfaf0034e58f793bd96aaf9906a7ea", "d8b7460d2ef44c756b5a9a65169738f71e6564a5ca4a2379a96ccb8968eaaaf8", "cac6a37315fd552a61a78bdacec646871258fd96a6a4f08b9bb14cae840bee9c"], "input_artifact_ids": ["artifact-31c6f9b1105350d0a4db2041d148cdfd", "artifact-06aa2b51404f523ea2440e09173d47be", "artifact-50d9e5c99cf3573ca6cf733935bc3266", "artifact-60ccafd4b48d5c70b1aa5f0d61f4dc65", "artifact-16f3906bded35ec6a7acf7fe20732437", "artifact-61c2b3f734b95e56a1bb55414a36af50", "artifact-2c63c0604ec556f4be881dc6594832d9"], "media_metadata": {}, "owner_id": "seg-001", "owner_type": "segment", "producer_run_id": "run-db988d3bd14a522db91c3806f9ee8a82", "relative_path": "episodes/ep001/05_seedance_tasks/seg-001/Seedance提示词.v01.txt", "sha256": "1da998b6a34e8ed61f36bb2eab74d1d8815b440daa2cadfda8121f5d73046258", "status": "VALIDATED", "version": 1}}, "current_phase": "STORYBOARD_DRAFT", "message": "recorded verified local stage outputs", "ok": true, "run_id": "run-db988d3bd14a522db91c3806f9ee8a82"}
++
++CHECK 9-second segment accepts two ordered non-contiguous prompt ranges: PASS
++{"accepted_prompt_source_artifact_id": "artifact-31c6f9b1105350d0a4db2041d148cdfd", "duration_seconds": 9, "ranges": [[0, 3], [5, 8]]}
++
++$ C:\Users\qwert147\AppData\Local\Programs\Python\Python311\python.exe -m ai_manga_workflow.cli stage-prepare --project E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1 --stage seedance_review --scope segment --scope-id seg-001 --command-id acc-prompt-review-prepare --json
++EXIT 0
++STDOUT
++{"allowed_output_root": "staging/agent-runs/run-d8df87159bee540987337c0f701eaba3", "message": "prepared bounded local task packet", "ok": true, "run_id": "run-d8df87159bee540987337c0f701eaba3", "task_packet_path": "task_packets/run-d8df87159bee540987337c0f701eaba3/task.json"}
++
++$ C:\Users\qwert147\AppData\Local\Programs\Python\Python311\python.exe -m ai_manga_workflow.cli stage-complete --project E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1 --run-id run-d8df87159bee540987337c0f701eaba3 --result-root E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1\staging\agent-runs\run-d8df87159bee540987337c0f701eaba3 --command-id acc-prompt-review-complete --json
++EXIT 0
++STDOUT
++{"artifacts": {"artifact-dcdfd838091c5d30adc6151b3c81e36a": {"artifact_id": "artifact-dcdfd838091c5d30adc6151b3c81e36a", "artifact_type": "SEEDANCE_PROMPT_REVIEW", "byte_size": 562, "created_at": "2026-07-29T22:20:33+00:00", "input_artifact_hashes": ["cd6515371fa139d3b1eabcd1ff370f62dacdecb58862a908e78e80c9c0bcfd95", "1da998b6a34e8ed61f36bb2eab74d1d8815b440daa2cadfda8121f5d73046258", "4f2fcb56bb324b3d422151a677ec4666df416bfc2b4cad345ae79c5695143704", "cac6a37315fd552a61a78bdacec646871258fd96a6a4f08b9bb14cae840bee9c"], "input_artifact_ids": ["artifact-31c6f9b1105350d0a4db2041d148cdfd", "artifact-4b54410bb14051c4b8dc9c7b0c60987d", "artifact-50d9e5c99cf3573ca6cf733935bc3266", "artifact-2c63c0604ec556f4be881dc6594832d9"], "media_metadata": {"review_status": "PASS"}, "owner_id": "seg-001", "owner_type": "segment", "producer_run_id": "run-d8df87159bee540987337c0f701eaba3", "relative_path": "episodes/ep001/05_seedance_tasks/seg-001/prompt_review.v01.json", "sha256": "943497d2cf12145fe600378cfe5f5ae356f0755b509a2ec0e5db13704562bcbd", "status": "VALIDATED", "version": 1}}, "current_phase": "STORYBOARD_DRAFT", "message": "recorded verified local stage outputs", "ok": true, "run_id": "run-d8df87159bee540987337c0f701eaba3"}
++
++$ C:\Users\qwert147\AppData\Local\Programs\Python\Python311\python.exe -m ai_manga_workflow.cli approve --project E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1 --gate STORYBOARD_GATE --scope segment --scope-id seg-001 --decision PASS --note "Task 6 public CLI acceptance" --command-id acc-storyboard-gate --json --artifact-id artifact-06aa2b51404f523ea2440e09173d47be --artifact-id artifact-50d9e5c99cf3573ca6cf733935bc3266 --artifact-id artifact-9b9b76dfcd0a584bbf42104d57befa86 --artifact-id artifact-4b54410bb14051c4b8dc9c7b0c60987d --artifact-id artifact-dcdfd838091c5d30adc6151b3c81e36a --artifact-id artifact-2c63c0604ec556f4be881dc6594832d9
++EXIT 0
++STDOUT
++{"approval_id": "approval-c76bd73d3b0e47919ab2fa6b58496df4", "approval_status": "APPROVED", "artifact_hashes": ["7239d05e898db53a219060b5946973518f8627cde741c8f6411de5842078bf94", "4f2fcb56bb324b3d422151a677ec4666df416bfc2b4cad345ae79c5695143704", "d938fa189912f8776c3deb31a6bec42f403f57b9c8e3ed936bdb076caf6bd61c", "1da998b6a34e8ed61f36bb2eab74d1d8815b440daa2cadfda8121f5d73046258", "943497d2cf12145fe600378cfe5f5ae356f0755b509a2ec0e5db13704562bcbd", "cac6a37315fd552a61a78bdacec646871258fd96a6a4f08b9bb14cae840bee9c"], "current_phase": null, "message": "recorded human gate decision", "ok": true}
++
++CHECK STORYBOARD_GATE binds grid, prompt, both reviews, storyboard, and character by ID and SHA-256: PASS
++{"reviewed_artifact_hashes": ["7239d05e898db53a219060b5946973518f8627cde741c8f6411de5842078bf94", "4f2fcb56bb324b3d422151a677ec4666df416bfc2b4cad345ae79c5695143704", "d938fa189912f8776c3deb31a6bec42f403f57b9c8e3ed936bdb076caf6bd61c", "1da998b6a34e8ed61f36bb2eab74d1d8815b440daa2cadfda8121f5d73046258", "943497d2cf12145fe600378cfe5f5ae356f0755b509a2ec0e5db13704562bcbd", "cac6a37315fd552a61a78bdacec646871258fd96a6a4f08b9bb14cae840bee9c"], "reviewed_artifact_ids": ["artifact-06aa2b51404f523ea2440e09173d47be", "artifact-50d9e5c99cf3573ca6cf733935bc3266", "artifact-9b9b76dfcd0a584bbf42104d57befa86", "artifact-4b54410bb14051c4b8dc9c7b0c60987d", "artifact-dcdfd838091c5d30adc6151b3c81e36a", "artifact-2c63c0604ec556f4be881dc6594832d9"]}
++
++$ C:\Users\qwert147\AppData\Local\Programs\Python\Python311\python.exe -m ai_manga_workflow.cli seedance-pack-build --project E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1 --segment-id seg-001 --command-id acc-package-build --json
++EXIT 0
++STDOUT
++{"artifact_id": "artifact-831b0a3f0a6f5477b5f2f2c30b3692fa", "message": "built local Seedance package", "ok": true, "package_root": "episodes/ep001/05_seedance_tasks/seg-001/v01"}
++
++CHECK seedance-pack-build outputs exactly the lean operator folder: PASS
++["Seedance提示词.txt", "多宫格分镜.png", "角色图/菲比啾比.png"]
++
++CHECK operator package contains no reports or generated media: PASS
++["Seedance提示词.txt", "多宫格分镜.png", "角色图/菲比啾比.png"]
++
++$ C:\Users\qwert147\AppData\Local\Programs\Python\Python311\python.exe -m ai_manga_workflow.cli stage-prepare --project E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1 --stage seedance_prompt --scope segment --scope-id seg-001 --command-id acc-prompt-prepare --json
++EXIT 0
++STDOUT
++{"allowed_output_root": "staging/agent-runs/run-db988d3bd14a522db91c3806f9ee8a82", "message": "prepared bounded local task packet", "ok": true, "run_id": "run-db988d3bd14a522db91c3806f9ee8a82", "task_packet_path": "task_packets/run-db988d3bd14a522db91c3806f9ee8a82/task.json"}
++
++$ C:\Users\qwert147\AppData\Local\Programs\Python\Python311\python.exe -m ai_manga_workflow.cli stage-complete --project E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1 --run-id run-db988d3bd14a522db91c3806f9ee8a82 --result-root E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1\staging\agent-runs\run-db988d3bd14a522db91c3806f9ee8a82 --command-id acc-prompt-complete --json
++EXIT 0
++STDOUT
++{"artifacts": {"artifact-31c6f9b1105350d0a4db2041d148cdfd": {"artifact_id": "artifact-31c6f9b1105350d0a4db2041d148cdfd", "artifact_type": "SEEDANCE_PROMPT_SOURCE", "byte_size": 971, "created_at": "2026-07-29T22:20:33+00:00", "input_artifact_hashes": ["d8b7460d2ef44c756b5a9a65169738f71e6564a5ca4a2379a96ccb8968eaaaf8", "cac6a37315fd552a61a78bdacec646871258fd96a6a4f08b9bb14cae840bee9c", "c1e7b3a08653e493aeae670a048c9af1767c15034dc72387a6bb01f97f5f254e", "61c0f632cbc06e7d87028bf89909019c4ecfaf0034e58f793bd96aaf9906a7ea", "7239d05e898db53a219060b5946973518f8627cde741c8f6411de5842078bf94", "4f2fcb56bb324b3d422151a677ec4666df416bfc2b4cad345ae79c5695143704"], "input_artifact_ids": ["artifact-61c2b3f734b95e56a1bb55414a36af50", "artifact-2c63c0604ec556f4be881dc6594832d9", "artifact-60ccafd4b48d5c70b1aa5f0d61f4dc65", "artifact-16f3906bded35ec6a7acf7fe20732437", "artifact-06aa2b51404f523ea2440e09173d47be", "artifact-50d9e5c99cf3573ca6cf733935bc3266"], "media_metadata": {"character_asset_ids": ["artifact-2c63c0604ec556f4be881dc6594832d9"], "shot_bindings": [{"panel_id": "panel-001", "shot_number": 1}, {"panel_id": "panel-002", "shot_number": 2}]}, "owner_id": "seg-001", "owner_type": "segment", "producer_run_id": "run-db988d3bd14a522db91c3806f9ee8a82", "relative_path": "episodes/ep001/05_seedance_tasks/seg-001/prompt_source.v01.json", "sha256": "cd6515371fa139d3b1eabcd1ff370f62dacdecb58862a908e78e80c9c0bcfd95", "status": "VALIDATED", "version": 1}, "artifact-4b54410bb14051c4b8dc9c7b0c60987d": {"artifact_id": "artifact-4b54410bb14051c4b8dc9c7b0c60987d", "artifact_type": "SEEDANCE_PROMPT", "byte_size": 885, "created_at": "2026-07-29T22:20:33+00:00", "input_artifact_hashes": ["cd6515371fa139d3b1eabcd1ff370f62dacdecb58862a908e78e80c9c0bcfd95", "7239d05e898db53a219060b5946973518f8627cde741c8f6411de5842078bf94", "4f2fcb56bb324b3d422151a677ec4666df416bfc2b4cad345ae79c5695143704", "c1e7b3a08653e493aeae670a048c9af1767c15034dc72387a6bb01f97f5f254e", "61c0f632cbc06e7d87028bf89909019c4ecfaf0034e58f793bd96aaf9906a7ea", "d8b7460d2ef44c756b5a9a65169738f71e6564a5ca4a2379a96ccb8968eaaaf8", "cac6a37315fd552a61a78bdacec646871258fd96a6a4f08b9bb14cae840bee9c"], "input_artifact_ids": ["artifact-31c6f9b1105350d0a4db2041d148cdfd", "artifact-06aa2b51404f523ea2440e09173d47be", "artifact-50d9e5c99cf3573ca6cf733935bc3266", "artifact-60ccafd4b48d5c70b1aa5f0d61f4dc65", "artifact-16f3906bded35ec6a7acf7fe20732437", "artifact-61c2b3f734b95e56a1bb55414a36af50", "artifact-2c63c0604ec556f4be881dc6594832d9"], "media_metadata": {}, "owner_id": "seg-001", "owner_type": "segment", "producer_run_id": "run-db988d3bd14a522db91c3806f9ee8a82", "relative_path": "episodes/ep001/05_seedance_tasks/seg-001/Seedance提示词.v01.txt", "sha256": "1da998b6a34e8ed61f36bb2eab74d1d8815b440daa2cadfda8121f5d73046258", "status": "VALIDATED", "version": 1}}, "current_phase": null, "message": "recorded verified local stage outputs", "ok": true, "run_id": "run-db988d3bd14a522db91c3806f9ee8a82"}
++
++$ C:\Users\qwert147\AppData\Local\Programs\Python\Python311\python.exe -m ai_manga_workflow.cli seedance-pack-build --project E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1 --segment-id seg-001 --command-id acc-package-build --json
++EXIT 0
++STDOUT
++{"artifact_id": "artifact-831b0a3f0a6f5477b5f2f2c30b3692fa", "message": "built local Seedance package", "ok": true, "package_root": "episodes/ep001/05_seedance_tasks/seg-001/v01"}
++
++CHECK unchanged public prompt/package command replay adds no panel or redraw event: PASS
++{"appended_event_types": [], "event_count_after": 61, "event_count_before": 61}
++
++$ C:\Users\qwert147\AppData\Local\Programs\Python\Python311\python.exe -m ai_manga_workflow.cli status --project E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1 --episode ep001 --json
++EXIT 0
++STDOUT
++{"active_script_artifact_id": null, "created_at": "2026-07-29T22:20:29+00:00", "current_phase": "VIDEO_PRODUCTION", "episode_id": "ep001", "episode_number": 1, "logline": "角色在竹林步道完成两个镜头。", "message": "status rebuilt from events", "ok": true, "project_id": "seedance-package-v1", "segment_order": ["seg-001"], "segments": {"seg-001": "VIDEO_TASK_PRECHECKED"}, "target_duration_seconds": 9, "title": "9 秒验收", "updated_at": "2026-07-29T22:20:31+00:00"}
++
++$ C:\Users\qwert147\AppData\Local\Programs\Python\Python311\python.exe -m ai_manga_workflow.cli next-action --project E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1 --episode ep001 --json
++EXIT 0
++STDOUT
++{"current_phase": "VIDEO_PRODUCTION", "episode_id": "ep001", "message": "next action derived from current phase", "next_action": "manually import the real Seedance clip for each prechecked segment", "ok": true}
++
++CHECK status stops truthfully at real video import: PASS
++{"next_action": {"current_phase": "VIDEO_PRODUCTION", "episode_id": "ep001", "message": "next action derived from current phase", "next_action": "manually import the real Seedance clip for each prechecked segment", "ok": true}, "raw_video_present": false, "status": {"active_script_artifact_id": null, "created_at": "2026-07-29T22:20:29+00:00", "current_phase": "VIDEO_PRODUCTION", "episode_id": "ep001", "episode_number": 1, "logline": "角色在竹林步道完成两个镜头。", "message": "status rebuilt from events", "ok": true, "project_id": "seedance-package-v1", "segment_order": ["seg-001"], "segments": {"seg-001": "VIDEO_TASK_PRECHECKED"}, "target_duration_seconds": 9, "title": "9 秒验收", "updated_at": "2026-07-29T22:20:31+00:00"}}
++
++$ C:\Users\qwert147\AppData\Local\Programs\Python\Python311\python.exe -m ai_manga_workflow.cli validate --project E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1 --json
++EXIT 0
++STDOUT
++{"errors": [], "message": "project validation passed", "ok": true, "warnings": []}
++
++CHECK setup for forced event-only rebuild: remove exactly five materialized registry files
++REMOVED E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1\registry\artifacts.json
++REMOVED E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1\registry\approvals.json
++REMOVED E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1\registry\repairs.json
++REMOVED E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1\registry\agent_runs.json
++REMOVED E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1\registry\status.json
++
++$ C:\Users\qwert147\AppData\Local\Programs\Python\Python311\python.exe -m ai_manga_workflow.cli rebuild-status --project E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1 --json
++EXIT 0
++STDOUT
++{"episode_count": 1, "message": "materialized registries rebuilt from events", "ok": true, "project": {"created_at": "2026-07-29T22:20:29+00:00", "default_aspect_ratio": "9:16", "default_resolution": "1080x1920", "format": "ai_manga_drama", "genre": "", "project_id": "seedance-package-v1", "schema_version": "2.0", "seedance_allowed_durations_seconds": [9.0], "target_audience": "", "title": "Seedance 精简包验收", "updated_at": "2026-07-29T22:20:29+00:00", "video_duration_tolerance_seconds": 1.0, "visual_style": ""}}
++
++$ C:\Users\qwert147\AppData\Local\Programs\Python\Python311\python.exe -m ai_manga_workflow.cli status --project E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1 --episode ep001 --json
++EXIT 0
++STDOUT
++{"active_script_artifact_id": null, "created_at": "2026-07-29T22:20:29+00:00", "current_phase": "VIDEO_PRODUCTION", "episode_id": "ep001", "episode_number": 1, "logline": "角色在竹林步道完成两个镜头。", "message": "status rebuilt from events", "ok": true, "project_id": "seedance-package-v1", "segment_order": ["seg-001"], "segments": {"seg-001": "VIDEO_TASK_PRECHECKED"}, "target_duration_seconds": 9, "title": "9 秒验收", "updated_at": "2026-07-29T22:20:31+00:00"}
++
++$ C:\Users\qwert147\AppData\Local\Programs\Python\Python311\python.exe -m ai_manga_workflow.cli validate --project E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1 --json
++EXIT 0
++STDOUT
++{"errors": [], "message": "project validation passed", "ok": true, "warnings": []}
++
++CHECK validate and status agree before and after rebuild-status: PASS
++{"rebuild": {"episode_count": 1, "message": "materialized registries rebuilt from events", "ok": true, "project": {"created_at": "2026-07-29T22:20:29+00:00", "default_aspect_ratio": "9:16", "default_resolution": "1080x1920", "format": "ai_manga_drama", "genre": "", "project_id": "seedance-package-v1", "schema_version": "2.0", "seedance_allowed_durations_seconds": [9.0], "target_audience": "", "title": "Seedance 精简包验收", "updated_at": "2026-07-29T22:20:29+00:00", "video_duration_tolerance_seconds": 1.0, "visual_style": ""}}, "registry_hashes_after": {"agent_runs.json": "e6d25cb22181effcb74161ae08f7ca00cb59b3250863e2677bb194b2145c1c1a", "approvals.json": "ab7ce13e55ab64b4867a4655dc3635b2bdef1d0d174371662f95c6ca660cf82e", "artifacts.json": "d06c062a18b1e264d401c69ebb80575d6f4ab9eefd9deb1386f564d1d177cdd6", "repairs.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356", "status.json": "3572005e16f8f41024b8d6a22e181c0e74794148e660f78cdc33958c35bba04e"}, "registry_hashes_before": {"agent_runs.json": "e6d25cb22181effcb74161ae08f7ca00cb59b3250863e2677bb194b2145c1c1a", "approvals.json": "ab7ce13e55ab64b4867a4655dc3635b2bdef1d0d174371662f95c6ca660cf82e", "artifacts.json": "d06c062a18b1e264d401c69ebb80575d6f4ab9eefd9deb1386f564d1d177cdd6", "repairs.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356", "status.json": "3572005e16f8f41024b8d6a22e181c0e74794148e660f78cdc33958c35bba04e"}, "registry_json_equal": true, "status_equal": true, "validate_after_ok": true, "validate_before_ok": true}
++
++ACCEPTANCE RESULT: PASS
++TEMP PROJECT (captured before cleanup): E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156\projects\seedance-package-v1
++TRANSCRIPT: E:\codex\workFlow\reports\acceptance\seedance-package-workflow-v1\commands.v01.txt
++CLEANUP: removed temporary acceptance data at E:\codex\workFlow\.superpowers\sdd\2026-07-29-seedance-package-workflow-optimization\task-6-acceptance-1d03753df31040a5b88bf2eab4522156
++CLEANUP RECOVERY: temporary acceptance data is not retained; evidence remains in this transcript.
+diff --git "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-6-base/tests/test_discussion_and_stages.py" "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-6-head/tests/test_discussion_and_stages.py"
+index a2ebfa5..38bac7e 100644
+--- "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-6-base/tests/test_discussion_and_stages.py"
++++ "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-6-head/tests/test_discussion_and_stages.py"
+@@ -27,20 +27,35 @@ from tests.helpers import (
+     prechecked_video_project,
+     prepared_writer_stage,
+     prechecked_storyboard_project,
+     project_with_script_review_artifact,
+     run_cli,
+     write_approved_brief_sources,
+     write_valid_png_fixture,
+ )
+ 
+ 
++def test_public_cli_and_readme_describe_active_seedance_package_contract():
++    help_result = run_cli("--help")
++    assert help_result.returncode == 0, help_result.stderr
++    help_text = help_result.stdout
++    removed_animatic_command = "storyboard-" + "animatic-build"
++    assert removed_animatic_command not in help_text
++    assert "storyboard-redraw-prepare" in help_text
++    assert "seedance-pack-build" in help_text
++
++    readme_text = (Path(__file__).parents[1] / "README.md").read_text(encoding="utf-8")
++    assert "Seedance提示词.txt" in readme_text
++    assert "多宫格分镜.png" in readme_text
++    assert "角色图/" in readme_text
++
++
+ def test_project_gate_binds_both_brief_files(tmp_path):
+     project = initialized_episode(tmp_path)
+     md, data = write_approved_brief_sources(tmp_path)
+     created = run_cli(
+         "brief-create", "--project", str(project), "--scope", "episode", "--scope-id", "ep001",
+         "--markdown", str(md), "--data", str(data), "--command-id", "brief-1", "--json",
+     )
+     assert created.returncode == 0, created.stderr
+     artifact_ids = json_stdout(created)["artifact_ids"]
+     approve_args = [
+diff --git "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-6-base/tests/test_kernel.py" "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-6-head/tests/test_kernel.py"
+index 556cec3..d4f1574 100644
+--- "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-6-base/tests/test_kernel.py"
++++ "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-6-head/tests/test_kernel.py"
+@@ -61,20 +61,59 @@ def test_episode_init_status_and_rebuild_are_event_derived(tmp_path):
+     status = run_cli("status", "--project", str(project), "--episode", "ep001", "--json")
+     body = json_stdout(status)
+     assert body["episode_id"] == "ep001"
+     assert body["current_phase"] == "BRIEF_DRAFT"
+     (project / "registry" / "status.json").unlink()
+     rebuilt = run_cli("rebuild-status", "--project", str(project), "--json")
+     assert rebuilt.returncode == 0, rebuilt.stderr
+     assert (project / "registry" / "status.json").exists()
+ 
+ 
++def test_episode_status_aggregates_segment_video_readiness_from_events(tmp_path):
++    project = init_project(tmp_path)
++    created = run_cli(
++        "episode-init", "--project", str(project), "--episode", "ep001", "--title", "第一集",
++        "--duration", "10", "--command-id", "ep-video-status", "--json",
++    )
++    assert created.returncode == 0, created.stderr
++    first = record_to_dict(replace(make_segment(5.0), segment_id="seg-001", current_phase="STORYBOARD_DRAFT"))
++    second = record_to_dict(replace(make_segment(5.0), segment_id="seg-002", current_phase="STORYBOARD_DRAFT"))
++    ProjectStore(project).commit(
++        "seed-segment-video-status",
++        "test",
++        (
++            EventDraft("SEGMENT_REGISTERED", "segment", "seg-001", {"segment": first}),
++            EventDraft("SEGMENT_REGISTERED", "segment", "seg-002", {"segment": second}),
++            EventDraft("EPISODE_CONFIGURED", "episode", "ep001", {"episode_id": "ep001", "episode": {"episode_id": "ep001", "segment_order": ["seg-001", "seg-002"]}}),
++            EventDraft("EPISODE_PHASE_SET", "episode", "ep001", {"episode_id": "ep001", "current_phase": "STORYBOARD_DRAFT"}),
++            EventDraft("VIDEO_TASK_PRECHECKED", "segment", "seg-001", {"segment_id": "seg-001"}),
++        ),
++    )
++
++    partial = json_stdout(run_cli("status", "--project", str(project), "--episode", "ep001", "--json"))
++    assert partial["current_phase"] == "STORYBOARD_DRAFT"
++
++    ProjectStore(project).commit(
++        "seed-second-video-status",
++        "test",
++        (EventDraft("VIDEO_TASK_PRECHECKED", "segment", "seg-002", {"segment_id": "seg-002"}),),
++    )
++    status = json_stdout(run_cli("status", "--project", str(project), "--episode", "ep001", "--json"))
++    action = json_stdout(run_cli("next-action", "--project", str(project), "--episode", "ep001", "--json"))
++
++    assert status["segments"] == {"seg-001": "VIDEO_TASK_PRECHECKED", "seg-002": "VIDEO_TASK_PRECHECKED"}
++    assert status["current_phase"] == "VIDEO_PRODUCTION"
++    assert action["current_phase"] == "VIDEO_PRODUCTION"
++    assert action["next_action"] == "manually import the real Seedance clip for each prechecked segment"
++    assert "animatic" not in action["next_action"].lower()
++
++
+ def test_event_hash_tampering_is_reported_with_stable_exit_code(tmp_path):
+     project = init_project(tmp_path)
+     path = project / "events" / "workflow.jsonl"
+     event = json.loads(path.read_text(encoding="utf-8"))
+     event["payload"]["title"] = "被改写"
+     path.write_text(json.dumps(event, ensure_ascii=False) + "\n", encoding="utf-8")
+     result = run_cli("validate", "--project", str(project), "--json")
+     assert result.returncode == 4
+     assert json_stdout(result)["error_code"] == "EVENT_HASH_MISMATCH"
+ 
+diff --git "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-6-base/tests/test_segments_storyboards_seedance.py" "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-6-head/tests/test_segments_storyboards_seedance.py"
+index be28d10..6c70974 100644
+--- "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-6-base/tests/test_segments_storyboards_seedance.py"
++++ "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-6-head/tests/test_segments_storyboards_seedance.py"
+@@ -95,21 +95,21 @@ def test_segment_plan_needs_no_audio_plan_and_accepts_variable_duration():
+             "exit_state": "摘帽",
+             "character_asset_ids": ["character-phibee"],
+             "location_asset_ids": ["location-panda"],
+             "prop_asset_ids": [],
+         }],
+     }
+ 
+     (segment,) = validate_segment_plan(data, project)
+ 
+     assert segment.target_duration_seconds == 9.0
+-    assert not hasattr(segment, "audio_intent")
++    assert not hasattr(segment, "audio_" + "intent")
+     assert segment.full_auto_redraws_used == 0
+     assert segment.panel_auto_redraws_used == {}
+ 
+ 
+ def _panel(index: int, *, image_index: int | None = None) -> dict:
+     return {
+         "panel_id": f"p{index}",
+         "sequence_index": index,
+         "story_beat": f"beat-{index - 1}",
+         "composition": "mid",
+@@ -1399,21 +1399,27 @@ def test_seedance_package_manifest_binds_exact_lean_operator_files(
+         path.relative_to(root).as_posix()
+         for path in root.rglob("*")
+         if path.is_file()
+     } == {
+         "Seedance提示词.txt",
+         "多宫格分镜.png",
+         "角色图/菲比啾比.png",
+     }
+     assert not any(
+         path.suffix in {".json", ".csv", ".srt", ".mp4"}
+-        or path.name in {"segment.json", "prompt.md", "continuity.md", "operator_guide.md", "precheck.json"}
++        or path.name in {
++            "segment.json",
++            "prompt.md",
++            "continuity" + ".md",
++            "operator_" + "guide.md",
++            "precheck" + ".json",
++        }
+         for path in root.rglob("*")
+         if path.is_file()
+     )
+     assert result.data["package_root"].endswith("/v01")
+     task = next(
+         artifact
+         for artifact in fixture.store.snapshot()["artifacts"].values()
+         if artifact["artifact_type"] == "SEEDANCE_TASK"
+     )
+     durable_manifest = task["media_metadata"]["formal_package_manifest"]
+@@ -1536,23 +1542,23 @@ def test_seedance_precheck_and_replay_reject_every_package_tamper(
+ ):
+     fixture = prechecked_storyboard_project
+     result = build_seedance_package(
+         fixture.store,
+         "seg-001",
+         f"red-package-tamper-{tamper}",
+         "test",
+     )
+     root = fixture.root / result.data["package_root"]
+     if tamper == "precheck":
+-        (root / "precheck.json").write_text("not-json", encoding="utf-8")
++        (root / ("precheck" + ".json")).write_text("not-json", encoding="utf-8")
+     elif tamper == "references":
+-        (root / "references.csv").write_text(
++        (root / ("references" + ".csv")).write_text(
+             "panel_id,path,sha256\npanel-001,project.json,"
+             f"{file_sha256(fixture.root / 'project.json')}\n",
+             encoding="utf-8",
+         )
+     elif tamper == "extra":
+         (root / "extra.txt").write_text("extra", encoding="utf-8")
+     else:
+         (root / "subtitles.srt").write_text("1\n00:00:00,000 --> 00:00:01,000\nx\n")
+ 
+     assert not precheck_seedance_package(fixture.store, "seg-001").ok

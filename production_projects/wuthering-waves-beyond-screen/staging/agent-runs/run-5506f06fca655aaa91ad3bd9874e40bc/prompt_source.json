@@ -1,0 +1,13 @@
+{
+  "schema_version": "3.0",
+  "segment_id": "seg-005",
+  "duration_seconds": 10.0,
+  "scene": "16:9，玩家第一视角的真实卧室，书桌、床、台灯和窗外虚焦城市灯色保持在同一空间，床上方裂缝轻微脉动，玩家不露脸，仅在需要时露出手部。",
+  "atmosphere_and_quality": {"style_core": "高品质二转三动漫游戏CG与真实卧室环境融合，原生音画一体", "visual_tone": "陌生空间被理解后的新奇、恍然与轻微调笑", "color_and_lighting": "暖台灯与窗外冷色虚焦灯光交织，裂缝投下克制的粉蓝边光"},
+  "characters": [{"name": "达妮娅", "visual_asset_id": "artifact-29a78965fd6f5a689d92c455a271f64f", "fixed_traits": ["二转三高品质动漫游戏CG形态，禁止转为真人或真人Cosplay", "粉色长发并在卷曲发梢过渡为淡紫与冰蓝色，头顶有环形呆毛", "蓝紫色眼睛、黑色细发箍与蓝色金属发饰，面部比例保持日系游戏角色特征", "白色分层束身礼裙、黑色金纹荷叶短裙与深蓝星空纹内衬", "粉色分离袖和带星形镂空及流苏的长款不对称外摆", "鲜红手套、金色链饰与黑色小玩偶配件、黑色蝴蝶结系带鞋", "温柔而自信的神态与纤细优雅的整体轮廓"]}],
+  "shots": [
+    {"shot_number": 1, "panel_id": "preflight-beat-001", "start_seconds": 0.0, "end_seconds": 6.0, "shot_size": "中景至近中景", "composition": "第一视角从书桌与床之间小幅随达妮娅环顾，床、台灯和窗外灯色依次进入画面", "camera": "平稳小幅跟随转动", "beats": [{"kind": "action", "character": "达妮娅", "description": "离开显示器旁，依次打量床铺、亮着的台灯与窗外陌生城市的虚焦灯色。", "information_point_ids": ["preflight-beat-001-info-01", "preflight-beat-001-info-02", "preflight-beat-001-info-03"]}, {"kind": "reaction", "character": "达妮娅", "description": "她回望镜头，神情由新奇变为恍然。", "information_point_ids": ["preflight-beat-001-info-04"]}, {"kind": "dialogue", "speaker": "达妮娅", "tone": "从新奇观察转为恍然，目光最终落回漂泊者", "text": "所以这里才是漂泊者的故乡？难怪和我知道的地方完全不一样。", "information_point_ids": ["preflight-beat-001-info-04"]}]},
+    {"shot_number": 2, "panel_id": "preflight-beat-002", "start_seconds": 6.0, "end_seconds": 7.0, "shot_size": "近中景", "composition": "达妮娅转回镜头，床上方裂缝仍在后景轻微脉动", "camera": "停稳后轻推", "beats": [{"kind": "reaction", "character": "达妮娅", "description": "想起穿越前听见的开场话，微眯眼并露出带审视的笑意，注意力重新锁定漂泊者。", "information_point_ids": ["preflight-beat-002-info-01", "preflight-beat-002-info-02"]}]},
+    {"shot_number": 3, "panel_id": "preflight-beat-003", "start_seconds": 7.0, "end_seconds": 10.0, "shot_size": "达妮娅近中景，玩家手部前景", "composition": "第一视角面对达妮娅，画面下方仅露出玩家开始蜷起的手指", "camera": "保持稳定等待反应", "beats": [{"kind": "dialogue", "speaker": "达妮娅", "tone": "微眯眼，带笑审视，问完等待回答", "text": "‘终于抽到我’是什么意思？", "information_point_ids": ["preflight-beat-003-info-01"]}, {"kind": "reaction", "description": "玩家画面下方的手指因被追问而尴尬蜷起，达妮娅保持笑意等待。", "information_point_ids": ["preflight-beat-003-info-02"]}]}
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "schema_version": "3.0",
+  "segment_id": "B1",
+  "duration_seconds": 15.0,
+  "scene": "16:9横屏真人电影写实的现代拳馆，安全连续徒手近战；稳定电影灯光，红方保持在画面左侧、蓝方保持在画面右侧，两人全身与赤脚始终同框，双方无可见伤害",
+  "atmosphere_and_quality": {
+    "style_core": "真人电影写实拳馆动作预演，安全、克制、连续的徒手近战",
+    "visual_tone": "真实运动质感，稳定平视中全景连续跟拍，动作清楚连贯，人体结构与角色身份稳定",
+    "color_and_lighting": "稳定电影灯光，自然中性色，清晰层次与真实肤色"
+  },
+  "characters": [
+    {
+      "name": "红方",
+      "visual_asset_id": "artifact-935c1a42d610535cbec81664ea28a322",
+      "fixed_traits": [
+        "约30岁的成年虚构男性，人物身份、五官与年龄感四段保持一致",
+        "较矮壮的爆发型力量选手，宽肩、厚躯干、粗壮四肢",
+        "温暖中等肤色，方形脸，黑色极短寸发",
+        "暗绯红无袖压缩上衣",
+        "黑色格斗短裤，带低调暗红拼片",
+        "红色手绑带，赤脚",
+        "沉稳、克制、具有压迫感"
+      ]
+    },
+    {
+      "name": "蓝方",
+      "visual_asset_id": "artifact-a44bcdd63e7b5fc79a60cc2a3cacd5c2",
+      "fixed_traits": [
+        "约28岁的成年虚构男性，人物身份、五官与年龄感四段保持一致",
+        "明显更高、更精瘦的灵活反击型选手，长臂长腿",
+        "深棕肤色，高颧骨，短而紧密的黑色卷发",
+        "深海军蓝短袖压缩上衣",
+        "石板灰格斗短裤，带低调暗蓝拼片",
+        "蓝色手绑带，赤脚",
+        "冷静、警觉、敏捷"
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "shot_number": 1,
+      "panel_id": "preflight-beat-001",
+      "start_seconds": 0.0,
+      "end_seconds": 1.5,
+      "shot_size": "稳定平视中全景",
+      "composition": "16:9横向构图，红方居左、蓝方居右，两人全身与双脚始终同框",
+      "camera": "稳定平视中全景连续跟拍，沿刺拳试探方向平滑横移并在必要时轻微前后补位；始终保持双人全身与双脚同框及开场左右关系，不切镜、不跳轴、不甩镜、不变焦、不遮挡关键接触",
+      "beats": [
+        {"kind": "action", "character": "红方", "description": "以刺拳试探", "information_point_ids": ["preflight-beat-001-info-01"]},
+        {"kind": "sound", "description": "刺拳带出短促破风声", "information_point_ids": ["preflight-beat-001-info-01"]},
+        {"kind": "reaction", "character": "蓝方", "description": "后仰闪避", "information_point_ids": ["preflight-beat-001-info-02"]}
+      ]
+    },
+    {
+      "shot_number": 2,
+      "panel_id": "preflight-beat-002",
+      "start_seconds": 1.5,
+      "end_seconds": 3.0,
+      "shot_size": "稳定平视中全景",
+      "composition": "16:9横向构图，红方居左、蓝方居右，两人全身与双脚始终同框",
+      "camera": "稳定平视中全景连续跟拍，沿右直拳与外侧拨挡方向平滑横移并在必要时轻微前后补位；始终保持双人全身与双脚同框及开场左右关系，不切镜、不跳轴、不甩镜、不变焦、不遮挡拨挡接触",
+      "beats": [
+        {"kind": "action", "character": "红方", "description": "接右直拳", "information_point_ids": ["preflight-beat-002-info-01"]},
+        {"kind": "reaction", "character": "蓝方", "description": "向外侧拨挡", "information_point_ids": ["preflight-beat-002-info-02"]},
+        {"kind": "sound", "description": "拨挡接触发出短促轻响", "information_point_ids": ["preflight-beat-002-info-02"]}
+      ]
+    },
+    {
+      "shot_number": 3,
+      "panel_id": "preflight-beat-003",
+      "start_seconds": 3.0,
+      "end_seconds": 4.5,
+      "shot_size": "稳定平视中全景",
+      "composition": "16:9横向构图，红方居左、蓝方居右，两人全身与双脚始终同框",
+      "camera": "稳定平视中全景连续跟拍，随攻守转换沿左勾拳方向平滑横移并在必要时轻微前后补位；始终保持双人全身与双脚同框及开场左右关系，不切镜、不跳轴、不甩镜、不变焦、不遮挡格挡接触",
+      "beats": [
+        {"kind": "action", "character": "蓝方", "description": "以左勾拳反击", "information_point_ids": ["preflight-beat-003-info-01"]},
+        {"kind": "reaction", "character": "红方", "description": "抬臂格挡", "information_point_ids": ["preflight-beat-003-info-02"]},
+        {"kind": "sound", "description": "勾拳与格挡手臂接触发出受控闷响", "information_point_ids": ["preflight-beat-003-info-02"]}
+      ]
+    },
+    {
+      "shot_number": 4,
+      "panel_id": "preflight-beat-004",
+      "start_seconds": 4.5,
+      "end_seconds": 6.0,
+      "shot_size": "稳定平视中全景",
+      "composition": "16:9横向构图，红方居左、蓝方居右，两人全身与双脚始终同框",
+      "camera": "稳定平视中全景连续跟拍，沿低扫与提膝防守方向平滑横移并在必要时轻微前后补位；始终保持双人全身与双脚同框及开场左右关系，不切镜、不跳轴、不甩镜、不变焦、不遮挡低位接触",
+      "beats": [
+        {"kind": "action", "character": "蓝方", "description": "发出低扫腿", "information_point_ids": ["preflight-beat-004-info-01"]},
+        {"kind": "reaction", "character": "红方", "description": "提膝防守", "information_point_ids": ["preflight-beat-004-info-02"]},
+        {"kind": "sound", "description": "低扫与提膝防守接触发出克制闷响", "information_point_ids": ["preflight-beat-004-info-02"]}
+      ]
+    },
+    {
+      "shot_number": 5,
+      "panel_id": "preflight-beat-005",
+      "start_seconds": 6.0,
+      "end_seconds": 8.0,
+      "shot_size": "稳定平视中全景",
+      "composition": "16:9横向构图，红方居左、蓝方居右，两人全身与双脚始终同框",
+      "camera": "稳定平视中全景连续跟拍，沿前踢与蓝方后退方向平滑横移，并随双方距离拉开轻微缓慢后退补位；始终保持双人全身与双脚同框及开场左右关系，不切镜、不跳轴、不甩镜、不变焦、不遮挡前踢",
+      "beats": [
+        {"kind": "action", "character": "红方", "description": "防守腿落脚站稳", "information_point_ids": ["preflight-beat-005-info-01"]},
+        {"kind": "sound", "description": "赤脚落在拳馆垫面发出轻闷声", "information_point_ids": ["preflight-beat-005-info-01"]},
+        {"kind": "action", "character": "红方", "description": "换腿前踢", "information_point_ids": ["preflight-beat-005-info-02"]},
+        {"kind": "reaction", "character": "蓝方", "description": "被前踢逼退", "information_point_ids": ["preflight-beat-005-info-03"]},
+        {"kind": "sound", "description": "蓝方后退的赤脚脚步连续擦过垫面", "information_point_ids": ["preflight-beat-005-info-03"]}
+      ]
+    },
+    {
+      "shot_number": 6,
+      "panel_id": "preflight-beat-006",
+      "start_seconds": 8.0,
+      "end_seconds": 9.5,
+      "shot_size": "稳定平视中全景",
+      "composition": "16:9横向构图，红方居左、蓝方居右，两人全身与双脚始终同框",
+      "camera": "稳定平视中全景连续跟拍，沿红方追击方向平滑横移，并随双方距离缩短轻微缓慢靠近补位；始终保持双人全身与双脚同框及开场左右关系，不切镜、不跳轴、不甩镜、不变焦、不遮挡摆拳与下潜",
+      "beats": [
+        {"kind": "action", "character": "红方", "description": "向前追击", "information_point_ids": ["preflight-beat-006-info-01"]},
+        {"kind": "action", "character": "红方", "description": "打出摆拳", "information_point_ids": ["preflight-beat-006-info-02"]},
+        {"kind": "sound", "description": "摆拳划过空气发出破风声", "information_point_ids": ["preflight-beat-006-info-02"]},
+        {"kind": "reaction", "character": "蓝方", "description": "下潜躲过摆拳", "information_point_ids": ["preflight-beat-006-info-03"]}
+      ]
+    },
+    {
+      "shot_number": 7,
+      "panel_id": "preflight-beat-007",
+      "start_seconds": 9.5,
+      "end_seconds": 11.0,
+      "shot_size": "稳定平视中全景",
+      "composition": "16:9横向构图，红方居左、蓝方居右，两人全身与双脚始终同框",
+      "camera": "稳定平视中全景连续跟拍，沿蓝方起身反击与红方外侧步方向平滑横移并在必要时轻微前后补位；始终保持双人全身与双脚同框及开场左右关系，不切镜、不跳轴、不甩镜、不变焦、不遮挡身体勾拳",
+      "beats": [
+        {"kind": "action", "character": "蓝方", "description": "从下潜姿态起身", "information_point_ids": ["preflight-beat-007-info-01"]},
+        {"kind": "action", "character": "蓝方", "description": "接身体勾拳", "information_point_ids": ["preflight-beat-007-info-02"]},
+        {"kind": "reaction", "character": "红方", "description": "向外侧步并转开躯干卸力", "information_point_ids": ["preflight-beat-007-info-03"]},
+        {"kind": "sound", "description": "红方侧步的赤脚在垫面发出短促摩擦声", "information_point_ids": ["preflight-beat-007-info-03"]}
+      ]
+    },
+    {
+      "shot_number": 8,
+      "panel_id": "preflight-beat-008",
+      "start_seconds": 11.0,
+      "end_seconds": 13.0,
+      "shot_size": "稳定平视中全景",
+      "composition": "16:9横向构图，红方居左、蓝方居右，两人全身与双脚始终同框",
+      "camera": "稳定平视中全景连续跟拍，先沿侧步方向平滑横移，随红方转身肘仅作小幅弧绕并在必要时轻微前后补位；始终保持双人全身与双脚同框及开场左右关系，不切镜、不跳轴、不甩镜、不变焦、不遮挡关键接触",
+      "beats": [
+        {"kind": "action", "character": "红方", "description": "承接侧步转身送肘", "information_point_ids": ["preflight-beat-008-info-01"]},
+        {"kind": "reaction", "character": "蓝方", "description": "合拢双臂格挡", "information_point_ids": ["preflight-beat-008-info-02"]},
+        {"kind": "event", "description": "红方肘击受控停在蓝方格挡处", "information_point_ids": ["preflight-beat-008-info-03"]},
+        {"kind": "sound", "description": "肘臂在护架处接触发出克制闷响", "information_point_ids": ["preflight-beat-008-info-03"]}
+      ]
+    },
+    {
+      "shot_number": 9,
+      "panel_id": "preflight-beat-009",
+      "start_seconds": 13.0,
+      "end_seconds": 15.0,
+      "shot_size": "稳定平视中全景",
+      "composition": "16:9横向构图，红方居左、蓝方居右，两人全身与双脚始终同框",
+      "camera": "稳定平视中全景连续跟拍，随双方拉开缓慢后退并平滑横移回到开场中全景；始终保持双人全身与双脚同框及开场左右关系，不切镜、不跳轴、不甩镜、不变焦、不遮挡关键接触",
+      "beats": [
+        {"kind": "action", "description": "两人迅速拉开距离", "information_point_ids": ["preflight-beat-009-info-01"]},
+        {"kind": "sound", "description": "双方退步的赤脚脚步落在垫面发出连续轻响", "information_point_ids": ["preflight-beat-009-info-01"]},
+        {"kind": "action", "description": "双方双手恢复护架并稳定重心", "information_point_ids": ["preflight-beat-009-info-02"]},
+        {"kind": "event", "description": "双方重新建立与开场方向一致的对峙架势", "information_point_ids": ["preflight-beat-009-info-03"]}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,311 @@
+{
+  "panels": [
+    {
+      "action": "达妮娅把重心从坠落侧躺转为稳定支撑，警觉扫视墙面、灯与窗；床垫最后一次轻微回弹后停止。",
+      "camera_intent": "保持上一段站姿第一视角与空间轴线，用达妮娅视线扫动和床垫停止余震完成坠落后的状态稳定。",
+      "character_positions": "达妮娅下半身仍在床上，一只红手套压床稳住上身，目光避开镜头扫向卧室；玩家只露一只僵住的手和局部前臂。",
+      "composition": "16:9 站姿第一视角延续上一段末帧；玩家抬手位于下方前景，达妮娅在右侧褶皱床面半撑，左侧桌与失真显示器、床上方裂缝均保留。",
+      "continuity_state": "入口承接玩家抬手、达妮娅半撑、床品褶皱与开启裂缝；出口为她已在床沿撑稳并观察陌生房间，尚未认出玩家。",
+      "expression": "达妮娅谨慎、困惑且警觉，尚未认出漂泊者；玩家以僵住的张手姿势表现震惊。",
+      "image_artifact_id": "artifact-2294ba7632925261879af0fde9a93b8d",
+      "image_path": "panels/panel_001.v01.png",
+      "image_sha256": "be331019851df3fe5c9e588d333603d3310d46f15faf3961fb7079520cbb1f21",
+      "panel_id": "panel-001",
+      "sequence_index": 1,
+      "story_beat": "达妮娅撑起上身警觉扫视写实卧室，床垫余震渐止；玩家挡在身前的手仍僵着。",
+      "temporal_plan": {
+        "end_seconds": 1.5,
+        "information_points": [
+          {
+            "audio_visual_link": "手套压床和床垫轻响与可见支撑动作同步。",
+            "causal_link": "坠落结束后她需要恢复平衡，因此以床垫为支点改变姿态。",
+            "end_seconds": 0.5,
+            "information_point_id": "seg003-ip-001",
+            "phase": "setup",
+            "progress_state": {
+              "direction_changes": false,
+              "distance_changes": false,
+              "movement_continues": false,
+              "object_state_changes": true,
+              "obstacle_changes": true,
+              "posture_changes": true,
+              "relationship_changes": false
+            },
+            "start_seconds": 0.0,
+            "visible_change": "达妮娅把红手套压入床面，将肩背从半倒状态撑到可控高度。"
+          },
+          {
+            "audio_visual_link": "衣发轻响随头肩转动发生，裂缝低鸣由画面内开启裂缝持续提供。",
+            "causal_link": "身体稳定使她能够核对未知空间，注意目标从自身平衡转向房间。",
+            "end_seconds": 1.0,
+            "information_point_id": "seg003-ip-002",
+            "phase": "result",
+            "progress_state": {
+              "direction_changes": true,
+              "distance_changes": false,
+              "movement_continues": false,
+              "object_state_changes": false,
+              "obstacle_changes": false,
+              "posture_changes": true,
+              "relationship_changes": true
+            },
+            "start_seconds": 0.5,
+            "visible_change": "她稳住上身后把视线依次扫向墙面、灯与窗，确认周围不是熟悉环境。"
+          },
+          {
+            "audio_visual_link": "床架最后轻响与可见回弹停止同步，随后只余裂缝低鸣。",
+            "causal_link": "冲击能量耗尽后柔性物与床垫恢复静止，双方警觉状态保持。",
+            "end_seconds": 1.5,
+            "information_point_id": "seg003-ip-003",
+            "phase": "exit",
+            "progress_state": {
+              "direction_changes": false,
+              "distance_changes": false,
+              "movement_continues": false,
+              "object_state_changes": true,
+              "obstacle_changes": false,
+              "posture_changes": false,
+              "relationship_changes": false
+            },
+            "start_seconds": 1.0,
+            "visible_change": "床垫余震完全停止，发梢、外摆和流苏落稳；玩家挡在身前的手仍未放下。"
+          }
+        ],
+        "intentional_hold": null,
+        "result_information_point_id": "seg003-ip-002",
+        "start_seconds": 0.0
+      },
+      "visual_asset_hashes": [
+        "20799cbcad21be79453e913a7b85442af78aed7a19eadbba892a52d25bc7341f",
+        "26c7ea1059a4ea46e826f8019d3c73f105e62cff0d83d26d3468db7b929b5205",
+        "e2a576a2543274427eaa914f387d14708e1b50ec6701db3998fa727f40efd6af"
+      ]
+    },
+    {
+      "action": "达妮娅循声看清镜头后的漂泊者，警觉瞬间转为惊喜，前倾确认身份并急切连续询问地点与是否回到索拉里斯。",
+      "camera_intent": "不切反打，以直接对视、略抬红手套和前倾距离变化承载相认及连续发问。",
+      "character_positions": "达妮娅仍在床上由一手支撑，另一只红手套朝玩家轻抬；玩家仅露挡在身前的手，双方视线在镜头轴线上相接。",
+      "composition": "16:9 同一站姿第一视角；达妮娅在床上近中景直接对视镜头，一只红手套略向玩家抬起，玩家抬手仍在前景，裂缝和左侧桌屏维持空间锚点。",
+      "continuity_state": "达妮娅从观察房间转为确认玩家是漂泊者；仍留在床上，裂缝开启、床褶皱与玩家抬手均保持。",
+      "expression": "达妮娅眼睛明显睁亮、眉峰抬起、嘴角带惊喜并在说话；情绪真诚急切而非调笑。",
+      "image_artifact_id": "artifact-7cbe3d3ad68853a5b902e35f6c00d158",
+      "image_path": "panels/panel_002.v02.png",
+      "image_sha256": "47a11a5fffc3c6c404b29b9ca21fa470386f1509fad09a2009b256eeac07a7bc",
+      "panel_id": "panel-002",
+      "sequence_index": 2,
+      "story_beat": "她循声看清镜头后的漂泊者，警觉立刻变为惊喜，直接确认身份并连续询问地点与是否回到索拉里斯。",
+      "temporal_plan": {
+        "end_seconds": 8.5,
+        "information_points": [
+          {
+            "audio_visual_link": "画外玩家余音具有可见转头反应，衣发声对应她的头肩转向。",
+            "causal_link": "玩家刚叫出她的名字形成明确声源，她循声完成身份核对。",
+            "end_seconds": 3.5,
+            "information_point_id": "seg003-ip-004",
+            "phase": "setup",
+            "progress_state": {
+              "direction_changes": true,
+              "distance_changes": false,
+              "movement_continues": false,
+              "object_state_changes": false,
+              "obstacle_changes": false,
+              "posture_changes": true,
+              "relationship_changes": true
+            },
+            "start_seconds": 1.5,
+            "visible_change": "达妮娅循玩家声音把头与视线从房间扫视方向转回镜头，并看清镜头后的漂泊者。"
+          },
+          {
+            "audio_visual_link": "“漂泊者！真的是你”与眼神变亮、前倾及抬手同步。",
+            "causal_link": "熟悉身份取代未知威胁判断，因此她缩短关系距离并主动确认。",
+            "end_seconds": 6.0,
+            "information_point_id": "seg003-ip-005",
+            "phase": "result",
+            "progress_state": {
+              "direction_changes": false,
+              "distance_changes": true,
+              "movement_continues": false,
+              "object_state_changes": false,
+              "obstacle_changes": false,
+              "posture_changes": true,
+              "relationship_changes": true
+            },
+            "start_seconds": 3.5,
+            "visible_change": "确认漂泊者后，她的警觉表情立即打开为惊喜，身体略向前倾并抬起一只红手套直接确认身份。"
+          },
+          {
+            "audio_visual_link": "三连问由她可见口型、呼吸和轻抬手势支撑；裂缝低鸣仍来自画面内通道。",
+            "causal_link": "相认消除戒备却没有消除环境疑问，确认身份自然转为急切三连问。",
+            "end_seconds": 8.5,
+            "information_point_id": "seg003-ip-006",
+            "phase": "exit",
+            "progress_state": {
+              "direction_changes": false,
+              "distance_changes": false,
+              "movement_continues": false,
+              "object_state_changes": false,
+              "obstacle_changes": false,
+              "posture_changes": false,
+              "relationship_changes": true
+            },
+            "start_seconds": 6.0,
+            "visible_change": "她保持对视和前倾，连续询问玩家为何在此、这里是哪儿以及是否回到索拉里斯。"
+          }
+        ],
+        "intentional_hold": null,
+        "result_information_point_id": "seg003-ip-005",
+        "start_seconds": 1.5
+      },
+      "visual_asset_hashes": [
+        "20799cbcad21be79453e913a7b85442af78aed7a19eadbba892a52d25bc7341f",
+        "26c7ea1059a4ea46e826f8019d3c73f105e62cff0d83d26d3468db7b929b5205",
+        "e2a576a2543274427eaa914f387d14708e1b50ec6701db3998fa727f40efd6af"
+      ]
+    },
+    {
+      "action": "玩家缓半拍后说明这里是自己的世界，手掌随镇定下移并放松；达妮娅收回前伸手势，安静注视并消化回答。",
+      "camera_intent": "用玩家手部高度和张力变化呈现情绪回落，并让达妮娅的静止聆听成为回答的可见受体。",
+      "character_positions": "达妮娅稳在床沿面向镜头，双手回到床面与身侧；玩家只露一只放低的手和局部前臂。",
+      "composition": "16:9 站姿第一视角不变；达妮娅在右侧床上专注听取回答，玩家手从中央防御位置降至下方并转为半开放解释手势，左侧桌屏与上方裂缝均可见。",
+      "continuity_state": "玩家已说清这里是自己的世界并稍微放低手；达妮娅仍在床沿面对玩家，尚未转向显示器；裂缝稳定脉动。",
+      "expression": "达妮娅由惊喜急切转为专注、略带困惑的聆听；玩家情绪由震惊转为努力镇定。",
+      "image_artifact_id": "artifact-9a2dc618e6bc5d029ee63a7ef34a1834",
+      "image_path": "panels/panel_003.v03.png",
+      "image_sha256": "ea7a2c0e3443a0117d573ef86fb74719a959558f2143bd9767019d4934a227ac",
+      "panel_id": "panel-003",
+      "sequence_index": 3,
+      "story_beat": "玩家盯着她缓了半拍才回答这里是自己的世界，挡在身前的手随镇定稍微放低。",
+      "temporal_plan": {
+        "end_seconds": 12.0,
+        "information_points": [
+          {
+            "audio_visual_link": "短暂停顿由双方可见静止和手部下移承接，衣袖轻响来自手势变化。",
+            "causal_link": "面对真实出现的达妮娅，玩家需要从震惊切换到解释，因此先缓冲并放松姿态。",
+            "end_seconds": 10.5,
+            "information_point_id": "seg003-ip-007",
+            "phase": "development",
+            "progress_state": {
+              "direction_changes": true,
+              "distance_changes": false,
+              "movement_continues": false,
+              "object_state_changes": false,
+              "obstacle_changes": false,
+              "posture_changes": true,
+              "relationship_changes": true
+            },
+            "start_seconds": 8.5,
+            "visible_change": "玩家在回答前停住半拍，挡在身前的手由僵直防御开始向下移动，达妮娅收回前伸手势专注等待。"
+          },
+          {
+            "audio_visual_link": "“这里是我的世界”与手掌放松落位同步，达妮娅保持注视形成明确听觉受体。",
+            "causal_link": "短暂停顿结束后玩家组织出核心解释，明确改变达妮娅对环境归属的判断。",
+            "end_seconds": 11.0,
+            "information_point_id": "seg003-ip-007b",
+            "phase": "result",
+            "progress_state": {
+              "direction_changes": false,
+              "distance_changes": false,
+              "movement_continues": false,
+              "object_state_changes": false,
+              "obstacle_changes": false,
+              "posture_changes": true,
+              "relationship_changes": true
+            },
+            "start_seconds": 10.5,
+            "visible_change": "玩家以放松的半开放手势明确说出这里是自己的世界。"
+          },
+          {
+            "audio_visual_link": "台词结束后的安静由玩家手势停稳和达妮娅可见的眼神收束承接。",
+            "causal_link": "世界归属被明确说明后，达妮娅从等待回答转入理解新信息。",
+            "end_seconds": 12.0,
+            "information_point_id": "seg003-ip-008",
+            "phase": "exit",
+            "progress_state": {
+              "direction_changes": false,
+              "distance_changes": false,
+              "movement_continues": false,
+              "object_state_changes": true,
+              "obstacle_changes": false,
+              "posture_changes": true,
+              "relationship_changes": true
+            },
+            "start_seconds": 11.0,
+            "visible_change": "回答落下后玩家的手稳定在低位，达妮娅闭口消化信息并显出思索困惑。"
+          }
+        ],
+        "intentional_hold": null,
+        "result_information_point_id": "seg003-ip-007b",
+        "start_seconds": 8.5
+      },
+      "visual_asset_hashes": [
+        "20799cbcad21be79453e913a7b85442af78aed7a19eadbba892a52d25bc7341f",
+        "26c7ea1059a4ea46e826f8019d3c73f105e62cff0d83d26d3468db7b929b5205",
+        "e2a576a2543274427eaa914f387d14708e1b50ec6701db3998fa727f40efd6af"
+      ]
+    },
+    {
+      "action": "达妮娅消化“我的世界”时被显示器微光捕捉余光，先转眼，再带动头肩与上身朝左侧书桌重新定向。",
+      "camera_intent": "用同一构图内的视线转移和身体朝向变化完成下一段引子，不让她提前走向桌边或指屏。",
+      "character_positions": "达妮娅一只红手套仍撑在褶皱床面，另一手靠近腿侧；身体未离床，只把视线、头与肩转向左侧书桌；玩家只露低位手部。",
+      "composition": "16:9 同一站姿第一视角；玩家放低的手留在下方，达妮娅仍位于右侧床沿但头、眼与肩线转向左侧发光显示器，裂缝在她上方继续脉动。",
+      "continuity_state": "出口：玩家站立且手已稍放低；达妮娅稳在床沿、已认出漂泊者并转向左侧显示器；床褶皱与开启裂缝保留。",
+      "expression": "达妮娅由困惑思索转为被新线索吸引的专注好奇，尚未形成对屏中自己的误解。",
+      "image_artifact_id": "artifact-bf4264437e0d508ca326f8aecbeceb1a",
+      "image_path": "panels/panel_004.v04.png",
+      "image_sha256": "04318335de9246383a044fc308d7f8f628a3c7c82a716d811f6e5a6a33cf909f",
+      "panel_id": "panel-004",
+      "sequence_index": 4,
+      "story_beat": "达妮娅消化回答时被左侧显示器微光吸引，视线和身体方向从床边转向书桌。",
+      "temporal_plan": {
+        "end_seconds": 13.0,
+        "information_points": [
+          {
+            "audio_visual_link": "显示器轻微电子噪声与屏幕可见亮度变化同步，并触发她的眼神偏移。",
+            "causal_link": "玩家回答后的思考空隙让新的可见光源进入她的注意范围。",
+            "end_seconds": 12.5,
+            "information_point_id": "seg003-ip-009",
+            "phase": "development",
+            "progress_state": {
+              "direction_changes": true,
+              "distance_changes": false,
+              "movement_continues": false,
+              "object_state_changes": true,
+              "obstacle_changes": false,
+              "posture_changes": false,
+              "relationship_changes": true
+            },
+            "start_seconds": 12.0,
+            "visible_change": "显示器的不可读粉蓝微光增强少许，达妮娅先以余光捕捉到左侧亮度变化。"
+          },
+          {
+            "audio_visual_link": "衣袖与发丝轻响对应可见头肩转动，显示器电子声保持画面内因果。",
+            "causal_link": "显示器微光成为新的注意目标，视线锁定自然带动身体重新定向。",
+            "end_seconds": 13.0,
+            "information_point_id": "seg003-ip-010",
+            "phase": "result",
+            "progress_state": {
+              "direction_changes": true,
+              "distance_changes": false,
+              "movement_continues": false,
+              "object_state_changes": false,
+              "obstacle_changes": false,
+              "posture_changes": true,
+              "relationship_changes": true
+            },
+            "start_seconds": 12.5,
+            "visible_change": "她的眼神偏移带动头、肩与上身朝左侧书桌转向，同时保持一手撑床。"
+          }
+        ],
+        "intentional_hold": null,
+        "result_information_point_id": "seg003-ip-010",
+        "start_seconds": 12.0
+      },
+      "visual_asset_hashes": [
+        "20799cbcad21be79453e913a7b85442af78aed7a19eadbba892a52d25bc7341f",
+        "26c7ea1059a4ea46e826f8019d3c73f105e62cff0d83d26d3468db7b929b5205",
+        "e2a576a2543274427eaa914f387d14708e1b50ec6701db3998fa727f40efd6af"
+      ]
+    }
+  ],
+  "segment_id": "seg-003"
+}

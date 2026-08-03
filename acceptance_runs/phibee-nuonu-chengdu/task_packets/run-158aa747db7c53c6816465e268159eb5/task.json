@@ -1,0 +1,163 @@
+{
+  "allowed_input_paths": [
+    "episodes/ep001/02_segments/segments.v01.json",
+    "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png",
+    "episodes/ep001/03_visual_assets/assets/kuanzhai-location.v03.png",
+    "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png",
+    "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png",
+    "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png",
+    "episodes/ep001/03_visual_assets/visual_catalog.v01.json"
+  ],
+  "allowed_output_root": "staging/agent-runs/run-158aa747db7c53c6816465e268159eb5",
+  "created_at": "2026-07-27T13:35:50+00:00",
+  "locked_input_artifact_ids": {
+    "episodes/ep001/02_segments/segments.v01.json": "artifact-9c6ba54e345a5814a08e32ac386e98ea",
+    "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png": "artifact-68942853238d5ba4a8e4a215f557d580",
+    "episodes/ep001/03_visual_assets/assets/kuanzhai-location.v03.png": "artifact-01a80079a2b45b47b4d9df3269c28432",
+    "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png": "artifact-eb50fc2b59535532b0ec2d74a088ffe8",
+    "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png": "artifact-a75c48b7e8d8591fa02298d4e707b045",
+    "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png": "artifact-fd1e6d9c05005c9aabcb258792f20bf2",
+    "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "artifact-f3a361887c5855f2bba35ca983899e6a"
+  },
+  "locked_input_hashes": {
+    "episodes/ep001/02_segments/segments.v01.json": "5bbe05c8f38094019bcc697ec973d0ab117d4c296925a0c3400246657f31b659",
+    "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png": "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+    "episodes/ep001/03_visual_assets/assets/kuanzhai-location.v03.png": "95bcf19339334dd36172aa438eebd098f260a34139eb59b9304dbeaf3f0f9fe9",
+    "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png": "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+    "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png": "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+    "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png": "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b",
+    "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "02c4271e30867c0f4cec51d595584a492ddb9e62619b5150a2729e61ab8798ab"
+  },
+  "output_contract": {
+    "contact_sheet.png": {
+      "constraints": "show every ordered panel exactly once; no captions, text, logo or watermark",
+      "type": "png"
+    },
+    "panels": {
+      "constraints": "one final sequential story beat per image; no candidate variants, captions, text, logo or watermark",
+      "exact_count_source": "segment.panel_count",
+      "filename_pattern": "panels/panel_NNN.png",
+      "type": "png_sequence"
+    },
+    "storyboard.json": {
+      "constraints": {
+        "candidate_label": "forbidden",
+        "image_path": "must exactly map to ordered panel_NNN.png",
+        "segment_id": "must exactly equal task scope id",
+        "sequence_index": "consecutive integers starting at 1",
+        "story_beat": "must exactly equal segment.story_beats at the same index",
+        "visual_asset_hashes": "non-empty subset of hashes from locked approved VISUAL_ASSET inputs"
+      },
+      "required_panel_fields": [
+        "panel_id",
+        "sequence_index",
+        "story_beat",
+        "composition",
+        "character_positions",
+        "action",
+        "expression",
+        "camera_intent",
+        "continuity_state",
+        "visual_asset_hashes",
+        "image_path"
+      ],
+      "required_root_fields": [
+        "segment_id",
+        "panels"
+      ],
+      "type": "object"
+    }
+  },
+  "parent_episode_id": "ep001",
+  "required_output_globs": [
+    "panels/panel_*.png"
+  ],
+  "required_outputs": [
+    "storyboard.json",
+    "contact_sheet.png"
+  ],
+  "required_tool": "imagegen_or_manual_import",
+  "role": "storyboard_designer",
+  "run_id": "run-158aa747db7c53c6816465e268159eb5",
+  "scope": {
+    "id": "ep001-s03",
+    "type": "segment"
+  },
+  "segment": {
+    "active_approved_video_artifact_id": null,
+    "active_raw_video_artifact_id": null,
+    "active_seedance_task_artifact_id": null,
+    "active_storyboard_artifact_id": null,
+    "audio_intent": {
+      "action_sound": [
+        "石面脚步",
+        "门轴",
+        "竹椅轻吱",
+        "盖碗盖瓷响"
+      ],
+      "allowed_character_vocalizations": {
+        "nuonu": [
+          "糯糯"
+        ],
+        "phibee": [
+          "菲比啾比"
+        ]
+      },
+      "environment_sound": [
+        "院落穿堂风",
+        "远处巷中模糊人声",
+        "树叶轻响"
+      ],
+      "generated_background_music": false,
+      "narration": false,
+      "prohibited_sound": [
+        "额外对白",
+        "文字提示音"
+      ],
+      "subtitles": false
+    },
+    "character_asset_ids": [
+      "phibee-character",
+      "nuonu-character",
+      "duo-composite-style"
+    ],
+    "current_phase": "PLANNED",
+    "dialogue_intent": {
+      "allowed_vocalizations": {
+        "nuonu": [
+          "糯糯"
+        ],
+        "phibee": [
+          "菲比啾比"
+        ]
+      },
+      "no_other_dialogue": true,
+      "planned_order": [
+        "phibee",
+        "nuonu"
+      ]
+    },
+    "entry_state": "帽子先进入近景绿色竹叶遮挡；菲比啾比摘帽且紧跟帽子；糯糯已扶正摆件并随后进入同一遮挡；现场物件稳定。",
+    "episode_id": "ep001",
+    "exit_state": "帽子越过前景木柱并朝市井街巷飞去；菲比啾比仍摘帽冲动、先行离场；糯糯已稳住木门和盖碗并随后跟出。",
+    "location_asset_ids": [
+      "kuanzhai-location"
+    ],
+    "order": 3,
+    "panel_count": 4,
+    "prop_asset_ids": [
+      "phibee-hat"
+    ],
+    "segment_id": "ep001-s03",
+    "story_beats": [
+      "绿色竹叶满画面掠开，帽子以相同方向和速度沿宽窄巷子灰砖墙滑翔，菲比啾比抓空。",
+      "帽子穿过半开木门，菲比啾比挤门缝并加速门扇，糯糯轻接门扇。",
+      "帽子擦竹椅并越盖碗茶桌；菲比啾比经椅座跳向桌沿，盖碗盖轻晃。",
+      "糯糯稳住盖碗并示意方向；菲比啾比跳下追出，帽子在前景木柱后一闪。"
+    ],
+    "target_duration_seconds": 15.0,
+    "time_range": "3",
+    "visual_continuity": "以竹叶遮挡从熊猫步道自然转入宽窄巷子川西院落；灰砖、半开木门、竹椅、盖碗茶桌与前景木柱均无可读文字。"
+  },
+  "stage": "storyboard"
+}

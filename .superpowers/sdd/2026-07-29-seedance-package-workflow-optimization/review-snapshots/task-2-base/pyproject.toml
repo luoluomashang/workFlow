@@ -1,0 +1,10 @@
+[project]
+name = "ai_manga_workflow"
+version = "0.2.0"
+description = "Local CLI workbench for semi-automated AI manga drama production."
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

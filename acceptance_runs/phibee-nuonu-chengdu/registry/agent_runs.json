@@ -1,0 +1,2953 @@
+{
+  "run-158aa747db7c53c6816465e268159eb5": {
+    "allowed_input_paths": [
+      "episodes/ep001/02_segments/segments.v01.json",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png",
+      "episodes/ep001/03_visual_assets/assets/kuanzhai-location.v03.png",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json"
+    ],
+    "allowed_output_root": "staging/agent-runs/run-158aa747db7c53c6816465e268159eb5",
+    "completed_at": "2026-07-27T13:35:50+00:00",
+    "locked_input_artifact_ids": {
+      "episodes/ep001/02_segments/segments.v01.json": "artifact-9c6ba54e345a5814a08e32ac386e98ea",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png": "artifact-68942853238d5ba4a8e4a215f557d580",
+      "episodes/ep001/03_visual_assets/assets/kuanzhai-location.v03.png": "artifact-01a80079a2b45b47b4d9df3269c28432",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png": "artifact-eb50fc2b59535532b0ec2d74a088ffe8",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png": "artifact-a75c48b7e8d8591fa02298d4e707b045",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png": "artifact-fd1e6d9c05005c9aabcb258792f20bf2",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "artifact-f3a361887c5855f2bba35ca983899e6a"
+    },
+    "locked_input_hashes": {
+      "episodes/ep001/02_segments/segments.v01.json": "5bbe05c8f38094019bcc697ec973d0ab117d4c296925a0c3400246657f31b659",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png": "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+      "episodes/ep001/03_visual_assets/assets/kuanzhai-location.v03.png": "95bcf19339334dd36172aa438eebd098f260a34139eb59b9304dbeaf3f0f9fe9",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png": "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png": "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png": "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "02c4271e30867c0f4cec51d595584a492ddb9e62619b5150a2729e61ab8798ab"
+    },
+    "notes": "Local task packet; no remote identity claim.",
+    "output_artifact_hashes": [
+      "4ebd393a800adba969171aa97b407d1c16b10df637cac9f7fe9a4473d0e8d5da",
+      "8cb99e1e4da2367563391f83716557aec7a56eeefe6cdda27e457d90f5b39245",
+      "8032308f303c5a437f7c6d6bc6cf0c6e1ee4437fb3c72bb72cff3a48c6530272",
+      "eb42d36ffa8019e9270fedfcc153ece517d49ba27a33cfda847769e29477ad9f",
+      "58c566b6b05e91a1639d55b8a2834c14c610a19fb970b87eca86d95c2a54e109",
+      "e7dcc8aa063ef9629ab0cd166eade47e5790141f164c579b70463dba010e09cd"
+    ],
+    "output_contract": {
+      "contact_sheet.png": {
+        "constraints": "show every ordered panel exactly once; no captions, text, logo or watermark",
+        "type": "png"
+      },
+      "panels": {
+        "constraints": "one final sequential story beat per image; no candidate variants, captions, text, logo or watermark",
+        "exact_count_source": "segment.panel_count",
+        "filename_pattern": "panels/panel_NNN.png",
+        "type": "png_sequence"
+      },
+      "storyboard.json": {
+        "constraints": {
+          "candidate_label": "forbidden",
+          "image_path": "must exactly map to ordered panel_NNN.png",
+          "segment_id": "must exactly equal task scope id",
+          "sequence_index": "consecutive integers starting at 1",
+          "story_beat": "must exactly equal segment.story_beats at the same index",
+          "visual_asset_hashes": "non-empty subset of hashes from locked approved VISUAL_ASSET inputs"
+        },
+        "required_panel_fields": [
+          "panel_id",
+          "sequence_index",
+          "story_beat",
+          "composition",
+          "character_positions",
+          "action",
+          "expression",
+          "camera_intent",
+          "continuity_state",
+          "visual_asset_hashes",
+          "image_path"
+        ],
+        "required_root_fields": [
+          "segment_id",
+          "panels"
+        ],
+        "type": "object"
+      }
+    },
+    "output_file_hashes": {
+      "contact_sheet.png": "4ebd393a800adba969171aa97b407d1c16b10df637cac9f7fe9a4473d0e8d5da",
+      "panels/panel_001.png": "8cb99e1e4da2367563391f83716557aec7a56eeefe6cdda27e457d90f5b39245",
+      "panels/panel_002.png": "8032308f303c5a437f7c6d6bc6cf0c6e1ee4437fb3c72bb72cff3a48c6530272",
+      "panels/panel_003.png": "eb42d36ffa8019e9270fedfcc153ece517d49ba27a33cfda847769e29477ad9f",
+      "panels/panel_004.png": "58c566b6b05e91a1639d55b8a2834c14c610a19fb970b87eca86d95c2a54e109",
+      "storyboard.json": "e7dcc8aa063ef9629ab0cd166eade47e5790141f164c579b70463dba010e09cd"
+    },
+    "packet_sha256": "f7f2c78cb6d1f71bbed23e27230acd6571addf93c05ab2c8f3351cb996dbc57f",
+    "required_output_globs": [
+      "panels/panel_*.png"
+    ],
+    "required_outputs": [
+      "storyboard.json",
+      "contact_sheet.png"
+    ],
+    "result_status": "COMPLETED",
+    "role": "storyboard_designer",
+    "run_id": "run-158aa747db7c53c6816465e268159eb5",
+    "scope": {
+      "id": "ep001-s03",
+      "type": "segment"
+    },
+    "started_at": "2026-07-27T13:35:50+00:00",
+    "task_packet_path": "task_packets/run-158aa747db7c53c6816465e268159eb5/task.json",
+    "task_type": "storyboard",
+    "validation_report_path": null
+  },
+  "run-1c3f244e1fdf590ea45942bb46edc97b": {
+    "allowed_input_paths": [
+      "episodes/ep001/02_segments/segments.v01.json",
+      "episodes/ep001/04_storyboards/ep001-s04/contact_sheet.v03.png",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_001.v09.png",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_002.v10.png",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_003.v11.png",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_004.v12.png",
+      "episodes/ep001/04_storyboards/ep001-s04/storyboard.v03.json"
+    ],
+    "allowed_output_root": "staging/agent-runs/run-1c3f244e1fdf590ea45942bb46edc97b",
+    "completed_at": "2026-07-27T16:00:49+00:00",
+    "locked_input_artifact_ids": {
+      "episodes/ep001/02_segments/segments.v01.json": "artifact-9c6ba54e345a5814a08e32ac386e98ea",
+      "episodes/ep001/04_storyboards/ep001-s04/contact_sheet.v03.png": "artifact-e1b6849ba93851d1a181d5596c086e31",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_001.v09.png": "artifact-cdd86d8f563157c983902164db6f32d0",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_002.v10.png": "artifact-2b33b28afdb556db9d33d6613d8cc421",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_003.v11.png": "artifact-250939efa28b54e5861175e59ca29281",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_004.v12.png": "artifact-bce939209d215f9eae8268b707d5f90a",
+      "episodes/ep001/04_storyboards/ep001-s04/storyboard.v03.json": "artifact-c08cf16ccb25552290429f1c54c13403"
+    },
+    "locked_input_hashes": {
+      "episodes/ep001/02_segments/segments.v01.json": "5bbe05c8f38094019bcc697ec973d0ab117d4c296925a0c3400246657f31b659",
+      "episodes/ep001/04_storyboards/ep001-s04/contact_sheet.v03.png": "b9fe298a8a1aa5f80066b2a98b6d73c27e8cbc7da3eb0ff01dd9f409811c1407",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_001.v09.png": "2a093379f8e45684a1990a8bb4fde1e71d1da8c5565929ebb94d66a681ea9435",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_002.v10.png": "ae69f395581295cd927e0aa4c1da29fa5baaac4677f9bb0b36f97e231d181293",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_003.v11.png": "7057a0f7c6d9b846afa653e4a71ab4d552538aa6151f44e265354e790e74ca64",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_004.v12.png": "46f3da7312a504bfe37962694a21f2760b8104cd758f6eda0fcba49712f731c8",
+      "episodes/ep001/04_storyboards/ep001-s04/storyboard.v03.json": "f2c093f547c94888aff7324649607dbbf1379bbc0a73ccc64e02a74dcc178612"
+    },
+    "notes": "Local task packet; no remote identity claim.",
+    "output_artifact_hashes": [
+      "907a5e02fb3f0e7c37067d7e421736ed62dd6f7e4faacc33f42463515ee265c3"
+    ],
+    "output_contract": {
+      "storyboard_review.md": {
+        "constraints": "report evidence from the locked storyboard JSON, contact sheet and every panel; do not claim a human gate decision",
+        "decision_values": [
+          "PASS",
+          "REVISE"
+        ],
+        "required_checks": [
+          "sequential_story_beats",
+          "character_identity",
+          "spatial_and_prop_continuity",
+          "approved_visual_assets",
+          "text_logo_watermark_absence",
+          "safe_16_9_crop"
+        ],
+        "type": "markdown"
+      }
+    },
+    "output_file_hashes": {
+      "storyboard_review.md": "907a5e02fb3f0e7c37067d7e421736ed62dd6f7e4faacc33f42463515ee265c3"
+    },
+    "packet_sha256": "e490ceac062228a4887c0e2c14d036936ca4172403cc3e616186c15438fa1def",
+    "required_outputs": [
+      "storyboard_review.md"
+    ],
+    "result_status": "COMPLETED",
+    "role": "storyboard_director",
+    "run_id": "run-1c3f244e1fdf590ea45942bb46edc97b",
+    "scope": {
+      "id": "ep001-s04",
+      "type": "segment"
+    },
+    "started_at": "2026-07-27T16:00:49+00:00",
+    "task_packet_path": "task_packets/run-1c3f244e1fdf590ea45942bb46edc97b/task.json",
+    "task_type": "storyboard_review",
+    "validation_report_path": null
+  },
+  "run-2c8e9cf85fa55e14ab8faf47f69d5d94": {
+    "allowed_input_paths": [
+      "episodes/ep001/02_segments/segments.v01.json",
+      "episodes/ep001/04_storyboards/ep001-s05/contact_sheet.v03.png",
+      "episodes/ep001/04_storyboards/ep001-s05/panels/panel_001.v09.png",
+      "episodes/ep001/04_storyboards/ep001-s05/panels/panel_002.v10.png",
+      "episodes/ep001/04_storyboards/ep001-s05/panels/panel_003.v11.png",
+      "episodes/ep001/04_storyboards/ep001-s05/panels/panel_004.v12.png",
+      "episodes/ep001/04_storyboards/ep001-s05/storyboard.v03.json"
+    ],
+    "allowed_output_root": "staging/agent-runs/run-2c8e9cf85fa55e14ab8faf47f69d5d94",
+    "completed_at": "2026-07-29T12:11:13+00:00",
+    "locked_input_artifact_ids": {
+      "episodes/ep001/02_segments/segments.v01.json": "artifact-9c6ba54e345a5814a08e32ac386e98ea",
+      "episodes/ep001/04_storyboards/ep001-s05/contact_sheet.v03.png": "artifact-b1a4084f2403520b827c78c9eceb0439",
+      "episodes/ep001/04_storyboards/ep001-s05/panels/panel_001.v09.png": "artifact-a6c3e772359f597e8520cbfe4015b3a4",
+      "episodes/ep001/04_storyboards/ep001-s05/panels/panel_002.v10.png": "artifact-3c3a76fd197f59839af6d4840b2beab7",
+      "episodes/ep001/04_storyboards/ep001-s05/panels/panel_003.v11.png": "artifact-6a0e88087d0d56ea820984f94bb6261e",
+      "episodes/ep001/04_storyboards/ep001-s05/panels/panel_004.v12.png": "artifact-3b733c4b011955d1879e89c323492fc1",
+      "episodes/ep001/04_storyboards/ep001-s05/storyboard.v03.json": "artifact-991a30a86b0b5604a86eb596bf83f439"
+    },
+    "locked_input_hashes": {
+      "episodes/ep001/02_segments/segments.v01.json": "5bbe05c8f38094019bcc697ec973d0ab117d4c296925a0c3400246657f31b659",
+      "episodes/ep001/04_storyboards/ep001-s05/contact_sheet.v03.png": "ea691d81666037e10e457d7e56e31533485afb7b3275ad6568aa893f5824ad7e",
+      "episodes/ep001/04_storyboards/ep001-s05/panels/panel_001.v09.png": "d195fceab74d8bb17b09fa1c9b40b8cc5b7a224bccca8ca8d4c4b24122fb1955",
+      "episodes/ep001/04_storyboards/ep001-s05/panels/panel_002.v10.png": "b08d0d64761e6b56d8c98cff3f35eab7115a69499384af12c14ab16c2c1b787e",
+      "episodes/ep001/04_storyboards/ep001-s05/panels/panel_003.v11.png": "f23270db64feb4a364d80311d9ce43fa63019c572e9efb0e26641d7a63c9776d",
+      "episodes/ep001/04_storyboards/ep001-s05/panels/panel_004.v12.png": "a743f5a21f1d0258c92846398fd475c3590cb21b34deb32c4c96125959751730",
+      "episodes/ep001/04_storyboards/ep001-s05/storyboard.v03.json": "1e16c936f1d1f25a96e50798a6e124e543e548fea2eb6a04cd823c7ebd01b0c6"
+    },
+    "notes": "Local task packet; no remote identity claim.",
+    "output_artifact_hashes": [
+      "a5fe24b9bf03a75041c06d63e8ff6fe05ff1fd5683a62352fc9a9ff991a7e67d"
+    ],
+    "output_contract": {
+      "storyboard_review.md": {
+        "constraints": "report evidence from the locked storyboard JSON, contact sheet and every panel; do not claim a human gate decision",
+        "decision_values": [
+          "PASS",
+          "REVISE"
+        ],
+        "required_checks": [
+          "sequential_story_beats",
+          "character_identity",
+          "spatial_and_prop_continuity",
+          "approved_visual_assets",
+          "text_logo_watermark_absence",
+          "safe_16_9_crop"
+        ],
+        "type": "markdown"
+      }
+    },
+    "output_file_hashes": {
+      "storyboard_review.md": "a5fe24b9bf03a75041c06d63e8ff6fe05ff1fd5683a62352fc9a9ff991a7e67d"
+    },
+    "packet_sha256": "de1e5894b8af0fbd6fd51c26d7aebb9d300a62cd4d9ccc67093777539f8e9c25",
+    "required_outputs": [
+      "storyboard_review.md"
+    ],
+    "result_status": "COMPLETED",
+    "role": "storyboard_director",
+    "run_id": "run-2c8e9cf85fa55e14ab8faf47f69d5d94",
+    "scope": {
+      "id": "ep001-s05",
+      "type": "segment"
+    },
+    "started_at": "2026-07-29T12:11:13+00:00",
+    "task_packet_path": "task_packets/run-2c8e9cf85fa55e14ab8faf47f69d5d94/task.json",
+    "task_type": "storyboard_review",
+    "validation_report_path": null
+  },
+  "run-2fb15fedaa345476bf40b56c2c131bda": {
+    "allowed_input_paths": [
+      "episodes/ep001/02_segments/segments.v01.json",
+      "episodes/ep001/04_storyboards/ep001-s04/contact_sheet.v01.png",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_001.v01.png",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_002.v02.png",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_003.v03.png",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_004.v04.png",
+      "episodes/ep001/04_storyboards/ep001-s04/storyboard.v01.json"
+    ],
+    "allowed_output_root": "staging/agent-runs/run-2fb15fedaa345476bf40b56c2c131bda",
+    "completed_at": "2026-07-27T14:50:30+00:00",
+    "locked_input_artifact_ids": {
+      "episodes/ep001/02_segments/segments.v01.json": "artifact-9c6ba54e345a5814a08e32ac386e98ea",
+      "episodes/ep001/04_storyboards/ep001-s04/contact_sheet.v01.png": "artifact-377840f3b5395ce48b65cc57346c21ca",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_001.v01.png": "artifact-d4d42791560654a882db06634b5a5afa",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_002.v02.png": "artifact-08120b298cf75736a98f107af17887a0",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_003.v03.png": "artifact-eeb774bc2fd85031a3b1b9f8ad2b8699",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_004.v04.png": "artifact-fbfbfaab1bfc5ff38cd1891e0f2be09b",
+      "episodes/ep001/04_storyboards/ep001-s04/storyboard.v01.json": "artifact-3cef149e523f557a932324858ab867b1"
+    },
+    "locked_input_hashes": {
+      "episodes/ep001/02_segments/segments.v01.json": "5bbe05c8f38094019bcc697ec973d0ab117d4c296925a0c3400246657f31b659",
+      "episodes/ep001/04_storyboards/ep001-s04/contact_sheet.v01.png": "4fcf57e2be03df500847f0881a358c26fd39c4b790ee5c7560e159fb9408313a",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_001.v01.png": "847f777b015b8ebfe676426fc1b8ce754dd95273f8ac34d287f5f98a7fe42281",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_002.v02.png": "4e5f5b6f55367eece6e272839aad358437d5cf2bc08517e64354402b5dbc2d16",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_003.v03.png": "d6a383a3c7a3ff1f6ef039490c9430853319a1ddf3ece7125f5e1923084e4785",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_004.v04.png": "7ce373ef0f716de79c8df7b4e87d9349a945069109e2ddf911351061fe5088ee",
+      "episodes/ep001/04_storyboards/ep001-s04/storyboard.v01.json": "4dba3d58fadbf6e8e42602faeb75f8737e59a98b458a37efdb56f19fab1a65c1"
+    },
+    "notes": "Local task packet; no remote identity claim.",
+    "output_artifact_hashes": [
+      "068edb31a4591a014698068a2f5b8eaab07de83804d5ef729ee2d85a213be0eb"
+    ],
+    "output_contract": {
+      "storyboard_review.md": {
+        "constraints": "report evidence from the locked storyboard JSON, contact sheet and every panel; do not claim a human gate decision",
+        "decision_values": [
+          "PASS",
+          "REVISE"
+        ],
+        "required_checks": [
+          "sequential_story_beats",
+          "character_identity",
+          "spatial_and_prop_continuity",
+          "approved_visual_assets",
+          "text_logo_watermark_absence",
+          "safe_16_9_crop"
+        ],
+        "type": "markdown"
+      }
+    },
+    "output_file_hashes": {
+      "storyboard_review.md": "068edb31a4591a014698068a2f5b8eaab07de83804d5ef729ee2d85a213be0eb"
+    },
+    "packet_sha256": "11e07b3a516e31cee32a83a7b84ad75fc8a0df3ef7eb0e8ee3aa63528ad0f0d3",
+    "required_outputs": [
+      "storyboard_review.md"
+    ],
+    "result_status": "COMPLETED",
+    "role": "storyboard_director",
+    "run_id": "run-2fb15fedaa345476bf40b56c2c131bda",
+    "scope": {
+      "id": "ep001-s04",
+      "type": "segment"
+    },
+    "started_at": "2026-07-27T14:50:30+00:00",
+    "task_packet_path": "task_packets/run-2fb15fedaa345476bf40b56c2c131bda/task.json",
+    "task_type": "storyboard_review",
+    "validation_report_path": null
+  },
+  "run-2fec57cf79e75df99814e48a39b520cd": {
+    "allowed_input_paths": [
+      "episodes/ep001/02_segments/segments.v01.json",
+      "episodes/ep001/04_storyboards/ep001-s02/contact_sheet.v03.png",
+      "episodes/ep001/04_storyboards/ep001-s02/panels/panel_001.v09.png",
+      "episodes/ep001/04_storyboards/ep001-s02/panels/panel_002.v10.png",
+      "episodes/ep001/04_storyboards/ep001-s02/panels/panel_003.v11.png",
+      "episodes/ep001/04_storyboards/ep001-s02/panels/panel_004.v12.png",
+      "episodes/ep001/04_storyboards/ep001-s02/storyboard.v03.json"
+    ],
+    "allowed_output_root": "staging/agent-runs/run-2fec57cf79e75df99814e48a39b520cd",
+    "completed_at": "2026-07-27T15:36:25+00:00",
+    "locked_input_artifact_ids": {
+      "episodes/ep001/02_segments/segments.v01.json": "artifact-9c6ba54e345a5814a08e32ac386e98ea",
+      "episodes/ep001/04_storyboards/ep001-s02/contact_sheet.v03.png": "artifact-dd77abbf5b59538ea19ead272058c997",
+      "episodes/ep001/04_storyboards/ep001-s02/panels/panel_001.v09.png": "artifact-83077a1b38a55819b2c9fbff20a89479",
+      "episodes/ep001/04_storyboards/ep001-s02/panels/panel_002.v10.png": "artifact-ceead0c4f792526ea8b0fb9230e23c35",
+      "episodes/ep001/04_storyboards/ep001-s02/panels/panel_003.v11.png": "artifact-b83cf5807e435b8d8345d5319268cf8a",
+      "episodes/ep001/04_storyboards/ep001-s02/panels/panel_004.v12.png": "artifact-b305217e3932531492e78b9415393e63",
+      "episodes/ep001/04_storyboards/ep001-s02/storyboard.v03.json": "artifact-d308c1531bcd5dc9a8bf1965ec28e1a6"
+    },
+    "locked_input_hashes": {
+      "episodes/ep001/02_segments/segments.v01.json": "5bbe05c8f38094019bcc697ec973d0ab117d4c296925a0c3400246657f31b659",
+      "episodes/ep001/04_storyboards/ep001-s02/contact_sheet.v03.png": "b7da59dc4f377294c1020cdae34c18c0dcb9db301f47f9b7f262ceff63c7d111",
+      "episodes/ep001/04_storyboards/ep001-s02/panels/panel_001.v09.png": "f596a9f9dceb02a50ee47fb06c891bf995458564b6dfab5ab64eebafe26fb7f9",
+      "episodes/ep001/04_storyboards/ep001-s02/panels/panel_002.v10.png": "746243f2a5cd05aadef5f0effa604f77672ede38dd86281c712b000354b57838",
+      "episodes/ep001/04_storyboards/ep001-s02/panels/panel_003.v11.png": "a7e505cb68b3bb30ed84f582e248399459960f250f7228bc6515cf2c3551e653",
+      "episodes/ep001/04_storyboards/ep001-s02/panels/panel_004.v12.png": "6fa58323160aee610370a331f1d47b780a1a4064fe9364f3d39c11f2de66b35b",
+      "episodes/ep001/04_storyboards/ep001-s02/storyboard.v03.json": "3fd9a4c5861d9554b88366627c3afc297345bc4900b43dba37baf699d99b398a"
+    },
+    "notes": "Local task packet; no remote identity claim.",
+    "output_artifact_hashes": [
+      "509fd9cebbb4543afcead203bccd5e143b43dae70d3514cdba706a1d9e2b5fe5"
+    ],
+    "output_contract": {
+      "storyboard_review.md": {
+        "constraints": "report evidence from the locked storyboard JSON, contact sheet and every panel; do not claim a human gate decision",
+        "decision_values": [
+          "PASS",
+          "REVISE"
+        ],
+        "required_checks": [
+          "sequential_story_beats",
+          "character_identity",
+          "spatial_and_prop_continuity",
+          "approved_visual_assets",
+          "text_logo_watermark_absence",
+          "safe_16_9_crop"
+        ],
+        "type": "markdown"
+      }
+    },
+    "output_file_hashes": {
+      "storyboard_review.md": "509fd9cebbb4543afcead203bccd5e143b43dae70d3514cdba706a1d9e2b5fe5"
+    },
+    "packet_sha256": "272c55a97d25f0e763926a64a2c4ea781a66f379b90db692e27c047746f5b40a",
+    "required_outputs": [
+      "storyboard_review.md"
+    ],
+    "result_status": "COMPLETED",
+    "role": "storyboard_director",
+    "run_id": "run-2fec57cf79e75df99814e48a39b520cd",
+    "scope": {
+      "id": "ep001-s02",
+      "type": "segment"
+    },
+    "started_at": "2026-07-27T15:36:25+00:00",
+    "task_packet_path": "task_packets/run-2fec57cf79e75df99814e48a39b520cd/task.json",
+    "task_type": "storyboard_review",
+    "validation_report_path": null
+  },
+  "run-37e50e6fd6595a3083b9b29b89ea2e06": {
+    "allowed_input_paths": [
+      "episodes/ep001/02_segments/segments.v01.json",
+      "episodes/ep001/03_visual_assets/assets/chuanchuan-location.v01.png",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_004.v04.png"
+    ],
+    "allowed_output_root": "staging/agent-runs/run-37e50e6fd6595a3083b9b29b89ea2e06",
+    "completed_at": "2026-07-27T14:18:19+00:00",
+    "continuity_reference": {
+      "artifact_id": "artifact-fbfbfaab1bfc5ff38cd1891e0f2be09b",
+      "previous_segment_id": "ep001-s04",
+      "relative_path": "episodes/ep001/04_storyboards/ep001-s04/panels/panel_004.v04.png",
+      "sha256": "7ce373ef0f716de79c8df7b4e87d9349a945069109e2ddf911351061fe5088ee",
+      "usage": "preserve spatial layout, character pose, prop state, camera direction and lighting across the segment boundary"
+    },
+    "locked_input_artifact_ids": {
+      "episodes/ep001/02_segments/segments.v01.json": "artifact-9c6ba54e345a5814a08e32ac386e98ea",
+      "episodes/ep001/03_visual_assets/assets/chuanchuan-location.v01.png": "artifact-ff63254fee10563ca3764c7566535465",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png": "artifact-68942853238d5ba4a8e4a215f557d580",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png": "artifact-eb50fc2b59535532b0ec2d74a088ffe8",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png": "artifact-a75c48b7e8d8591fa02298d4e707b045",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png": "artifact-fd1e6d9c05005c9aabcb258792f20bf2",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "artifact-f3a361887c5855f2bba35ca983899e6a",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_004.v04.png": "artifact-fbfbfaab1bfc5ff38cd1891e0f2be09b"
+    },
+    "locked_input_hashes": {
+      "episodes/ep001/02_segments/segments.v01.json": "5bbe05c8f38094019bcc697ec973d0ab117d4c296925a0c3400246657f31b659",
+      "episodes/ep001/03_visual_assets/assets/chuanchuan-location.v01.png": "503c856a6659be334bffadd8c6f81005afda20b84ee955fb9a98dc3cfccdd519",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png": "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png": "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png": "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png": "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "02c4271e30867c0f4cec51d595584a492ddb9e62619b5150a2729e61ab8798ab",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_004.v04.png": "7ce373ef0f716de79c8df7b4e87d9349a945069109e2ddf911351061fe5088ee"
+    },
+    "notes": "Local task packet; no remote identity claim.",
+    "output_artifact_hashes": [
+      "54da138790da40b19eb1f2b51895f3d72516d2349ed7d87b1d17f43acf020d22",
+      "2e5404bcb45832d659f5de5db4b13c6a7019430fdddb0e732e28340f9b86dc24",
+      "120ed50d8a0e3b663c241b240307ac21c406249a9992bc1b205a34e0055b8b32",
+      "bfad8fdf4284a58d5dcd0e1227b4d754a4d8852fc332e8c6e723cc4f8e27098d",
+      "5ce93885829dba7cf1243bd9af2760e41890a76c3b9460a995e346fe57bcd4df",
+      "5558a61346adf310662f2814e3dc4b1bfd8cf7331e75bc84d721a62cb8a9d18f"
+    ],
+    "output_contract": {
+      "contact_sheet.png": {
+        "constraints": "show every ordered panel exactly once; no captions, text, logo or watermark",
+        "type": "png"
+      },
+      "panels": {
+        "constraints": "one final sequential story beat per image; no candidate variants, captions, text, logo or watermark",
+        "exact_count_source": "segment.panel_count",
+        "filename_pattern": "panels/panel_NNN.png",
+        "type": "png_sequence"
+      },
+      "storyboard.json": {
+        "constraints": {
+          "candidate_label": "forbidden",
+          "image_path": "must exactly map to ordered panel_NNN.png",
+          "segment_id": "must exactly equal task scope id",
+          "sequence_index": "consecutive integers starting at 1",
+          "story_beat": "must exactly equal segment.story_beats at the same index",
+          "visual_asset_hashes": "non-empty subset of hashes from locked approved VISUAL_ASSET inputs"
+        },
+        "required_panel_fields": [
+          "panel_id",
+          "sequence_index",
+          "story_beat",
+          "composition",
+          "character_positions",
+          "action",
+          "expression",
+          "camera_intent",
+          "continuity_state",
+          "visual_asset_hashes",
+          "image_path"
+        ],
+        "required_root_fields": [
+          "segment_id",
+          "panels"
+        ],
+        "type": "object"
+      }
+    },
+    "output_file_hashes": {
+      "contact_sheet.png": "54da138790da40b19eb1f2b51895f3d72516d2349ed7d87b1d17f43acf020d22",
+      "panels/panel_001.png": "2e5404bcb45832d659f5de5db4b13c6a7019430fdddb0e732e28340f9b86dc24",
+      "panels/panel_002.png": "120ed50d8a0e3b663c241b240307ac21c406249a9992bc1b205a34e0055b8b32",
+      "panels/panel_003.png": "bfad8fdf4284a58d5dcd0e1227b4d754a4d8852fc332e8c6e723cc4f8e27098d",
+      "panels/panel_004.png": "5ce93885829dba7cf1243bd9af2760e41890a76c3b9460a995e346fe57bcd4df",
+      "storyboard.json": "5558a61346adf310662f2814e3dc4b1bfd8cf7331e75bc84d721a62cb8a9d18f"
+    },
+    "packet_sha256": "6de602878a798aef53c5ee8103f50897ad28c8906dbd2136ae0a8393c6d0a002",
+    "required_output_globs": [
+      "panels/panel_*.png"
+    ],
+    "required_outputs": [
+      "storyboard.json",
+      "contact_sheet.png"
+    ],
+    "result_status": "COMPLETED",
+    "role": "storyboard_designer",
+    "run_id": "run-37e50e6fd6595a3083b9b29b89ea2e06",
+    "scope": {
+      "id": "ep001-s05",
+      "type": "segment"
+    },
+    "started_at": "2026-07-27T14:18:19+00:00",
+    "task_packet_path": "task_packets/run-37e50e6fd6595a3083b9b29b89ea2e06/task.json",
+    "task_type": "storyboard",
+    "validation_report_path": null
+  },
+  "run-3b9a879957dc563f940d3c0886fc3257": {
+    "allowed_input_paths": [
+      "episodes/ep001/02_segments/segments.v01.json",
+      "episodes/ep001/03_visual_assets/assets/chuanchuan-location.v01.png",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json"
+    ],
+    "allowed_output_root": "staging/agent-runs/run-3b9a879957dc563f940d3c0886fc3257",
+    "completed_at": "2026-07-27T13:35:50+00:00",
+    "locked_input_artifact_ids": {
+      "episodes/ep001/02_segments/segments.v01.json": "artifact-9c6ba54e345a5814a08e32ac386e98ea",
+      "episodes/ep001/03_visual_assets/assets/chuanchuan-location.v01.png": "artifact-ff63254fee10563ca3764c7566535465",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png": "artifact-68942853238d5ba4a8e4a215f557d580",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png": "artifact-eb50fc2b59535532b0ec2d74a088ffe8",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png": "artifact-a75c48b7e8d8591fa02298d4e707b045",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png": "artifact-fd1e6d9c05005c9aabcb258792f20bf2",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "artifact-f3a361887c5855f2bba35ca983899e6a"
+    },
+    "locked_input_hashes": {
+      "episodes/ep001/02_segments/segments.v01.json": "5bbe05c8f38094019bcc697ec973d0ab117d4c296925a0c3400246657f31b659",
+      "episodes/ep001/03_visual_assets/assets/chuanchuan-location.v01.png": "503c856a6659be334bffadd8c6f81005afda20b84ee955fb9a98dc3cfccdd519",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png": "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png": "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png": "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png": "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "02c4271e30867c0f4cec51d595584a492ddb9e62619b5150a2729e61ab8798ab"
+    },
+    "notes": "Local task packet; no remote identity claim.",
+    "output_artifact_hashes": [
+      "4fcf57e2be03df500847f0881a358c26fd39c4b790ee5c7560e159fb9408313a",
+      "847f777b015b8ebfe676426fc1b8ce754dd95273f8ac34d287f5f98a7fe42281",
+      "4e5f5b6f55367eece6e272839aad358437d5cf2bc08517e64354402b5dbc2d16",
+      "d6a383a3c7a3ff1f6ef039490c9430853319a1ddf3ece7125f5e1923084e4785",
+      "7ce373ef0f716de79c8df7b4e87d9349a945069109e2ddf911351061fe5088ee",
+      "4dba3d58fadbf6e8e42602faeb75f8737e59a98b458a37efdb56f19fab1a65c1"
+    ],
+    "output_contract": {
+      "contact_sheet.png": {
+        "constraints": "show every ordered panel exactly once; no captions, text, logo or watermark",
+        "type": "png"
+      },
+      "panels": {
+        "constraints": "one final sequential story beat per image; no candidate variants, captions, text, logo or watermark",
+        "exact_count_source": "segment.panel_count",
+        "filename_pattern": "panels/panel_NNN.png",
+        "type": "png_sequence"
+      },
+      "storyboard.json": {
+        "constraints": {
+          "candidate_label": "forbidden",
+          "image_path": "must exactly map to ordered panel_NNN.png",
+          "segment_id": "must exactly equal task scope id",
+          "sequence_index": "consecutive integers starting at 1",
+          "story_beat": "must exactly equal segment.story_beats at the same index",
+          "visual_asset_hashes": "non-empty subset of hashes from locked approved VISUAL_ASSET inputs"
+        },
+        "required_panel_fields": [
+          "panel_id",
+          "sequence_index",
+          "story_beat",
+          "composition",
+          "character_positions",
+          "action",
+          "expression",
+          "camera_intent",
+          "continuity_state",
+          "visual_asset_hashes",
+          "image_path"
+        ],
+        "required_root_fields": [
+          "segment_id",
+          "panels"
+        ],
+        "type": "object"
+      }
+    },
+    "output_file_hashes": {
+      "contact_sheet.png": "4fcf57e2be03df500847f0881a358c26fd39c4b790ee5c7560e159fb9408313a",
+      "panels/panel_001.png": "847f777b015b8ebfe676426fc1b8ce754dd95273f8ac34d287f5f98a7fe42281",
+      "panels/panel_002.png": "4e5f5b6f55367eece6e272839aad358437d5cf2bc08517e64354402b5dbc2d16",
+      "panels/panel_003.png": "d6a383a3c7a3ff1f6ef039490c9430853319a1ddf3ece7125f5e1923084e4785",
+      "panels/panel_004.png": "7ce373ef0f716de79c8df7b4e87d9349a945069109e2ddf911351061fe5088ee",
+      "storyboard.json": "4dba3d58fadbf6e8e42602faeb75f8737e59a98b458a37efdb56f19fab1a65c1"
+    },
+    "packet_sha256": "77c8eb89724a7999f438869805d25cd5c7856450f767e02a84f623193cce6696",
+    "required_output_globs": [
+      "panels/panel_*.png"
+    ],
+    "required_outputs": [
+      "storyboard.json",
+      "contact_sheet.png"
+    ],
+    "result_status": "COMPLETED",
+    "role": "storyboard_designer",
+    "run_id": "run-3b9a879957dc563f940d3c0886fc3257",
+    "scope": {
+      "id": "ep001-s04",
+      "type": "segment"
+    },
+    "started_at": "2026-07-27T13:35:50+00:00",
+    "task_packet_path": "task_packets/run-3b9a879957dc563f940d3c0886fc3257/task.json",
+    "task_type": "storyboard",
+    "validation_report_path": null
+  },
+  "run-4f60353b7c4a5c088a396ddb7b84aaad": {
+    "allowed_input_paths": [
+      "episodes/ep001/02_segments/segments.v01.json",
+      "episodes/ep001/04_storyboards/ep001-s05/contact_sheet.v01.png",
+      "episodes/ep001/04_storyboards/ep001-s05/panels/panel_001.v01.png",
+      "episodes/ep001/04_storyboards/ep001-s05/panels/panel_002.v02.png",
+      "episodes/ep001/04_storyboards/ep001-s05/panels/panel_003.v03.png",
+      "episodes/ep001/04_storyboards/ep001-s05/panels/panel_004.v04.png",
+      "episodes/ep001/04_storyboards/ep001-s05/storyboard.v01.json"
+    ],
+    "allowed_output_root": "staging/agent-runs/run-4f60353b7c4a5c088a396ddb7b84aaad",
+    "completed_at": "2026-07-27T14:50:30+00:00",
+    "locked_input_artifact_ids": {
+      "episodes/ep001/02_segments/segments.v01.json": "artifact-9c6ba54e345a5814a08e32ac386e98ea",
+      "episodes/ep001/04_storyboards/ep001-s05/contact_sheet.v01.png": "artifact-0a852d7248705ac0be594843b54408f3",
+      "episodes/ep001/04_storyboards/ep001-s05/panels/panel_001.v01.png": "artifact-649553cc47eb51c2ab1ee73df6469c09",
+      "episodes/ep001/04_storyboards/ep001-s05/panels/panel_002.v02.png": "artifact-b659441992bf511f8229071524d35f42",
+      "episodes/ep001/04_storyboards/ep001-s05/panels/panel_003.v03.png": "artifact-fc8efe6ae1835b119f835e217e63efa7",
+      "episodes/ep001/04_storyboards/ep001-s05/panels/panel_004.v04.png": "artifact-e0ab3366bd9b5a50a3a4dbba185fd7b2",
+      "episodes/ep001/04_storyboards/ep001-s05/storyboard.v01.json": "artifact-7191b7b8678b579fbda6fc1aa995c6a3"
+    },
+    "locked_input_hashes": {
+      "episodes/ep001/02_segments/segments.v01.json": "5bbe05c8f38094019bcc697ec973d0ab117d4c296925a0c3400246657f31b659",
+      "episodes/ep001/04_storyboards/ep001-s05/contact_sheet.v01.png": "54da138790da40b19eb1f2b51895f3d72516d2349ed7d87b1d17f43acf020d22",
+      "episodes/ep001/04_storyboards/ep001-s05/panels/panel_001.v01.png": "2e5404bcb45832d659f5de5db4b13c6a7019430fdddb0e732e28340f9b86dc24",
+      "episodes/ep001/04_storyboards/ep001-s05/panels/panel_002.v02.png": "120ed50d8a0e3b663c241b240307ac21c406249a9992bc1b205a34e0055b8b32",
+      "episodes/ep001/04_storyboards/ep001-s05/panels/panel_003.v03.png": "bfad8fdf4284a58d5dcd0e1227b4d754a4d8852fc332e8c6e723cc4f8e27098d",
+      "episodes/ep001/04_storyboards/ep001-s05/panels/panel_004.v04.png": "5ce93885829dba7cf1243bd9af2760e41890a76c3b9460a995e346fe57bcd4df",
+      "episodes/ep001/04_storyboards/ep001-s05/storyboard.v01.json": "5558a61346adf310662f2814e3dc4b1bfd8cf7331e75bc84d721a62cb8a9d18f"
+    },
+    "notes": "Local task packet; no remote identity claim.",
+    "output_artifact_hashes": [
+      "6cfe1e63c6f26b257352b28a979d23865ba284c247903af368c8ec17c68b63a7"
+    ],
+    "output_contract": {
+      "storyboard_review.md": {
+        "constraints": "report evidence from the locked storyboard JSON, contact sheet and every panel; do not claim a human gate decision",
+        "decision_values": [
+          "PASS",
+          "REVISE"
+        ],
+        "required_checks": [
+          "sequential_story_beats",
+          "character_identity",
+          "spatial_and_prop_continuity",
+          "approved_visual_assets",
+          "text_logo_watermark_absence",
+          "safe_16_9_crop"
+        ],
+        "type": "markdown"
+      }
+    },
+    "output_file_hashes": {
+      "storyboard_review.md": "6cfe1e63c6f26b257352b28a979d23865ba284c247903af368c8ec17c68b63a7"
+    },
+    "packet_sha256": "911cea7ed8075b8d82b9cb60599a7bebeae74277a84df91fe53da28df140d8ae",
+    "required_outputs": [
+      "storyboard_review.md"
+    ],
+    "result_status": "COMPLETED",
+    "role": "storyboard_director",
+    "run_id": "run-4f60353b7c4a5c088a396ddb7b84aaad",
+    "scope": {
+      "id": "ep001-s05",
+      "type": "segment"
+    },
+    "started_at": "2026-07-27T14:50:30+00:00",
+    "task_packet_path": "task_packets/run-4f60353b7c4a5c088a396ddb7b84aaad/task.json",
+    "task_type": "storyboard_review",
+    "validation_report_path": null
+  },
+  "run-50796d5e3256506c882f9835377575c7": {
+    "allowed_input_paths": [
+      "episodes/ep001/02_segments/segments.v01.json",
+      "episodes/ep001/04_storyboards/ep001-s01/contact_sheet.v01.png",
+      "episodes/ep001/04_storyboards/ep001-s01/panels/panel_001.v01.png",
+      "episodes/ep001/04_storyboards/ep001-s01/panels/panel_002.v02.png",
+      "episodes/ep001/04_storyboards/ep001-s01/panels/panel_003.v03.png",
+      "episodes/ep001/04_storyboards/ep001-s01/panels/panel_004.v04.png",
+      "episodes/ep001/04_storyboards/ep001-s01/storyboard.v01.json"
+    ],
+    "allowed_output_root": "staging/agent-runs/run-50796d5e3256506c882f9835377575c7",
+    "completed_at": "2026-07-27T14:50:29+00:00",
+    "locked_input_artifact_ids": {
+      "episodes/ep001/02_segments/segments.v01.json": "artifact-9c6ba54e345a5814a08e32ac386e98ea",
+      "episodes/ep001/04_storyboards/ep001-s01/contact_sheet.v01.png": "artifact-9a292774fe055af29c9a1953c9a2d98e",
+      "episodes/ep001/04_storyboards/ep001-s01/panels/panel_001.v01.png": "artifact-6188c155f9a15cca9faf3eda929c17d5",
+      "episodes/ep001/04_storyboards/ep001-s01/panels/panel_002.v02.png": "artifact-936b095e13235e60980ec82f6daa7b9b",
+      "episodes/ep001/04_storyboards/ep001-s01/panels/panel_003.v03.png": "artifact-4119a7501c805a98aa87c29752330332",
+      "episodes/ep001/04_storyboards/ep001-s01/panels/panel_004.v04.png": "artifact-a36aad24cf4d5c96981294684eef543f",
+      "episodes/ep001/04_storyboards/ep001-s01/storyboard.v01.json": "artifact-362a55f799165afd949baf74211723f1"
+    },
+    "locked_input_hashes": {
+      "episodes/ep001/02_segments/segments.v01.json": "5bbe05c8f38094019bcc697ec973d0ab117d4c296925a0c3400246657f31b659",
+      "episodes/ep001/04_storyboards/ep001-s01/contact_sheet.v01.png": "dfe86a44fc37fc72084d38d1b822894dc7e3e72e723b6983f98c59e7a7a26927",
+      "episodes/ep001/04_storyboards/ep001-s01/panels/panel_001.v01.png": "3e345ac5113a66087953048d6db7a885d72331c0a23b8f259215c72775b9d55f",
+      "episodes/ep001/04_storyboards/ep001-s01/panels/panel_002.v02.png": "f6ae7a27529db11f08c7b8ba1dafbfe9c5f2d344022ae54d7170f8550a678b1a",
+      "episodes/ep001/04_storyboards/ep001-s01/panels/panel_003.v03.png": "fea8e557342658a3f0aa6c201f7d5b1b8ecc6fcd2d9aa2725e160f2239c8e3c7",
+      "episodes/ep001/04_storyboards/ep001-s01/panels/panel_004.v04.png": "0cd21442e338835051e57dbece7fd95c40f8f5645fd8eb4f1fd7bf8bea2ccebc",
+      "episodes/ep001/04_storyboards/ep001-s01/storyboard.v01.json": "9246412dd263ea8763630b9b50824eaab9e2c1937da2c8ee73a09c79ee7c9948"
+    },
+    "notes": "Local task packet; no remote identity claim.",
+    "output_artifact_hashes": [
+      "593016108e5e50acfb6b683b52bd11cfd1494fbdd220500de4bd560fc38adf77"
+    ],
+    "output_contract": {
+      "storyboard_review.md": {
+        "constraints": "report evidence from the locked storyboard JSON, contact sheet and every panel; do not claim a human gate decision",
+        "decision_values": [
+          "PASS",
+          "REVISE"
+        ],
+        "required_checks": [
+          "sequential_story_beats",
+          "character_identity",
+          "spatial_and_prop_continuity",
+          "approved_visual_assets",
+          "text_logo_watermark_absence",
+          "safe_16_9_crop"
+        ],
+        "type": "markdown"
+      }
+    },
+    "output_file_hashes": {
+      "storyboard_review.md": "593016108e5e50acfb6b683b52bd11cfd1494fbdd220500de4bd560fc38adf77"
+    },
+    "packet_sha256": "83cae95072d5839f422f60c3a9515dfa5ca00b3e7dcba6f2dae345e74188ea1b",
+    "required_outputs": [
+      "storyboard_review.md"
+    ],
+    "result_status": "COMPLETED",
+    "role": "storyboard_director",
+    "run_id": "run-50796d5e3256506c882f9835377575c7",
+    "scope": {
+      "id": "ep001-s01",
+      "type": "segment"
+    },
+    "started_at": "2026-07-27T14:50:29+00:00",
+    "task_packet_path": "task_packets/run-50796d5e3256506c882f9835377575c7/task.json",
+    "task_type": "storyboard_review",
+    "validation_report_path": null
+  },
+  "run-651c91d589805c0a994335a59078d023": {
+    "allowed_input_paths": [
+      "episodes/ep001/02_segments/segments.v01.json",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png",
+      "episodes/ep001/03_visual_assets/assets/panda-base-location.v05.png",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json"
+    ],
+    "allowed_output_root": "staging/agent-runs/run-651c91d589805c0a994335a59078d023",
+    "completed_at": "2026-07-27T13:35:50+00:00",
+    "locked_input_artifact_ids": {
+      "episodes/ep001/02_segments/segments.v01.json": "artifact-9c6ba54e345a5814a08e32ac386e98ea",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png": "artifact-68942853238d5ba4a8e4a215f557d580",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png": "artifact-eb50fc2b59535532b0ec2d74a088ffe8",
+      "episodes/ep001/03_visual_assets/assets/panda-base-location.v05.png": "artifact-e3a4590979365a698d4806fe2972e4f3",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png": "artifact-a75c48b7e8d8591fa02298d4e707b045",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png": "artifact-fd1e6d9c05005c9aabcb258792f20bf2",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "artifact-f3a361887c5855f2bba35ca983899e6a"
+    },
+    "locked_input_hashes": {
+      "episodes/ep001/02_segments/segments.v01.json": "5bbe05c8f38094019bcc697ec973d0ab117d4c296925a0c3400246657f31b659",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png": "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png": "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+      "episodes/ep001/03_visual_assets/assets/panda-base-location.v05.png": "d958c682723f98d7ef31ae693ab2ca9f5ebab7b72cf58e1e27e5da8e6a8c9924",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png": "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png": "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "02c4271e30867c0f4cec51d595584a492ddb9e62619b5150a2729e61ab8798ab"
+    },
+    "notes": "Local task packet; no remote identity claim.",
+    "output_artifact_hashes": [
+      "dfe86a44fc37fc72084d38d1b822894dc7e3e72e723b6983f98c59e7a7a26927",
+      "3e345ac5113a66087953048d6db7a885d72331c0a23b8f259215c72775b9d55f",
+      "f6ae7a27529db11f08c7b8ba1dafbfe9c5f2d344022ae54d7170f8550a678b1a",
+      "fea8e557342658a3f0aa6c201f7d5b1b8ecc6fcd2d9aa2725e160f2239c8e3c7",
+      "0cd21442e338835051e57dbece7fd95c40f8f5645fd8eb4f1fd7bf8bea2ccebc",
+      "9246412dd263ea8763630b9b50824eaab9e2c1937da2c8ee73a09c79ee7c9948"
+    ],
+    "output_contract": {
+      "contact_sheet.png": {
+        "constraints": "show every ordered panel exactly once; no captions, text, logo or watermark",
+        "type": "png"
+      },
+      "panels": {
+        "constraints": "one final sequential story beat per image; no candidate variants, captions, text, logo or watermark",
+        "exact_count_source": "segment.panel_count",
+        "filename_pattern": "panels/panel_NNN.png",
+        "type": "png_sequence"
+      },
+      "storyboard.json": {
+        "constraints": {
+          "candidate_label": "forbidden",
+          "image_path": "must exactly map to ordered panel_NNN.png",
+          "segment_id": "must exactly equal task scope id",
+          "sequence_index": "consecutive integers starting at 1",
+          "story_beat": "must exactly equal segment.story_beats at the same index",
+          "visual_asset_hashes": "non-empty subset of hashes from locked approved VISUAL_ASSET inputs"
+        },
+        "required_panel_fields": [
+          "panel_id",
+          "sequence_index",
+          "story_beat",
+          "composition",
+          "character_positions",
+          "action",
+          "expression",
+          "camera_intent",
+          "continuity_state",
+          "visual_asset_hashes",
+          "image_path"
+        ],
+        "required_root_fields": [
+          "segment_id",
+          "panels"
+        ],
+        "type": "object"
+      }
+    },
+    "output_file_hashes": {
+      "contact_sheet.png": "dfe86a44fc37fc72084d38d1b822894dc7e3e72e723b6983f98c59e7a7a26927",
+      "panels/panel_001.png": "3e345ac5113a66087953048d6db7a885d72331c0a23b8f259215c72775b9d55f",
+      "panels/panel_002.png": "f6ae7a27529db11f08c7b8ba1dafbfe9c5f2d344022ae54d7170f8550a678b1a",
+      "panels/panel_003.png": "fea8e557342658a3f0aa6c201f7d5b1b8ecc6fcd2d9aa2725e160f2239c8e3c7",
+      "panels/panel_004.png": "0cd21442e338835051e57dbece7fd95c40f8f5645fd8eb4f1fd7bf8bea2ccebc",
+      "storyboard.json": "9246412dd263ea8763630b9b50824eaab9e2c1937da2c8ee73a09c79ee7c9948"
+    },
+    "packet_sha256": "3c2ca2cb5c75ec4094fc167e73577a264a09e4800da30c37d1c20f646c5626af",
+    "required_output_globs": [
+      "panels/panel_*.png"
+    ],
+    "required_outputs": [
+      "storyboard.json",
+      "contact_sheet.png"
+    ],
+    "result_status": "COMPLETED",
+    "role": "storyboard_designer",
+    "run_id": "run-651c91d589805c0a994335a59078d023",
+    "scope": {
+      "id": "ep001-s01",
+      "type": "segment"
+    },
+    "started_at": "2026-07-27T13:35:50+00:00",
+    "task_packet_path": "task_packets/run-651c91d589805c0a994335a59078d023/task.json",
+    "task_type": "storyboard",
+    "validation_report_path": null
+  },
+  "run-6dc2b84001e6581692eeadbf5edd8a75": {
+    "allowed_input_paths": [
+      "episodes/ep001/02_segments/segments.v01.json",
+      "episodes/ep001/04_storyboards/ep001-s02/contact_sheet.v02.png",
+      "episodes/ep001/04_storyboards/ep001-s02/panels/panel_001.v05.png",
+      "episodes/ep001/04_storyboards/ep001-s02/panels/panel_002.v06.png",
+      "episodes/ep001/04_storyboards/ep001-s02/panels/panel_003.v07.png",
+      "episodes/ep001/04_storyboards/ep001-s02/panels/panel_004.v08.png",
+      "episodes/ep001/04_storyboards/ep001-s02/storyboard.v02.json"
+    ],
+    "allowed_output_root": "staging/agent-runs/run-6dc2b84001e6581692eeadbf5edd8a75",
+    "completed_at": "2026-07-27T15:06:28+00:00",
+    "locked_input_artifact_ids": {
+      "episodes/ep001/02_segments/segments.v01.json": "artifact-9c6ba54e345a5814a08e32ac386e98ea",
+      "episodes/ep001/04_storyboards/ep001-s02/contact_sheet.v02.png": "artifact-be9d0965af6f53afa0df7d3c7f88cc7e",
+      "episodes/ep001/04_storyboards/ep001-s02/panels/panel_001.v05.png": "artifact-da089edb16235cc096da30c9dcc6487c",
+      "episodes/ep001/04_storyboards/ep001-s02/panels/panel_002.v06.png": "artifact-fcca88b69cad57a38d4557a29061ef5c",
+      "episodes/ep001/04_storyboards/ep001-s02/panels/panel_003.v07.png": "artifact-21e3b438f8f0596aa5fcc638e2203daf",
+      "episodes/ep001/04_storyboards/ep001-s02/panels/panel_004.v08.png": "artifact-18ae14cdb543504fa0b3265219ffc30c",
+      "episodes/ep001/04_storyboards/ep001-s02/storyboard.v02.json": "artifact-678785b2d3975fcd8648877e6961f8b2"
+    },
+    "locked_input_hashes": {
+      "episodes/ep001/02_segments/segments.v01.json": "5bbe05c8f38094019bcc697ec973d0ab117d4c296925a0c3400246657f31b659",
+      "episodes/ep001/04_storyboards/ep001-s02/contact_sheet.v02.png": "2d42f27aca32f9469098e3b785f1508e2ea84f97383bddb2f10f7319f645c22f",
+      "episodes/ep001/04_storyboards/ep001-s02/panels/panel_001.v05.png": "00342b28a1c831abea930bde69fcc876b7d9bddcac810b9998d8d8a9994243f5",
+      "episodes/ep001/04_storyboards/ep001-s02/panels/panel_002.v06.png": "b9a48f70b112028aef6cd917c4b26c58daafe988d3063896182068e13be672ca",
+      "episodes/ep001/04_storyboards/ep001-s02/panels/panel_003.v07.png": "b16e9412fcebda04ff75872bfbdccae5cff380f1411cb5cc9db9fccf5bb695ce",
+      "episodes/ep001/04_storyboards/ep001-s02/panels/panel_004.v08.png": "a7ea6b65f8b63292d81706902d4e16db9f0f09406d2c4434781e0ffe56388b02",
+      "episodes/ep001/04_storyboards/ep001-s02/storyboard.v02.json": "448c31310e6c6350ab613c829c154dad31973a35c5c4e7cfa7f02598610ee6e3"
+    },
+    "notes": "Local task packet; no remote identity claim.",
+    "output_artifact_hashes": [
+      "e7e4d3a11e36cc9b36f4693243b51a4bc94c132bbcde045d050f43ebeed341c1"
+    ],
+    "output_contract": {
+      "storyboard_review.md": {
+        "constraints": "report evidence from the locked storyboard JSON, contact sheet and every panel; do not claim a human gate decision",
+        "decision_values": [
+          "PASS",
+          "REVISE"
+        ],
+        "required_checks": [
+          "sequential_story_beats",
+          "character_identity",
+          "spatial_and_prop_continuity",
+          "approved_visual_assets",
+          "text_logo_watermark_absence",
+          "safe_16_9_crop"
+        ],
+        "type": "markdown"
+      }
+    },
+    "output_file_hashes": {
+      "storyboard_review.md": "e7e4d3a11e36cc9b36f4693243b51a4bc94c132bbcde045d050f43ebeed341c1"
+    },
+    "packet_sha256": "25ebec69342bb8b59e9c1b3559a6aaed34ec618f0d7d9f2faacfbf17265af19e",
+    "required_outputs": [
+      "storyboard_review.md"
+    ],
+    "result_status": "COMPLETED",
+    "role": "storyboard_director",
+    "run_id": "run-6dc2b84001e6581692eeadbf5edd8a75",
+    "scope": {
+      "id": "ep001-s02",
+      "type": "segment"
+    },
+    "started_at": "2026-07-27T15:06:28+00:00",
+    "task_packet_path": "task_packets/run-6dc2b84001e6581692eeadbf5edd8a75/task.json",
+    "task_type": "storyboard_review",
+    "validation_report_path": null
+  },
+  "run-6de72a87fa8f5d96a6fc6948799b5b21": {
+    "allowed_input_paths": [
+      "episodes/ep001/02_segments/segments.v01.json",
+      "episodes/ep001/04_storyboards/ep001-s02/contact_sheet.v01.png",
+      "episodes/ep001/04_storyboards/ep001-s02/panels/panel_001.v01.png",
+      "episodes/ep001/04_storyboards/ep001-s02/panels/panel_002.v02.png",
+      "episodes/ep001/04_storyboards/ep001-s02/panels/panel_003.v03.png",
+      "episodes/ep001/04_storyboards/ep001-s02/panels/panel_004.v04.png",
+      "episodes/ep001/04_storyboards/ep001-s02/storyboard.v01.json"
+    ],
+    "allowed_output_root": "staging/agent-runs/run-6de72a87fa8f5d96a6fc6948799b5b21",
+    "completed_at": "2026-07-27T14:50:29+00:00",
+    "locked_input_artifact_ids": {
+      "episodes/ep001/02_segments/segments.v01.json": "artifact-9c6ba54e345a5814a08e32ac386e98ea",
+      "episodes/ep001/04_storyboards/ep001-s02/contact_sheet.v01.png": "artifact-018722ff629d5ccbb827e3dc5cfd09f2",
+      "episodes/ep001/04_storyboards/ep001-s02/panels/panel_001.v01.png": "artifact-5aeeb293625e5be49829d52cff95a70e",
+      "episodes/ep001/04_storyboards/ep001-s02/panels/panel_002.v02.png": "artifact-03eaa970b0045313b5165c6333dcbf16",
+      "episodes/ep001/04_storyboards/ep001-s02/panels/panel_003.v03.png": "artifact-12c7472381c7549fb4924c530f1cc2ba",
+      "episodes/ep001/04_storyboards/ep001-s02/panels/panel_004.v04.png": "artifact-a1bad8f7ae5655a6881161594b5207fa",
+      "episodes/ep001/04_storyboards/ep001-s02/storyboard.v01.json": "artifact-47f980c3e6b15f56af0a7d72947770a2"
+    },
+    "locked_input_hashes": {
+      "episodes/ep001/02_segments/segments.v01.json": "5bbe05c8f38094019bcc697ec973d0ab117d4c296925a0c3400246657f31b659",
+      "episodes/ep001/04_storyboards/ep001-s02/contact_sheet.v01.png": "a837490c52c450a1deec1a488bd03afe615e2733ca60bd32d314da870437aa58",
+      "episodes/ep001/04_storyboards/ep001-s02/panels/panel_001.v01.png": "439c0e26a744dd24b89265798cd108b3fc7c571ea2fabb728cc5d88151f7d9fd",
+      "episodes/ep001/04_storyboards/ep001-s02/panels/panel_002.v02.png": "4d8fc86131d6eaa7c693954d4f5176e67a97fc46dc4929ed94b66e20ec58800b",
+      "episodes/ep001/04_storyboards/ep001-s02/panels/panel_003.v03.png": "f576192395b39df1e9ffaae6b5aed4a22c56565e3d4e9d8d49da2578ae14d240",
+      "episodes/ep001/04_storyboards/ep001-s02/panels/panel_004.v04.png": "7438519256c3b34ef0f04e1037307be565da7c7cb7421f76f7489a820a394ae0",
+      "episodes/ep001/04_storyboards/ep001-s02/storyboard.v01.json": "a52304f07a97d350af9e324a4295bfccaefcc576f0240c5fc332fc89295ea310"
+    },
+    "notes": "Local task packet; no remote identity claim.",
+    "output_artifact_hashes": [
+      "9278ddc33ef69a8106a3fe94c1d565358fb9c224da9fa898d23a163761b4b4cb"
+    ],
+    "output_contract": {
+      "storyboard_review.md": {
+        "constraints": "report evidence from the locked storyboard JSON, contact sheet and every panel; do not claim a human gate decision",
+        "decision_values": [
+          "PASS",
+          "REVISE"
+        ],
+        "required_checks": [
+          "sequential_story_beats",
+          "character_identity",
+          "spatial_and_prop_continuity",
+          "approved_visual_assets",
+          "text_logo_watermark_absence",
+          "safe_16_9_crop"
+        ],
+        "type": "markdown"
+      }
+    },
+    "output_file_hashes": {
+      "storyboard_review.md": "9278ddc33ef69a8106a3fe94c1d565358fb9c224da9fa898d23a163761b4b4cb"
+    },
+    "packet_sha256": "90e8c453721e69d2b04c4c8ff6cd86bfd7614b9e96053f77ba30ac9de84f46c2",
+    "required_outputs": [
+      "storyboard_review.md"
+    ],
+    "result_status": "COMPLETED",
+    "role": "storyboard_director",
+    "run_id": "run-6de72a87fa8f5d96a6fc6948799b5b21",
+    "scope": {
+      "id": "ep001-s02",
+      "type": "segment"
+    },
+    "started_at": "2026-07-27T14:50:29+00:00",
+    "task_packet_path": "task_packets/run-6de72a87fa8f5d96a6fc6948799b5b21/task.json",
+    "task_type": "storyboard_review",
+    "validation_report_path": null
+  },
+  "run-6e6ffee59fa15b92966d97179b19b320": {
+    "allowed_input_paths": [
+      "episodes/ep001/02_segments/segments.v01.json",
+      "episodes/ep001/04_storyboards/ep001-s05/contact_sheet.v02.png",
+      "episodes/ep001/04_storyboards/ep001-s05/panels/panel_001.v05.png",
+      "episodes/ep001/04_storyboards/ep001-s05/panels/panel_002.v06.png",
+      "episodes/ep001/04_storyboards/ep001-s05/panels/panel_003.v07.png",
+      "episodes/ep001/04_storyboards/ep001-s05/panels/panel_004.v08.png",
+      "episodes/ep001/04_storyboards/ep001-s05/storyboard.v02.json"
+    ],
+    "allowed_output_root": "staging/agent-runs/run-6e6ffee59fa15b92966d97179b19b320",
+    "completed_at": "2026-07-29T11:44:56+00:00",
+    "locked_input_artifact_ids": {
+      "episodes/ep001/02_segments/segments.v01.json": "artifact-9c6ba54e345a5814a08e32ac386e98ea",
+      "episodes/ep001/04_storyboards/ep001-s05/contact_sheet.v02.png": "artifact-67d734a90fd45175a6c26bb7a4f1f4a7",
+      "episodes/ep001/04_storyboards/ep001-s05/panels/panel_001.v05.png": "artifact-6cc361c91a615ac1bccde6e84593b274",
+      "episodes/ep001/04_storyboards/ep001-s05/panels/panel_002.v06.png": "artifact-726f00521347519590127d65a9e998fe",
+      "episodes/ep001/04_storyboards/ep001-s05/panels/panel_003.v07.png": "artifact-8b13015c934c589995bb67665a8617e6",
+      "episodes/ep001/04_storyboards/ep001-s05/panels/panel_004.v08.png": "artifact-8e565449347e5e55bf5088b04a39b418",
+      "episodes/ep001/04_storyboards/ep001-s05/storyboard.v02.json": "artifact-b0575141fcb1513ca064607a607f7583"
+    },
+    "locked_input_hashes": {
+      "episodes/ep001/02_segments/segments.v01.json": "5bbe05c8f38094019bcc697ec973d0ab117d4c296925a0c3400246657f31b659",
+      "episodes/ep001/04_storyboards/ep001-s05/contact_sheet.v02.png": "ec4632f16e8dd3fd32af09a5968e1698f7935c35a0cca196d90912712f7cad43",
+      "episodes/ep001/04_storyboards/ep001-s05/panels/panel_001.v05.png": "2e0c934346efd15b8005bab1cee82574534fcf2a2d3e4855cb3d421181806362",
+      "episodes/ep001/04_storyboards/ep001-s05/panels/panel_002.v06.png": "5119ed16968a457fc91cc428f47b765f44999ab053dfaa580c1d37e81be05094",
+      "episodes/ep001/04_storyboards/ep001-s05/panels/panel_003.v07.png": "05ec6f21c5f52aae3f643c6923c3a92d7f33d8190a5a6d9335b078b2a6844850",
+      "episodes/ep001/04_storyboards/ep001-s05/panels/panel_004.v08.png": "e0fee35530e5b5cb654879f50e6cba388e8dc1ad479cf057532adbca7e091147",
+      "episodes/ep001/04_storyboards/ep001-s05/storyboard.v02.json": "26b17f83dd3cad48f693f445ab86f230561b9ec83ade744b5bf88ece760d8339"
+    },
+    "notes": "Local task packet; no remote identity claim.",
+    "output_artifact_hashes": [
+      "bc6053c0fc1fa770deec1da636612a7da45caecea0580776ccb09d5213ba417d"
+    ],
+    "output_contract": {
+      "storyboard_review.md": {
+        "constraints": "report evidence from the locked storyboard JSON, contact sheet and every panel; do not claim a human gate decision",
+        "decision_values": [
+          "PASS",
+          "REVISE"
+        ],
+        "required_checks": [
+          "sequential_story_beats",
+          "character_identity",
+          "spatial_and_prop_continuity",
+          "approved_visual_assets",
+          "text_logo_watermark_absence",
+          "safe_16_9_crop"
+        ],
+        "type": "markdown"
+      }
+    },
+    "output_file_hashes": {
+      "storyboard_review.md": "bc6053c0fc1fa770deec1da636612a7da45caecea0580776ccb09d5213ba417d"
+    },
+    "packet_sha256": "36db912a195073115a49f5ecdc6184b852f3219ede6a07d6959162b20902be44",
+    "required_outputs": [
+      "storyboard_review.md"
+    ],
+    "result_status": "COMPLETED",
+    "role": "storyboard_director",
+    "run_id": "run-6e6ffee59fa15b92966d97179b19b320",
+    "scope": {
+      "id": "ep001-s05",
+      "type": "segment"
+    },
+    "started_at": "2026-07-29T11:44:56+00:00",
+    "task_packet_path": "task_packets/run-6e6ffee59fa15b92966d97179b19b320/task.json",
+    "task_type": "storyboard_review",
+    "validation_report_path": null
+  },
+  "run-72ac81624bbe5eee849d676c77f1e9e3": {
+    "allowed_input_paths": [
+      "episodes/ep001/01_script/verified_script.v02.json",
+      "episodes/ep001/01_script/verified_script.v02.md",
+      "episodes/ep001/03_visual_assets/references/live-action-composite.v03.mp4",
+      "episodes/ep001/03_visual_assets/references/nuonu.v02.jpeg",
+      "episodes/ep001/03_visual_assets/references/phibee.v01.jpeg"
+    ],
+    "allowed_output_root": "staging/agent-runs/run-72ac81624bbe5eee849d676c77f1e9e3",
+    "attempt_file_hashes": {
+      "attempts/style-contact-sheet.png": "56180d87473daa071533c4eb02a0cae160d5f19637cebfe10635a1e8c5e27abb"
+    },
+    "completed_at": "2026-07-27T11:59:59+00:00",
+    "locked_input_artifact_ids": {
+      "episodes/ep001/01_script/verified_script.v02.json": "artifact-5e5905ca741f5338873ee1aa6ec36d61",
+      "episodes/ep001/01_script/verified_script.v02.md": "artifact-5f29ab93b49653e58c3b82fa5dc94e9c",
+      "episodes/ep001/03_visual_assets/references/live-action-composite.v03.mp4": "artifact-c28d5a42cfb5454ca9da1ea795f965de",
+      "episodes/ep001/03_visual_assets/references/nuonu.v02.jpeg": "artifact-cea5ab273bc5461ca67bd87a08c17edf",
+      "episodes/ep001/03_visual_assets/references/phibee.v01.jpeg": "artifact-6a0e5751788b49ceabf59c46163d4973"
+    },
+    "locked_input_hashes": {
+      "episodes/ep001/01_script/verified_script.v02.json": "515bfbd8df4273a84caeb265a9bfc99489df407eb49d8cce5edcbc39c2669ef6",
+      "episodes/ep001/01_script/verified_script.v02.md": "72390347464248a6b62f79c317b9b39ca613b7dcab51de7250b80379c2321e85",
+      "episodes/ep001/03_visual_assets/references/live-action-composite.v03.mp4": "411fe06b464715e664310cbd56af6129cc5f71489b6b4ade9754625310d50180",
+      "episodes/ep001/03_visual_assets/references/nuonu.v02.jpeg": "1495db5774d9e93c8a631ede9c64137b3fd8c6ef75d6887499d47fa63f25e830",
+      "episodes/ep001/03_visual_assets/references/phibee.v01.jpeg": "ba0b5a60299b6c678e8f6ef65ff7050568b46d34a73838d3425685fd77d87df0"
+    },
+    "notes": "Local task packet; no remote identity claim.",
+    "output_artifact_hashes": [
+      "503c856a6659be334bffadd8c6f81005afda20b84ee955fb9a98dc3cfccdd519",
+      "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+      "95bcf19339334dd36172aa438eebd098f260a34139eb59b9304dbeaf3f0f9fe9",
+      "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+      "d958c682723f98d7ef31ae693ab2ca9f5ebab7b72cf58e1e27e5da8e6a8c9924",
+      "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+      "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b",
+      "02c4271e30867c0f4cec51d595584a492ddb9e62619b5150a2729e61ab8798ab"
+    ],
+    "output_file_hashes": {
+      "assets/chuanchuan-location.png": "503c856a6659be334bffadd8c6f81005afda20b84ee955fb9a98dc3cfccdd519",
+      "assets/duo-scale-composite.png": "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+      "assets/kuanzhai-location.png": "95bcf19339334dd36172aa438eebd098f260a34139eb59b9304dbeaf3f0f9fe9",
+      "assets/nuonu-character-sheet.png": "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+      "assets/panda-base-location.png": "d958c682723f98d7ef31ae693ab2ca9f5ebab7b72cf58e1e27e5da8e6a8c9924",
+      "assets/phibee-character-sheet.png": "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+      "assets/phibee-hat-prop.png": "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b",
+      "visual_catalog.json": "02c4271e30867c0f4cec51d595584a492ddb9e62619b5150a2729e61ab8798ab"
+    },
+    "packet_sha256": "016141745a72944598f535da0e5b71adfad94c156b8773f01a32938919223b40",
+    "required_outputs": [
+      "visual_catalog.json"
+    ],
+    "result_status": "COMPLETED",
+    "role": "visual_designer",
+    "run_id": "run-72ac81624bbe5eee849d676c77f1e9e3",
+    "scope": {
+      "id": "ep001",
+      "type": "episode"
+    },
+    "started_at": "2026-07-27T11:59:59+00:00",
+    "task_packet_path": "task_packets/run-72ac81624bbe5eee849d676c77f1e9e3/task.json",
+    "task_type": "visual",
+    "validation_report_path": null
+  },
+  "run-75c9845e19cb561f9574e686beac38b3": {
+    "allowed_input_paths": [
+      "episodes/ep001/02_segments/segments.v01.json",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png",
+      "episodes/ep001/03_visual_assets/assets/panda-base-location.v05.png",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json",
+      "episodes/ep001/04_storyboards/ep001-s01/panels/panel_004.v04.png"
+    ],
+    "allowed_output_root": "staging/agent-runs/run-75c9845e19cb561f9574e686beac38b3",
+    "completed_at": "2026-07-27T14:54:30+00:00",
+    "continuity_reference": {
+      "artifact_id": "artifact-a36aad24cf4d5c96981294684eef543f",
+      "previous_segment_id": "ep001-s01",
+      "relative_path": "episodes/ep001/04_storyboards/ep001-s01/panels/panel_004.v04.png",
+      "sha256": "0cd21442e338835051e57dbece7fd95c40f8f5645fd8eb4f1fd7bf8bea2ccebc",
+      "usage": "preserve spatial layout, character pose, prop state, camera direction and lighting across the segment boundary"
+    },
+    "locked_input_artifact_ids": {
+      "episodes/ep001/02_segments/segments.v01.json": "artifact-9c6ba54e345a5814a08e32ac386e98ea",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png": "artifact-68942853238d5ba4a8e4a215f557d580",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png": "artifact-eb50fc2b59535532b0ec2d74a088ffe8",
+      "episodes/ep001/03_visual_assets/assets/panda-base-location.v05.png": "artifact-e3a4590979365a698d4806fe2972e4f3",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png": "artifact-a75c48b7e8d8591fa02298d4e707b045",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png": "artifact-fd1e6d9c05005c9aabcb258792f20bf2",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "artifact-f3a361887c5855f2bba35ca983899e6a",
+      "episodes/ep001/04_storyboards/ep001-s01/panels/panel_004.v04.png": "artifact-a36aad24cf4d5c96981294684eef543f"
+    },
+    "locked_input_hashes": {
+      "episodes/ep001/02_segments/segments.v01.json": "5bbe05c8f38094019bcc697ec973d0ab117d4c296925a0c3400246657f31b659",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png": "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png": "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+      "episodes/ep001/03_visual_assets/assets/panda-base-location.v05.png": "d958c682723f98d7ef31ae693ab2ca9f5ebab7b72cf58e1e27e5da8e6a8c9924",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png": "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png": "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "02c4271e30867c0f4cec51d595584a492ddb9e62619b5150a2729e61ab8798ab",
+      "episodes/ep001/04_storyboards/ep001-s01/panels/panel_004.v04.png": "0cd21442e338835051e57dbece7fd95c40f8f5645fd8eb4f1fd7bf8bea2ccebc"
+    },
+    "notes": "Local task packet; no remote identity claim.",
+    "output_artifact_hashes": [
+      "2d42f27aca32f9469098e3b785f1508e2ea84f97383bddb2f10f7319f645c22f",
+      "00342b28a1c831abea930bde69fcc876b7d9bddcac810b9998d8d8a9994243f5",
+      "b9a48f70b112028aef6cd917c4b26c58daafe988d3063896182068e13be672ca",
+      "b16e9412fcebda04ff75872bfbdccae5cff380f1411cb5cc9db9fccf5bb695ce",
+      "a7ea6b65f8b63292d81706902d4e16db9f0f09406d2c4434781e0ffe56388b02",
+      "448c31310e6c6350ab613c829c154dad31973a35c5c4e7cfa7f02598610ee6e3"
+    ],
+    "output_contract": {
+      "contact_sheet.png": {
+        "constraints": "show every ordered panel exactly once; no captions, text, logo or watermark",
+        "type": "png"
+      },
+      "panels": {
+        "constraints": "one final sequential story beat per image; no candidate variants, captions, text, logo or watermark",
+        "exact_count_source": "segment.panel_count",
+        "filename_pattern": "panels/panel_NNN.png",
+        "type": "png_sequence"
+      },
+      "storyboard.json": {
+        "constraints": {
+          "candidate_label": "forbidden",
+          "image_path": "must exactly map to ordered panel_NNN.png",
+          "segment_id": "must exactly equal task scope id",
+          "sequence_index": "consecutive integers starting at 1",
+          "story_beat": "must exactly equal segment.story_beats at the same index",
+          "visual_asset_hashes": "non-empty subset of hashes from locked approved VISUAL_ASSET inputs"
+        },
+        "required_panel_fields": [
+          "panel_id",
+          "sequence_index",
+          "story_beat",
+          "composition",
+          "character_positions",
+          "action",
+          "expression",
+          "camera_intent",
+          "continuity_state",
+          "visual_asset_hashes",
+          "image_path"
+        ],
+        "required_root_fields": [
+          "segment_id",
+          "panels"
+        ],
+        "type": "object"
+      }
+    },
+    "output_file_hashes": {
+      "contact_sheet.png": "2d42f27aca32f9469098e3b785f1508e2ea84f97383bddb2f10f7319f645c22f",
+      "panels/panel_001.png": "00342b28a1c831abea930bde69fcc876b7d9bddcac810b9998d8d8a9994243f5",
+      "panels/panel_002.png": "b9a48f70b112028aef6cd917c4b26c58daafe988d3063896182068e13be672ca",
+      "panels/panel_003.png": "b16e9412fcebda04ff75872bfbdccae5cff380f1411cb5cc9db9fccf5bb695ce",
+      "panels/panel_004.png": "a7ea6b65f8b63292d81706902d4e16db9f0f09406d2c4434781e0ffe56388b02",
+      "storyboard.json": "448c31310e6c6350ab613c829c154dad31973a35c5c4e7cfa7f02598610ee6e3"
+    },
+    "packet_sha256": "adb07726f0c50fcaa92d2edfe9e994d014d31af958342cceb04905b85134fd1b",
+    "required_output_globs": [
+      "panels/panel_*.png"
+    ],
+    "required_outputs": [
+      "storyboard.json",
+      "contact_sheet.png"
+    ],
+    "result_status": "COMPLETED",
+    "role": "storyboard_designer",
+    "run_id": "run-75c9845e19cb561f9574e686beac38b3",
+    "scope": {
+      "id": "ep001-s02",
+      "type": "segment"
+    },
+    "started_at": "2026-07-27T14:54:30+00:00",
+    "task_packet_path": "task_packets/run-75c9845e19cb561f9574e686beac38b3/task.json",
+    "task_type": "storyboard",
+    "validation_report_path": null
+  },
+  "run-8f74025d33355ed8b90bd7a31d928ce2": {
+    "allowed_input_paths": [
+      "episodes/ep001/02_segments/segments.v01.json",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png",
+      "episodes/ep001/03_visual_assets/assets/panda-base-location.v05.png",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json",
+      "episodes/ep001/04_storyboards/ep001-s01/panels/panel_004.v04.png"
+    ],
+    "allowed_output_root": "staging/agent-runs/run-8f74025d33355ed8b90bd7a31d928ce2",
+    "completed_at": "2026-07-27T15:14:49+00:00",
+    "continuity_reference": {
+      "artifact_id": "artifact-a36aad24cf4d5c96981294684eef543f",
+      "previous_segment_id": "ep001-s01",
+      "relative_path": "episodes/ep001/04_storyboards/ep001-s01/panels/panel_004.v04.png",
+      "sha256": "0cd21442e338835051e57dbece7fd95c40f8f5645fd8eb4f1fd7bf8bea2ccebc",
+      "usage": "preserve spatial layout, character pose, prop state, camera direction and lighting across the segment boundary"
+    },
+    "locked_input_artifact_ids": {
+      "episodes/ep001/02_segments/segments.v01.json": "artifact-9c6ba54e345a5814a08e32ac386e98ea",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png": "artifact-68942853238d5ba4a8e4a215f557d580",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png": "artifact-eb50fc2b59535532b0ec2d74a088ffe8",
+      "episodes/ep001/03_visual_assets/assets/panda-base-location.v05.png": "artifact-e3a4590979365a698d4806fe2972e4f3",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png": "artifact-a75c48b7e8d8591fa02298d4e707b045",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png": "artifact-fd1e6d9c05005c9aabcb258792f20bf2",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "artifact-f3a361887c5855f2bba35ca983899e6a",
+      "episodes/ep001/04_storyboards/ep001-s01/panels/panel_004.v04.png": "artifact-a36aad24cf4d5c96981294684eef543f"
+    },
+    "locked_input_hashes": {
+      "episodes/ep001/02_segments/segments.v01.json": "5bbe05c8f38094019bcc697ec973d0ab117d4c296925a0c3400246657f31b659",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png": "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png": "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+      "episodes/ep001/03_visual_assets/assets/panda-base-location.v05.png": "d958c682723f98d7ef31ae693ab2ca9f5ebab7b72cf58e1e27e5da8e6a8c9924",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png": "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png": "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "02c4271e30867c0f4cec51d595584a492ddb9e62619b5150a2729e61ab8798ab",
+      "episodes/ep001/04_storyboards/ep001-s01/panels/panel_004.v04.png": "0cd21442e338835051e57dbece7fd95c40f8f5645fd8eb4f1fd7bf8bea2ccebc"
+    },
+    "notes": "Local task packet; no remote identity claim.",
+    "output_artifact_hashes": [
+      "b7da59dc4f377294c1020cdae34c18c0dcb9db301f47f9b7f262ceff63c7d111",
+      "f596a9f9dceb02a50ee47fb06c891bf995458564b6dfab5ab64eebafe26fb7f9",
+      "746243f2a5cd05aadef5f0effa604f77672ede38dd86281c712b000354b57838",
+      "a7e505cb68b3bb30ed84f582e248399459960f250f7228bc6515cf2c3551e653",
+      "6fa58323160aee610370a331f1d47b780a1a4064fe9364f3d39c11f2de66b35b",
+      "3fd9a4c5861d9554b88366627c3afc297345bc4900b43dba37baf699d99b398a"
+    ],
+    "output_contract": {
+      "contact_sheet.png": {
+        "constraints": "show every ordered panel exactly once; no captions, text, logo or watermark",
+        "type": "png"
+      },
+      "panels": {
+        "constraints": "one final sequential story beat per image; no candidate variants, captions, text, logo or watermark",
+        "exact_count_source": "segment.panel_count",
+        "filename_pattern": "panels/panel_NNN.png",
+        "type": "png_sequence"
+      },
+      "storyboard.json": {
+        "constraints": {
+          "candidate_label": "forbidden",
+          "image_path": "must exactly map to ordered panel_NNN.png",
+          "segment_id": "must exactly equal task scope id",
+          "sequence_index": "consecutive integers starting at 1",
+          "story_beat": "must exactly equal segment.story_beats at the same index",
+          "visual_asset_hashes": "non-empty subset of hashes from locked approved VISUAL_ASSET inputs"
+        },
+        "required_panel_fields": [
+          "panel_id",
+          "sequence_index",
+          "story_beat",
+          "composition",
+          "character_positions",
+          "action",
+          "expression",
+          "camera_intent",
+          "continuity_state",
+          "visual_asset_hashes",
+          "image_path"
+        ],
+        "required_root_fields": [
+          "segment_id",
+          "panels"
+        ],
+        "type": "object"
+      }
+    },
+    "output_file_hashes": {
+      "contact_sheet.png": "b7da59dc4f377294c1020cdae34c18c0dcb9db301f47f9b7f262ceff63c7d111",
+      "panels/panel_001.png": "f596a9f9dceb02a50ee47fb06c891bf995458564b6dfab5ab64eebafe26fb7f9",
+      "panels/panel_002.png": "746243f2a5cd05aadef5f0effa604f77672ede38dd86281c712b000354b57838",
+      "panels/panel_003.png": "a7e505cb68b3bb30ed84f582e248399459960f250f7228bc6515cf2c3551e653",
+      "panels/panel_004.png": "6fa58323160aee610370a331f1d47b780a1a4064fe9364f3d39c11f2de66b35b",
+      "storyboard.json": "3fd9a4c5861d9554b88366627c3afc297345bc4900b43dba37baf699d99b398a"
+    },
+    "packet_sha256": "748b3cd4d4d8485708fd8d6efc028730a6998a255e35ecd7cfe9dc183b46c3a8",
+    "required_output_globs": [
+      "panels/panel_*.png"
+    ],
+    "required_outputs": [
+      "storyboard.json",
+      "contact_sheet.png"
+    ],
+    "result_status": "COMPLETED",
+    "role": "storyboard_designer",
+    "run_id": "run-8f74025d33355ed8b90bd7a31d928ce2",
+    "scope": {
+      "id": "ep001-s02",
+      "type": "segment"
+    },
+    "started_at": "2026-07-27T15:14:49+00:00",
+    "task_packet_path": "task_packets/run-8f74025d33355ed8b90bd7a31d928ce2/task.json",
+    "task_type": "storyboard",
+    "validation_report_path": null
+  },
+  "run-91bc8a00161b575b96326e03774091fc": {
+    "allowed_input_paths": [
+      "episodes/ep001/02_segments/segments.v01.json",
+      "episodes/ep001/03_visual_assets/assets/chuanchuan-location.v01.png",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json"
+    ],
+    "allowed_output_root": "staging/agent-runs/run-91bc8a00161b575b96326e03774091fc",
+    "completed_at": null,
+    "locked_input_artifact_ids": {
+      "episodes/ep001/02_segments/segments.v01.json": "artifact-9c6ba54e345a5814a08e32ac386e98ea",
+      "episodes/ep001/03_visual_assets/assets/chuanchuan-location.v01.png": "artifact-ff63254fee10563ca3764c7566535465",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png": "artifact-68942853238d5ba4a8e4a215f557d580",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png": "artifact-eb50fc2b59535532b0ec2d74a088ffe8",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png": "artifact-a75c48b7e8d8591fa02298d4e707b045",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png": "artifact-fd1e6d9c05005c9aabcb258792f20bf2",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "artifact-f3a361887c5855f2bba35ca983899e6a"
+    },
+    "locked_input_hashes": {
+      "episodes/ep001/02_segments/segments.v01.json": "5bbe05c8f38094019bcc697ec973d0ab117d4c296925a0c3400246657f31b659",
+      "episodes/ep001/03_visual_assets/assets/chuanchuan-location.v01.png": "503c856a6659be334bffadd8c6f81005afda20b84ee955fb9a98dc3cfccdd519",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png": "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png": "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png": "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png": "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "02c4271e30867c0f4cec51d595584a492ddb9e62619b5150a2729e61ab8798ab"
+    },
+    "notes": "Local task packet; no remote identity claim.",
+    "output_artifact_hashes": [],
+    "output_contract": {
+      "contact_sheet.png": {
+        "constraints": "show every ordered panel exactly once; no captions, text, logo or watermark",
+        "type": "png"
+      },
+      "panels": {
+        "constraints": "one final sequential story beat per image; no candidate variants, captions, text, logo or watermark",
+        "exact_count_source": "segment.panel_count",
+        "filename_pattern": "panels/panel_NNN.png",
+        "type": "png_sequence"
+      },
+      "storyboard.json": {
+        "constraints": {
+          "candidate_label": "forbidden",
+          "image_path": "must exactly map to ordered panel_NNN.png",
+          "segment_id": "must exactly equal task scope id",
+          "sequence_index": "consecutive integers starting at 1",
+          "story_beat": "must exactly equal segment.story_beats at the same index",
+          "visual_asset_hashes": "non-empty subset of hashes from locked approved VISUAL_ASSET inputs"
+        },
+        "required_panel_fields": [
+          "panel_id",
+          "sequence_index",
+          "story_beat",
+          "composition",
+          "character_positions",
+          "action",
+          "expression",
+          "camera_intent",
+          "continuity_state",
+          "visual_asset_hashes",
+          "image_path"
+        ],
+        "required_root_fields": [
+          "segment_id",
+          "panels"
+        ],
+        "type": "object"
+      }
+    },
+    "packet_sha256": "a32cc26f1c720d031b60cd85e7fc84c8f503b07f4d090aed20999201a95cd234",
+    "required_output_globs": [
+      "panels/panel_*.png"
+    ],
+    "required_outputs": [
+      "storyboard.json",
+      "contact_sheet.png"
+    ],
+    "result_status": "PREPARED",
+    "role": "storyboard_designer",
+    "run_id": "run-91bc8a00161b575b96326e03774091fc",
+    "scope": {
+      "id": "ep001-s05",
+      "type": "segment"
+    },
+    "started_at": "2026-07-27T13:35:50+00:00",
+    "task_packet_path": "task_packets/run-91bc8a00161b575b96326e03774091fc/task.json",
+    "task_type": "storyboard",
+    "validation_report_path": null
+  },
+  "run-92e9d6c9164c51ffa8bebd8b07661d48": {
+    "allowed_input_paths": [
+      "episodes/ep001/02_segments/segments.v01.json",
+      "episodes/ep001/03_visual_assets/assets/chuanchuan-location.v01.png",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_004.v16.png"
+    ],
+    "allowed_output_root": "staging/agent-runs/run-92e9d6c9164c51ffa8bebd8b07661d48",
+    "completed_at": "2026-07-29T11:51:39+00:00",
+    "continuity_reference": {
+      "artifact_id": "artifact-de7e6c9df46553faa647fc718a797cc0",
+      "previous_segment_id": "ep001-s04",
+      "relative_path": "episodes/ep001/04_storyboards/ep001-s04/panels/panel_004.v16.png",
+      "sha256": "4ec62adde35f89f198a9aa8aff3d953d76ddfdd279934498ecc83a37ed0d09cc",
+      "usage": "preserve spatial layout, character pose, prop state, camera direction and lighting across the segment boundary"
+    },
+    "locked_input_artifact_ids": {
+      "episodes/ep001/02_segments/segments.v01.json": "artifact-9c6ba54e345a5814a08e32ac386e98ea",
+      "episodes/ep001/03_visual_assets/assets/chuanchuan-location.v01.png": "artifact-ff63254fee10563ca3764c7566535465",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png": "artifact-68942853238d5ba4a8e4a215f557d580",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png": "artifact-eb50fc2b59535532b0ec2d74a088ffe8",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png": "artifact-a75c48b7e8d8591fa02298d4e707b045",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png": "artifact-fd1e6d9c05005c9aabcb258792f20bf2",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "artifact-f3a361887c5855f2bba35ca983899e6a",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_004.v16.png": "artifact-de7e6c9df46553faa647fc718a797cc0"
+    },
+    "locked_input_hashes": {
+      "episodes/ep001/02_segments/segments.v01.json": "5bbe05c8f38094019bcc697ec973d0ab117d4c296925a0c3400246657f31b659",
+      "episodes/ep001/03_visual_assets/assets/chuanchuan-location.v01.png": "503c856a6659be334bffadd8c6f81005afda20b84ee955fb9a98dc3cfccdd519",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png": "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png": "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png": "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png": "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "02c4271e30867c0f4cec51d595584a492ddb9e62619b5150a2729e61ab8798ab",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_004.v16.png": "4ec62adde35f89f198a9aa8aff3d953d76ddfdd279934498ecc83a37ed0d09cc"
+    },
+    "notes": "Local task packet; no remote identity claim.",
+    "output_artifact_hashes": [
+      "ea691d81666037e10e457d7e56e31533485afb7b3275ad6568aa893f5824ad7e",
+      "d195fceab74d8bb17b09fa1c9b40b8cc5b7a224bccca8ca8d4c4b24122fb1955",
+      "b08d0d64761e6b56d8c98cff3f35eab7115a69499384af12c14ab16c2c1b787e",
+      "f23270db64feb4a364d80311d9ce43fa63019c572e9efb0e26641d7a63c9776d",
+      "a743f5a21f1d0258c92846398fd475c3590cb21b34deb32c4c96125959751730",
+      "1e16c936f1d1f25a96e50798a6e124e543e548fea2eb6a04cd823c7ebd01b0c6"
+    ],
+    "output_contract": {
+      "contact_sheet.png": {
+        "constraints": "show every ordered panel exactly once; no captions, text, logo or watermark",
+        "type": "png"
+      },
+      "panels": {
+        "constraints": "one final sequential story beat per image; no candidate variants, captions, text, logo or watermark",
+        "exact_count_source": "segment.panel_count",
+        "filename_pattern": "panels/panel_NNN.png",
+        "type": "png_sequence"
+      },
+      "storyboard.json": {
+        "constraints": {
+          "candidate_label": "forbidden",
+          "image_path": "must exactly map to ordered panel_NNN.png",
+          "segment_id": "must exactly equal task scope id",
+          "sequence_index": "consecutive integers starting at 1",
+          "story_beat": "must exactly equal segment.story_beats at the same index",
+          "visual_asset_hashes": "non-empty subset of hashes from locked approved VISUAL_ASSET inputs"
+        },
+        "required_panel_fields": [
+          "panel_id",
+          "sequence_index",
+          "story_beat",
+          "composition",
+          "character_positions",
+          "action",
+          "expression",
+          "camera_intent",
+          "continuity_state",
+          "visual_asset_hashes",
+          "image_path"
+        ],
+        "required_root_fields": [
+          "segment_id",
+          "panels"
+        ],
+        "type": "object"
+      }
+    },
+    "output_file_hashes": {
+      "contact_sheet.png": "ea691d81666037e10e457d7e56e31533485afb7b3275ad6568aa893f5824ad7e",
+      "panels/panel_001.png": "d195fceab74d8bb17b09fa1c9b40b8cc5b7a224bccca8ca8d4c4b24122fb1955",
+      "panels/panel_002.png": "b08d0d64761e6b56d8c98cff3f35eab7115a69499384af12c14ab16c2c1b787e",
+      "panels/panel_003.png": "f23270db64feb4a364d80311d9ce43fa63019c572e9efb0e26641d7a63c9776d",
+      "panels/panel_004.png": "a743f5a21f1d0258c92846398fd475c3590cb21b34deb32c4c96125959751730",
+      "storyboard.json": "1e16c936f1d1f25a96e50798a6e124e543e548fea2eb6a04cd823c7ebd01b0c6"
+    },
+    "packet_sha256": "008e6945761bdc920e234794e8148416716629f6f1d0a86063d369ebc4a29888",
+    "required_output_globs": [
+      "panels/panel_*.png"
+    ],
+    "required_outputs": [
+      "storyboard.json",
+      "contact_sheet.png"
+    ],
+    "result_status": "COMPLETED",
+    "role": "storyboard_designer",
+    "run_id": "run-92e9d6c9164c51ffa8bebd8b07661d48",
+    "scope": {
+      "id": "ep001-s05",
+      "type": "segment"
+    },
+    "started_at": "2026-07-29T11:51:39+00:00",
+    "task_packet_path": "task_packets/run-92e9d6c9164c51ffa8bebd8b07661d48/task.json",
+    "task_type": "storyboard",
+    "validation_report_path": null
+  },
+  "run-959daf64bf9d52bca28ecd4aba1fae46": {
+    "allowed_input_paths": [
+      "episodes/ep001/02_segments/segments.v01.json",
+      "episodes/ep001/03_visual_assets/assets/chuanchuan-location.v01.png",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_004.v12.png"
+    ],
+    "allowed_output_root": "staging/agent-runs/run-959daf64bf9d52bca28ecd4aba1fae46",
+    "completed_at": null,
+    "continuity_reference": {
+      "artifact_id": "artifact-bce939209d215f9eae8268b707d5f90a",
+      "previous_segment_id": "ep001-s04",
+      "relative_path": "episodes/ep001/04_storyboards/ep001-s04/panels/panel_004.v12.png",
+      "sha256": "46f3da7312a504bfe37962694a21f2760b8104cd758f6eda0fcba49712f731c8",
+      "usage": "preserve spatial layout, character pose, prop state, camera direction and lighting across the segment boundary"
+    },
+    "locked_input_artifact_ids": {
+      "episodes/ep001/02_segments/segments.v01.json": "artifact-9c6ba54e345a5814a08e32ac386e98ea",
+      "episodes/ep001/03_visual_assets/assets/chuanchuan-location.v01.png": "artifact-ff63254fee10563ca3764c7566535465",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png": "artifact-68942853238d5ba4a8e4a215f557d580",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png": "artifact-eb50fc2b59535532b0ec2d74a088ffe8",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png": "artifact-a75c48b7e8d8591fa02298d4e707b045",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png": "artifact-fd1e6d9c05005c9aabcb258792f20bf2",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "artifact-f3a361887c5855f2bba35ca983899e6a",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_004.v12.png": "artifact-bce939209d215f9eae8268b707d5f90a"
+    },
+    "locked_input_hashes": {
+      "episodes/ep001/02_segments/segments.v01.json": "5bbe05c8f38094019bcc697ec973d0ab117d4c296925a0c3400246657f31b659",
+      "episodes/ep001/03_visual_assets/assets/chuanchuan-location.v01.png": "503c856a6659be334bffadd8c6f81005afda20b84ee955fb9a98dc3cfccdd519",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png": "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png": "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png": "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png": "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "02c4271e30867c0f4cec51d595584a492ddb9e62619b5150a2729e61ab8798ab",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_004.v12.png": "46f3da7312a504bfe37962694a21f2760b8104cd758f6eda0fcba49712f731c8"
+    },
+    "notes": "Local task packet; no remote identity claim.",
+    "output_artifact_hashes": [],
+    "output_contract": {
+      "contact_sheet.png": {
+        "constraints": "show every ordered panel exactly once; no captions, text, logo or watermark",
+        "type": "png"
+      },
+      "panels": {
+        "constraints": "one final sequential story beat per image; no candidate variants, captions, text, logo or watermark",
+        "exact_count_source": "segment.panel_count",
+        "filename_pattern": "panels/panel_NNN.png",
+        "type": "png_sequence"
+      },
+      "storyboard.json": {
+        "constraints": {
+          "candidate_label": "forbidden",
+          "image_path": "must exactly map to ordered panel_NNN.png",
+          "segment_id": "must exactly equal task scope id",
+          "sequence_index": "consecutive integers starting at 1",
+          "story_beat": "must exactly equal segment.story_beats at the same index",
+          "visual_asset_hashes": "non-empty subset of hashes from locked approved VISUAL_ASSET inputs"
+        },
+        "required_panel_fields": [
+          "panel_id",
+          "sequence_index",
+          "story_beat",
+          "composition",
+          "character_positions",
+          "action",
+          "expression",
+          "camera_intent",
+          "continuity_state",
+          "visual_asset_hashes",
+          "image_path"
+        ],
+        "required_root_fields": [
+          "segment_id",
+          "panels"
+        ],
+        "type": "object"
+      }
+    },
+    "packet_sha256": "ed254a95f99d27969fd7fa3c62da49d80b1221bb36e4286fe4c8331b71c305c0",
+    "required_output_globs": [
+      "panels/panel_*.png"
+    ],
+    "required_outputs": [
+      "storyboard.json",
+      "contact_sheet.png"
+    ],
+    "result_status": "PREPARED",
+    "role": "storyboard_designer",
+    "run_id": "run-959daf64bf9d52bca28ecd4aba1fae46",
+    "scope": {
+      "id": "ep001-s05",
+      "type": "segment"
+    },
+    "started_at": "2026-07-27T16:00:50+00:00",
+    "task_packet_path": "task_packets/run-959daf64bf9d52bca28ecd4aba1fae46/task.json",
+    "task_type": "storyboard",
+    "validation_report_path": null
+  },
+  "run-9b11878fd3725c9d87db7ce7f0c222be": {
+    "allowed_input_paths": [
+      "episodes/ep001/02_segments/segments.v01.json",
+      "episodes/ep001/03_visual_assets/assets/chuanchuan-location.v01.png",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_004.v16.png"
+    ],
+    "allowed_output_root": "staging/agent-runs/run-9b11878fd3725c9d87db7ce7f0c222be",
+    "completed_at": "2026-07-29T11:23:13+00:00",
+    "continuity_reference": {
+      "artifact_id": "artifact-de7e6c9df46553faa647fc718a797cc0",
+      "previous_segment_id": "ep001-s04",
+      "relative_path": "episodes/ep001/04_storyboards/ep001-s04/panels/panel_004.v16.png",
+      "sha256": "4ec62adde35f89f198a9aa8aff3d953d76ddfdd279934498ecc83a37ed0d09cc",
+      "usage": "preserve spatial layout, character pose, prop state, camera direction and lighting across the segment boundary"
+    },
+    "locked_input_artifact_ids": {
+      "episodes/ep001/02_segments/segments.v01.json": "artifact-9c6ba54e345a5814a08e32ac386e98ea",
+      "episodes/ep001/03_visual_assets/assets/chuanchuan-location.v01.png": "artifact-ff63254fee10563ca3764c7566535465",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png": "artifact-68942853238d5ba4a8e4a215f557d580",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png": "artifact-eb50fc2b59535532b0ec2d74a088ffe8",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png": "artifact-a75c48b7e8d8591fa02298d4e707b045",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png": "artifact-fd1e6d9c05005c9aabcb258792f20bf2",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "artifact-f3a361887c5855f2bba35ca983899e6a",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_004.v16.png": "artifact-de7e6c9df46553faa647fc718a797cc0"
+    },
+    "locked_input_hashes": {
+      "episodes/ep001/02_segments/segments.v01.json": "5bbe05c8f38094019bcc697ec973d0ab117d4c296925a0c3400246657f31b659",
+      "episodes/ep001/03_visual_assets/assets/chuanchuan-location.v01.png": "503c856a6659be334bffadd8c6f81005afda20b84ee955fb9a98dc3cfccdd519",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png": "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png": "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png": "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png": "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "02c4271e30867c0f4cec51d595584a492ddb9e62619b5150a2729e61ab8798ab",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_004.v16.png": "4ec62adde35f89f198a9aa8aff3d953d76ddfdd279934498ecc83a37ed0d09cc"
+    },
+    "notes": "Local task packet; no remote identity claim.",
+    "output_artifact_hashes": [
+      "ec4632f16e8dd3fd32af09a5968e1698f7935c35a0cca196d90912712f7cad43",
+      "2e0c934346efd15b8005bab1cee82574534fcf2a2d3e4855cb3d421181806362",
+      "5119ed16968a457fc91cc428f47b765f44999ab053dfaa580c1d37e81be05094",
+      "05ec6f21c5f52aae3f643c6923c3a92d7f33d8190a5a6d9335b078b2a6844850",
+      "e0fee35530e5b5cb654879f50e6cba388e8dc1ad479cf057532adbca7e091147",
+      "26b17f83dd3cad48f693f445ab86f230561b9ec83ade744b5bf88ece760d8339"
+    ],
+    "output_contract": {
+      "contact_sheet.png": {
+        "constraints": "show every ordered panel exactly once; no captions, text, logo or watermark",
+        "type": "png"
+      },
+      "panels": {
+        "constraints": "one final sequential story beat per image; no candidate variants, captions, text, logo or watermark",
+        "exact_count_source": "segment.panel_count",
+        "filename_pattern": "panels/panel_NNN.png",
+        "type": "png_sequence"
+      },
+      "storyboard.json": {
+        "constraints": {
+          "candidate_label": "forbidden",
+          "image_path": "must exactly map to ordered panel_NNN.png",
+          "segment_id": "must exactly equal task scope id",
+          "sequence_index": "consecutive integers starting at 1",
+          "story_beat": "must exactly equal segment.story_beats at the same index",
+          "visual_asset_hashes": "non-empty subset of hashes from locked approved VISUAL_ASSET inputs"
+        },
+        "required_panel_fields": [
+          "panel_id",
+          "sequence_index",
+          "story_beat",
+          "composition",
+          "character_positions",
+          "action",
+          "expression",
+          "camera_intent",
+          "continuity_state",
+          "visual_asset_hashes",
+          "image_path"
+        ],
+        "required_root_fields": [
+          "segment_id",
+          "panels"
+        ],
+        "type": "object"
+      }
+    },
+    "output_file_hashes": {
+      "contact_sheet.png": "ec4632f16e8dd3fd32af09a5968e1698f7935c35a0cca196d90912712f7cad43",
+      "panels/panel_001.png": "2e0c934346efd15b8005bab1cee82574534fcf2a2d3e4855cb3d421181806362",
+      "panels/panel_002.png": "5119ed16968a457fc91cc428f47b765f44999ab053dfaa580c1d37e81be05094",
+      "panels/panel_003.png": "05ec6f21c5f52aae3f643c6923c3a92d7f33d8190a5a6d9335b078b2a6844850",
+      "panels/panel_004.png": "e0fee35530e5b5cb654879f50e6cba388e8dc1ad479cf057532adbca7e091147",
+      "storyboard.json": "26b17f83dd3cad48f693f445ab86f230561b9ec83ade744b5bf88ece760d8339"
+    },
+    "packet_sha256": "c65599d1354dec9699023d949009be5a4b79721edd2cd3acc807bbc5c0ee20b1",
+    "required_output_globs": [
+      "panels/panel_*.png"
+    ],
+    "required_outputs": [
+      "storyboard.json",
+      "contact_sheet.png"
+    ],
+    "result_status": "COMPLETED",
+    "role": "storyboard_designer",
+    "run_id": "run-9b11878fd3725c9d87db7ce7f0c222be",
+    "scope": {
+      "id": "ep001-s05",
+      "type": "segment"
+    },
+    "started_at": "2026-07-29T11:23:13+00:00",
+    "task_packet_path": "task_packets/run-9b11878fd3725c9d87db7ce7f0c222be/task.json",
+    "task_type": "storyboard",
+    "validation_report_path": null
+  },
+  "run-a093f0ec865d5506b0e5e803cb99f130": {
+    "allowed_input_paths": [
+      "episodes/ep001/02_segments/segments.v01.json",
+      "episodes/ep001/03_visual_assets/assets/chuanchuan-location.v01.png",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json",
+      "episodes/ep001/04_storyboards/ep001-s03/panels/panel_004.v08.png"
+    ],
+    "allowed_output_root": "staging/agent-runs/run-a093f0ec865d5506b0e5e803cb99f130",
+    "completed_at": "2026-07-27T15:51:18+00:00",
+    "continuity_reference": {
+      "artifact_id": "artifact-03867c3513af53ccb201c66862c080e8",
+      "previous_segment_id": "ep001-s03",
+      "relative_path": "episodes/ep001/04_storyboards/ep001-s03/panels/panel_004.v08.png",
+      "sha256": "17495b90f6d2c1f68fbb0df7701bbc8e8808c62523b84361c50ddfcd9665839b",
+      "usage": "preserve spatial layout, character pose, prop state, camera direction and lighting across the segment boundary"
+    },
+    "locked_input_artifact_ids": {
+      "episodes/ep001/02_segments/segments.v01.json": "artifact-9c6ba54e345a5814a08e32ac386e98ea",
+      "episodes/ep001/03_visual_assets/assets/chuanchuan-location.v01.png": "artifact-ff63254fee10563ca3764c7566535465",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png": "artifact-68942853238d5ba4a8e4a215f557d580",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png": "artifact-eb50fc2b59535532b0ec2d74a088ffe8",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png": "artifact-a75c48b7e8d8591fa02298d4e707b045",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png": "artifact-fd1e6d9c05005c9aabcb258792f20bf2",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "artifact-f3a361887c5855f2bba35ca983899e6a",
+      "episodes/ep001/04_storyboards/ep001-s03/panels/panel_004.v08.png": "artifact-03867c3513af53ccb201c66862c080e8"
+    },
+    "locked_input_hashes": {
+      "episodes/ep001/02_segments/segments.v01.json": "5bbe05c8f38094019bcc697ec973d0ab117d4c296925a0c3400246657f31b659",
+      "episodes/ep001/03_visual_assets/assets/chuanchuan-location.v01.png": "503c856a6659be334bffadd8c6f81005afda20b84ee955fb9a98dc3cfccdd519",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png": "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png": "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png": "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png": "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "02c4271e30867c0f4cec51d595584a492ddb9e62619b5150a2729e61ab8798ab",
+      "episodes/ep001/04_storyboards/ep001-s03/panels/panel_004.v08.png": "17495b90f6d2c1f68fbb0df7701bbc8e8808c62523b84361c50ddfcd9665839b"
+    },
+    "notes": "Local task packet; no remote identity claim.",
+    "output_artifact_hashes": [
+      "b9fe298a8a1aa5f80066b2a98b6d73c27e8cbc7da3eb0ff01dd9f409811c1407",
+      "2a093379f8e45684a1990a8bb4fde1e71d1da8c5565929ebb94d66a681ea9435",
+      "ae69f395581295cd927e0aa4c1da29fa5baaac4677f9bb0b36f97e231d181293",
+      "7057a0f7c6d9b846afa653e4a71ab4d552538aa6151f44e265354e790e74ca64",
+      "46f3da7312a504bfe37962694a21f2760b8104cd758f6eda0fcba49712f731c8",
+      "f2c093f547c94888aff7324649607dbbf1379bbc0a73ccc64e02a74dcc178612"
+    ],
+    "output_contract": {
+      "contact_sheet.png": {
+        "constraints": "show every ordered panel exactly once; no captions, text, logo or watermark",
+        "type": "png"
+      },
+      "panels": {
+        "constraints": "one final sequential story beat per image; no candidate variants, captions, text, logo or watermark",
+        "exact_count_source": "segment.panel_count",
+        "filename_pattern": "panels/panel_NNN.png",
+        "type": "png_sequence"
+      },
+      "storyboard.json": {
+        "constraints": {
+          "candidate_label": "forbidden",
+          "image_path": "must exactly map to ordered panel_NNN.png",
+          "segment_id": "must exactly equal task scope id",
+          "sequence_index": "consecutive integers starting at 1",
+          "story_beat": "must exactly equal segment.story_beats at the same index",
+          "visual_asset_hashes": "non-empty subset of hashes from locked approved VISUAL_ASSET inputs"
+        },
+        "required_panel_fields": [
+          "panel_id",
+          "sequence_index",
+          "story_beat",
+          "composition",
+          "character_positions",
+          "action",
+          "expression",
+          "camera_intent",
+          "continuity_state",
+          "visual_asset_hashes",
+          "image_path"
+        ],
+        "required_root_fields": [
+          "segment_id",
+          "panels"
+        ],
+        "type": "object"
+      }
+    },
+    "output_file_hashes": {
+      "contact_sheet.png": "b9fe298a8a1aa5f80066b2a98b6d73c27e8cbc7da3eb0ff01dd9f409811c1407",
+      "panels/panel_001.png": "2a093379f8e45684a1990a8bb4fde1e71d1da8c5565929ebb94d66a681ea9435",
+      "panels/panel_002.png": "ae69f395581295cd927e0aa4c1da29fa5baaac4677f9bb0b36f97e231d181293",
+      "panels/panel_003.png": "7057a0f7c6d9b846afa653e4a71ab4d552538aa6151f44e265354e790e74ca64",
+      "panels/panel_004.png": "46f3da7312a504bfe37962694a21f2760b8104cd758f6eda0fcba49712f731c8",
+      "storyboard.json": "f2c093f547c94888aff7324649607dbbf1379bbc0a73ccc64e02a74dcc178612"
+    },
+    "packet_sha256": "231df7f512ad0615e8d9001ae372d74716adcdf89a251b889fdcc62df5738fee",
+    "required_output_globs": [
+      "panels/panel_*.png"
+    ],
+    "required_outputs": [
+      "storyboard.json",
+      "contact_sheet.png"
+    ],
+    "result_status": "COMPLETED",
+    "role": "storyboard_designer",
+    "run_id": "run-a093f0ec865d5506b0e5e803cb99f130",
+    "scope": {
+      "id": "ep001-s04",
+      "type": "segment"
+    },
+    "started_at": "2026-07-27T15:51:18+00:00",
+    "task_packet_path": "task_packets/run-a093f0ec865d5506b0e5e803cb99f130/task.json",
+    "task_type": "storyboard",
+    "validation_report_path": null
+  },
+  "run-a1bdbb6fa71458f79a8b4b267adc1e43": {
+    "allowed_input_paths": [
+      "episodes/ep001/02_segments/segments.v01.json",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png",
+      "episodes/ep001/03_visual_assets/assets/panda-base-location.v05.png",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json"
+    ],
+    "allowed_output_root": "staging/agent-runs/run-a1bdbb6fa71458f79a8b4b267adc1e43",
+    "completed_at": "2026-07-27T13:35:50+00:00",
+    "locked_input_artifact_ids": {
+      "episodes/ep001/02_segments/segments.v01.json": "artifact-9c6ba54e345a5814a08e32ac386e98ea",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png": "artifact-68942853238d5ba4a8e4a215f557d580",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png": "artifact-eb50fc2b59535532b0ec2d74a088ffe8",
+      "episodes/ep001/03_visual_assets/assets/panda-base-location.v05.png": "artifact-e3a4590979365a698d4806fe2972e4f3",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png": "artifact-a75c48b7e8d8591fa02298d4e707b045",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png": "artifact-fd1e6d9c05005c9aabcb258792f20bf2",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "artifact-f3a361887c5855f2bba35ca983899e6a"
+    },
+    "locked_input_hashes": {
+      "episodes/ep001/02_segments/segments.v01.json": "5bbe05c8f38094019bcc697ec973d0ab117d4c296925a0c3400246657f31b659",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png": "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png": "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+      "episodes/ep001/03_visual_assets/assets/panda-base-location.v05.png": "d958c682723f98d7ef31ae693ab2ca9f5ebab7b72cf58e1e27e5da8e6a8c9924",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png": "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png": "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "02c4271e30867c0f4cec51d595584a492ddb9e62619b5150a2729e61ab8798ab"
+    },
+    "notes": "Local task packet; no remote identity claim.",
+    "output_artifact_hashes": [
+      "a837490c52c450a1deec1a488bd03afe615e2733ca60bd32d314da870437aa58",
+      "439c0e26a744dd24b89265798cd108b3fc7c571ea2fabb728cc5d88151f7d9fd",
+      "4d8fc86131d6eaa7c693954d4f5176e67a97fc46dc4929ed94b66e20ec58800b",
+      "f576192395b39df1e9ffaae6b5aed4a22c56565e3d4e9d8d49da2578ae14d240",
+      "7438519256c3b34ef0f04e1037307be565da7c7cb7421f76f7489a820a394ae0",
+      "a52304f07a97d350af9e324a4295bfccaefcc576f0240c5fc332fc89295ea310"
+    ],
+    "output_contract": {
+      "contact_sheet.png": {
+        "constraints": "show every ordered panel exactly once; no captions, text, logo or watermark",
+        "type": "png"
+      },
+      "panels": {
+        "constraints": "one final sequential story beat per image; no candidate variants, captions, text, logo or watermark",
+        "exact_count_source": "segment.panel_count",
+        "filename_pattern": "panels/panel_NNN.png",
+        "type": "png_sequence"
+      },
+      "storyboard.json": {
+        "constraints": {
+          "candidate_label": "forbidden",
+          "image_path": "must exactly map to ordered panel_NNN.png",
+          "segment_id": "must exactly equal task scope id",
+          "sequence_index": "consecutive integers starting at 1",
+          "story_beat": "must exactly equal segment.story_beats at the same index",
+          "visual_asset_hashes": "non-empty subset of hashes from locked approved VISUAL_ASSET inputs"
+        },
+        "required_panel_fields": [
+          "panel_id",
+          "sequence_index",
+          "story_beat",
+          "composition",
+          "character_positions",
+          "action",
+          "expression",
+          "camera_intent",
+          "continuity_state",
+          "visual_asset_hashes",
+          "image_path"
+        ],
+        "required_root_fields": [
+          "segment_id",
+          "panels"
+        ],
+        "type": "object"
+      }
+    },
+    "output_file_hashes": {
+      "contact_sheet.png": "a837490c52c450a1deec1a488bd03afe615e2733ca60bd32d314da870437aa58",
+      "panels/panel_001.png": "439c0e26a744dd24b89265798cd108b3fc7c571ea2fabb728cc5d88151f7d9fd",
+      "panels/panel_002.png": "4d8fc86131d6eaa7c693954d4f5176e67a97fc46dc4929ed94b66e20ec58800b",
+      "panels/panel_003.png": "f576192395b39df1e9ffaae6b5aed4a22c56565e3d4e9d8d49da2578ae14d240",
+      "panels/panel_004.png": "7438519256c3b34ef0f04e1037307be565da7c7cb7421f76f7489a820a394ae0",
+      "storyboard.json": "a52304f07a97d350af9e324a4295bfccaefcc576f0240c5fc332fc89295ea310"
+    },
+    "packet_sha256": "276cb0eacb59c42c8cdcd1f0cba803b74b6f94373b54b582999e6334cbe29971",
+    "required_output_globs": [
+      "panels/panel_*.png"
+    ],
+    "required_outputs": [
+      "storyboard.json",
+      "contact_sheet.png"
+    ],
+    "result_status": "COMPLETED",
+    "role": "storyboard_designer",
+    "run_id": "run-a1bdbb6fa71458f79a8b4b267adc1e43",
+    "scope": {
+      "id": "ep001-s02",
+      "type": "segment"
+    },
+    "started_at": "2026-07-27T13:35:50+00:00",
+    "task_packet_path": "task_packets/run-a1bdbb6fa71458f79a8b4b267adc1e43/task.json",
+    "task_type": "storyboard",
+    "validation_report_path": null
+  },
+  "run-a217ab3b1dfc5f99b2249a40afbe9127": {
+    "allowed_input_paths": [
+      "episodes/ep001/02_segments/segments.v01.json",
+      "episodes/ep001/04_storyboards/ep001-s04/contact_sheet.v04.png",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_001.v13.png",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_002.v14.png",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_003.v15.png",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_004.v16.png",
+      "episodes/ep001/04_storyboards/ep001-s04/storyboard.v04.json"
+    ],
+    "allowed_output_root": "staging/agent-runs/run-a217ab3b1dfc5f99b2249a40afbe9127",
+    "completed_at": "2026-07-29T11:23:12+00:00",
+    "locked_input_artifact_ids": {
+      "episodes/ep001/02_segments/segments.v01.json": "artifact-9c6ba54e345a5814a08e32ac386e98ea",
+      "episodes/ep001/04_storyboards/ep001-s04/contact_sheet.v04.png": "artifact-c060916c4e835f2887debd959672328c",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_001.v13.png": "artifact-6f7c720133a3599dbc1a7d002ec891c1",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_002.v14.png": "artifact-0b54448f67c955e88a98f0d442350bf0",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_003.v15.png": "artifact-94218ec6316a58bfb02f9c013fb64383",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_004.v16.png": "artifact-de7e6c9df46553faa647fc718a797cc0",
+      "episodes/ep001/04_storyboards/ep001-s04/storyboard.v04.json": "artifact-7116ca293a3c50c6b5ebf50ed92fe623"
+    },
+    "locked_input_hashes": {
+      "episodes/ep001/02_segments/segments.v01.json": "5bbe05c8f38094019bcc697ec973d0ab117d4c296925a0c3400246657f31b659",
+      "episodes/ep001/04_storyboards/ep001-s04/contact_sheet.v04.png": "7f24ef7cc74c008d5bd7e7ed166a073646252b3630cbafded4e7056992f8626a",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_001.v13.png": "904de5611a1265289115b7d44881494b0ebac79572c271e0b934abc008ad04d1",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_002.v14.png": "8294a79f10cee12d1b3782c0944befa6ccf7790c0564ee188a07f0f453652c16",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_003.v15.png": "600b2daa5a48d6490a11626ea8e2ddcc9d969859934e43e610434824efcb9f2b",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_004.v16.png": "4ec62adde35f89f198a9aa8aff3d953d76ddfdd279934498ecc83a37ed0d09cc",
+      "episodes/ep001/04_storyboards/ep001-s04/storyboard.v04.json": "3df7c754cf8aeeb9a280073a686531ad14c3fc4715336ae2b5ff74d53b3601a3"
+    },
+    "notes": "Local task packet; no remote identity claim.",
+    "output_artifact_hashes": [
+      "bea9ce7e5db975eba9a8bcc5bec3b9d5fe7c68f50865e5f61ddde98cce0a374c"
+    ],
+    "output_contract": {
+      "storyboard_review.md": {
+        "constraints": "report evidence from the locked storyboard JSON, contact sheet and every panel; do not claim a human gate decision",
+        "decision_values": [
+          "PASS",
+          "REVISE"
+        ],
+        "required_checks": [
+          "sequential_story_beats",
+          "character_identity",
+          "spatial_and_prop_continuity",
+          "approved_visual_assets",
+          "text_logo_watermark_absence",
+          "safe_16_9_crop"
+        ],
+        "type": "markdown"
+      }
+    },
+    "output_file_hashes": {
+      "storyboard_review.md": "bea9ce7e5db975eba9a8bcc5bec3b9d5fe7c68f50865e5f61ddde98cce0a374c"
+    },
+    "packet_sha256": "c7836cd7c87509637f3c3424a4fe3a9a9d59a5f80587e4830b669faaeece1f2f",
+    "required_outputs": [
+      "storyboard_review.md"
+    ],
+    "result_status": "COMPLETED",
+    "role": "storyboard_director",
+    "run_id": "run-a217ab3b1dfc5f99b2249a40afbe9127",
+    "scope": {
+      "id": "ep001-s04",
+      "type": "segment"
+    },
+    "started_at": "2026-07-29T11:23:12+00:00",
+    "task_packet_path": "task_packets/run-a217ab3b1dfc5f99b2249a40afbe9127/task.json",
+    "task_type": "storyboard_review",
+    "validation_report_path": null
+  },
+  "run-ac6289e42c4d522499c0709959d655e7": {
+    "allowed_input_paths": [
+      "episodes/ep001/00_brief/episode_brief.v01.json",
+      "episodes/ep001/00_brief/episode_brief.v01.md"
+    ],
+    "allowed_output_root": "staging/agent-runs/run-ac6289e42c4d522499c0709959d655e7",
+    "completed_at": "2026-07-27T11:18:55+00:00",
+    "locked_input_artifact_ids": {
+      "episodes/ep001/00_brief/episode_brief.v01.json": "artifact-ef500d573a2c4ab49b2aec1c7c6e665a",
+      "episodes/ep001/00_brief/episode_brief.v01.md": "artifact-9eefd2d184604d0cb6df272da66d4454"
+    },
+    "locked_input_hashes": {
+      "episodes/ep001/00_brief/episode_brief.v01.json": "38e5e5f22a504b1712eb731afdf95431bcb7c7d0468a892d038b0d69f0d5761c",
+      "episodes/ep001/00_brief/episode_brief.v01.md": "afc7604ed8fda67e915e8cd2cfc880e12646504dce7452d959ad9539739c8f71"
+    },
+    "notes": "Local task packet; no remote identity claim.",
+    "output_artifact_hashes": [
+      "72390347464248a6b62f79c317b9b39ca613b7dcab51de7250b80379c2321e85",
+      "515bfbd8df4273a84caeb265a9bfc99489df407eb49d8cce5edcbc39c2669ef6"
+    ],
+    "output_file_hashes": {
+      "episode_script.md": "72390347464248a6b62f79c317b9b39ca613b7dcab51de7250b80379c2321e85",
+      "script.json": "515bfbd8df4273a84caeb265a9bfc99489df407eb49d8cce5edcbc39c2669ef6"
+    },
+    "packet_sha256": "f19269c7965a74838e7cb7fdb5bfe4c46db8dedec3a7688e3e02c56964289d18",
+    "required_outputs": [
+      "episode_script.md",
+      "script.json"
+    ],
+    "result_status": "COMPLETED",
+    "role": "episode_writer",
+    "run_id": "run-ac6289e42c4d522499c0709959d655e7",
+    "scope": {
+      "id": "ep001",
+      "type": "episode"
+    },
+    "started_at": "2026-07-27T11:18:55+00:00",
+    "task_packet_path": "task_packets/run-ac6289e42c4d522499c0709959d655e7/task.json",
+    "task_type": "writer",
+    "validation_report_path": null
+  },
+  "run-bf49fd3ccd225fe6a1ca75b7c52c1864": {
+    "allowed_input_paths": [
+      "episodes/ep001/02_segments/segments.v01.json",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png",
+      "episodes/ep001/03_visual_assets/assets/kuanzhai-location.v03.png",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json",
+      "episodes/ep001/04_storyboards/ep001-s02/panels/panel_004.v04.png"
+    ],
+    "allowed_output_root": "staging/agent-runs/run-bf49fd3ccd225fe6a1ca75b7c52c1864",
+    "completed_at": "2026-07-27T14:57:52+00:00",
+    "continuity_reference": {
+      "artifact_id": "artifact-a1bad8f7ae5655a6881161594b5207fa",
+      "previous_segment_id": "ep001-s02",
+      "relative_path": "episodes/ep001/04_storyboards/ep001-s02/panels/panel_004.v04.png",
+      "sha256": "7438519256c3b34ef0f04e1037307be565da7c7cb7421f76f7489a820a394ae0",
+      "usage": "preserve spatial layout, character pose, prop state, camera direction and lighting across the segment boundary"
+    },
+    "locked_input_artifact_ids": {
+      "episodes/ep001/02_segments/segments.v01.json": "artifact-9c6ba54e345a5814a08e32ac386e98ea",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png": "artifact-68942853238d5ba4a8e4a215f557d580",
+      "episodes/ep001/03_visual_assets/assets/kuanzhai-location.v03.png": "artifact-01a80079a2b45b47b4d9df3269c28432",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png": "artifact-eb50fc2b59535532b0ec2d74a088ffe8",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png": "artifact-a75c48b7e8d8591fa02298d4e707b045",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png": "artifact-fd1e6d9c05005c9aabcb258792f20bf2",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "artifact-f3a361887c5855f2bba35ca983899e6a",
+      "episodes/ep001/04_storyboards/ep001-s02/panels/panel_004.v04.png": "artifact-a1bad8f7ae5655a6881161594b5207fa"
+    },
+    "locked_input_hashes": {
+      "episodes/ep001/02_segments/segments.v01.json": "5bbe05c8f38094019bcc697ec973d0ab117d4c296925a0c3400246657f31b659",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png": "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+      "episodes/ep001/03_visual_assets/assets/kuanzhai-location.v03.png": "95bcf19339334dd36172aa438eebd098f260a34139eb59b9304dbeaf3f0f9fe9",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png": "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png": "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png": "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "02c4271e30867c0f4cec51d595584a492ddb9e62619b5150a2729e61ab8798ab",
+      "episodes/ep001/04_storyboards/ep001-s02/panels/panel_004.v04.png": "7438519256c3b34ef0f04e1037307be565da7c7cb7421f76f7489a820a394ae0"
+    },
+    "notes": "Local task packet; no remote identity claim.",
+    "output_artifact_hashes": [
+      "04139bbc44ae8418e045fad17aa244a447f131adfc774d9ea609d15a49d2eb42",
+      "0163ebb801e5a63c05e2b6f3306a7469853a23fd8d112bdf09766f96a05a37c2",
+      "4ad2c77bc705ecc079f57ca18e49394834db20b5b6cb76c91cd71eac774b15f1",
+      "2d84108df884b76f39ab1dc2cd3ed1b71dce98a756a9e855584e2f53f397ddca",
+      "17495b90f6d2c1f68fbb0df7701bbc8e8808c62523b84361c50ddfcd9665839b",
+      "22e01068eef74f78f7646846a14fc3143775a19311af099c8557108080109d92"
+    ],
+    "output_contract": {
+      "contact_sheet.png": {
+        "constraints": "show every ordered panel exactly once; no captions, text, logo or watermark",
+        "type": "png"
+      },
+      "panels": {
+        "constraints": "one final sequential story beat per image; no candidate variants, captions, text, logo or watermark",
+        "exact_count_source": "segment.panel_count",
+        "filename_pattern": "panels/panel_NNN.png",
+        "type": "png_sequence"
+      },
+      "storyboard.json": {
+        "constraints": {
+          "candidate_label": "forbidden",
+          "image_path": "must exactly map to ordered panel_NNN.png",
+          "segment_id": "must exactly equal task scope id",
+          "sequence_index": "consecutive integers starting at 1",
+          "story_beat": "must exactly equal segment.story_beats at the same index",
+          "visual_asset_hashes": "non-empty subset of hashes from locked approved VISUAL_ASSET inputs"
+        },
+        "required_panel_fields": [
+          "panel_id",
+          "sequence_index",
+          "story_beat",
+          "composition",
+          "character_positions",
+          "action",
+          "expression",
+          "camera_intent",
+          "continuity_state",
+          "visual_asset_hashes",
+          "image_path"
+        ],
+        "required_root_fields": [
+          "segment_id",
+          "panels"
+        ],
+        "type": "object"
+      }
+    },
+    "output_file_hashes": {
+      "contact_sheet.png": "04139bbc44ae8418e045fad17aa244a447f131adfc774d9ea609d15a49d2eb42",
+      "panels/panel_001.png": "0163ebb801e5a63c05e2b6f3306a7469853a23fd8d112bdf09766f96a05a37c2",
+      "panels/panel_002.png": "4ad2c77bc705ecc079f57ca18e49394834db20b5b6cb76c91cd71eac774b15f1",
+      "panels/panel_003.png": "2d84108df884b76f39ab1dc2cd3ed1b71dce98a756a9e855584e2f53f397ddca",
+      "panels/panel_004.png": "17495b90f6d2c1f68fbb0df7701bbc8e8808c62523b84361c50ddfcd9665839b",
+      "storyboard.json": "22e01068eef74f78f7646846a14fc3143775a19311af099c8557108080109d92"
+    },
+    "packet_sha256": "ebb673f2bc08321f8a12f7784dce8669932678914b8250312b68bc534ad79f18",
+    "required_output_globs": [
+      "panels/panel_*.png"
+    ],
+    "required_outputs": [
+      "storyboard.json",
+      "contact_sheet.png"
+    ],
+    "result_status": "COMPLETED",
+    "role": "storyboard_designer",
+    "run_id": "run-bf49fd3ccd225fe6a1ca75b7c52c1864",
+    "scope": {
+      "id": "ep001-s03",
+      "type": "segment"
+    },
+    "started_at": "2026-07-27T14:57:52+00:00",
+    "task_packet_path": "task_packets/run-bf49fd3ccd225fe6a1ca75b7c52c1864/task.json",
+    "task_type": "storyboard",
+    "validation_report_path": null
+  },
+  "run-d7f6cefb33495b2cb1e092e56f1079d1": {
+    "allowed_input_paths": [
+      "episodes/ep001/01_script/episode_script.v01.md",
+      "episodes/ep001/01_script/script.v01.json"
+    ],
+    "allowed_output_root": "staging/agent-runs/run-d7f6cefb33495b2cb1e092e56f1079d1",
+    "completed_at": "2026-07-27T11:27:23+00:00",
+    "locked_input_artifact_ids": {
+      "episodes/ep001/01_script/episode_script.v01.md": "artifact-dcbf20fb86e459798dd39216812d534b",
+      "episodes/ep001/01_script/script.v01.json": "artifact-f3b99fccd7aa5cf893da670150eb6c91"
+    },
+    "locked_input_hashes": {
+      "episodes/ep001/01_script/episode_script.v01.md": "72390347464248a6b62f79c317b9b39ca613b7dcab51de7250b80379c2321e85",
+      "episodes/ep001/01_script/script.v01.json": "515bfbd8df4273a84caeb265a9bfc99489df407eb49d8cce5edcbc39c2669ef6"
+    },
+    "notes": "Local task packet; no remote identity claim.",
+    "output_artifact_hashes": [
+      "b94593c21d0d9d22952b279f9fc24f9b8d32c878708cf5af78093a48e17c4eb3",
+      "515bfbd8df4273a84caeb265a9bfc99489df407eb49d8cce5edcbc39c2669ef6",
+      "72390347464248a6b62f79c317b9b39ca613b7dcab51de7250b80379c2321e85"
+    ],
+    "output_file_hashes": {
+      "script_review.md": "b94593c21d0d9d22952b279f9fc24f9b8d32c878708cf5af78093a48e17c4eb3",
+      "verified_script.json": "515bfbd8df4273a84caeb265a9bfc99489df407eb49d8cce5edcbc39c2669ef6",
+      "verified_script.md": "72390347464248a6b62f79c317b9b39ca613b7dcab51de7250b80379c2321e85"
+    },
+    "packet_sha256": "82046e5d4df6895d1ae3b2a6be07a3f382ca3e469b7601c422189ca60a61f62b",
+    "required_outputs": [
+      "script_review.md",
+      "verified_script.md",
+      "verified_script.json"
+    ],
+    "result_status": "COMPLETED",
+    "role": "director_script_reviewer",
+    "run_id": "run-d7f6cefb33495b2cb1e092e56f1079d1",
+    "scope": {
+      "id": "ep001",
+      "type": "episode"
+    },
+    "started_at": "2026-07-27T11:27:23+00:00",
+    "task_packet_path": "task_packets/run-d7f6cefb33495b2cb1e092e56f1079d1/task.json",
+    "task_type": "script_review",
+    "validation_report_path": null
+  },
+  "run-d8cf76d37c1b55fe80b3bc9aa725c83b": {
+    "allowed_input_paths": [
+      "episodes/ep001/01_script/verified_script.v02.md",
+      "episodes/ep001/03_visual_assets/assets/chuanchuan-location.v01.png",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png",
+      "episodes/ep001/03_visual_assets/assets/kuanzhai-location.v03.png",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png",
+      "episodes/ep001/03_visual_assets/assets/panda-base-location.v05.png",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json"
+    ],
+    "allowed_output_root": "staging/agent-runs/run-d8cf76d37c1b55fe80b3bc9aa725c83b",
+    "completed_at": null,
+    "locked_input_artifact_ids": {
+      "episodes/ep001/01_script/verified_script.v02.md": "artifact-5f29ab93b49653e58c3b82fa5dc94e9c",
+      "episodes/ep001/03_visual_assets/assets/chuanchuan-location.v01.png": "artifact-ff63254fee10563ca3764c7566535465",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png": "artifact-68942853238d5ba4a8e4a215f557d580",
+      "episodes/ep001/03_visual_assets/assets/kuanzhai-location.v03.png": "artifact-01a80079a2b45b47b4d9df3269c28432",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png": "artifact-eb50fc2b59535532b0ec2d74a088ffe8",
+      "episodes/ep001/03_visual_assets/assets/panda-base-location.v05.png": "artifact-e3a4590979365a698d4806fe2972e4f3",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png": "artifact-a75c48b7e8d8591fa02298d4e707b045",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png": "artifact-fd1e6d9c05005c9aabcb258792f20bf2",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "artifact-f3a361887c5855f2bba35ca983899e6a"
+    },
+    "locked_input_hashes": {
+      "episodes/ep001/01_script/verified_script.v02.md": "72390347464248a6b62f79c317b9b39ca613b7dcab51de7250b80379c2321e85",
+      "episodes/ep001/03_visual_assets/assets/chuanchuan-location.v01.png": "503c856a6659be334bffadd8c6f81005afda20b84ee955fb9a98dc3cfccdd519",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png": "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+      "episodes/ep001/03_visual_assets/assets/kuanzhai-location.v03.png": "95bcf19339334dd36172aa438eebd098f260a34139eb59b9304dbeaf3f0f9fe9",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png": "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+      "episodes/ep001/03_visual_assets/assets/panda-base-location.v05.png": "d958c682723f98d7ef31ae693ab2ca9f5ebab7b72cf58e1e27e5da8e6a8c9924",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png": "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png": "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "02c4271e30867c0f4cec51d595584a492ddb9e62619b5150a2729e61ab8798ab"
+    },
+    "notes": "Local task packet; no remote identity claim.",
+    "output_artifact_hashes": [],
+    "packet_sha256": "1be222bff8350c47d1810262a7e3ddf0399bd5fea0c99c70480b35d1d11fc8d6",
+    "required_outputs": [
+      "segments.json",
+      "segment_review.md"
+    ],
+    "result_status": "PREPARED",
+    "role": "segment_director",
+    "run_id": "run-d8cf76d37c1b55fe80b3bc9aa725c83b",
+    "scope": {
+      "id": "ep001",
+      "type": "episode"
+    },
+    "started_at": "2026-07-27T12:46:50+00:00",
+    "task_packet_path": "task_packets/run-d8cf76d37c1b55fe80b3bc9aa725c83b/task.json",
+    "task_type": "segment_plan",
+    "validation_report_path": null
+  },
+  "run-dbf9345398b558748d883d0b65c949da": {
+    "allowed_input_paths": [
+      "episodes/ep001/02_segments/segments.v01.json",
+      "episodes/ep001/04_storyboards/ep001-s04/contact_sheet.v02.png",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_001.v05.png",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_002.v06.png",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_003.v07.png",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_004.v08.png",
+      "episodes/ep001/04_storyboards/ep001-s04/storyboard.v02.json"
+    ],
+    "allowed_output_root": "staging/agent-runs/run-dbf9345398b558748d883d0b65c949da",
+    "completed_at": "2026-07-27T15:40:20+00:00",
+    "locked_input_artifact_ids": {
+      "episodes/ep001/02_segments/segments.v01.json": "artifact-9c6ba54e345a5814a08e32ac386e98ea",
+      "episodes/ep001/04_storyboards/ep001-s04/contact_sheet.v02.png": "artifact-ee4ae3357f925136b6a4d5507a43c129",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_001.v05.png": "artifact-3b66ca0dcd0253d9b07525eeb66d1134",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_002.v06.png": "artifact-de1755bd7f1654b5bcbc206c0326feea",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_003.v07.png": "artifact-8f95fd2c08a4515789aa6879b33c0698",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_004.v08.png": "artifact-8540c13de5b85a25a6384071cc92e87c",
+      "episodes/ep001/04_storyboards/ep001-s04/storyboard.v02.json": "artifact-17eb5f68544b5be986eeeefd7346e14e"
+    },
+    "locked_input_hashes": {
+      "episodes/ep001/02_segments/segments.v01.json": "5bbe05c8f38094019bcc697ec973d0ab117d4c296925a0c3400246657f31b659",
+      "episodes/ep001/04_storyboards/ep001-s04/contact_sheet.v02.png": "085de71be7d5794b0ff79212afdcf5c3461cdd737e74a881a1aead6dd1973466",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_001.v05.png": "388bfdb4e06d9777342cf33ac458056d3d75f358e808eaf2e82dd5cff46945d7",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_002.v06.png": "cb5acec21cd6e0cb5c7084814bb5c2d1a191bdd07110a7dec460f6ed9dfbf875",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_003.v07.png": "a263f31743f103942b91b81b5f061d006402c9ff6cee1175a8eebb3f4f963dcf",
+      "episodes/ep001/04_storyboards/ep001-s04/panels/panel_004.v08.png": "072a0eec14372b0ef9f973849a0c63bf77bde4de3746cb5ea02b81228085b332",
+      "episodes/ep001/04_storyboards/ep001-s04/storyboard.v02.json": "ae7d080985f8771bc8099a0e32a7b27561ec48e46be1133e42688e0d6488971b"
+    },
+    "notes": "Local task packet; no remote identity claim.",
+    "output_artifact_hashes": [
+      "41f10a0542ed39c97c66a2f2fd82587bacb8cfdbeb34024d760aa078e2fc1c45"
+    ],
+    "output_contract": {
+      "storyboard_review.md": {
+        "constraints": "report evidence from the locked storyboard JSON, contact sheet and every panel; do not claim a human gate decision",
+        "decision_values": [
+          "PASS",
+          "REVISE"
+        ],
+        "required_checks": [
+          "sequential_story_beats",
+          "character_identity",
+          "spatial_and_prop_continuity",
+          "approved_visual_assets",
+          "text_logo_watermark_absence",
+          "safe_16_9_crop"
+        ],
+        "type": "markdown"
+      }
+    },
+    "output_file_hashes": {
+      "storyboard_review.md": "41f10a0542ed39c97c66a2f2fd82587bacb8cfdbeb34024d760aa078e2fc1c45"
+    },
+    "packet_sha256": "1fe7e1e1a0950fcee7894a79cbe34b16643a279f0b1d189177a8a15ddddfc778",
+    "required_outputs": [
+      "storyboard_review.md"
+    ],
+    "result_status": "COMPLETED",
+    "role": "storyboard_director",
+    "run_id": "run-dbf9345398b558748d883d0b65c949da",
+    "scope": {
+      "id": "ep001-s04",
+      "type": "segment"
+    },
+    "started_at": "2026-07-27T15:40:20+00:00",
+    "task_packet_path": "task_packets/run-dbf9345398b558748d883d0b65c949da/task.json",
+    "task_type": "storyboard_review",
+    "validation_report_path": null
+  },
+  "run-e700c4b4ed6a54aca33c42bb25e244ef": {
+    "allowed_input_paths": [
+      "episodes/ep001/02_segments/segments.v01.json",
+      "episodes/ep001/03_visual_assets/assets/chuanchuan-location.v01.png",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json",
+      "episodes/ep001/04_storyboards/ep001-s03/panels/panel_004.v08.png"
+    ],
+    "allowed_output_root": "staging/agent-runs/run-e700c4b4ed6a54aca33c42bb25e244ef",
+    "completed_at": "2026-07-29T11:04:41+00:00",
+    "continuity_reference": {
+      "artifact_id": "artifact-03867c3513af53ccb201c66862c080e8",
+      "previous_segment_id": "ep001-s03",
+      "relative_path": "episodes/ep001/04_storyboards/ep001-s03/panels/panel_004.v08.png",
+      "sha256": "17495b90f6d2c1f68fbb0df7701bbc8e8808c62523b84361c50ddfcd9665839b",
+      "usage": "preserve spatial layout, character pose, prop state, camera direction and lighting across the segment boundary"
+    },
+    "locked_input_artifact_ids": {
+      "episodes/ep001/02_segments/segments.v01.json": "artifact-9c6ba54e345a5814a08e32ac386e98ea",
+      "episodes/ep001/03_visual_assets/assets/chuanchuan-location.v01.png": "artifact-ff63254fee10563ca3764c7566535465",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png": "artifact-68942853238d5ba4a8e4a215f557d580",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png": "artifact-eb50fc2b59535532b0ec2d74a088ffe8",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png": "artifact-a75c48b7e8d8591fa02298d4e707b045",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png": "artifact-fd1e6d9c05005c9aabcb258792f20bf2",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "artifact-f3a361887c5855f2bba35ca983899e6a",
+      "episodes/ep001/04_storyboards/ep001-s03/panels/panel_004.v08.png": "artifact-03867c3513af53ccb201c66862c080e8"
+    },
+    "locked_input_hashes": {
+      "episodes/ep001/02_segments/segments.v01.json": "5bbe05c8f38094019bcc697ec973d0ab117d4c296925a0c3400246657f31b659",
+      "episodes/ep001/03_visual_assets/assets/chuanchuan-location.v01.png": "503c856a6659be334bffadd8c6f81005afda20b84ee955fb9a98dc3cfccdd519",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png": "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png": "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png": "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png": "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "02c4271e30867c0f4cec51d595584a492ddb9e62619b5150a2729e61ab8798ab",
+      "episodes/ep001/04_storyboards/ep001-s03/panels/panel_004.v08.png": "17495b90f6d2c1f68fbb0df7701bbc8e8808c62523b84361c50ddfcd9665839b"
+    },
+    "notes": "Local task packet; no remote identity claim.",
+    "output_artifact_hashes": [
+      "7f24ef7cc74c008d5bd7e7ed166a073646252b3630cbafded4e7056992f8626a",
+      "904de5611a1265289115b7d44881494b0ebac79572c271e0b934abc008ad04d1",
+      "8294a79f10cee12d1b3782c0944befa6ccf7790c0564ee188a07f0f453652c16",
+      "600b2daa5a48d6490a11626ea8e2ddcc9d969859934e43e610434824efcb9f2b",
+      "4ec62adde35f89f198a9aa8aff3d953d76ddfdd279934498ecc83a37ed0d09cc",
+      "3df7c754cf8aeeb9a280073a686531ad14c3fc4715336ae2b5ff74d53b3601a3"
+    ],
+    "output_contract": {
+      "contact_sheet.png": {
+        "constraints": "show every ordered panel exactly once; no captions, text, logo or watermark",
+        "type": "png"
+      },
+      "panels": {
+        "constraints": "one final sequential story beat per image; no candidate variants, captions, text, logo or watermark",
+        "exact_count_source": "segment.panel_count",
+        "filename_pattern": "panels/panel_NNN.png",
+        "type": "png_sequence"
+      },
+      "storyboard.json": {
+        "constraints": {
+          "candidate_label": "forbidden",
+          "image_path": "must exactly map to ordered panel_NNN.png",
+          "segment_id": "must exactly equal task scope id",
+          "sequence_index": "consecutive integers starting at 1",
+          "story_beat": "must exactly equal segment.story_beats at the same index",
+          "visual_asset_hashes": "non-empty subset of hashes from locked approved VISUAL_ASSET inputs"
+        },
+        "required_panel_fields": [
+          "panel_id",
+          "sequence_index",
+          "story_beat",
+          "composition",
+          "character_positions",
+          "action",
+          "expression",
+          "camera_intent",
+          "continuity_state",
+          "visual_asset_hashes",
+          "image_path"
+        ],
+        "required_root_fields": [
+          "segment_id",
+          "panels"
+        ],
+        "type": "object"
+      }
+    },
+    "output_file_hashes": {
+      "contact_sheet.png": "7f24ef7cc74c008d5bd7e7ed166a073646252b3630cbafded4e7056992f8626a",
+      "panels/panel_001.png": "904de5611a1265289115b7d44881494b0ebac79572c271e0b934abc008ad04d1",
+      "panels/panel_002.png": "8294a79f10cee12d1b3782c0944befa6ccf7790c0564ee188a07f0f453652c16",
+      "panels/panel_003.png": "600b2daa5a48d6490a11626ea8e2ddcc9d969859934e43e610434824efcb9f2b",
+      "panels/panel_004.png": "4ec62adde35f89f198a9aa8aff3d953d76ddfdd279934498ecc83a37ed0d09cc",
+      "storyboard.json": "3df7c754cf8aeeb9a280073a686531ad14c3fc4715336ae2b5ff74d53b3601a3"
+    },
+    "packet_sha256": "d751bcf7bf54f3d6600fff07f0a14229d58d87a692991de8473eba90e8142295",
+    "required_output_globs": [
+      "panels/panel_*.png"
+    ],
+    "required_outputs": [
+      "storyboard.json",
+      "contact_sheet.png"
+    ],
+    "result_status": "COMPLETED",
+    "role": "storyboard_designer",
+    "run_id": "run-e700c4b4ed6a54aca33c42bb25e244ef",
+    "scope": {
+      "id": "ep001-s04",
+      "type": "segment"
+    },
+    "started_at": "2026-07-29T11:04:41+00:00",
+    "task_packet_path": "task_packets/run-e700c4b4ed6a54aca33c42bb25e244ef/task.json",
+    "task_type": "storyboard",
+    "validation_report_path": null
+  },
+  "run-e8bba537f34f57539651e8527d706f20": {
+    "allowed_input_paths": [
+      "episodes/ep001/02_segments/segments.v01.json",
+      "episodes/ep001/04_storyboards/ep001-s03/contact_sheet.v01.png",
+      "episodes/ep001/04_storyboards/ep001-s03/panels/panel_001.v01.png",
+      "episodes/ep001/04_storyboards/ep001-s03/panels/panel_002.v02.png",
+      "episodes/ep001/04_storyboards/ep001-s03/panels/panel_003.v03.png",
+      "episodes/ep001/04_storyboards/ep001-s03/panels/panel_004.v04.png",
+      "episodes/ep001/04_storyboards/ep001-s03/storyboard.v01.json"
+    ],
+    "allowed_output_root": "staging/agent-runs/run-e8bba537f34f57539651e8527d706f20",
+    "completed_at": "2026-07-27T14:50:29+00:00",
+    "locked_input_artifact_ids": {
+      "episodes/ep001/02_segments/segments.v01.json": "artifact-9c6ba54e345a5814a08e32ac386e98ea",
+      "episodes/ep001/04_storyboards/ep001-s03/contact_sheet.v01.png": "artifact-1f5e2a257cc85baa984768be88f7feac",
+      "episodes/ep001/04_storyboards/ep001-s03/panels/panel_001.v01.png": "artifact-f5efc195404650a4b46d03852c672a3e",
+      "episodes/ep001/04_storyboards/ep001-s03/panels/panel_002.v02.png": "artifact-036694fe2d6a5a77ac0fbb821cac12f5",
+      "episodes/ep001/04_storyboards/ep001-s03/panels/panel_003.v03.png": "artifact-c3b600731dd1598992192f75f92edd33",
+      "episodes/ep001/04_storyboards/ep001-s03/panels/panel_004.v04.png": "artifact-2818022ccec45aba883e7213f688139a",
+      "episodes/ep001/04_storyboards/ep001-s03/storyboard.v01.json": "artifact-b5f496d18dd7514fa3ec8324a4c5d88d"
+    },
+    "locked_input_hashes": {
+      "episodes/ep001/02_segments/segments.v01.json": "5bbe05c8f38094019bcc697ec973d0ab117d4c296925a0c3400246657f31b659",
+      "episodes/ep001/04_storyboards/ep001-s03/contact_sheet.v01.png": "4ebd393a800adba969171aa97b407d1c16b10df637cac9f7fe9a4473d0e8d5da",
+      "episodes/ep001/04_storyboards/ep001-s03/panels/panel_001.v01.png": "8cb99e1e4da2367563391f83716557aec7a56eeefe6cdda27e457d90f5b39245",
+      "episodes/ep001/04_storyboards/ep001-s03/panels/panel_002.v02.png": "8032308f303c5a437f7c6d6bc6cf0c6e1ee4437fb3c72bb72cff3a48c6530272",
+      "episodes/ep001/04_storyboards/ep001-s03/panels/panel_003.v03.png": "eb42d36ffa8019e9270fedfcc153ece517d49ba27a33cfda847769e29477ad9f",
+      "episodes/ep001/04_storyboards/ep001-s03/panels/panel_004.v04.png": "58c566b6b05e91a1639d55b8a2834c14c610a19fb970b87eca86d95c2a54e109",
+      "episodes/ep001/04_storyboards/ep001-s03/storyboard.v01.json": "e7dcc8aa063ef9629ab0cd166eade47e5790141f164c579b70463dba010e09cd"
+    },
+    "notes": "Local task packet; no remote identity claim.",
+    "output_artifact_hashes": [
+      "35137fa8055783b4bc1b0ce3a3d640450880bc4cadbea82be2fbc17ad9275078"
+    ],
+    "output_contract": {
+      "storyboard_review.md": {
+        "constraints": "report evidence from the locked storyboard JSON, contact sheet and every panel; do not claim a human gate decision",
+        "decision_values": [
+          "PASS",
+          "REVISE"
+        ],
+        "required_checks": [
+          "sequential_story_beats",
+          "character_identity",
+          "spatial_and_prop_continuity",
+          "approved_visual_assets",
+          "text_logo_watermark_absence",
+          "safe_16_9_crop"
+        ],
+        "type": "markdown"
+      }
+    },
+    "output_file_hashes": {
+      "storyboard_review.md": "35137fa8055783b4bc1b0ce3a3d640450880bc4cadbea82be2fbc17ad9275078"
+    },
+    "packet_sha256": "eb67dcfa5c627af757eb04c5c7736c24484ee783faa6bcdbe1325387e56e2ac1",
+    "required_outputs": [
+      "storyboard_review.md"
+    ],
+    "result_status": "COMPLETED",
+    "role": "storyboard_director",
+    "run_id": "run-e8bba537f34f57539651e8527d706f20",
+    "scope": {
+      "id": "ep001-s03",
+      "type": "segment"
+    },
+    "started_at": "2026-07-27T14:50:29+00:00",
+    "task_packet_path": "task_packets/run-e8bba537f34f57539651e8527d706f20/task.json",
+    "task_type": "storyboard_review",
+    "validation_report_path": null
+  },
+  "run-f1992701aab955ea8335d4e40c07094f": {
+    "allowed_input_paths": [
+      "episodes/ep001/02_segments/segments.v01.json",
+      "episodes/ep001/04_storyboards/ep001-s03/contact_sheet.v02.png",
+      "episodes/ep001/04_storyboards/ep001-s03/panels/panel_001.v05.png",
+      "episodes/ep001/04_storyboards/ep001-s03/panels/panel_002.v06.png",
+      "episodes/ep001/04_storyboards/ep001-s03/panels/panel_003.v07.png",
+      "episodes/ep001/04_storyboards/ep001-s03/panels/panel_004.v08.png",
+      "episodes/ep001/04_storyboards/ep001-s03/storyboard.v02.json"
+    ],
+    "allowed_output_root": "staging/agent-runs/run-f1992701aab955ea8335d4e40c07094f",
+    "completed_at": "2026-07-27T15:19:09+00:00",
+    "locked_input_artifact_ids": {
+      "episodes/ep001/02_segments/segments.v01.json": "artifact-9c6ba54e345a5814a08e32ac386e98ea",
+      "episodes/ep001/04_storyboards/ep001-s03/contact_sheet.v02.png": "artifact-706ba7dd52ce51bcb87b85389637b9d1",
+      "episodes/ep001/04_storyboards/ep001-s03/panels/panel_001.v05.png": "artifact-cc2d6857250851448def8cb178310b71",
+      "episodes/ep001/04_storyboards/ep001-s03/panels/panel_002.v06.png": "artifact-e2f8974572615c238e9203ed5a14fa56",
+      "episodes/ep001/04_storyboards/ep001-s03/panels/panel_003.v07.png": "artifact-aa11fccaed1d59188d1bf3b7f8a6495d",
+      "episodes/ep001/04_storyboards/ep001-s03/panels/panel_004.v08.png": "artifact-03867c3513af53ccb201c66862c080e8",
+      "episodes/ep001/04_storyboards/ep001-s03/storyboard.v02.json": "artifact-5f548d3d3553540e8a7299b07deb64c1"
+    },
+    "locked_input_hashes": {
+      "episodes/ep001/02_segments/segments.v01.json": "5bbe05c8f38094019bcc697ec973d0ab117d4c296925a0c3400246657f31b659",
+      "episodes/ep001/04_storyboards/ep001-s03/contact_sheet.v02.png": "04139bbc44ae8418e045fad17aa244a447f131adfc774d9ea609d15a49d2eb42",
+      "episodes/ep001/04_storyboards/ep001-s03/panels/panel_001.v05.png": "0163ebb801e5a63c05e2b6f3306a7469853a23fd8d112bdf09766f96a05a37c2",
+      "episodes/ep001/04_storyboards/ep001-s03/panels/panel_002.v06.png": "4ad2c77bc705ecc079f57ca18e49394834db20b5b6cb76c91cd71eac774b15f1",
+      "episodes/ep001/04_storyboards/ep001-s03/panels/panel_003.v07.png": "2d84108df884b76f39ab1dc2cd3ed1b71dce98a756a9e855584e2f53f397ddca",
+      "episodes/ep001/04_storyboards/ep001-s03/panels/panel_004.v08.png": "17495b90f6d2c1f68fbb0df7701bbc8e8808c62523b84361c50ddfcd9665839b",
+      "episodes/ep001/04_storyboards/ep001-s03/storyboard.v02.json": "22e01068eef74f78f7646846a14fc3143775a19311af099c8557108080109d92"
+    },
+    "notes": "Local task packet; no remote identity claim.",
+    "output_artifact_hashes": [
+      "d0282d1620e36288ff1bd439f89ca9c27bcf6ccf5b2e3f59338722b7de04236a"
+    ],
+    "output_contract": {
+      "storyboard_review.md": {
+        "constraints": "report evidence from the locked storyboard JSON, contact sheet and every panel; do not claim a human gate decision",
+        "decision_values": [
+          "PASS",
+          "REVISE"
+        ],
+        "required_checks": [
+          "sequential_story_beats",
+          "character_identity",
+          "spatial_and_prop_continuity",
+          "approved_visual_assets",
+          "text_logo_watermark_absence",
+          "safe_16_9_crop"
+        ],
+        "type": "markdown"
+      }
+    },
+    "output_file_hashes": {
+      "storyboard_review.md": "d0282d1620e36288ff1bd439f89ca9c27bcf6ccf5b2e3f59338722b7de04236a"
+    },
+    "packet_sha256": "529f3a418d3db8856107de962d2d6ab6a10d540644a2e5be4f45b155924c813a",
+    "required_outputs": [
+      "storyboard_review.md"
+    ],
+    "result_status": "COMPLETED",
+    "role": "storyboard_director",
+    "run_id": "run-f1992701aab955ea8335d4e40c07094f",
+    "scope": {
+      "id": "ep001-s03",
+      "type": "segment"
+    },
+    "started_at": "2026-07-27T15:19:09+00:00",
+    "task_packet_path": "task_packets/run-f1992701aab955ea8335d4e40c07094f/task.json",
+    "task_type": "storyboard_review",
+    "validation_report_path": null
+  },
+  "run-f284048dc6dd5461b5f15e92666b09c5": {
+    "allowed_input_paths": [
+      "episodes/ep001/01_script/verified_script.v02.json",
+      "episodes/ep001/01_script/verified_script.v02.md"
+    ],
+    "allowed_output_root": "staging/agent-runs/run-f284048dc6dd5461b5f15e92666b09c5",
+    "completed_at": null,
+    "locked_input_artifact_ids": {
+      "episodes/ep001/01_script/verified_script.v02.json": "artifact-5e5905ca741f5338873ee1aa6ec36d61",
+      "episodes/ep001/01_script/verified_script.v02.md": "artifact-5f29ab93b49653e58c3b82fa5dc94e9c"
+    },
+    "locked_input_hashes": {
+      "episodes/ep001/01_script/verified_script.v02.json": "515bfbd8df4273a84caeb265a9bfc99489df407eb49d8cce5edcbc39c2669ef6",
+      "episodes/ep001/01_script/verified_script.v02.md": "72390347464248a6b62f79c317b9b39ca613b7dcab51de7250b80379c2321e85"
+    },
+    "notes": "Local task packet; no remote identity claim.",
+    "output_artifact_hashes": [],
+    "packet_sha256": "c64296fbc46145d0119c926d83f8425e887f08ab078ebe1ff41817fcf9dd7cfc",
+    "required_outputs": [
+      "visual_catalog.json"
+    ],
+    "result_status": "PREPARED",
+    "role": "visual_designer",
+    "run_id": "run-f284048dc6dd5461b5f15e92666b09c5",
+    "scope": {
+      "id": "ep001",
+      "type": "episode"
+    },
+    "started_at": "2026-07-27T11:42:09+00:00",
+    "task_packet_path": "task_packets/run-f284048dc6dd5461b5f15e92666b09c5/task.json",
+    "task_type": "visual",
+    "validation_report_path": null
+  },
+  "run-f5d66405e9a35cf2a6b3207310724f9f": {
+    "allowed_input_paths": [
+      "episodes/ep001/02_segments/segments.v01.json",
+      "episodes/ep001/03_visual_assets/assets/chuanchuan-location.v01.png",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json",
+      "episodes/ep001/04_storyboards/ep001-s03/panels/panel_004.v08.png"
+    ],
+    "allowed_output_root": "staging/agent-runs/run-f5d66405e9a35cf2a6b3207310724f9f",
+    "completed_at": "2026-07-27T15:29:36+00:00",
+    "continuity_reference": {
+      "artifact_id": "artifact-03867c3513af53ccb201c66862c080e8",
+      "previous_segment_id": "ep001-s03",
+      "relative_path": "episodes/ep001/04_storyboards/ep001-s03/panels/panel_004.v08.png",
+      "sha256": "17495b90f6d2c1f68fbb0df7701bbc8e8808c62523b84361c50ddfcd9665839b",
+      "usage": "preserve spatial layout, character pose, prop state, camera direction and lighting across the segment boundary"
+    },
+    "locked_input_artifact_ids": {
+      "episodes/ep001/02_segments/segments.v01.json": "artifact-9c6ba54e345a5814a08e32ac386e98ea",
+      "episodes/ep001/03_visual_assets/assets/chuanchuan-location.v01.png": "artifact-ff63254fee10563ca3764c7566535465",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png": "artifact-68942853238d5ba4a8e4a215f557d580",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png": "artifact-eb50fc2b59535532b0ec2d74a088ffe8",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png": "artifact-a75c48b7e8d8591fa02298d4e707b045",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png": "artifact-fd1e6d9c05005c9aabcb258792f20bf2",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "artifact-f3a361887c5855f2bba35ca983899e6a",
+      "episodes/ep001/04_storyboards/ep001-s03/panels/panel_004.v08.png": "artifact-03867c3513af53ccb201c66862c080e8"
+    },
+    "locked_input_hashes": {
+      "episodes/ep001/02_segments/segments.v01.json": "5bbe05c8f38094019bcc697ec973d0ab117d4c296925a0c3400246657f31b659",
+      "episodes/ep001/03_visual_assets/assets/chuanchuan-location.v01.png": "503c856a6659be334bffadd8c6f81005afda20b84ee955fb9a98dc3cfccdd519",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png": "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png": "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png": "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png": "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "02c4271e30867c0f4cec51d595584a492ddb9e62619b5150a2729e61ab8798ab",
+      "episodes/ep001/04_storyboards/ep001-s03/panels/panel_004.v08.png": "17495b90f6d2c1f68fbb0df7701bbc8e8808c62523b84361c50ddfcd9665839b"
+    },
+    "notes": "Local task packet; no remote identity claim.",
+    "output_artifact_hashes": [
+      "085de71be7d5794b0ff79212afdcf5c3461cdd737e74a881a1aead6dd1973466",
+      "388bfdb4e06d9777342cf33ac458056d3d75f358e808eaf2e82dd5cff46945d7",
+      "cb5acec21cd6e0cb5c7084814bb5c2d1a191bdd07110a7dec460f6ed9dfbf875",
+      "a263f31743f103942b91b81b5f061d006402c9ff6cee1175a8eebb3f4f963dcf",
+      "072a0eec14372b0ef9f973849a0c63bf77bde4de3746cb5ea02b81228085b332",
+      "ae7d080985f8771bc8099a0e32a7b27561ec48e46be1133e42688e0d6488971b"
+    ],
+    "output_contract": {
+      "contact_sheet.png": {
+        "constraints": "show every ordered panel exactly once; no captions, text, logo or watermark",
+        "type": "png"
+      },
+      "panels": {
+        "constraints": "one final sequential story beat per image; no candidate variants, captions, text, logo or watermark",
+        "exact_count_source": "segment.panel_count",
+        "filename_pattern": "panels/panel_NNN.png",
+        "type": "png_sequence"
+      },
+      "storyboard.json": {
+        "constraints": {
+          "candidate_label": "forbidden",
+          "image_path": "must exactly map to ordered panel_NNN.png",
+          "segment_id": "must exactly equal task scope id",
+          "sequence_index": "consecutive integers starting at 1",
+          "story_beat": "must exactly equal segment.story_beats at the same index",
+          "visual_asset_hashes": "non-empty subset of hashes from locked approved VISUAL_ASSET inputs"
+        },
+        "required_panel_fields": [
+          "panel_id",
+          "sequence_index",
+          "story_beat",
+          "composition",
+          "character_positions",
+          "action",
+          "expression",
+          "camera_intent",
+          "continuity_state",
+          "visual_asset_hashes",
+          "image_path"
+        ],
+        "required_root_fields": [
+          "segment_id",
+          "panels"
+        ],
+        "type": "object"
+      }
+    },
+    "output_file_hashes": {
+      "contact_sheet.png": "085de71be7d5794b0ff79212afdcf5c3461cdd737e74a881a1aead6dd1973466",
+      "panels/panel_001.png": "388bfdb4e06d9777342cf33ac458056d3d75f358e808eaf2e82dd5cff46945d7",
+      "panels/panel_002.png": "cb5acec21cd6e0cb5c7084814bb5c2d1a191bdd07110a7dec460f6ed9dfbf875",
+      "panels/panel_003.png": "a263f31743f103942b91b81b5f061d006402c9ff6cee1175a8eebb3f4f963dcf",
+      "panels/panel_004.png": "072a0eec14372b0ef9f973849a0c63bf77bde4de3746cb5ea02b81228085b332",
+      "storyboard.json": "ae7d080985f8771bc8099a0e32a7b27561ec48e46be1133e42688e0d6488971b"
+    },
+    "packet_sha256": "e1692c8f5bd47e33913667ea955ab9de74ce6e65f28374b846dac2779bfab2b0",
+    "required_output_globs": [
+      "panels/panel_*.png"
+    ],
+    "required_outputs": [
+      "storyboard.json",
+      "contact_sheet.png"
+    ],
+    "result_status": "COMPLETED",
+    "role": "storyboard_designer",
+    "run_id": "run-f5d66405e9a35cf2a6b3207310724f9f",
+    "scope": {
+      "id": "ep001-s04",
+      "type": "segment"
+    },
+    "started_at": "2026-07-27T15:29:36+00:00",
+    "task_packet_path": "task_packets/run-f5d66405e9a35cf2a6b3207310724f9f/task.json",
+    "task_type": "storyboard",
+    "validation_report_path": null
+  },
+  "run-fd69c4fc77f05d7fbf5bfe41c32e0403": {
+    "allowed_input_paths": [
+      "episodes/ep001/01_script/verified_script.v02.md",
+      "episodes/ep001/03_visual_assets/assets/chuanchuan-location.v01.png",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png",
+      "episodes/ep001/03_visual_assets/assets/kuanzhai-location.v03.png",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png",
+      "episodes/ep001/03_visual_assets/assets/panda-base-location.v05.png",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json"
+    ],
+    "allowed_output_root": "staging/agent-runs/run-fd69c4fc77f05d7fbf5bfe41c32e0403",
+    "completed_at": "2026-07-27T12:51:56+00:00",
+    "locked_input_artifact_ids": {
+      "episodes/ep001/01_script/verified_script.v02.md": "artifact-5f29ab93b49653e58c3b82fa5dc94e9c",
+      "episodes/ep001/03_visual_assets/assets/chuanchuan-location.v01.png": "artifact-ff63254fee10563ca3764c7566535465",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png": "artifact-68942853238d5ba4a8e4a215f557d580",
+      "episodes/ep001/03_visual_assets/assets/kuanzhai-location.v03.png": "artifact-01a80079a2b45b47b4d9df3269c28432",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png": "artifact-eb50fc2b59535532b0ec2d74a088ffe8",
+      "episodes/ep001/03_visual_assets/assets/panda-base-location.v05.png": "artifact-e3a4590979365a698d4806fe2972e4f3",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png": "artifact-a75c48b7e8d8591fa02298d4e707b045",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png": "artifact-fd1e6d9c05005c9aabcb258792f20bf2",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "artifact-f3a361887c5855f2bba35ca983899e6a"
+    },
+    "locked_input_hashes": {
+      "episodes/ep001/01_script/verified_script.v02.md": "72390347464248a6b62f79c317b9b39ca613b7dcab51de7250b80379c2321e85",
+      "episodes/ep001/03_visual_assets/assets/chuanchuan-location.v01.png": "503c856a6659be334bffadd8c6f81005afda20b84ee955fb9a98dc3cfccdd519",
+      "episodes/ep001/03_visual_assets/assets/duo-scale-composite.v02.png": "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+      "episodes/ep001/03_visual_assets/assets/kuanzhai-location.v03.png": "95bcf19339334dd36172aa438eebd098f260a34139eb59b9304dbeaf3f0f9fe9",
+      "episodes/ep001/03_visual_assets/assets/nuonu-character-sheet.v04.png": "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+      "episodes/ep001/03_visual_assets/assets/panda-base-location.v05.png": "d958c682723f98d7ef31ae693ab2ca9f5ebab7b72cf58e1e27e5da8e6a8c9924",
+      "episodes/ep001/03_visual_assets/assets/phibee-character-sheet.v06.png": "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+      "episodes/ep001/03_visual_assets/assets/phibee-hat-prop.v07.png": "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b",
+      "episodes/ep001/03_visual_assets/visual_catalog.v01.json": "02c4271e30867c0f4cec51d595584a492ddb9e62619b5150a2729e61ab8798ab"
+    },
+    "notes": "Local task packet; no remote identity claim.",
+    "output_artifact_hashes": [
+      "66cc4f68241ce0a3fc1527793225b09c625d9e13fdc05a3af8bb62360239574b",
+      "5bbe05c8f38094019bcc697ec973d0ab117d4c296925a0c3400246657f31b659"
+    ],
+    "output_contract": {
+      "segment_review.md": {
+        "required_checks": [
+          "duration",
+          "continuity",
+          "approved_asset_ids",
+          "dialogue",
+          "audio",
+          "location_specificity"
+        ],
+        "type": "markdown"
+      },
+      "segments.json": {
+        "constraints": {
+          "adjacent_continuity": "next.entry_state must exactly equal previous.exit_state",
+          "allowed_durations_seconds": [
+            15.0
+          ],
+          "allowed_panel_counts": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            9
+          ],
+          "asset_ids": "use only asset_id values from the locked approved visual_catalog input",
+          "audio_intent": "object describing allowed character vocalizations, environment and action sound; generated background music and subtitles must be false",
+          "segment_order": "unique integers starting at 1 with no gaps",
+          "story_beats": "length must exactly equal panel_count",
+          "target_duration_seconds": "must be one of allowed_durations_seconds and at most 15"
+        },
+        "required_root_fields": [
+          "episode_id",
+          "segments"
+        ],
+        "required_segment_fields": [
+          "segment_id",
+          "order",
+          "target_duration_seconds",
+          "panel_count",
+          "story_beats",
+          "dialogue_intent",
+          "audio_intent",
+          "visual_continuity",
+          "entry_state",
+          "exit_state",
+          "character_asset_ids",
+          "location_asset_ids",
+          "prop_asset_ids"
+        ],
+        "type": "object"
+      }
+    },
+    "output_file_hashes": {
+      "segment_review.md": "66cc4f68241ce0a3fc1527793225b09c625d9e13fdc05a3af8bb62360239574b",
+      "segments.json": "5bbe05c8f38094019bcc697ec973d0ab117d4c296925a0c3400246657f31b659"
+    },
+    "packet_sha256": "9370ec6edf81ac2583428300d792dc1fe68aee0362189bf7eb43a9316699f63a",
+    "required_outputs": [
+      "segments.json",
+      "segment_review.md"
+    ],
+    "result_status": "COMPLETED",
+    "role": "segment_director",
+    "run_id": "run-fd69c4fc77f05d7fbf5bfe41c32e0403",
+    "scope": {
+      "id": "ep001",
+      "type": "episode"
+    },
+    "started_at": "2026-07-27T12:51:56+00:00",
+    "task_packet_path": "task_packets/run-fd69c4fc77f05d7fbf5bfe41c32e0403/task.json",
+    "task_type": "segment_plan",
+    "validation_report_path": null
+  }
+}

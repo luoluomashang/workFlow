@@ -1,0 +1,161 @@
+{
+  "episode_id": "ep001",
+  "segments": [
+    {
+      "segment_id": "A1",
+      "order": 1,
+      "target_duration_seconds": 15,
+      "panel_count": 9,
+      "story_beats": [
+        "红方刺拳试探，蓝方后仰闪避。",
+        "红方接右直拳，蓝方外侧拨挡。",
+        "蓝方左勾拳反击，红方抬臂格挡。",
+        "蓝方低扫腿，红方提膝防守。",
+        "红方落脚后换腿前踢，逼退蓝方。",
+        "红方追击摆拳，蓝方下潜躲过。",
+        "蓝方起身接身体勾拳，红方侧步卸力。",
+        "红方承接侧步转身肘击，停在蓝方格挡处。",
+        "两人迅速拉开距离，重新建立与开场方向一致的对峙架势。"
+      ],
+      "rhythm_plan": [
+        {"duration_seconds": 1.5, "narrative_function": "试探并首次改变蓝方躯干姿态", "required_information_points": 2, "result_target_phase": "late", "intentional_hold": null},
+        {"duration_seconds": 1.5, "narrative_function": "连续进攻并改变拳路方向", "required_information_points": 2, "result_target_phase": "late", "intentional_hold": null},
+        {"duration_seconds": 1.5, "narrative_function": "攻守权转换并形成高位格挡接触", "required_information_points": 2, "result_target_phase": "end", "intentional_hold": null},
+        {"duration_seconds": 1.5, "narrative_function": "低位攻击迫使红方由双脚支撑转为单腿提膝防守", "required_information_points": 2, "result_target_phase": "end", "intentional_hold": null},
+        {"duration_seconds": 2.0, "narrative_function": "红方防守腿落地站稳后换另一腿前踢，蓝方后退改变双方距离", "required_information_points": 3, "result_target_phase": "late", "intentional_hold": null},
+        {"duration_seconds": 1.5, "narrative_function": "红方前压追击，蓝方降低重心使摆拳落空", "required_information_points": 3, "result_target_phase": "end", "intentional_hold": null},
+        {"duration_seconds": 1.5, "narrative_function": "蓝方由低位起身反击，红方向外侧步并转开躯干卸力", "required_information_points": 3, "result_target_phase": "end", "intentional_hold": null},
+        {"duration_seconds": 2.0, "narrative_function": "红方承接既有侧步旋身送肘，蓝方合拢双臂格挡并在护架处止住接触", "required_information_points": 3, "result_target_phase": "end", "intentional_hold": null},
+        {"duration_seconds": 2.0, "narrative_function": "双方退开、恢复护架与稳定重心，重建开场同向对峙状态", "required_information_points": 3, "result_target_phase": "end", "intentional_hold": null}
+      ],
+      "dialogue_intent": [],
+      "visual_continuity": {
+        "camera_mode": "固定全景",
+        "rules": "摄影机在拳馆一侧平视固定；焦段、构图、机位、景别锁定；两人全身和双脚始终同框；不推拉、不摇移、不跟拍、不变焦、不切镜。",
+        "transition": "本段第9拍在镜内恢复规范化开场状态；下一段从完全相同状态独立重置。"
+      },
+      "entry_state": "现代拳馆；稳定电影灯光；红方位于画面左侧、蓝方位于画面右侧，相距约两臂；双方全身与双脚可见，徒手、赤脚、双手护架、重心稳定、面向彼此对峙；角色外观、服装、护具均与批准参考一致；双方无可见伤害。",
+      "exit_state": "现代拳馆；稳定电影灯光；红方位于画面左侧、蓝方位于画面右侧，相距约两臂；双方全身与双脚可见，徒手、赤脚、双手护架、重心稳定、面向彼此对峙；角色外观、服装、护具均与批准参考一致；双方无可见伤害。",
+      "character_asset_ids": ["character-red-fighter", "character-blue-fighter"],
+      "location_asset_ids": [],
+      "prop_asset_ids": []
+    },
+    {
+      "segment_id": "A2",
+      "order": 2,
+      "target_duration_seconds": 15,
+      "panel_count": 9,
+      "story_beats": [
+        "红方前脚轻进半步，以前手刺拳直取蓝方面部作试探；蓝方重心移向后腿，上身沿拳路向后仰开，双脚位置基本不变，让拳锋从面前掠过。",
+        "红方顺势转髋送肩打出后手右直拳；蓝方向自身右侧略偏头，同时用前臂由内向外拨开来拳，使拳路越过其左肩外侧。",
+        "蓝方借拨挡后的回转踏近，左臂屈肘划短弧打出左勾拳；红方收下巴、抬右前臂贴近太阳穴，以肘臂承接并封住拳路。",
+        "蓝方上身保持警戒，转髋以右腿向红方前腿外侧低扫；红方及时把受击侧膝盖提至腰前、小腿斜收，用胫骨外侧完成硬朗但克制的防守接触。",
+        "红方防守腿落地站稳后立刻提起另一膝，髋部向前送出直线前踢，脚掌控制性顶向蓝方躯干；蓝方双臂护身并连续后退两步卸力。",
+        "红方随蓝方退势前压一步，肩髋同转打出横向摆拳；蓝方屈膝降重心，上身从拳弧下方下潜穿过，摆拳明确落空。",
+        "蓝方从下潜位置沿红方近侧起身，收紧左肘打出短促身体勾拳；红方将躯干转开并向外侧移一步，让接触被侧移和旋身化解，不夸张受伤。",
+        "红方借侧步旋转躯干，回头确认距离后送出水平转身肘；蓝方双前臂在头侧合拢格挡，红方肘尖在护架处受控停住，形成清晰接触但不造成伤害。",
+        "两人立即各退一步半，恢复安全距离，双手回到护架，重心稳定，再次形成与开场方向一致的对峙姿态。"
+      ],
+      "rhythm_plan": [
+        {"duration_seconds": 1.5, "narrative_function": "试探并首次改变蓝方躯干姿态", "required_information_points": 2, "result_target_phase": "late", "intentional_hold": null},
+        {"duration_seconds": 1.5, "narrative_function": "连续进攻并改变拳路方向", "required_information_points": 2, "result_target_phase": "late", "intentional_hold": null},
+        {"duration_seconds": 1.5, "narrative_function": "攻守权转换并形成高位格挡接触", "required_information_points": 2, "result_target_phase": "end", "intentional_hold": null},
+        {"duration_seconds": 1.5, "narrative_function": "低位攻击迫使红方由双脚支撑转为单腿提膝防守", "required_information_points": 2, "result_target_phase": "end", "intentional_hold": null},
+        {"duration_seconds": 2.0, "narrative_function": "红方防守腿落地站稳后换另一腿前踢，蓝方后退改变双方距离", "required_information_points": 3, "result_target_phase": "late", "intentional_hold": null},
+        {"duration_seconds": 1.5, "narrative_function": "红方前压追击，蓝方降低重心使摆拳落空", "required_information_points": 3, "result_target_phase": "end", "intentional_hold": null},
+        {"duration_seconds": 1.5, "narrative_function": "蓝方由低位起身反击，红方向外侧步并转开躯干卸力", "required_information_points": 3, "result_target_phase": "end", "intentional_hold": null},
+        {"duration_seconds": 2.0, "narrative_function": "红方承接既有侧步旋身送肘，蓝方合拢双臂格挡并在护架处止住接触", "required_information_points": 3, "result_target_phase": "end", "intentional_hold": null},
+        {"duration_seconds": 2.0, "narrative_function": "双方退开、恢复护架与稳定重心，重建开场同向对峙状态", "required_information_points": 3, "result_target_phase": "end", "intentional_hold": null}
+      ],
+      "dialogue_intent": [],
+      "visual_continuity": {
+        "camera_mode": "固定全景",
+        "rules": "摄影机在拳馆一侧平视固定；焦段、构图、机位、景别锁定；两人全身和双脚始终同框；不推拉、不摇移、不跟拍、不变焦、不切镜。",
+        "transition": "本段第9拍在镜内恢复规范化开场状态；下一段从完全相同状态独立重置。"
+      },
+      "entry_state": "现代拳馆；稳定电影灯光；红方位于画面左侧、蓝方位于画面右侧，相距约两臂；双方全身与双脚可见，徒手、赤脚、双手护架、重心稳定、面向彼此对峙；角色外观、服装、护具均与批准参考一致；双方无可见伤害。",
+      "exit_state": "现代拳馆；稳定电影灯光；红方位于画面左侧、蓝方位于画面右侧，相距约两臂；双方全身与双脚可见，徒手、赤脚、双手护架、重心稳定、面向彼此对峙；角色外观、服装、护具均与批准参考一致；双方无可见伤害。",
+      "character_asset_ids": ["character-red-fighter", "character-blue-fighter"],
+      "location_asset_ids": [],
+      "prop_asset_ids": []
+    },
+    {
+      "segment_id": "B1",
+      "order": 3,
+      "target_duration_seconds": 15,
+      "panel_count": 9,
+      "story_beats": [
+        "红方刺拳试探，蓝方后仰闪避。",
+        "红方接右直拳，蓝方外侧拨挡。",
+        "蓝方左勾拳反击，红方抬臂格挡。",
+        "蓝方低扫腿，红方提膝防守。",
+        "红方落脚后换腿前踢，逼退蓝方。",
+        "红方追击摆拳，蓝方下潜躲过。",
+        "蓝方起身接身体勾拳，红方侧步卸力。",
+        "红方承接侧步转身肘击，停在蓝方格挡处。",
+        "两人迅速拉开距离，重新建立与开场方向一致的对峙架势。"
+      ],
+      "rhythm_plan": [
+        {"duration_seconds": 1.5, "narrative_function": "试探并首次改变蓝方躯干姿态", "required_information_points": 2, "result_target_phase": "late", "intentional_hold": null},
+        {"duration_seconds": 1.5, "narrative_function": "连续进攻并改变拳路方向", "required_information_points": 2, "result_target_phase": "late", "intentional_hold": null},
+        {"duration_seconds": 1.5, "narrative_function": "攻守权转换并形成高位格挡接触", "required_information_points": 2, "result_target_phase": "end", "intentional_hold": null},
+        {"duration_seconds": 1.5, "narrative_function": "低位攻击迫使红方由双脚支撑转为单腿提膝防守", "required_information_points": 2, "result_target_phase": "end", "intentional_hold": null},
+        {"duration_seconds": 2.0, "narrative_function": "红方防守腿落地站稳后换另一腿前踢，蓝方后退改变双方距离", "required_information_points": 3, "result_target_phase": "late", "intentional_hold": null},
+        {"duration_seconds": 1.5, "narrative_function": "红方前压追击，蓝方降低重心使摆拳落空", "required_information_points": 3, "result_target_phase": "end", "intentional_hold": null},
+        {"duration_seconds": 1.5, "narrative_function": "蓝方由低位起身反击，红方向外侧步并转开躯干卸力", "required_information_points": 3, "result_target_phase": "end", "intentional_hold": null},
+        {"duration_seconds": 2.0, "narrative_function": "红方承接既有侧步旋身送肘，蓝方合拢双臂格挡并在护架处止住接触", "required_information_points": 3, "result_target_phase": "end", "intentional_hold": null},
+        {"duration_seconds": 2.0, "narrative_function": "双方退开、恢复护架与稳定重心，重建开场同向对峙状态", "required_information_points": 3, "result_target_phase": "end", "intentional_hold": null}
+      ],
+      "dialogue_intent": [],
+      "visual_continuity": {
+        "camera_mode": "动态跟拍",
+        "rules": "稳定平视中全景连续跟拍；沿交锋方向平滑横移并轻微前后补位；距离缩短时缓慢靠近、拉开时缓慢后退；转身肘时仅小幅弧绕；始终保持两人全身与双脚同框，维持开场左右关系，不切镜、不跳轴、不甩镜、不变焦、不遮挡关键接触。",
+        "transition": "本段第9拍随双方拉开缓慢后退并回到开场中全景，在镜内恢复规范化开场状态；下一段从完全相同状态独立重置。"
+      },
+      "entry_state": "现代拳馆；稳定电影灯光；红方位于画面左侧、蓝方位于画面右侧，相距约两臂；双方全身与双脚可见，徒手、赤脚、双手护架、重心稳定、面向彼此对峙；角色外观、服装、护具均与批准参考一致；双方无可见伤害。",
+      "exit_state": "现代拳馆；稳定电影灯光；红方位于画面左侧、蓝方位于画面右侧，相距约两臂；双方全身与双脚可见，徒手、赤脚、双手护架、重心稳定、面向彼此对峙；角色外观、服装、护具均与批准参考一致；双方无可见伤害。",
+      "character_asset_ids": ["character-red-fighter", "character-blue-fighter"],
+      "location_asset_ids": [],
+      "prop_asset_ids": []
+    },
+    {
+      "segment_id": "B2",
+      "order": 4,
+      "target_duration_seconds": 15,
+      "panel_count": 9,
+      "story_beats": [
+        "红方前脚轻进半步，以前手刺拳直取蓝方面部作试探；蓝方重心移向后腿，上身沿拳路向后仰开，双脚位置基本不变，让拳锋从面前掠过。",
+        "红方顺势转髋送肩打出后手右直拳；蓝方向自身右侧略偏头，同时用前臂由内向外拨开来拳，使拳路越过其左肩外侧。",
+        "蓝方借拨挡后的回转踏近，左臂屈肘划短弧打出左勾拳；红方收下巴、抬右前臂贴近太阳穴，以肘臂承接并封住拳路。",
+        "蓝方上身保持警戒，转髋以右腿向红方前腿外侧低扫；红方及时把受击侧膝盖提至腰前、小腿斜收，用胫骨外侧完成硬朗但克制的防守接触。",
+        "红方防守腿落地站稳后立刻提起另一膝，髋部向前送出直线前踢，脚掌控制性顶向蓝方躯干；蓝方双臂护身并连续后退两步卸力。",
+        "红方随蓝方退势前压一步，肩髋同转打出横向摆拳；蓝方屈膝降重心，上身从拳弧下方下潜穿过，摆拳明确落空。",
+        "蓝方从下潜位置沿红方近侧起身，收紧左肘打出短促身体勾拳；红方将躯干转开并向外侧移一步，让接触被侧移和旋身化解，不夸张受伤。",
+        "红方借侧步旋转躯干，回头确认距离后送出水平转身肘；蓝方双前臂在头侧合拢格挡，红方肘尖在护架处受控停住，形成清晰接触但不造成伤害。",
+        "两人立即各退一步半，恢复安全距离，双手回到护架，重心稳定，再次形成与开场方向一致的对峙姿态。"
+      ],
+      "rhythm_plan": [
+        {"duration_seconds": 1.5, "narrative_function": "试探并首次改变蓝方躯干姿态", "required_information_points": 2, "result_target_phase": "late", "intentional_hold": null},
+        {"duration_seconds": 1.5, "narrative_function": "连续进攻并改变拳路方向", "required_information_points": 2, "result_target_phase": "late", "intentional_hold": null},
+        {"duration_seconds": 1.5, "narrative_function": "攻守权转换并形成高位格挡接触", "required_information_points": 2, "result_target_phase": "end", "intentional_hold": null},
+        {"duration_seconds": 1.5, "narrative_function": "低位攻击迫使红方由双脚支撑转为单腿提膝防守", "required_information_points": 2, "result_target_phase": "end", "intentional_hold": null},
+        {"duration_seconds": 2.0, "narrative_function": "红方防守腿落地站稳后换另一腿前踢，蓝方后退改变双方距离", "required_information_points": 3, "result_target_phase": "late", "intentional_hold": null},
+        {"duration_seconds": 1.5, "narrative_function": "红方前压追击，蓝方降低重心使摆拳落空", "required_information_points": 3, "result_target_phase": "end", "intentional_hold": null},
+        {"duration_seconds": 1.5, "narrative_function": "蓝方由低位起身反击，红方向外侧步并转开躯干卸力", "required_information_points": 3, "result_target_phase": "end", "intentional_hold": null},
+        {"duration_seconds": 2.0, "narrative_function": "红方承接既有侧步旋身送肘，蓝方合拢双臂格挡并在护架处止住接触", "required_information_points": 3, "result_target_phase": "end", "intentional_hold": null},
+        {"duration_seconds": 2.0, "narrative_function": "双方退开、恢复护架与稳定重心，重建开场同向对峙状态", "required_information_points": 3, "result_target_phase": "end", "intentional_hold": null}
+      ],
+      "dialogue_intent": [],
+      "visual_continuity": {
+        "camera_mode": "动态跟拍",
+        "rules": "稳定平视中全景连续跟拍；沿交锋方向平滑横移并轻微前后补位；距离缩短时缓慢靠近、拉开时缓慢后退；转身肘时仅小幅弧绕；始终保持两人全身与双脚同框，维持开场左右关系，不切镜、不跳轴、不甩镜、不变焦、不遮挡关键接触。",
+        "transition": "本段第9拍随双方拉开缓慢后退并回到开场中全景，在镜内恢复规范化开场状态；下一段从完全相同状态独立重置。"
+      },
+      "entry_state": "现代拳馆；稳定电影灯光；红方位于画面左侧、蓝方位于画面右侧，相距约两臂；双方全身与双脚可见，徒手、赤脚、双手护架、重心稳定、面向彼此对峙；角色外观、服装、护具均与批准参考一致；双方无可见伤害。",
+      "exit_state": "现代拳馆；稳定电影灯光；红方位于画面左侧、蓝方位于画面右侧，相距约两臂；双方全身与双脚可见，徒手、赤脚、双手护架、重心稳定、面向彼此对峙；角色外观、服装、护具均与批准参考一致；双方无可见伤害。",
+      "character_asset_ids": ["character-red-fighter", "character-blue-fighter"],
+      "location_asset_ids": [],
+      "prop_asset_ids": []
+    }
+  ]
+}

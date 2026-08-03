@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "segment_id": "ep001-s03",
+  "duration_seconds": 15.0,
+  "scene": "宽窄巷子入口的灰砖石板路，半掩木门、竹椅和未被碰触的盖碗茶桌构成安全绕行空间；无文字纸伞和竹叶承担同向遮挡转场。唯一帽子仍在前方，二人无帽追随。",
+  "look_and_feel": "Q版2D原画，平面色块、细描边和低机位的玩偶尺度。镜头从熊猫基地的右向追逐无缝接入巷口，所有运动保持从左前方到右后方。灰砖反光、热气与轻微瓷响营造轻快街巷氛围。",
+  "characters": [
+    {"name": "菲比啾比", "visual_asset_id": "artifact-54e14fc5d058570490415008be0f4d7b", "persistent_rule": "金色长发、紫色大眼、白黑制服配亮蓝领带与黑手套的Q版女孩；身份、服装、平面材质和小巧玩偶尺度始终一致，性格友善又冒失。"},
+    {"name": "糯糯", "visual_asset_id": "artifact-057c846d102056ecadab10190928c653", "persistent_rule": "薄荷绿长发、半垂眼、红白和服式外套与红色蝴蝶结的Q版女孩；身份、服装、平面材质和小巧玩偶尺度始终一致，性格安静、体贴且可靠。"}
+  ],
+  "shots": [
+    {
+      "shot_number": 1, "panel_id": "ep001-s03-p01", "start_seconds": 0, "end_seconds": 5,
+      "framing_and_composition": "低机位中广景，无文字纸伞、前景竹叶和灰砖从画面掠过，巷子入口在中景打开；帽子居中偏右领先，两人由左下方追入。",
+      "camera": "镜头随遮挡物向右后方掠过，穿出时接住追逐。",
+      "beats": [
+        {"kind": "event", "description": "空白纸伞、竹叶和灰砖纹理同向掠过，完成地点遮挡切换"},
+        {"kind": "action", "character": "菲比啾比", "description": "无帽紧随前方帽子跑入巷口"},
+        {"kind": "reaction", "character": "糯糯", "description": "无帽贴在后侧保持同向速度"}
+      ]
+    },
+    {
+      "shot_number": 2, "panel_id": "ep001-s03-p02", "start_seconds": 5, "end_seconds": 10,
+      "framing_and_composition": "低机位中广景，灰砖墙和半掩木门占中右，帽子擦过门缘成为视觉焦点；竹椅与盖碗茶桌留在左中景，糯糯从外侧安全绕过。",
+      "camera": "镜头沿灰砖墙向右后方跟移。",
+      "beats": [
+        {"kind": "event", "description": "唯一帽子擦过半掩木门外缘，继续飞向前方"},
+        {"kind": "action", "character": "菲比啾比", "description": "沿墙根无帽追跑"},
+        {"kind": "action", "character": "糯糯", "description": "从竹椅外侧绕行，避开未触碰的茶桌"}
+      ]
+    },
+    {
+      "shot_number": 3, "panel_id": "ep001-s03-p03", "start_seconds": 10, "end_seconds": 15,
+      "framing_and_composition": "低机位中广景，竹椅居中；菲比啾比立在椅前缘预备跃起，糯糯在椅后扶稳，帽子被热气推向右上方无文字遮棚。",
+      "camera": "镜头从椅脚轻推向右上方，跟随热气与帽子。",
+      "beats": [
+        {"kind": "event", "description": "热气托起唯一帽子，令它上扬至巷口前方遮棚方向"},
+        {"kind": "action", "character": "菲比啾比", "description": "无帽踩稳竹椅边缘，面向右前方蓄势跃起"},
+        {"kind": "action", "character": "糯糯", "description": "从后方双手扶稳椅背"},
+        {"kind": "dialogue", "speaker": "菲比啾比", "tone": "坚定急切", "text": "菲比啾比！", "synchronous_action": "预备跃起"},
+        {"kind": "dialogue", "speaker": "糯糯", "tone": "温和专注", "text": "糯糯", "synchronous_action": "扶稳竹椅"}
+      ]
+    }
+  ]
+}

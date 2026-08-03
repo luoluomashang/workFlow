@@ -1,0 +1,287 @@
+diff --git "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-4-fix-2-head/ai_manga_workflow/kernel/path_safety.py" "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-4-fix-3-head/ai_manga_workflow/kernel/path_safety.py"
+index add42c1..dae465f 100644
+--- "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-4-fix-2-head/ai_manga_workflow/kernel/path_safety.py"
++++ "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-4-fix-3-head/ai_manga_workflow/kernel/path_safety.py"
+@@ -13,20 +13,26 @@ _WINDOWS_RESERVED = frozenset(
+         "NUL",
+         "CLOCK$",
+         "CONIN$",
+         "CONOUT$",
+         *(f"COM{number}" for number in range(1, 10)),
+         *(f"LPT{number}" for number in range(1, 10)),
+     }
+ )
+ _WINDOWS_INVALID = frozenset('<>:"/\\|?*')
+ _SEEDANCE_TOP_LEVEL = frozenset({"Seedance提示词.txt", "多宫格分镜.png"})
++_SEEDANCE_NAMESPACE = "05_seedance_tasks"
++_SEEDANCE_STAGE_LEAF = re.compile(
++    r"(?:prompt_source\.v(?:0[1-9]|[1-9]\d+)\.json"
++    r"|Seedance提示词\.v(?:0[1-9]|[1-9]\d+)\.txt"
++    r"|prompt_review\.v(?:0[1-9]|[1-9]\d+)\.json)"
++)
+ 
+ 
+ def normalize_windows_leaf(
+     value: object,
+     *,
+     allowed_suffixes: frozenset[str] | None = None,
+ ) -> str:
+     """Return one NFKC-normalized Win32-safe leaf or raise ValueError."""
+     if not isinstance(value, str):
+         raise ValueError("leaf must be text")
+@@ -72,34 +78,69 @@ def canonical_seedance_member(value: object) -> str:
+ 
+ 
+ def canonical_seedance_destination(value: object) -> str:
+     """Validate the complete project-relative Seedance package destination."""
+     if not isinstance(value, str) or "\\" in value:
+         raise ValueError("Seedance destination is not canonical")
+     parts = value.split("/")
+     if (
+         len(parts) not in {6, 7}
+         or parts[0] != "episodes"
+-        or parts[2] != "05_seedance_tasks"
++        or parts[2] != _SEEDANCE_NAMESPACE
+         or re.fullmatch(r"v(?:0[1-9]|[1-9]\d+)", parts[4]) is None
+     ):
+         raise ValueError("Seedance destination has an invalid root shape")
+     for identity in (parts[1], parts[3]):
+         if normalize_windows_leaf(identity) != identity:
+             raise ValueError("Seedance destination identity is not canonical")
+     member = canonical_seedance_member("/".join(parts[5:]))
+     canonical = "/".join((*parts[:5], member))
+     if canonical != value:
+         raise ValueError("Seedance destination is not canonical")
+     return canonical
+ 
+ 
++def contains_seedance_namespace(value: object) -> bool:
++    """Return whether any normalized path component claims the protected namespace."""
++    if not isinstance(value, str):
++        return False
++    return any(
++        unicodedata.normalize("NFKC", part).casefold()
++        == _SEEDANCE_NAMESPACE.casefold()
++        for part in value.replace("\\", "/").split("/")
++    )
++
++
++def canonical_seedance_protected_destination(value: object) -> str:
++    """Validate any formal destination allowed inside the Seedance namespace."""
++    try:
++        return canonical_seedance_destination(value)
++    except ValueError:
++        pass
++    if not isinstance(value, str) or "\\" in value:
++        raise ValueError("Seedance destination is not canonical")
++    parts = value.split("/")
++    if (
++        len(parts) != 5
++        or parts[0] != "episodes"
++        or parts[2] != _SEEDANCE_NAMESPACE
++    ):
++        raise ValueError("Seedance formal artifact has an invalid root shape")
++    for identity in (parts[1], parts[3]):
++        if normalize_windows_leaf(identity) != identity:
++            raise ValueError("Seedance destination identity is not canonical")
++    leaf = normalize_windows_leaf(parts[4])
++    if leaf != parts[4] or _SEEDANCE_STAGE_LEAF.fullmatch(leaf) is None:
++        raise ValueError("Seedance formal artifact leaf is not canonical")
++    return value
++
++
+ def validate_seedance_manifest_members(values: object) -> tuple[str, ...]:
+     """Validate manifest keys and reject NFKC/casefold destination aliases."""
+     if not isinstance(values, (list, tuple)):
+         raise ValueError("Seedance manifest members must be ordered text")
+     canonical: list[str] = []
+     seen: set[str] = set()
+     for value in values:
+         member = canonical_seedance_member(value)
+         folded = member.casefold()
+         if folded in seen:
+diff --git "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-4-fix-2-head/ai_manga_workflow/kernel/store.py" "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-4-fix-3-head/ai_manga_workflow/kernel/store.py"
+index 49912b8..e26408b 100644
+--- "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-4-fix-2-head/ai_manga_workflow/kernel/store.py"
++++ "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-4-fix-3-head/ai_manga_workflow/kernel/store.py"
+@@ -18,20 +18,22 @@ from ai_manga_workflow.kernel.models import (
+     EventDraft,
+     PreparedFile,
+     ProjectManifest,
+     ValidationIssue,
+     ValidationReport,
+     WorkflowEvent,
+     record_to_dict,
+ )
+ from ai_manga_workflow.kernel.path_safety import (
+     canonical_seedance_destination,
++    canonical_seedance_protected_destination,
++    contains_seedance_namespace,
+     validate_seedance_manifest_members,
+ )
+ from ai_manga_workflow.kernel.projections import reduce_events
+ 
+ 
+ REGISTRY_FILES = {
+     "artifacts.json": "artifacts",
+     "approvals.json": "approvals",
+     "repairs.json": "repairs",
+     "agent_runs.json": "agent_runs",
+@@ -357,27 +359,33 @@ class ProjectStore:
+                     {"destination": raw_destination},
+                 )
+             is_task_packet = relative.parts[:1] == ("task_packets",) and relative.name == "task.json"
+             try:
+                 is_seedance_package = (
+                     canonical_seedance_destination(relative.as_posix())
+                     == relative.as_posix()
+                 )
+             except ValueError:
+                 is_seedance_package = False
+-            if (
+-                len(relative.parts) >= 5
+-                and relative.parts[:1] == ("episodes",)
+-                and relative.parts[2] == "05_seedance_tasks"
+-                and re.fullmatch(r"v\d+", relative.parts[4]) is not None
+-                and not is_seedance_package
+-            ):
++            claims_seedance_namespace = contains_seedance_namespace(
++                relative.as_posix()
++            )
++            try:
++                is_seedance_protected_destination = (
++                    canonical_seedance_protected_destination(
++                        relative.as_posix()
++                    )
++                    == relative.as_posix()
++                )
++            except ValueError:
++                is_seedance_protected_destination = False
++            if claims_seedance_namespace and not is_seedance_protected_destination:
+                 raise CommandFailure(
+                     "OUTPUT_SCOPE_VIOLATION",
+                     "Seedance destination is unsafe or non-canonical",
+                     {"destination": prepared.relative_destination},
+                 )
+             if not is_project_manifest and not is_task_packet and not is_seedance_package:
+                 if relative.parts[0].casefold() in {"events", "registry", "staging"} or not any(
+                     re.search(r"\.v\d+(?:\.|$)", part) for part in relative.parts
+                 ):
+                     raise CommandFailure(
+diff --git "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-4-fix-2-head/tests/test_kernel.py" "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-4-fix-3-head/tests/test_kernel.py"
+index 576f681..c446b39 100644
+--- "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-4-fix-2-head/tests/test_kernel.py"
++++ "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-4-fix-3-head/tests/test_kernel.py"
+@@ -752,20 +752,112 @@ def test_commit_rejects_unsafe_seedance_character_destination(tmp_path, leaf):
+                         "episodes/ep001/05_seedance_tasks/seg-001/"
+                         f"v01/角色图/{leaf}"
+                     ),
+                 ),
+             )
+         )
+ 
+     assert source.is_file()
+ 
+ 
++@pytest.mark.parametrize(
++    "destination",
++    (
++        (
++            "episodes/ep001/05_seedance_tasks/seg-001/"
++            "foo.v1.bar/角色图/safe.png"
++        ),
++        "episodes/ep001/05_seedance_tasks/task.v1.json",
++        (
++            "archive/ep001/05_seedance_tasks/seg-001/"
++            "foo.v1.bar/角色图/safe.png"
++        ),
++        (
++            "episodes/ep001/05_seedance_tasks/"
++            "foo.v1.bar/角色图/safe.png"
++        ),
++        (
++            "episodes/ep001/05_seedance_tasks/seg-001/"
++            "version.v1/角色图/safe.png"
++        ),
++        (
++            "episodes/ep001/05_seedance_tasks/seg-001/"
++            "v01/角色图/nested/safe.png"
++        ),
++        (
++            "archive/episodes/ep001/05_seedance_tasks/seg-001/"
++            "foo.v1.bar/角色图/safe.png"
++        ),
++        "episodes/ep001/０５_seedance_tasks/task.v1.json",
++    ),
++)
++def test_prepared_paths_reject_every_noncanonical_seedance_namespace_shape(
++    tmp_path,
++    destination,
++):
++    project = init_project(tmp_path)
++    store = ProjectStore(project)
++    source = project / "staging" / "seedance-probe.bin"
++    source.write_bytes(b"probe")
++
++    with pytest.raises(CommandFailure, match="Seedance|destination"):
++        store._prepared_paths((PreparedFile(source, destination),))
++
++    assert source.is_file()
++
++
++@pytest.mark.parametrize(
++    "destination",
++    (
++        (
++            "episodes/ep001/05_seedance_tasks/seg-001/"
++            "v01/Seedance提示词.txt"
++        ),
++        (
++            "episodes/ep001/05_seedance_tasks/seg-001/"
++            "v01/多宫格分镜.png"
++        ),
++        (
++            "episodes/ep001/05_seedance_tasks/seg-001/"
++            "v01/角色图/safe.png"
++        ),
++        (
++            "episodes/ep001/05_seedance_tasks/seg-001/"
++            "prompt_source.v01.json"
++        ),
++        (
++            "episodes/ep001/05_seedance_tasks/seg-001/"
++            "Seedance提示词.v01.txt"
++        ),
++        (
++            "episodes/ep001/05_seedance_tasks/seg-001/"
++            "prompt_review.v01.json"
++        ),
++        "reports/ordinary.v01.bin",
++    ),
++)
++def test_prepared_paths_accept_canonical_seedance_and_nonseedance_shapes(
++    tmp_path,
++    destination,
++):
++    project = init_project(tmp_path)
++    store = ProjectStore(project)
++    source = project / "staging" / "canonical-probe.bin"
++    source.write_bytes(b"probe")
++
++    prepared = store._prepared_paths((PreparedFile(source, destination),))
++
++    assert len(prepared) == 1
++    assert prepared[0][0].relative_destination == destination
++    assert source.is_file()
++
++
+ @pytest.mark.parametrize(
+     "leaf",
+     ("CON.png", "bad\x01.png", "nested／escape.png", "unsafe.exe"),
+ )
+ def test_seedance_manifest_precondition_rejects_unsafe_character_leaf(
+     approved_segment_project,
+     leaf,
+ ):
+     store = approved_segment_project.store
+     package_root = "episodes/ep001/05_seedance_tasks/seg-001/v01"

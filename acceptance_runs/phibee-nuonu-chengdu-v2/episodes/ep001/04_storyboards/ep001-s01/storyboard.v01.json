@@ -1,0 +1,65 @@
+{
+  "panels": [
+    {
+      "action": "菲比啾比礼貌让路并邀请糯糯同行；糯糯起步跟随。",
+      "camera_intent": "保持玩偶尺度的低机位和向右后景的引导线，建立安全游客动线与后续追逐的运动轴。",
+      "character_positions": "菲比啾比佩戴唯一帽子，在左前景靠护栏处侧身让出步道并向右前方示意；糯糯在右后方一步之遥，面向同一前进方向。",
+      "composition": "16:9低机位中广景；湿石板步道由左前景延伸至右后景，菲比啾比位于左前景，糯糯位于其右后方。",
+      "continuity_state": "起始状态：唯一帽子佩戴在菲比啾比头上；两人均在熊猫基地游客竹林步道，面向右后方安全动线；无熊猫或动物出镜。",
+      "expression": "菲比啾比友善专注；糯糯平静回应。",
+      "image_artifact_id": "artifact-d8f72d134fb1572d8443b0f00b977dee",
+      "image_path": "panels/panel_001.v01.png",
+      "image_sha256": "2b9ce386bb4355a2a84a22dd77817fbf6100b94089819af491a046ed75aa9032",
+      "panel_id": "ep001-s01-p01",
+      "sequence_index": 1,
+      "story_beat": "0-5s：戴帽的菲比啾比在熊猫基地游客竹林步道礼貌侧身让路，示意糯糯同行。",
+      "visual_asset_hashes": [
+        "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+        "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+        "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b",
+        "d958c682723f98d7ef31ae693ab2ca9f5ebab7b72cf58e1e27e5da8e6a8c9924"
+      ]
+    },
+    {
+      "action": "阵风将唯一帽子向右前方掀起；菲比啾比按帽失败；糯糯开始追随。",
+      "camera_intent": "延续上一格机位与右向运动轴，以帽子轨迹拉开追逐方向。",
+      "character_positions": "无帽的菲比啾比位于前方偏右，抬手试图按住已离头的帽子；糯糯位于左后方，抬眼看向帽子并跟随。",
+      "composition": "16:9低机位中广景；角色位于画面左下半部，帽子位于右上方的前向飞行轨迹，步道仍通向右后景。",
+      "continuity_state": "同一顶帽子从菲比啾比头上脱离并在两人前方飞行；菲比啾比从此无帽；两人仍在安全游客步道同向移动。",
+      "expression": "菲比啾比惊讶而焦急；糯糯关切专注。",
+      "image_artifact_id": "artifact-5904c22f5cb85c9985c4fb23247b1716",
+      "image_path": "panels/panel_002.v02.png",
+      "image_sha256": "7bded183b8663dfe5a61c7466d5ca2a9e540b3781ce10b4b11a6d51c6b8a8013",
+      "panel_id": "ep001-s01-p02",
+      "sequence_index": 2,
+      "story_beat": "5-10s：阵风掀起帽檐；菲比啾比按帽失败，单一帽子向前翻飞，糯糯抬眼跟随。",
+      "visual_asset_hashes": [
+        "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+        "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+        "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b",
+        "d958c682723f98d7ef31ae693ab2ca9f5ebab7b72cf58e1e27e5da8e6a8c9924"
+      ]
+    },
+    {
+      "action": "菲比啾比冲向画外前方的帽子；糯糯在短暂停顿后追上。",
+      "camera_intent": "保持低机位并强化右向速度感，给后续同向追逐留出明确出画方向。",
+      "character_positions": "无帽菲比啾比俯身向右前方起跑；无帽的糯糯从左后方同向追随；帽子已飞出右前景画外。",
+      "composition": "16:9低机位动态中广景；菲比啾比占据右前景，糯糯在左后方追上，右后景留出前向空步道。",
+      "continuity_state": "结束状态：唯一帽子已在两人前方的前景外；菲比啾比无帽向前起跑，糯糯在后方同向追随；两人仍在安全游客步道且无动物互动。",
+      "expression": "菲比啾比坚定急切；糯糯关切而沉稳。",
+      "image_artifact_id": "artifact-e247edfc8ce35bc588f075212f0e205e",
+      "image_path": "panels/panel_003.v03.png",
+      "image_sha256": "88a90dc2f636cc3d34b3af2d4935846f82486c5ee84069c1f921a1c787d94fc6",
+      "panel_id": "ep001-s01-p03",
+      "sequence_index": 3,
+      "story_beat": "10-15s：帽子飞出前景；无帽菲比啾比俯身向前起跑，糯糯停顿后同向追上。",
+      "visual_asset_hashes": [
+        "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+        "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+        "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b",
+        "d958c682723f98d7ef31ae693ab2ca9f5ebab7b72cf58e1e27e5da8e6a8c9924"
+      ]
+    }
+  ],
+  "segment_id": "ep001-s01"
+}

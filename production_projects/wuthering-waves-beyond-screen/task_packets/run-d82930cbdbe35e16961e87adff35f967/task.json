@@ -1,0 +1,281 @@
+{
+  "allowed_input_paths": [
+    "episodes/ep001/02_segments/segments.v03.json",
+    "episodes/ep001/03_visual_assets/assets/character-daniya.v01.png",
+    "task_packets/run-d82930cbdbe35e16961e87adff35f967/skill/SKILL.md",
+    "task_packets/run-d82930cbdbe35e16961e87adff35f967/skill/examples/good-bad-pairs.md",
+    "task_packets/run-d82930cbdbe35e16961e87adff35f967/skill/references/audiovisual-causality.md",
+    "task_packets/run-d82930cbdbe35e16961e87adff35f967/skill/references/professional-role-prompts.md",
+    "task_packets/run-d82930cbdbe35e16961e87adff35f967/skill/references/reference-prompt-analysis.md",
+    "task_packets/run-d82930cbdbe35e16961e87adff35f967/skill/references/seedance-prompt-grammar.md",
+    "task_packets/run-d82930cbdbe35e16961e87adff35f967/skill/references/source-attribution.md"
+  ],
+  "allowed_output_root": "staging/agent-runs/run-d82930cbdbe35e16961e87adff35f967",
+  "character_bindings": [
+    {
+      "artifact_id": "artifact-29a78965fd6f5a689d92c455a271f64f",
+      "fixed_traits": [
+        "二转三高品质动漫游戏CG形态，禁止转为真人或真人Cosplay",
+        "粉色长发并在卷曲发梢过渡为淡紫与冰蓝色，头顶有环形呆毛",
+        "蓝紫色眼睛、黑色细发箍与蓝色金属发饰，面部比例保持日系游戏角色特征",
+        "白色分层束身礼裙、黑色金纹荷叶短裙与深蓝星空纹内衬",
+        "粉色分离袖和带星形镂空及流苏的长款不对称外摆",
+        "鲜红手套、金色链饰与黑色小玩偶配件、黑色蝴蝶结系带鞋",
+        "温柔而自信的神态与纤细优雅的整体轮廓"
+      ],
+      "logical_asset_id": "character-daniya",
+      "reference_name": "达妮娅",
+      "relative_path": "episodes/ep001/03_visual_assets/assets/character-daniya.v01.png",
+      "sha256": "20799cbcad21be79453e913a7b85442af78aed7a19eadbba892a52d25bc7341f"
+    }
+  ],
+  "created_at": "2026-08-03T00:53:09+00:00",
+  "decision_rules": [
+    "依据批准的分段节拍先编写预演草稿，并使用确定性的 preflight-beat 绑定保留可追溯性。",
+    "预演草稿不得冒充正式提示词或门禁证据；分镜完成后仍须重新编译并审查正式提示词。"
+  ],
+  "forbidden_behaviors": [
+    "不得添加未批准事件、目标、结果或对白意图。",
+    "不得把镜内计时、内部 ID 或计划账本泄漏到最终 Seedance 提示词。",
+    "不得把项目时间预算表述为官方 Seedance 参数。"
+  ],
+  "locked_input_artifact_ids": {
+    "episodes/ep001/02_segments/segments.v03.json": "artifact-9d66b54efc0554b7878002c9c247f726",
+    "episodes/ep001/03_visual_assets/assets/character-daniya.v01.png": "artifact-29a78965fd6f5a689d92c455a271f64f"
+  },
+  "locked_input_hashes": {
+    "episodes/ep001/02_segments/segments.v03.json": "ac46b294504617afd78a99e2fa9dfbe568ec85ce5dc10d229c1216b860380b31",
+    "episodes/ep001/03_visual_assets/assets/character-daniya.v01.png": "20799cbcad21be79453e913a7b85442af78aed7a19eadbba892a52d25bc7341f",
+    "task_packets/run-d82930cbdbe35e16961e87adff35f967/skill/SKILL.md": "460a702036118617539f6dbaa1a1dc63ccf60e372f8ff617ac7462d3735f451a",
+    "task_packets/run-d82930cbdbe35e16961e87adff35f967/skill/examples/good-bad-pairs.md": "3c60d88c035b5045eac668603f59f530b7b891e85be685f937144985ba94fa06",
+    "task_packets/run-d82930cbdbe35e16961e87adff35f967/skill/references/audiovisual-causality.md": "6dc0a53fd71bd5fbe83144703fe43facec9eedbacef2bfac536ca03b72c4a752",
+    "task_packets/run-d82930cbdbe35e16961e87adff35f967/skill/references/professional-role-prompts.md": "e1809513f13bff5b44952b268c155aab39a2b708457abaa9aa7d1c05f0e57558",
+    "task_packets/run-d82930cbdbe35e16961e87adff35f967/skill/references/reference-prompt-analysis.md": "3e896dca4f318dc5eac2e4e4cd86c023991b17df4fed562576c00c43778e92cb",
+    "task_packets/run-d82930cbdbe35e16961e87adff35f967/skill/references/seedance-prompt-grammar.md": "330ca6d8be4b8a7a7f112bb278a24624be320ba7d10157c856f713dc2378a824",
+    "task_packets/run-d82930cbdbe35e16961e87adff35f967/skill/references/source-attribution.md": "6c610fcf2baaa4ca04260290b66dc301ba8889575e8a271b4dfd5653e96dbef2"
+  },
+  "output_contract": {
+    "Seedance提示词.txt": {
+      "constraints": "actions, reactions, dialogue, ambience and foley must appear in occurrence order inside 画面内容; never emit a separate 声音 block, a 镜头功能 field, @图片 references, braces, subtitles, readable text, logos or watermarks",
+      "required_atmosphere_labels": [
+        "风格核心",
+        "视觉基调",
+        "色彩与影调"
+      ],
+      "required_sections": [
+        "基础设定",
+        "氛围与画质",
+        "画面内容",
+        "生成限制"
+      ],
+      "required_shot_labels": [
+        "景别",
+        "构图",
+        "运镜手法",
+        "画面内容"
+      ],
+      "type": "text"
+    },
+    "draft_status": {
+      "artifact_types": [
+        "SEEDANCE_PROMPT_PREFLIGHT_SOURCE",
+        "SEEDANCE_PROMPT_PREFLIGHT"
+      ],
+      "binding_scheme": "preflight-beat-NNN / preflight-beat-NNN-info-NN",
+      "evidence_boundary": "draft only; never valid STORYBOARD_GATE evidence or a generation package input; formal storyboard-bound prompt and review remain required"
+    },
+    "prompt_source.json": {
+      "beat_contract": {
+        "dialogue_fields": [
+          "kind",
+          "speaker",
+          "tone",
+          "text",
+          "information_point_ids"
+        ],
+        "forbidden_internal_timing": [
+          "前N秒",
+          "随后N秒",
+          "最后N秒",
+          "第N秒",
+          "numeric internal ranges"
+        ],
+        "information_point_ids": "non-empty bindings to deterministic prompt_preflight_bindings derived from the approved segment rhythm plan",
+        "non_dialogue_fields": [
+          "kind",
+          "character (optional)",
+          "description",
+          "information_point_ids"
+        ]
+      },
+      "character_contract": {
+        "binding": "exact equality with bound approved VISUAL_ASSET.media_metadata.fixed_traits",
+        "empty_compile": "外观以当前批准角色图为唯一依据",
+        "fixed_traits_type": "ordered list of non-empty strings"
+      },
+      "constraints": {
+        "atmosphere_and_quality": "use exactly style_core, visual_tone and color_and_lighting",
+        "beats": "preserve the intended occurrence order of action, reaction, event, dialogue and synchronous natural sound",
+        "fixed_traits": "must exactly equal the ordered media_metadata.fixed_traits on the bound current approved character VISUAL_ASSET; do not add, remove, rewrite, reorder or substitute traits",
+        "internal_data": "information_point_ids and storyboard temporal planning metadata are validation-only and never compile into prompt prose",
+        "shot_structure": "keep shot_size and composition separate; camera remains one plain-language directing field; do not add shot_function"
+      },
+      "required_atmosphere_fields": [
+        "style_core",
+        "visual_tone",
+        "color_and_lighting"
+      ],
+      "required_character_fields": [
+        "name",
+        "visual_asset_id",
+        "fixed_traits"
+      ],
+      "required_root_fields": [
+        "schema_version",
+        "segment_id",
+        "duration_seconds",
+        "scene",
+        "atmosphere_and_quality",
+        "characters",
+        "shots"
+      ],
+      "required_shot_fields": [
+        "shot_number",
+        "panel_id",
+        "start_seconds",
+        "end_seconds",
+        "shot_size",
+        "composition",
+        "camera",
+        "beats"
+      ],
+      "schema_version": "3.0",
+      "type": "object"
+    }
+  },
+  "parent_episode_id": "ep001",
+  "path_resolution": "Resolve allowed_input_paths and allowed_output_root relative to the project root containing task_packets; from an absolute task.json path, the project root is Path(task_json).parents[2].",
+  "professional_identity": "Seedance视听提示词导演",
+  "professional_principles": [
+    "信息点是可见状态变化；重复运动仅在距离、方向、障碍、姿态、关系或对象改变时重新计数。",
+    "纯氛围、运镜或形容词不能填补叙事信息缺口；声音必须有可见原因或可见反应。",
+    "只使用已批准事件、目标、结果和对白意图。"
+  ],
+  "prompt_preflight_bindings": [
+    {
+      "end_seconds": 6.0,
+      "information_point_ids": [
+        "preflight-beat-001-info-01",
+        "preflight-beat-001-info-02",
+        "preflight-beat-001-info-03"
+      ],
+      "panel_id": "preflight-beat-001",
+      "start_seconds": 0.0,
+      "story_beat": "达妮娅感应片刻后睁眼明确摇头，接受暂时找不到回去的路并说看来要打扰一阵子。"
+    },
+    {
+      "end_seconds": 8.0,
+      "information_point_ids": [
+        "preflight-beat-002-info-01",
+        "preflight-beat-002-info-02",
+        "preflight-beat-002-info-03"
+      ],
+      "panel_id": "preflight-beat-002",
+      "start_seconds": 6.0,
+      "story_beat": "玩家立刻转回她面前并摊开手掌，以带笑的“欢迎打扰”明确欢迎；达妮娅的眼神被逗得柔软。"
+    }
+  ],
+  "required_outputs": [
+    "prompt_source.json",
+    "Seedance提示词.txt"
+  ],
+  "required_tool": null,
+  "role": "seedance_prompt_designer",
+  "run_id": "run-d82930cbdbe35e16961e87adff35f967",
+  "scope": {
+    "id": "seg-008",
+    "type": "segment"
+  },
+  "segment": {
+    "active_approved_video_artifact_id": null,
+    "active_raw_video_artifact_id": null,
+    "active_seedance_task_artifact_id": null,
+    "active_storyboard_artifact_id": null,
+    "character_asset_ids": [
+      "character-daniya"
+    ],
+    "current_phase": "PLANNED",
+    "dialogue_intent": [
+      {
+        "delivery": "感应无果后接受现状，语气不自怜",
+        "speaker": "达妮娅",
+        "text": "暂时找不到回去的路。看来，要打扰你一阵子了。"
+      },
+      {
+        "delivery": "立刻回应，笑意进入声音",
+        "speaker": "玩家／漂泊者",
+        "text": "欢迎打扰！"
+      }
+    ],
+    "entry_state": "玩家已转向床铺并走近裂缝消失的位置，一只手伸在正常空气中，刚担心询问能否回去；达妮娅站在床边闭眼抬起红手套感应，指尖没有任何粉蓝回音响应但尚未开口下结论；裂缝已经完全关闭；卧室只剩稳定底噪。",
+    "episode_id": "ep001",
+    "exit_state": "玩家已转回达妮娅面前，第一视角摊开一只欢迎的手掌并刚说完“欢迎打扰”；达妮娅站在床边，红手套已放下，确认暂时无法回去并接受留下，她的眼神因欢迎而变软；裂缝保持关闭；卧室照明与底噪稳定。",
+    "full_auto_redraws_used": 0,
+    "location_asset_ids": [
+      "location-player-bedroom"
+    ],
+    "order": 8,
+    "panel_auto_redraws_used": {},
+    "panel_count": 2,
+    "prop_asset_ids": [],
+    "rhythm_plan": [
+      {
+        "duration_seconds": 6.0,
+        "intentional_hold": null,
+        "narrative_function": "让无回音感应落为无法返回的明确判断与暂住接受",
+        "required_information_points": 3,
+        "result_target_phase": "late"
+      },
+      {
+        "duration_seconds": 2.0,
+        "intentional_hold": null,
+        "narrative_function": "用玩家毫不犹豫的欢迎改变两人的接纳关系",
+        "required_information_points": 3,
+        "result_target_phase": "end"
+      }
+    ],
+    "segment_id": "seg-008",
+    "story_beats": [
+      "达妮娅感应片刻后睁眼明确摇头，接受暂时找不到回去的路并说看来要打扰一阵子。",
+      "玩家立刻转回她面前并摊开手掌，以带笑的“欢迎打扰”明确欢迎；达妮娅的眼神被逗得柔软。"
+    ],
+    "target_duration_seconds": 8.0,
+    "time_range": "8",
+    "visual_continuity": {
+      "character": "达妮娅先摇头接受，再因欢迎而眼神变软；红手套从感应姿势放下",
+      "effect": "本段不再绑定裂缝资产，声音只剩有画面空间支撑的卧室底噪",
+      "location": "裂缝已关闭且不再投光，床品褶皱和桌床布局延续",
+      "pov": "玩家从摸空气转回达妮娅面前，第一视角手掌朝上，脸不出现"
+    }
+  },
+  "skill_input_hashes": {
+    "task_packets/run-d82930cbdbe35e16961e87adff35f967/skill/SKILL.md": "460a702036118617539f6dbaa1a1dc63ccf60e372f8ff617ac7462d3735f451a",
+    "task_packets/run-d82930cbdbe35e16961e87adff35f967/skill/examples/good-bad-pairs.md": "3c60d88c035b5045eac668603f59f530b7b891e85be685f937144985ba94fa06",
+    "task_packets/run-d82930cbdbe35e16961e87adff35f967/skill/references/audiovisual-causality.md": "6dc0a53fd71bd5fbe83144703fe43facec9eedbacef2bfac536ca03b72c4a752",
+    "task_packets/run-d82930cbdbe35e16961e87adff35f967/skill/references/professional-role-prompts.md": "e1809513f13bff5b44952b268c155aab39a2b708457abaa9aa7d1c05f0e57558",
+    "task_packets/run-d82930cbdbe35e16961e87adff35f967/skill/references/reference-prompt-analysis.md": "3e896dca4f318dc5eac2e4e4cd86c023991b17df4fed562576c00c43778e92cb",
+    "task_packets/run-d82930cbdbe35e16961e87adff35f967/skill/references/seedance-prompt-grammar.md": "330ca6d8be4b8a7a7f112bb278a24624be320ba7d10157c856f713dc2378a824",
+    "task_packets/run-d82930cbdbe35e16961e87adff35f967/skill/references/source-attribution.md": "6c610fcf2baaa4ca04260290b66dc301ba8889575e8a271b4dfd5653e96dbef2"
+  },
+  "skill_inputs": [
+    "task_packets/run-d82930cbdbe35e16961e87adff35f967/skill/SKILL.md",
+    "task_packets/run-d82930cbdbe35e16961e87adff35f967/skill/references/professional-role-prompts.md",
+    "task_packets/run-d82930cbdbe35e16961e87adff35f967/skill/references/seedance-prompt-grammar.md",
+    "task_packets/run-d82930cbdbe35e16961e87adff35f967/skill/references/audiovisual-causality.md",
+    "task_packets/run-d82930cbdbe35e16961e87adff35f967/skill/references/reference-prompt-analysis.md",
+    "task_packets/run-d82930cbdbe35e16961e87adff35f967/skill/references/source-attribution.md",
+    "task_packets/run-d82930cbdbe35e16961e87adff35f967/skill/examples/good-bad-pairs.md"
+  ],
+  "skill_version": "1.2.0",
+  "stage": "seedance_prompt_preflight"
+}

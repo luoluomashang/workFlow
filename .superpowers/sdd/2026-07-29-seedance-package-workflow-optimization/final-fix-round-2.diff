@@ -1,0 +1,240 @@
+diff --git "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\final-fix-1-head/ai_manga_workflow/kernel/store.py" "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\final-fix-2-head/ai_manga_workflow/kernel/store.py"
+index 2bf92b0..2992bda 100644
+--- "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\final-fix-1-head/ai_manga_workflow/kernel/store.py"
++++ "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\final-fix-2-head/ai_manga_workflow/kernel/store.py"
+@@ -1479,20 +1479,33 @@ class ProjectStore:
+     def _projection_documents(snapshot: dict[str, Any]) -> dict[str, Any]:
+         documents = {filename: snapshot[key] for filename, key in REGISTRY_FILES.items()}
+         documents["status.json"] = {
+             "project": snapshot["project"],
+             "episodes": snapshot["episodes"],
+             "segments": snapshot["segments"],
+             "commands": snapshot["commands"],
+         }
+         return documents
+ 
++    def _projections_match(self, snapshot: dict[str, Any]) -> bool:
++        for filename, expected in self._projection_documents(
++            snapshot
++        ).items():
++            path = self.root / "registry" / filename
++            try:
++                actual = json.loads(path.read_text(encoding="utf-8"))
++            except (FileNotFoundError, OSError, json.JSONDecodeError):
++                return False
++            if actual != expected:
++                return False
++        return True
++
+     def _write_json_atomic(self, destination: Path, value: object) -> None:
+         destination.parent.mkdir(parents=True, exist_ok=True)
+         temporary = destination.with_name(f".{destination.name}.{uuid.uuid4().hex}.tmp")
+         with temporary.open("w", encoding="utf-8", newline="\n") as handle:
+             json.dump(value, handle, ensure_ascii=False, sort_keys=True, indent=2)
+             handle.write("\n")
+             handle.flush()
+             os.fsync(handle.fileno())
+         os.replace(temporary, destination)
+ 
+diff --git "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\final-fix-1-head/ai_manga_workflow/services/storyboard_revisions.py" "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\final-fix-2-head/ai_manga_workflow/services/storyboard_revisions.py"
+index 12cb8f0..5b4c058 100644
+--- "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\final-fix-1-head/ai_manga_workflow/services/storyboard_revisions.py"
++++ "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\final-fix-2-head/ai_manga_workflow/services/storyboard_revisions.py"
+@@ -320,21 +320,22 @@ def _replay_storyboard_redraw_prepare(
+         or packet.get("scope")
+         != {"type": "segment", "id": segment_id}
+         or packet.get("required_outputs") != required
+         or packet.get("locked_input_artifact_ids") != locked_ids
+         or packet.get("locked_input_hashes") != locked_hashes
+     ):
+         raise CommandFailure(
+             "CONFLICT",
+             "command_id is already used by another mutation",
+         )
+-    store.restore_committed_command(command_id, actor)
++    if not store._projections_match(snapshot):
++        store.restore_committed_command(command_id, actor)
+     return CommandResult(
+         "prepared storyboard redraw task packet",
+         {
+             "run_id": existing_run["run_id"],
+             "task_packet_path": existing_run["task_packet_path"],
+             "allowed_output_root": existing_run["allowed_output_root"],
+         },
+     )
+ 
+ 
+diff --git "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\final-fix-1-head/tests/test_storyboard_revisions.py" "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\final-fix-2-head/tests/test_storyboard_revisions.py"
+index ac94233..705e92f 100644
+--- "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\final-fix-1-head/tests/test_storyboard_revisions.py"
++++ "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\final-fix-2-head/tests/test_storyboard_revisions.py"
+@@ -538,40 +538,58 @@ def test_redraw_prepare_replay_rejects_changed_request_without_consuming_budget(
+         "test",
+     )
+     before_events = ProjectStore(root)._read_event_dicts()
+     before_counters = {
+         key: ProjectStore(root).snapshot()["segments"]["seg-001"][key]
+         for key in (
+             "full_auto_redraws_used",
+             "panel_auto_redraws_used",
+         )
+     }
++    registry_paths = [
++        root / "registry" / filename
++        for filename in (
++            "artifacts.json",
++            "approvals.json",
++            "repairs.json",
++            "agent_runs.json",
++            "status.json",
++        )
++    ]
++    before_registries = {
++        path: (path.read_bytes(), path.stat().st_mtime_ns)
++        for path in registry_paths
++    }
+ 
+     with pytest.raises(CommandFailure) as failure:
+         prepare_storyboard_redraw(
+             ProjectStore(root),
+             "seg-001",
+             "panel",
+             "panel-001",
+             reason,
+             user_authorized,
+             "strict-redraw-replay",
+             "test",
+         )
+ 
+     assert failure.value.error_code == "CONFLICT"
+     assert ProjectStore(root)._read_event_dicts() == before_events
+     assert {
+         key: ProjectStore(root).snapshot()["segments"]["seg-001"][key]
+         for key in before_counters
+     } == before_counters
+     assert (root / prepared.data["task_packet_path"]).is_file()
++    assert {
++        path: (path.read_bytes(), path.stat().st_mtime_ns)
++        for path in registry_paths
++    } == before_registries
+ 
+ 
+ def test_identical_redraw_prepare_replay_returns_packet_without_rewrite(
+     approved_segment_project: WorkflowFixture,
+ ) -> None:
+     root = approved_segment_project.root
+     _complete_initial_storyboard(
+         approved_segment_project,
+         "identical-redraw-replay-initial",
+     )
+@@ -586,39 +604,110 @@ def test_identical_redraw_prepare_replay_returns_packet_without_rewrite(
+         "test",
+     )
+     packet_path = root / prepared.data["task_packet_path"]
+     before_packet = packet_path.read_bytes()
+     before_mtime = packet_path.stat().st_mtime_ns
+     before_events = ProjectStore(root)._read_event_dicts()
+     before_counters = dict(
+         ProjectStore(root).snapshot()["segments"]["seg-001"]
+         ["panel_auto_redraws_used"]
+     )
++    registry_paths = [
++        root / "registry" / filename
++        for filename in (
++            "artifacts.json",
++            "approvals.json",
++            "repairs.json",
++            "agent_runs.json",
++            "status.json",
++        )
++    ]
++    before_registries = {
++        path: (path.read_bytes(), path.stat().st_mtime_ns)
++        for path in registry_paths
++    }
+ 
+     replay = prepare_storyboard_redraw(
+         ProjectStore(root),
+         "seg-001",
+         "panel",
+         "panel-001",
+         "fix hand",
+         False,
+         "identical-redraw-replay",
+         "test",
+     )
+ 
+     assert replay.data == prepared.data
+     assert packet_path.read_bytes() == before_packet
+     assert packet_path.stat().st_mtime_ns == before_mtime
+     assert ProjectStore(root)._read_event_dicts() == before_events
+     assert ProjectStore(root).snapshot()["segments"]["seg-001"][
+         "panel_auto_redraws_used"
+     ] == before_counters
++    assert {
++        path: (path.read_bytes(), path.stat().st_mtime_ns)
++        for path in registry_paths
++    } == before_registries
++
++
++def test_identical_redraw_prepare_replay_recovers_missing_registry(
++    approved_segment_project: WorkflowFixture,
++) -> None:
++    root = approved_segment_project.root
++    _complete_initial_storyboard(
++        approved_segment_project,
++        "redraw-registry-recovery-initial",
++    )
++    prepared = prepare_storyboard_redraw(
++        ProjectStore(root),
++        "seg-001",
++        "panel",
++        "panel-001",
++        "fix hand",
++        False,
++        "redraw-registry-recovery",
++        "test",
++    )
++    registry_paths = [
++        root / "registry" / filename
++        for filename in (
++            "artifacts.json",
++            "approvals.json",
++            "repairs.json",
++            "agent_runs.json",
++            "status.json",
++        )
++    ]
++    expected_registry_bytes = {
++        path: path.read_bytes() for path in registry_paths
++    }
++    (root / "registry" / "agent_runs.json").unlink()
++    before_events = ProjectStore(root)._read_event_dicts()
++
++    replay = prepare_storyboard_redraw(
++        ProjectStore(root),
++        "seg-001",
++        "panel",
++        "panel-001",
++        "fix hand",
++        False,
++        "redraw-registry-recovery",
++        "test",
++    )
++
++    assert replay.data == prepared.data
++    assert ProjectStore(root)._read_event_dicts() == before_events
++    assert {
++        path: path.read_bytes() for path in registry_paths
++    } == expected_registry_bytes
++    assert ProjectStore(root).validate().ok
+ 
+ 
+ def _complete_initial_storyboard(
+     fixture: WorkflowFixture,
+     command_prefix: str,
+ ) -> dict:
+     root = fixture.root
+     segment = fixture.segment
+     assert segment is not None
+     run = prepare_stage(

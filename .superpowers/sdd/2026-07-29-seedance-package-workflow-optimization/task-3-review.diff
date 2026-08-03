@@ -1,0 +1,1020 @@
+diff --git "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-3-head/ai_manga_workflow/services/seedance_prompts.py" "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-3-head/ai_manga_workflow/services/seedance_prompts.py"
+new file mode 100644
+index 0000000..52fa3c8
+--- /dev/null
++++ "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-3-head/ai_manga_workflow/services/seedance_prompts.py"
+@@ -0,0 +1,234 @@
++from __future__ import annotations
++
++from collections.abc import Iterable
++from typing import Any
++
++from ai_manga_workflow.kernel.models import ValidationIssue, ValidationReport
++
++
++BEAT_KINDS = frozenset({"action", "dialogue", "reaction", "event"})
++PROMPT_RECOMMENDED_MAX_CHARS = 4_000
++APPROVED_GENERATION_LIMITS = (
++    "禁止生成任何字幕、标题、文字、字母、数字、对话框、台词卡、标志、Logo 或水印；"
++    "画面内不得出现可读文本。不得新增未声明角色；保持角色身份、比例和服装连续；"
++    "动作自然，镜头稳定，无闪烁、畸形或跳变。"
++)
++
++
++def _issue(code: str, message: str, path: str = "") -> ValidationIssue:
++    return ValidationIssue(code, message, path)
++
++
++def _value(value: Any, key: str, default: Any = None) -> Any:
++    if isinstance(value, dict):
++        return value.get(key, default)
++    return getattr(value, key, default)
++
++
++def _strings(value: Any) -> Iterable[str]:
++    if isinstance(value, str):
++        yield value
++    elif isinstance(value, dict):
++        for child in value.values():
++            yield from _strings(child)
++    elif isinstance(value, list):
++        for child in value:
++            yield from _strings(child)
++
++
++def _contains_forbidden_reference(value: Any) -> bool:
++    return any("@图片" in text for text in _strings(value))
++
++
++def _contains_braces(value: Any) -> bool:
++    return any("{" in text or "}" in text for text in _strings(value))
++
++
++def _clock(seconds: float) -> str:
++    whole = int(seconds)
++    return f"{whole // 60:02d}:{whole % 60:02d}"
++
++
++def _compile_dialogue(beat: dict[str, Any]) -> str:
++    return (
++        f'{beat["speaker"]}以{beat["tone"]}说：'
++        f'{{{beat["text"]}}}，说话时{beat["synchronous_action"]}'
++    )
++
++
++def _compile_beat(beat: dict[str, Any]) -> str:
++    if beat["kind"] == "dialogue":
++        return _compile_dialogue(beat)
++    subject = beat.get("character", "")
++    description = beat.get("description", "")
++    return "：".join(part for part in (subject, description) if part)
++
++
++def compile_seedance_prompt(source: dict[str, Any]) -> str:
++    """Compile one deterministic, local-only Seedance prompt from validated data."""
++    characters = "\n".join(
++        f"- {item['name']}：{item['persistent_rule']}"
++        for item in source["characters"]
++    )
++    shots = "\n\n".join(
++        "\n".join(
++            (
++                f"分镜{shot['shot_number']}｜{_clock(shot['start_seconds'])}-{_clock(shot['end_seconds'])}",
++                f"构图：{shot['framing_and_composition']}；镜头：{shot['camera']}",
++                f"画面内容：{'；'.join(_compile_beat(beat) for beat in shot['beats'])}",
++            )
++        )
++        for shot in source["shots"]
++    )
++    return "\n\n".join((
++        "【基础设定】\n"
++        f"场景：{source['scene']}\n"
++        f"总时长：{source['duration_seconds']}秒\n"
++        f"角色持续规则：\n{characters}",
++        f"【氛围与画面】\n{source['look_and_feel']}",
++        f"【画面内容】\n{shots}",
++        f"【生成限制】\n{APPROVED_GENERATION_LIMITS}",
++    )) + "\n"
++
++
++def validate_prompt_source(
++    source: dict[str, Any],
++    segment: Any,
++    storyboard: dict[str, Any],
++    character_assets: Iterable[dict[str, Any]],
++) -> ValidationReport:
++    errors: list[ValidationIssue] = []
++    warnings: list[ValidationIssue] = []
++    if not isinstance(source, dict):
++        return ValidationReport((_issue("INVALID_INPUT", "prompt source must be an object"),))
++    for field in ("schema_version", "segment_id", "duration_seconds", "scene", "look_and_feel", "characters", "shots"):
++        if field not in source:
++            errors.append(_issue("INVALID_INPUT", f"prompt source requires {field}", field))
++    if errors:
++        return ValidationReport(tuple(errors))
++    if source["schema_version"] != "1.0":
++        errors.append(_issue("INVALID_INPUT", "unsupported prompt source schema", "schema_version"))
++    if source["segment_id"] != _value(segment, "segment_id"):
++        errors.append(_issue("INVALID_INPUT", "prompt source must bind the segment", "segment_id"))
++    if source["duration_seconds"] != _value(segment, "target_duration_seconds"):
++        errors.append(_issue("INVALID_INPUT", "prompt source duration must match segment", "duration_seconds"))
++    if not isinstance(source["shots"], list) or len(source["shots"]) != _value(segment, "panel_count"):
++        errors.append(_issue("INVALID_STORYBOARD_SEQUENCE", "one shot is required for each panel", "shots"))
++    panels = storyboard.get("panels", []) if isinstance(storyboard, dict) else []
++    if storyboard.get("segment_id") != source["segment_id"]:
++        errors.append(_issue("INVALID_STORYBOARD_SEQUENCE", "storyboard must bind the prompt segment", "segment_id"))
++    panel_ids = [panel.get("panel_id") for panel in panels if isinstance(panel, dict)]
++    if len(panel_ids) != _value(segment, "panel_count"):
++        errors.append(_issue("INVALID_STORYBOARD_SEQUENCE", "storyboard panel count must match segment", "shots"))
++    assets_by_id = {
++        asset.get("artifact_id"): asset
++        for asset in character_assets
++        if isinstance(asset, dict)
++        and asset.get("media_metadata", {}).get("asset_type") == "character"
++    }
++    if not isinstance(source["characters"], list) or not source["characters"]:
++        errors.append(_issue("INVALID_INPUT", "at least one character is required", "characters"))
++    else:
++        for index, character in enumerate(source["characters"]):
++            path = f"characters[{index}]"
++            if not isinstance(character, dict) or any(not isinstance(character.get(field), str) or not character[field] for field in ("name", "visual_asset_id", "persistent_rule")):
++                errors.append(_issue("INVALID_INPUT", "character requires name, visual_asset_id and persistent_rule", path))
++                continue
++            asset = assets_by_id.get(character["visual_asset_id"])
++            if asset is None or asset.get("media_metadata", {}).get("reference_name") != character["name"]:
++                errors.append(_issue("UNAPPROVED_VISUAL_ASSET", "character must bind its approved visual asset", path))
++    non_dialogue = {key: value for key, value in source.items() if key != "shots"}
++    if _contains_braces(non_dialogue) or _contains_forbidden_reference(source):
++        errors.append(_issue("INVALID_PROMPT", "non-dialogue content may not use braces or @图片 references"))
++    if isinstance(source["shots"], list):
++        previous_end: float | None = None
++        for index, shot in enumerate(source["shots"]):
++            path = f"shots[{index}]"
++            if not isinstance(shot, dict):
++                errors.append(_issue("INVALID_INPUT", "shot must be an object", path))
++                continue
++            expected_number = index + 1
++            expected_panel = panel_ids[index] if index < len(panel_ids) else None
++            if shot.get("shot_number") != expected_number or shot.get("panel_id") != expected_panel:
++                errors.append(_issue("INVALID_STORYBOARD_SEQUENCE", "shots must bind exact ordered storyboard panels", path))
++            start, end = shot.get("start_seconds"), shot.get("end_seconds")
++            if not isinstance(start, (int, float)) or not isinstance(end, (int, float)) or start >= end or end > source["duration_seconds"]:
++                errors.append(_issue("INVALID_PROMPT", "shot timing must be ordered, positive and within duration", path))
++            elif previous_end is not None and start < previous_end:
++                errors.append(_issue("INVALID_PROMPT", "shot ranges must be ordered and may not overlap", path))
++            if isinstance(end, (int, float)):
++                previous_end = float(end)
++            for field in ("framing_and_composition", "camera"):
++                if not isinstance(shot.get(field), str) or not shot[field]:
++                    errors.append(_issue("INVALID_INPUT", f"shot requires {field}", path))
++            if _contains_braces({key: value for key, value in shot.items() if key != "beats"}) or _contains_forbidden_reference(shot):
++                errors.append(_issue("INVALID_PROMPT", "shot metadata may not use braces or @图片 references", path))
++            beats = shot.get("beats")
++            if not isinstance(beats, list) or not beats:
++                errors.append(_issue("INVALID_INPUT", "shot requires at least one beat", path))
++                continue
++            for beat_index, beat in enumerate(beats):
++                beat_path = f"{path}.beats[{beat_index}]"
++                if not isinstance(beat, dict) or beat.get("kind") not in BEAT_KINDS:
++                    errors.append(_issue("INVALID_INPUT", "unsupported beat kind", beat_path))
++                    continue
++                if beat["kind"] == "dialogue":
++                    if any(not isinstance(beat.get(field), str) or not beat[field] for field in ("speaker", "tone", "text", "synchronous_action")):
++                        errors.append(_issue("INVALID_INPUT", "dialogue requires speaker, tone, text and synchronous_action", beat_path))
++                    if _contains_braces(beat) or _contains_forbidden_reference(beat):
++                        errors.append(_issue("INVALID_PROMPT", "dialogue may only introduce braces around text and cannot use @图片", beat_path))
++                elif (
++                    not isinstance(beat.get("description"), str)
++                    or not beat["description"]
++                    or _contains_braces(beat)
++                    or _contains_forbidden_reference(beat)
++                ):
++                    errors.append(_issue("INVALID_PROMPT", "non-dialogue beats require brace-free descriptions", beat_path))
++    if not errors:
++        prompt = compile_seedance_prompt(source)
++        if len(prompt) > PROMPT_RECOMMENDED_MAX_CHARS:
++            warnings.append(_issue("PROMPT_LENGTH_RECOMMENDATION", "compiled prompt exceeds the configured recommendation"))
++    return ValidationReport(tuple(errors), tuple(warnings))
++
++
++def validate_prompt_review(
++    review: dict[str, Any],
++    source_artifact: dict[str, Any],
++    prompt_artifact: dict[str, Any],
++    grid_artifact: dict[str, Any],
++    character_assets: Iterable[dict[str, Any]],
++) -> ValidationReport:
++    errors: list[ValidationIssue] = []
++    if not isinstance(review, dict):
++        return ValidationReport((_issue("INVALID_INPUT", "prompt review must be an object"),))
++    allowed = {"PASS", "NEEDS_PROMPT_REVISION", "NEEDS_PANEL_REDRAW", "NEEDS_FULL_REDRAW", "BLOCKED_BY_USER_AUTHORIZATION"}
++    if review.get("status") not in allowed:
++        errors.append(_issue("INVALID_INPUT", "unsupported prompt review status", "status"))
++    if review.get("status") != "PASS":
++        return ValidationReport(tuple(errors))
++    for prefix, artifact in (("prompt", prompt_artifact), ("grid", grid_artifact)):
++        if review.get(f"{prefix}_artifact_id") != artifact.get("artifact_id") or review.get(f"{prefix}_sha256") != artifact.get("sha256"):
++            errors.append(_issue("ARTIFACT_HASH_MISMATCH", f"PASS must bind exact {prefix} artifact id and hash", prefix))
++    expected_character_ids = source_artifact.get("media_metadata", {}).get(
++        "character_asset_ids"
++    )
++    expected_characters = {
++        item.get("artifact_id"): item.get("sha256")
++        for item in character_assets
++        if isinstance(item, dict) and item.get("media_metadata", {}).get("asset_type") == "character"
++        and (
++            not isinstance(expected_character_ids, list)
++            or item.get("artifact_id") in expected_character_ids
++        )
++    }
++    if review.get("character_hashes") != expected_characters:
++        errors.append(_issue("ARTIFACT_HASH_MISMATCH", "PASS must bind all current character hashes", "character_hashes"))
++    source_bindings = source_artifact.get("media_metadata", {}).get("shot_bindings", [])
++    expected_mappings = [
++        {"shot_number": item.get("shot_number"), "panel_id": item.get("panel_id")}
++        for item in source_bindings
++    ]
++    mappings = review.get("shot_mappings")
++    if not isinstance(mappings, list) or mappings != expected_mappings:
++        errors.append(_issue("INVALID_STORYBOARD_SEQUENCE", "PASS requires one exact mapping for every shot", "shot_mappings"))
++    return ValidationReport(tuple(errors))
+diff --git "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-3-base/ai_manga_workflow/services/stages.py" "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-3-head/ai_manga_workflow/services/stages.py"
+index cdc1845..5f8dfcd 100644
+--- "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-3-base/ai_manga_workflow/services/stages.py"
++++ "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-3-head/ai_manga_workflow/services/stages.py"
+@@ -122,31 +122,33 @@ STORYBOARD_REVIEW_OUTPUT_CONTRACT = {
+ }
+ 
+ 
+ STAGE_CONTRACTS = {
+     "writer": {"role": "episode_writer", "required_gates": ("PROJECT_GATE",), "input_types": ("EPISODE_BRIEF", "EPISODE_BRIEF_DATA"), "required_outputs": ("episode_script.md", "script.json"), "next_phase": "SCRIPT_REVIEW"},
+     "script_review": {"role": "director_script_reviewer", "required_gates": ("PROJECT_GATE",), "input_types": ("SCRIPT", "SCRIPT_DATA"), "required_outputs": ("script_review.md", "verified_script.md", "verified_script.json"), "next_phase": "SCRIPT_REVIEW"},
+     "visual": {"role": "visual_designer", "required_gates": ("SCRIPT_GATE",), "input_types": ("SCRIPT", "SCRIPT_DATA"), "optional_input_types": ("VISUAL_REFERENCE",), "required_outputs": ("visual_catalog.json",), "next_phase": "VISUAL_DRAFT", "required_tool": "imagegen_or_manual_import"},
+     "segment_plan": {"role": "segment_director", "required_gates": ("SCRIPT_GATE", "VISUAL_GATE"), "input_types": ("SCRIPT", "VISUAL_CATALOG"), "required_outputs": ("segments.json", "segment_review.md"), "output_contract": SEGMENT_PLAN_OUTPUT_CONTRACT, "next_phase": "SEGMENT_DRAFT"},
+     "storyboard": {"role": "storyboard_designer", "required_gates": ("SEGMENT_GATE", "VISUAL_GATE"), "input_types": ("SEGMENT_PLAN", "VISUAL_CATALOG"), "required_outputs": ("storyboard.json",), "required_output_globs": ("panels/panel_*.png",), "output_contract": STORYBOARD_OUTPUT_CONTRACT, "next_phase": "STORYBOARD_DRAFT", "required_tool": "imagegen_or_manual_import"},
+     "storyboard_review": {"role": "storyboard_director", "required_gates": ("SEGMENT_GATE", "VISUAL_GATE"), "input_types": ("SEGMENT_PLAN", "STORYBOARD", "STORYBOARD_GRID", "STORYBOARD_PANEL"), "required_outputs": ("storyboard_review.md",), "output_contract": STORYBOARD_REVIEW_OUTPUT_CONTRACT, "next_phase": "STORYBOARD_DRAFT"},
+-    "seedance_review": {"role": "seedance_prompt_director", "required_gates": ("STORYBOARD_GATE",), "input_types": ("STORYBOARD", "STORYBOARD_GRID"), "required_outputs": ("generation_feasibility.md",), "next_phase": "VIDEO_PRODUCTION"},
++    "seedance_prompt": {"role": "seedance_prompt_designer", "required_gates": ("SEGMENT_GATE", "VISUAL_GATE"), "input_types": ("SEGMENT_PLAN", "STORYBOARD", "STORYBOARD_GRID", "STORYBOARD_PANEL", "VISUAL_ASSET"), "required_outputs": ("prompt_source.json", "Seedance提示词.txt"), "next_phase": "STORYBOARD_DRAFT"},
++    "seedance_review": {"role": "seedance_prompt_reviewer", "required_gates": ("SEGMENT_GATE", "VISUAL_GATE"), "input_types": ("STORYBOARD", "STORYBOARD_GRID", "STORYBOARD_PANEL", "VISUAL_ASSET", "SEEDANCE_PROMPT_SOURCE", "SEEDANCE_PROMPT"), "required_outputs": ("prompt_review.json",), "next_phase": "STORYBOARD_DRAFT"},
+     "video_review": {"role": "video_review_director", "required_gates": ("STORYBOARD_GATE",), "input_types": ("RAW_VIDEO", "VIDEO_REVIEW", "VIDEO_REVIEW_FIRST_FRAME", "VIDEO_REVIEW_LAST_FRAME", "SEEDANCE_TASK", "STORYBOARD"), "required_outputs": ("video_review.md",), "next_phase": "VIDEO_PRODUCTION"},
+ }
+ OUTPUT_ARTIFACT_TYPES = {
+     "writer": {"episode_script.md": "SCRIPT", "script.json": "SCRIPT_DATA"},
+     "script_review": {"script_review.md": "SCRIPT_REVIEW", "verified_script.md": "SCRIPT", "verified_script.json": "SCRIPT_DATA"},
+     "visual": {"visual_catalog.json": "VISUAL_CATALOG"},
+     "segment_plan": {"segments.json": "SEGMENT_PLAN", "segment_review.md": "SEGMENT_REVIEW"},
+     "storyboard": {"storyboard.json": "STORYBOARD"},
+     "storyboard_review": {"storyboard_review.md": "STORYBOARD_REVIEW"},
+-    "seedance_review": {"generation_feasibility.md": "SEEDANCE_FEASIBILITY"},
++    "seedance_prompt": {"prompt_source.json": "SEEDANCE_PROMPT_SOURCE", "Seedance提示词.txt": "SEEDANCE_PROMPT"},
++    "seedance_review": {"prompt_review.json": "SEEDANCE_PROMPT_REVIEW"},
+     "video_review": {"video_review.md": "VIDEO_REVIEW_NOTES"},
+ }
+ 
+ 
+ def _scope(store: ProjectStore, scope_type: str, scope_id: str) -> None:
+     snapshot = store.snapshot()
+     if scope_type == "project" and snapshot["project"] and scope_id == snapshot["project"]["project_id"]:
+         return
+     if scope_type == "episode" and scope_id in snapshot["episodes"]:
+         return
+@@ -324,29 +326,29 @@ def _completion_artifact_id(
+     return "artifact-" + uuid.uuid5(
+         uuid.NAMESPACE_URL,
+         f"{store.root}|{run_id}|{relative}|{version}",
+     ).hex
+ 
+ 
+ def _destination(scope_type: str, scope_id: str, artifact_type: str, version: int, filename: str, episode_id: str | None = None) -> str:
+     if scope_type == "segment":
+         if not episode_id:
+             raise CommandFailure("INVALID_INPUT", "segment artifact destination requires episode_id")
+-        directory = {"STORYBOARD": "04_storyboards", "STORYBOARD_GRID": "04_storyboards", "STORYBOARD_PANEL": "04_storyboards", "STORYBOARD_REVIEW": "04_storyboards", "SEEDANCE_FEASIBILITY": "05_seedance_tasks"}.get(artifact_type, "reports")
++        directory = {"STORYBOARD": "04_storyboards", "STORYBOARD_GRID": "04_storyboards", "STORYBOARD_PANEL": "04_storyboards", "STORYBOARD_REVIEW": "04_storyboards", "SEEDANCE_FEASIBILITY": "05_seedance_tasks", "SEEDANCE_PROMPT_SOURCE": "05_seedance_tasks", "SEEDANCE_PROMPT": "05_seedance_tasks", "SEEDANCE_PROMPT_REVIEW": "05_seedance_tasks"}.get(artifact_type, "reports")
+         parts = Path(filename).parts
+         if any(part in {"", ".", ".."} for part in parts):
+             raise CommandFailure("OUTPUT_SCOPE_VIOLATION", "output filename must be canonical")
+         leaf, prefix = Path(parts[-1]), "/".join(parts[:-1])
+         nested = f"{prefix}/" if prefix else ""
+         return f"episodes/{episode_id}/{directory}/{scope_id}/{nested}{leaf.stem}.v{version:02d}{leaf.suffix}"
+     if scope_type == "episode":
+-        directory = {"SCRIPT": "01_script", "SCRIPT_DATA": "01_script", "SCRIPT_REVIEW": "01_script", "VISUAL_CATALOG": "03_visual_assets", "VISUAL_ASSET": "03_visual_assets", "SEGMENT_PLAN": "02_segments", "SEGMENT_REVIEW": "02_segments", "STORYBOARD": "04_storyboards", "STORYBOARD_GRID": "04_storyboards", "STORYBOARD_PANEL": "04_storyboards", "STORYBOARD_REVIEW": "04_storyboards", "SEEDANCE_FEASIBILITY": "05_seedance_tasks"}.get(artifact_type, "reports")
++        directory = {"SCRIPT": "01_script", "SCRIPT_DATA": "01_script", "SCRIPT_REVIEW": "01_script", "VISUAL_CATALOG": "03_visual_assets", "VISUAL_ASSET": "03_visual_assets", "SEGMENT_PLAN": "02_segments", "SEGMENT_REVIEW": "02_segments", "STORYBOARD": "04_storyboards", "STORYBOARD_GRID": "04_storyboards", "STORYBOARD_PANEL": "04_storyboards", "STORYBOARD_REVIEW": "04_storyboards", "SEEDANCE_FEASIBILITY": "05_seedance_tasks", "SEEDANCE_PROMPT_SOURCE": "05_seedance_tasks", "SEEDANCE_PROMPT": "05_seedance_tasks", "SEEDANCE_PROMPT_REVIEW": "05_seedance_tasks"}.get(artifact_type, "reports")
+         parts = Path(filename).parts if artifact_type in {"VISUAL_ASSET", "STORYBOARD_PANEL"} else (Path(filename).name,)
+         if any(part in {"", ".", ".."} for part in parts):
+             raise CommandFailure("OUTPUT_SCOPE_VIOLATION", "output filename must be canonical")
+         leaf = Path(parts[-1])
+         prefix = "/".join(parts[:-1])
+         nested = f"{prefix}/" if prefix else ""
+         return f"episodes/{scope_id}/{directory}/{nested}{leaf.stem}.v{version:02d}{leaf.suffix}"
+     return f"reports/{Path(filename).stem}.v{version:02d}{Path(filename).suffix}"
+ 
+ 
+@@ -470,21 +472,21 @@ def prepare_stage(store: ProjectStore, stage: str, scope_type: str, scope_id: st
+         return CommandResult("prepared bounded local task packet", {"run_id": run["run_id"], "task_packet_path": run["task_packet_path"], "allowed_output_root": run["allowed_output_root"]})
+     recovered = _recover_pending_preparation(
+         store, stage, scope_type, scope_id, command_id, actor
+     )
+     if recovered is not None:
+         return recovered
+     if stage not in STAGE_CONTRACTS:
+         raise CommandFailure("INVALID_INPUT", "unsupported stage", {"stage": stage})
+     if scope_type not in {"episode", "segment"}:
+         raise CommandFailure("INVALID_INPUT", "specialist stages require episode or segment scope")
+-    if scope_type == "segment" and stage not in {"storyboard", "storyboard_review", "seedance_review", "video_review"}:
++    if scope_type == "segment" and stage not in {"storyboard", "storyboard_review", "seedance_prompt", "seedance_review", "video_review"}:
+         raise CommandFailure("INVALID_INPUT", "only storyboard production stages use segment scope")
+     _scope(store, scope_type, scope_id)
+     snapshot, contract = store.snapshot(), STAGE_CONTRACTS[stage]
+     if stage == "storyboard" and scope_type == "segment" and any(
+         artifact.get("artifact_type") == "STORYBOARD"
+         and artifact.get("owner_type") == "segment"
+         and artifact.get("owner_id") == scope_id
+         and artifact.get("status") not in {"STALE", "SUPERSEDED", "REJECTED"}
+         for artifact in snapshot["artifacts"].values()
+     ):
+@@ -525,24 +527,26 @@ def prepare_stage(store: ProjectStore, stage: str, scope_type: str, scope_id: st
+                     for asset_id in segment.get(key, ())
+                 }
+                 if (
+                     artifact.get("artifact_type") == "VISUAL_ASSET"
+                     and artifact.get("media_metadata", {}).get("asset_id")
+                     in bound_asset_ids
+                 ):
+                     gate_inputs[artifact["artifact_id"]] = artifact
+             elif (stage, gate) in {
+                 ("segment_plan", "VISUAL_GATE"),
+-                ("seedance_review", "STORYBOARD_GATE"),
+                 ("video_review", "STORYBOARD_GATE"),
+             }:
+                 gate_inputs[artifact["artifact_id"]] = artifact
++            elif stage in {"seedance_prompt", "seedance_review"}:
++                if artifact.get("artifact_type") == "VISUAL_ASSET":
++                    gate_inputs[artifact["artifact_id"]] = artifact
+     run_id = f"run-{uuid.uuid5(uuid.NAMESPACE_URL, f'{store.root}|{command_id}|{stage}|{scope_type}|{scope_id}').hex}"
+     parent_episode_id = snapshot["segments"].get(scope_id, {}).get("episode_id") if scope_type == "segment" else scope_id
+     selected_input_types = (
+         *contract["input_types"],
+         *contract.get("optional_input_types", ()),
+     )
+     inputs = [item for item in snapshot["artifacts"].values() if item["artifact_type"] in selected_input_types and item["status"] not in {"STALE", "SUPERSEDED", "REJECTED"} and (
+         (scope_type != "segment" and item["owner_type"] == scope_type and item["owner_id"] == scope_id)
+         or (scope_type == "segment" and ((item["owner_type"] == "episode" and item["owner_id"] == parent_episode_id) or (item["owner_type"] == "segment" and item["owner_id"] == scope_id)))
+     )]
+@@ -782,21 +786,21 @@ def _recover_task3_completion(
+             "TASK_PACKET_STALE",
+             "task packet is missing or changed during completion recovery",
+         )
+     for relative, expected_hash in run.get("locked_input_hashes", {}).items():
+         path = _confined_project_path(store, relative, "locked input")
+         if not path.is_file() or file_sha256(path) != expected_hash:
+             raise CommandFailure(
+                 "TASK_PACKET_STALE",
+                 "locked input changed during completion recovery",
+             )
+-    if stage in {"storyboard", "storyboard_redraw"}:
++    if stage in {"storyboard", "storyboard_redraw", "seedance_prompt", "seedance_review"}:
+         drafts = tuple(
+             EventDraft(
+                 draft["event_type"],
+                 draft["aggregate_type"],
+                 draft["aggregate_id"],
+                 draft["payload"],
+             )
+             for draft in pending["drafts"]
+         )
+         files = tuple(
+@@ -934,20 +938,55 @@ def _recover_task3_completion(
+                 "formal completion output is missing during recovery",
+                 {"path": destination},
+             )
+         metadata = (
+             dict(metadata_by_relative.get(relative, {}))
+             if artifact_type == "VISUAL_ASSET"
+             else {}
+         )
+         if stage == "storyboard":
+             metadata["segment_id"] = scope["id"]
++        if stage == "seedance_prompt" and relative == "prompt_source.json":
++            try:
++                recovered_source = json.loads(formal.read_text(encoding="utf-8"))
++            except json.JSONDecodeError as exc:
++                raise CommandFailure(
++                    "CONFLICT", "formal prompt source is invalid during recovery"
++                ) from exc
++            shots = recovered_source.get("shots")
++            characters = recovered_source.get("characters")
++            if not isinstance(shots, list) or not isinstance(characters, list):
++                raise CommandFailure(
++                    "CONFLICT", "formal prompt source changed during recovery"
++                )
++            metadata["shot_bindings"] = [
++                {"shot_number": shot.get("shot_number"), "panel_id": shot.get("panel_id")}
++                for shot in shots
++                if isinstance(shot, dict)
++            ]
++            metadata["character_asset_ids"] = [
++                character.get("visual_asset_id")
++                for character in characters
++                if isinstance(character, dict)
++            ]
++        if stage == "seedance_review" and relative == "prompt_review.json":
++            try:
++                recovered_review = json.loads(formal.read_text(encoding="utf-8"))
++            except json.JSONDecodeError as exc:
++                raise CommandFailure(
++                    "CONFLICT", "formal prompt review is invalid during recovery"
++                ) from exc
++            if not isinstance(recovered_review.get("status"), str):
++                raise CommandFailure(
++                    "CONFLICT", "formal prompt review changed during recovery"
++                )
++            metadata["review_status"] = recovered_review["status"]
+         artifact = record_to_dict(
+             ArtifactRecord(
+                 _completion_artifact_id(store, run_id, relative, version),
+                 artifact_type,
+                 scope["type"],
+                 scope["id"],
+                 version,
+                 destination,
+                 file_sha256(formal),
+                 formal.stat().st_size,
+@@ -1217,21 +1256,21 @@ def _recover_task3_completion(
+             EventDraft(
+                 "EPISODE_PHASE_SET",
+                 "episode",
+                 scope["id"],
+                 {
+                     "episode_id": scope["id"],
+                     "current_phase": phase,
+                 },
+             )
+         )
+-    elif stage in {"storyboard", "storyboard_review"}:
++    elif stage in {"storyboard", "storyboard_review", "seedance_prompt", "seedance_review"}:
+         phase = "STORYBOARD_DRAFT"
+         drafts.append(
+             EventDraft(
+                 "SEGMENT_PHASE_SET",
+                 "segment",
+                 scope["id"],
+                 {
+                     "segment_id": scope["id"],
+                     "current_phase": phase,
+                 },
+@@ -1264,23 +1303,24 @@ def _recover_pending_completion(
+     command_id: str,
+     actor: str,
+     pending: dict[str, Any],
+ ) -> CommandResult:
+     if pending.get("actor") != actor:
+         raise CommandFailure("CONFLICT", "pending completion belongs to another actor")
+     if run["task_type"] in {
+         "visual",
+         "segment_plan",
+         "storyboard",
+-        "storyboard_redraw",
+-        "storyboard_review",
+-        "seedance_review",
++            "storyboard_redraw",
++            "storyboard_review",
++            "seedance_prompt",
++            "seedance_review",
+     }:
+         return _recover_task3_completion(
+             store,
+             run,
+             run_id,
+             result_root,
+             command_id,
+             actor,
+             pending,
+         )
+@@ -1991,20 +2031,25 @@ def complete_stage(store: ProjectStore, run_id: str, result_root: str | Path, co
+         ):
+             raise CommandFailure(
+                 "TASK_PACKET_STALE",
+                 "locked input artifact is no longer current",
+                 {
+                     "path": relative,
+                     "artifact_id": artifact_id,
+                 },
+             )
+     stage, scope = run["task_type"], run.get("scope", packet["scope"])
++    locked_input_artifacts = [
++        snapshot["artifacts"][artifact_id]
++        for artifact_id in run.get("locked_input_artifact_ids", {}).values()
++        if artifact_id in snapshot["artifacts"]
++    ]
+     if stage == "visual":
+         current_references = {
+             item["relative_path"]: item["sha256"]
+             for item in snapshot["artifacts"].values()
+             if item.get("artifact_type") == "VISUAL_REFERENCE"
+             and item.get("owner_type") == scope.get("type")
+             and item.get("owner_id") == scope.get("id")
+             and item.get("status")
+             not in {"STALE", "SUPERSEDED", "REJECTED"}
+         }
+@@ -2325,20 +2370,96 @@ def complete_stage(store: ProjectStore, run_id: str, result_root: str | Path, co
+         }
+         for item in visual_gate_artifacts:
+             path = (store.root / item["relative_path"]).resolve()
+             if not path.is_file() or file_sha256(path) != item["sha256"]:
+                 raise CommandFailure(
+                     "APPROVAL_STALE",
+                     "approved visual artifact bytes changed",
+                 )
+         storyboard_data["root"] = str(supplied_root)
+         validate_storyboard(storyboard_data, _segment(store, scope["id"]), approved_hashes)
++    prompt_source_data: dict[str, Any] | None = None
++    prompt_review_data: dict[str, Any] | None = None
++    if stage == "seedance_prompt":
++        from ai_manga_workflow.services.seedance_prompts import (
++            compile_seedance_prompt,
++            validate_prompt_source,
++        )
++
++        try:
++            prompt_source_data = json.loads(
++                (supplied_root / "prompt_source.json").read_text(encoding="utf-8")
++            )
++        except json.JSONDecodeError as exc:
++            raise CommandFailure("INVALID_INPUT", "prompt_source.json must be valid JSON") from exc
++        storyboard_artifacts = [
++            item for item in locked_input_artifacts if item.get("artifact_type") == "STORYBOARD"
++        ]
++        if len(storyboard_artifacts) != 1:
++            raise CommandFailure("ARTIFACT_MISSING", "prompt source requires exactly one storyboard")
++        try:
++            locked_storyboard = json.loads(
++                (store.root / storyboard_artifacts[0]["relative_path"]).read_text(encoding="utf-8")
++            )
++        except (OSError, json.JSONDecodeError) as exc:
++            raise CommandFailure("INVALID_INPUT", "locked storyboard must be readable JSON") from exc
++        character_assets = [
++            item for item in locked_input_artifacts if item.get("artifact_type") == "VISUAL_ASSET"
++        ]
++        report = validate_prompt_source(
++            prompt_source_data,
++            snapshot["segments"].get(scope["id"], {}),
++            locked_storyboard,
++            character_assets,
++        )
++        if not report.ok:
++            raise CommandFailure(
++                report.errors[0].error_code,
++                report.errors[0].message,
++                {"path": report.errors[0].path},
++            )
++        expected_prompt = compile_seedance_prompt(prompt_source_data).encode("utf-8")
++        if (supplied_root / "Seedance提示词.txt").read_bytes() != expected_prompt:
++            raise CommandFailure(
++                "ARTIFACT_HASH_MISMATCH",
++                "Seedance提示词.txt bytes must exactly equal the compiled prompt",
++            )
++    if stage == "seedance_review":
++        from ai_manga_workflow.services.seedance_prompts import validate_prompt_review
++
++        try:
++            prompt_review_data = json.loads(
++                (supplied_root / "prompt_review.json").read_text(encoding="utf-8")
++            )
++        except json.JSONDecodeError as exc:
++            raise CommandFailure("INVALID_INPUT", "prompt_review.json must be valid JSON") from exc
++        def _single_locked_artifact(artifact_type: str) -> dict[str, Any]:
++            found = [item for item in locked_input_artifacts if item.get("artifact_type") == artifact_type]
++            if len(found) != 1:
++                raise CommandFailure(
++                    "ARTIFACT_MISSING",
++                    f"prompt review requires exactly one {artifact_type}",
++                )
++            return found[0]
++        report = validate_prompt_review(
++            prompt_review_data,
++            _single_locked_artifact("SEEDANCE_PROMPT_SOURCE"),
++            _single_locked_artifact("SEEDANCE_PROMPT"),
++            _single_locked_artifact("STORYBOARD_GRID"),
++            [item for item in locked_input_artifacts if item.get("artifact_type") == "VISUAL_ASSET"],
++        )
++        if not report.ok:
++            raise CommandFailure(
++                report.errors[0].error_code,
++                report.errors[0].message,
++                {"path": report.errors[0].path},
++            )
+     for relative in sorted(allowed):
+         source = supplied_root / relative
+         artifact_type = OUTPUT_ARTIFACT_TYPES[stage].get(
+             relative,
+             "STORYBOARD_PANEL" if stage == "storyboard" and relative.startswith("panels/") else "VISUAL_ASSET",
+         )
+         version = allocated_versions.get(artifact_type, _version(snapshot, scope["type"], scope["id"], artifact_type))
+         allocated_versions[artifact_type] = version + 1
+         destination = _destination(scope["type"], scope["id"], artifact_type, version, relative, segment_episode_id)
+         metadata = ({**visual_metadata.get(relative, {})} if artifact_type == "VISUAL_ASSET" else {})
+@@ -2360,20 +2481,33 @@ def complete_stage(store: ProjectStore, run_id: str, result_root: str | Path, co
+             if len(current_raws) != 1:
+                 raise CommandFailure(
+                     "TASK_PACKET_STALE",
+                     "video review stage must bind one current raw video",
+                 )
+             metadata["raw_video_artifact_id"] = current_raws[0][
+                 "artifact_id"
+             ]
+         if stage == "storyboard":
+             metadata["segment_id"] = scope["id"]
++        if stage == "seedance_prompt" and relative == "prompt_source.json":
++            assert prompt_source_data is not None
++            metadata["shot_bindings"] = [
++                {"shot_number": shot["shot_number"], "panel_id": shot["panel_id"]}
++                for shot in prompt_source_data["shots"]
++            ]
++            metadata["character_asset_ids"] = [
++                character["visual_asset_id"]
++                for character in prompt_source_data["characters"]
++            ]
++        if stage == "seedance_review":
++            assert prompt_review_data is not None
++            metadata["review_status"] = prompt_review_data["status"]
+         artifact = record_to_dict(ArtifactRecord(
+             _completion_artifact_id(store, run_id, relative, version),
+             artifact_type, scope["type"], scope["id"],
+             version, destination, output_file_hashes[relative], source.stat().st_size,
+             metadata, run_id, tuple(run["locked_input_hashes"].values()), "VALIDATED",
+             run["started_at"], tuple(run.get("locked_input_artifact_ids", {}).values()),
+         ))
+         artifacts.append(artifact)
+         artifacts_by_output[relative] = artifact
+         files.append(PreparedFile(source, destination))
+diff --git "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-3-head/tests/test_seedance_prompts.py" "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-3-head/tests/test_seedance_prompts.py"
+new file mode 100644
+index 0000000..9429844
+--- /dev/null
++++ "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-3-head/tests/test_seedance_prompts.py"
+@@ -0,0 +1,148 @@
++from __future__ import annotations
++
++from copy import deepcopy
++
++from ai_manga_workflow.services.seedance_prompts import (
++    compile_seedance_prompt,
++    validate_prompt_review,
++    validate_prompt_source,
++)
++
++
++def _source() -> dict:
++    return {
++        "schema_version": "1.0",
++        "segment_id": "seg-001",
++        "duration_seconds": 9.0,
++        "scene": "真实世界的成都大熊猫繁育研究基地竹林步道",
++        "look_and_feel": "真实摄影背景，二维角色保持原画风",
++        "characters": [{
++            "name": "菲比啾比",
++            "visual_asset_id": "artifact-phibee",
++            "persistent_rule": "约20—30厘米高，戴帽时礼貌、自信、行动派",
++        }],
++        "shots": [
++            {
++                "shot_number": 1,
++                "panel_id": "panel-001",
++                "start_seconds": 0.0,
++                "end_seconds": 3.0,
++                "framing_and_composition": "中景，菲比啾比位于画面左侧",
++                "camera": "固定机位",
++                "beats": [{
++                    "kind": "action",
++                    "character": "菲比啾比",
++                    "description": "戴着帽子礼貌地点头",
++                }],
++            },
++            {
++                "shot_number": 2,
++                "panel_id": "panel-002",
++                "start_seconds": 5.0,
++                "end_seconds": 8.0,
++                "framing_and_composition": "近景，背景可见竹林",
++                "camera": "轻微推近",
++                "beats": [{
++                    "kind": "dialogue",
++                    "speaker": "菲比啾比",
++                    "tone": "礼貌而自信",
++                    "text": "菲比啾比",
++                    "synchronous_action": "右手轻触帽檐",
++                }],
++            },
++        ],
++    }
++
++
++def _segment() -> dict:
++    return {"segment_id": "seg-001", "target_duration_seconds": 9.0, "panel_count": 2}
++
++
++def _storyboard() -> dict:
++    return {"segment_id": "seg-001", "panels": [
++        {"panel_id": "panel-001", "sequence_index": 1},
++        {"panel_id": "panel-002", "sequence_index": 2},
++    ]}
++
++
++def _assets() -> list[dict]:
++    return [{
++        "artifact_id": "artifact-phibee",
++        "sha256": "character-hash",
++        "media_metadata": {"asset_type": "character", "reference_name": "菲比啾比"},
++    }]
++
++
++def test_compiler_accepts_non_contiguous_shots_and_embeds_dialogue_in_shot_content():
++    source = _source()
++
++    report = validate_prompt_source(source, _segment(), _storyboard(), _assets())
++    prompt = compile_seedance_prompt(source)
++
++    assert report.ok
++    assert "分镜2｜00:05-00:08" in prompt
++    assert "菲比啾比以礼貌而自信说：{菲比啾比}，说话时右手轻触帽檐" in prompt
++    assert "@图片" not in prompt
++    assert "对白列表" not in prompt
++
++
++def test_source_validator_rejects_invalid_shot_and_dialogue_contracts():
++    cases = []
++    too_few = _source()
++    too_few["shots"] = too_few["shots"][:1]
++    cases.append(too_few)
++    unordered = _source()
++    unordered["shots"][1]["shot_number"] = 3
++    cases.append(unordered)
++    backwards = _source()
++    backwards["shots"][0]["end_seconds"] = 0.0
++    cases.append(backwards)
++    over_duration = _source()
++    over_duration["shots"][1]["end_seconds"] = 9.1
++    cases.append(over_duration)
++    incomplete_dialogue = _source()
++    del incomplete_dialogue["shots"][1]["beats"][0]["tone"]
++    cases.append(incomplete_dialogue)
++    braces = _source()
++    braces["scene"] = "{forbidden}"
++    cases.append(braces)
++    image_tag = _source()
++    image_tag["shots"][0]["camera"] = "参考@图片1"
++    cases.append(image_tag)
++
++    for source in cases:
++        assert not validate_prompt_source(source, _segment(), _storyboard(), _assets()).ok
++
++
++def test_prompt_review_pass_requires_current_hashes_and_one_mapping_per_shot():
++    source_artifact = {
++        "artifact_id": "source",
++        "sha256": "source-hash",
++        "media_metadata": {"shot_bindings": [
++            {"shot_number": 1, "panel_id": "panel-001"},
++            {"shot_number": 2, "panel_id": "panel-002"},
++        ]},
++    }
++    prompt_artifact = {"artifact_id": "prompt", "sha256": "prompt-hash"}
++    grid_artifact = {"artifact_id": "grid", "sha256": "grid-hash"}
++    review = {
++        "status": "PASS",
++        "prompt_artifact_id": "prompt",
++        "prompt_sha256": "prompt-hash",
++        "grid_artifact_id": "grid",
++        "grid_sha256": "grid-hash",
++        "character_hashes": {"artifact-phibee": "character-hash"},
++        "shot_mappings": [
++            {"shot_number": 1, "panel_id": "panel-001"},
++            {"shot_number": 2, "panel_id": "panel-002"},
++        ],
++    }
++
++    assert validate_prompt_review(
++        review, source_artifact, prompt_artifact, grid_artifact, _assets()
++    ).ok
++    stale = deepcopy(review)
++    stale["grid_sha256"] = "old-grid-hash"
++    assert not validate_prompt_review(
++        stale, source_artifact, prompt_artifact, grid_artifact, _assets()
++    ).ok
+diff --git "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-3-base/tests/test_segments_storyboards_seedance.py" "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-3-head/tests/test_segments_storyboards_seedance.py"
+index 37d2df1..61ce33e 100644
+--- "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-3-base/tests/test_segments_storyboards_seedance.py"
++++ "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-3-head/tests/test_segments_storyboards_seedance.py"
+@@ -880,32 +880,179 @@ def test_visual_gate_rejects_partial_catalog_review(tmp_path: Path):
+             "episode",
+             "ep001",
+             "PASS",
+             (catalog_id, one_asset_id),
+             "partial",
+             "red-partial-visual-pass",
+             "test",
+         )
+ 
+ 
+-def test_seedance_review_consumes_segment_storyboard_gate(
++def test_seedance_prompt_and_review_use_exact_local_prompt_artifacts(
+     prechecked_storyboard_project: WorkflowFixture,
++    monkeypatch,
+ ):
++    fixture = prechecked_storyboard_project
++    snapshot = fixture.store.snapshot()
++    storyboard = next(
++        artifact for artifact in snapshot["artifacts"].values()
++        if artifact["artifact_type"] == "STORYBOARD"
++    )
++    panels = json.loads(
++        (fixture.root / storyboard["relative_path"]).read_text(encoding="utf-8")
++    )["panels"]
++    hero = next(
++        artifact for artifact in snapshot["artifacts"].values()
++        if artifact["artifact_type"] == "VISUAL_ASSET"
++        and artifact["media_metadata"]["asset_type"] == "character"
++    )
++    source = {
++        "schema_version": "1.0",
++        "segment_id": "seg-001",
++        "duration_seconds": 3,
++        "scene": "雨夜街头",
++        "look_and_feel": "写实背景，二维角色保持原画风",
++        "characters": [{
++            "name": hero["media_metadata"]["reference_name"],
++            "visual_asset_id": hero["artifact_id"],
++            "persistent_rule": "外观和比例连续",
++        }],
++        "shots": [
++            {
++                "shot_number": 1,
++                "panel_id": panels[0]["panel_id"],
++                "start_seconds": 0,
++                "end_seconds": 1,
++                "framing_and_composition": "中景",
++                "camera": "固定机位",
++                "beats": [{"kind": "action", "character": "菲比啾比", "description": "走入画面"}],
++            },
++            {
++                "shot_number": 2,
++                "panel_id": panels[1]["panel_id"],
++                "start_seconds": 2,
++                "end_seconds": 3,
++                "framing_and_composition": "近景",
++                "camera": "轻微推近",
++                "beats": [{
++                    "kind": "dialogue", "speaker": "菲比啾比", "tone": "警惕",
++                    "text": "小心", "synchronous_action": "回头观察",
++                }],
++            },
++        ],
++    }
+     prepared = prepare_stage(
+-        prechecked_storyboard_project.store,
+-        "seedance_review",
++        fixture.store,
++        "seedance_prompt",
+         "segment",
+         "seg-001",
+-        "red-seedance-review-prepare",
++        "seedance-prompt-prepare",
+         "test",
+     )
+-    assert prepared.data["run_id"]
++    packet = json.loads((fixture.root / prepared.data["task_packet_path"]).read_text(encoding="utf-8"))
++    assert {fixture.store.snapshot()["artifacts"][artifact_id]["artifact_type"] for artifact_id in packet["locked_input_artifact_ids"].values()} >= {
++        "SEGMENT_PLAN", "STORYBOARD", "STORYBOARD_GRID", "STORYBOARD_PANEL", "VISUAL_ASSET",
++    }
++    output = fixture.root / prepared.data["allowed_output_root"]
++    output.mkdir(parents=True)
++    (output / "prompt_source.json").write_text(json.dumps(source, ensure_ascii=False), encoding="utf-8")
++    from ai_manga_workflow.services.seedance_prompts import compile_seedance_prompt
++    (output / "Seedance提示词.txt").write_bytes(compile_seedance_prompt(source).encode("utf-8"))
++    prompt_completed = complete_stage(
++        fixture.store, prepared.data["run_id"], output, "seedance-prompt-complete", "test"
++    )
++    artifacts = prompt_completed.data["artifacts"]
++    source_artifact = next(value for value in artifacts.values() if value["artifact_type"] == "SEEDANCE_PROMPT_SOURCE")
++    prompt_artifact = next(value for value in artifacts.values() if value["artifact_type"] == "SEEDANCE_PROMPT")
++    assert (fixture.root / prompt_artifact["relative_path"]).read_bytes() == compile_seedance_prompt(source).encode("utf-8")
++
++    review_prepared = prepare_stage(
++        fixture.store, "seedance_review", "segment", "seg-001", "seedance-review-prepare", "test"
++    )
++    review_packet = json.loads((fixture.root / review_prepared.data["task_packet_path"]).read_text(encoding="utf-8"))
++    locked = review_packet["locked_input_artifact_ids"]
++    assert {fixture.store.snapshot()["artifacts"][artifact_id]["artifact_type"] for artifact_id in locked.values()} >= {
++        "STORYBOARD", "STORYBOARD_GRID", "STORYBOARD_PANEL", "VISUAL_ASSET",
++        "SEEDANCE_PROMPT_SOURCE", "SEEDANCE_PROMPT",
++    }
++    grid = next(
++        fixture.store.snapshot()["artifacts"][artifact_id]
++        for artifact_id in locked.values()
++        if fixture.store.snapshot()["artifacts"][artifact_id]["artifact_type"] == "STORYBOARD_GRID"
++    )
++    review = {
++        "status": "PASS",
++        "prompt_artifact_id": prompt_artifact["artifact_id"], "prompt_sha256": prompt_artifact["sha256"],
++        "grid_artifact_id": grid["artifact_id"], "grid_sha256": grid["sha256"],
++        "character_hashes": {hero["artifact_id"]: hero["sha256"]},
++        "shot_mappings": source_artifact["media_metadata"]["shot_bindings"],
++    }
++    review_output = fixture.root / review_prepared.data["allowed_output_root"]
++    review_output.mkdir(parents=True)
++    (review_output / "prompt_review.json").write_text(json.dumps(review, ensure_ascii=False), encoding="utf-8")
++    completed_review = complete_stage(
++        fixture.store, review_prepared.data["run_id"], review_output, "seedance-review-complete", "test"
++    )
++    assert any(value["artifact_type"] == "SEEDANCE_PROMPT_REVIEW" for value in completed_review.data["artifacts"].values())
++    replay = complete_stage(
++        fixture.store, prepared.data["run_id"], output, "seedance-prompt-complete", "test"
++    )
++    assert replay.data["artifacts"] == prompt_completed.data["artifacts"]
++
++    non_pass_prepared = prepare_stage(
++        fixture.store, "seedance_review", "segment", "seg-001", "seedance-review-nonpass-prepare", "test"
++    )
++    non_pass_output = fixture.root / non_pass_prepared.data["allowed_output_root"]
++    non_pass_output.mkdir(parents=True)
++    (non_pass_output / "prompt_review.json").write_text(
++        json.dumps({"status": "NEEDS_PANEL_REDRAW"}), encoding="utf-8"
++    )
++    non_pass = complete_stage(
++        fixture.store, non_pass_prepared.data["run_id"], non_pass_output,
++        "seedance-review-nonpass-complete", "test",
++    )
++    assert next(iter(non_pass.data["artifacts"].values()))["media_metadata"]["review_status"] == "NEEDS_PANEL_REDRAW"
++
++    recovery_prepared = prepare_stage(
++        fixture.store, "seedance_prompt", "segment", "seg-001", "seedance-prompt-recovery-prepare", "test"
++    )
++    recovery_output = fixture.root / recovery_prepared.data["allowed_output_root"]
++    recovery_output.mkdir(parents=True)
++    (recovery_output / "prompt_source.json").write_text(json.dumps(source, ensure_ascii=False), encoding="utf-8")
++    (recovery_output / "Seedance提示词.txt").write_bytes(compile_seedance_prompt(source).encode("utf-8"))
++    _interrupt_event_publication_once(monkeypatch, "seedance prompt publication gap")
++    with pytest.raises(OSError, match="seedance prompt publication gap"):
++        complete_stage(
++            fixture.store, recovery_prepared.data["run_id"], recovery_output,
++            "seedance-prompt-recovery-complete", "test",
++        )
++    recovered = complete_stage(
++        ProjectStore(fixture.root), recovery_prepared.data["run_id"], recovery_output,
++        "seedance-prompt-recovery-complete", "test",
++    )
++    assert recovered.data["artifacts"]
++
++    stale_prepared = prepare_stage(
++        fixture.store, "seedance_prompt", "segment", "seg-001", "seedance-prompt-stale-prepare", "test"
++    )
++    stale_output = fixture.root / stale_prepared.data["allowed_output_root"]
++    stale_output.mkdir(parents=True)
++    (stale_output / "prompt_source.json").write_text(json.dumps(source, ensure_ascii=False), encoding="utf-8")
++    (stale_output / "Seedance提示词.txt").write_bytes(compile_seedance_prompt(source).encode("utf-8"))
++    storyboard_path = fixture.root / storyboard["relative_path"]
++    storyboard_path.write_bytes(storyboard_path.read_bytes() + b"tampered")
++    with pytest.raises(CommandFailure, match="TASK_PACKET_STALE"):
++        complete_stage(
++            fixture.store, stale_prepared.data["run_id"], stale_output,
++            "seedance-prompt-stale-complete", "test",
++        )
++    assert not _events_for(fixture.root, "seedance-prompt-stale-complete")
+ 
+ 
+ def test_segment_plan_rejects_visual_tamper_after_prepare_atomically(
+     approved_visual_project: WorkflowFixture,
+ ):
+     fixture = approved_visual_project
+     run = prepare_stage(
+         fixture.store,
+         "segment_plan",
+         "episode",
+@@ -1034,24 +1181,24 @@ def test_episode_storyboard_gate_authorizes_segment_consumers(
+         "ep001",
+         "PASS",
+         (board_id, grid_id, review_id),
+         "all active segments approved",
+         "red-episode-board-pass",
+         "test",
+     )
+ 
+     prepared = prepare_stage(
+         fixture.store,
+-        "seedance_review",
++        "seedance_prompt",
+         "segment",
+         "seg-001",
+-        "red-episode-seedance-review",
++        "red-episode-seedance-prompt",
+         "test",
+     )
+     package = build_seedance_package(
+         fixture.store,
+         "seg-001",
+         "red-episode-package",
+         "test",
+     )
+ 
+     assert prepared.data["run_id"]

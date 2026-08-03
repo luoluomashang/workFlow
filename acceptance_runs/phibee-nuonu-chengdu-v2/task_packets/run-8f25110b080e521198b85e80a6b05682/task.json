@@ -1,0 +1,94 @@
+{
+  "allowed_input_paths": [
+    "episodes/ep001/02_segments/segments.v01.json",
+    "episodes/ep001/04_storyboards/ep001-s04/panels/panel_001.v01.png",
+    "episodes/ep001/04_storyboards/ep001-s04/panels/panel_002.v04.png",
+    "episodes/ep001/04_storyboards/ep001-s04/panels/panel_003.v03.png",
+    "episodes/ep001/04_storyboards/ep001-s04/storyboard.v02.json",
+    "episodes/ep001/04_storyboards/ep001-s04/storyboard_grid.v02.png"
+  ],
+  "allowed_output_root": "staging/agent-runs/run-8f25110b080e521198b85e80a6b05682",
+  "created_at": "2026-07-30T17:16:07+00:00",
+  "locked_input_artifact_ids": {
+    "episodes/ep001/02_segments/segments.v01.json": "artifact-04a89bb3df265d6685da56ba7ea09cdb",
+    "episodes/ep001/04_storyboards/ep001-s04/panels/panel_001.v01.png": "artifact-777e6189ee1552529b8eedbf598061ad",
+    "episodes/ep001/04_storyboards/ep001-s04/panels/panel_002.v04.png": "artifact-a134b8963d6358749320f1e70cf53492",
+    "episodes/ep001/04_storyboards/ep001-s04/panels/panel_003.v03.png": "artifact-e5c479e6686d5f8abab70f699891cc8d",
+    "episodes/ep001/04_storyboards/ep001-s04/storyboard.v02.json": "artifact-dd70f2422a355619a061f788d94057a2",
+    "episodes/ep001/04_storyboards/ep001-s04/storyboard_grid.v02.png": "artifact-e43b5dfac1de5a138dbb2167f71ee63b"
+  },
+  "locked_input_hashes": {
+    "episodes/ep001/02_segments/segments.v01.json": "c552af86e3fa4e7c8cc615cdb05f80b7e4c4f3aabcca91e98cb2eb06d397badf",
+    "episodes/ep001/04_storyboards/ep001-s04/panels/panel_001.v01.png": "a7251f9f84b47016816e219f6aed79793f35eb4770490cf8f7ea1f3eef0ce12a",
+    "episodes/ep001/04_storyboards/ep001-s04/panels/panel_002.v04.png": "6acc7d0db0ac6f27e98038576a3549b1916ce58391322d3912b234375b7547c6",
+    "episodes/ep001/04_storyboards/ep001-s04/panels/panel_003.v03.png": "d98195e1c27c8ba4d5e2ac10ad7f0cc137d3a61e5cdd2bb2df34ae9c0d274cbc",
+    "episodes/ep001/04_storyboards/ep001-s04/storyboard.v02.json": "dd0b1eea1b52097852f3ca779c786a4d30f73f6630cb23b3c13c7ab6bbc8971c",
+    "episodes/ep001/04_storyboards/ep001-s04/storyboard_grid.v02.png": "622b724ac7b51fc7ff2de54461b0deaa590a8ec7c7bd0c3cd9ab8fe30c60b459"
+  },
+  "output_contract": {
+    "storyboard_review.md": {
+      "constraints": "report evidence from the locked storyboard JSON, deterministic grid and every panel; do not claim a human gate decision",
+      "decision_values": [
+        "PASS",
+        "REVISE"
+      ],
+      "required_checks": [
+        "sequential_story_beats",
+        "character_identity",
+        "spatial_and_prop_continuity",
+        "approved_visual_assets",
+        "text_logo_watermark_absence",
+        "safe_16_9_crop"
+      ],
+      "type": "markdown"
+    }
+  },
+  "parent_episode_id": "ep001",
+  "required_outputs": [
+    "storyboard_review.md"
+  ],
+  "required_tool": null,
+  "role": "storyboard_director",
+  "run_id": "run-8f25110b080e521198b85e80a6b05682",
+  "scope": {
+    "id": "ep001-s04",
+    "type": "segment"
+  },
+  "segment": {
+    "active_approved_video_artifact_id": null,
+    "active_raw_video_artifact_id": null,
+    "active_seedance_task_artifact_id": null,
+    "active_storyboard_artifact_id": null,
+    "character_asset_ids": [
+      "phibee-character",
+      "nuonu-character"
+    ],
+    "current_phase": "STORYBOARD_DRAFT",
+    "dialogue_intent": "无旁白、无背景音乐、无字幕；街巷环境、轻沸、竹签摩擦和布料轻响。菲比啾比闻香与拖签时“菲比啾比…／菲比啾比！”，糯糯接帽时“糯糯”。",
+    "entry_state": "宽窄巷子院落巷口；唯一帽子在热气中上扬至前方遮棚方向；菲比啾比无帽站在被糯糯从后扶稳的竹椅边缘，二人均面向前方。",
+    "episode_id": "ep001",
+    "exit_state": "串串香店安全空处；唯一帽子由糯糯拿在手中，菲比啾比仍无帽并被锅中香气吸引；糯糯同时稳住竹签，二人面向锅具。",
+    "full_auto_redraws_used": 0,
+    "location_asset_ids": [
+      "chuanchuan-location"
+    ],
+    "order": 4,
+    "panel_auto_redraws_used": {
+      "ep001-s04-p02": 1
+    },
+    "panel_count": 3,
+    "prop_asset_ids": [
+      "phibee-hat"
+    ],
+    "segment_id": "ep001-s04",
+    "story_beats": [
+      "45-50s：帽子停在无文字遮棚边缘；串串锅蒸汽飘来，菲比啾比由追帽转为闻香。",
+      "50-55s：菲比啾比忘记帽子，双手拖住远大于自身的串串竹签向安全锅边移动，锅具稳定。",
+      "55-60s：糯糯一手稳住竹签，另一手接住从遮棚飘下的同一顶帽子；菲比啾比仍看着锅。"
+    ],
+    "target_duration_seconds": 15.0,
+    "time_range": "4",
+    "visual_continuity": "承接s03：同一帽子从前方热气轨迹落至无文字遮棚边缘，再由糯糯接住；菲比啾比全程无帽。串串锅不被碰翻，角色活动于安全空处。"
+  },
+  "stage": "storyboard_review"
+}

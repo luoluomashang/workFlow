@@ -1,0 +1,78 @@
+{
+  "segment_id": "seg-003",
+  "order": 3,
+  "target_duration_seconds": 13,
+  "panel_count": 4,
+  "story_beats": [
+    "达妮娅撑起上身警觉扫视写实卧室，床垫余震渐止；玩家挡在身前的手仍僵着。",
+    "她循声看清镜头后的漂泊者，警觉立刻变为惊喜，直接确认身份并连续询问地点与是否回到索拉里斯。",
+    "玩家盯着她缓了半拍才回答这里是自己的世界，挡在身前的手随镇定稍微放低。",
+    "达妮娅消化回答时被左侧显示器微光吸引，视线和身体方向从床边转向书桌。"
+  ],
+  "rhythm_plan": [
+    {
+      "duration_seconds": 1.5,
+      "narrative_function": "稳定坠落后的身体状态并让达妮娅核对陌生环境",
+      "required_information_points": 3,
+      "result_target_phase": "late",
+      "intentional_hold": null
+    },
+    {
+      "duration_seconds": 7.0,
+      "narrative_function": "完成达妮娅对漂泊者的直接相认和急切三连问",
+      "required_information_points": 3,
+      "result_target_phase": "middle",
+      "intentional_hold": null
+    },
+    {
+      "duration_seconds": 3.5,
+      "narrative_function": "让玩家从震惊转为勉强解释并明确现实世界归属",
+      "required_information_points": 2,
+      "result_target_phase": "late",
+      "intentional_hold": null
+    },
+    {
+      "duration_seconds": 1.0,
+      "narrative_function": "用显示器微光改变达妮娅的注意方向并引向下一段",
+      "required_information_points": 2,
+      "result_target_phase": "end",
+      "intentional_hold": null
+    }
+  ],
+  "dialogue_intent": [
+    {
+      "speaker": "达妮娅",
+      "text": "漂泊者！真的是你。你怎么在这里？这里是哪儿？我们回到索拉里斯了吗？",
+      "delivery": "先惊喜确认，再急切连续发问"
+    },
+    {
+      "speaker": "玩家／漂泊者",
+      "text": "这可能有点难解释。这里是我的世界。",
+      "delivery": "缓半拍后努力镇定"
+    }
+  ],
+  "visual_continuity": {
+    "pov": "玩家保持站姿第一视角并轻微后仰，手的放低显示情绪变化，不切第三人称",
+    "character": "达妮娅由床上警觉撑起转为认出漂泊者后的惊喜，身份外观不漂移",
+    "location": "床品保留坠落褶皱，显示器在左侧、裂缝在床上方，空间关系一致",
+    "effect": "裂缝持续脉动并有可见冷色投光，对白不靠无因声音填时"
+  },
+  "entry_state": "玩家已推椅站起并后退，第一视角抬高后正对床铺，一只手挡在身前；达妮娅侧落在凹陷回弹后的床垫上并开始撑起上身；粉蓝黑心裂缝在床上方保持开启和低频脉动；玩家刚叫出她的名字。",
+  "exit_state": "玩家保持站立并稍微放低挡在身前的手，已说明这里是自己的世界；达妮娅在床边撑稳身体并直接认出玩家是漂泊者，随后把视线和身体方向转向左侧显示器；床品留有坠落褶皱；裂缝仍在床上方稳定脉动。",
+  "character_asset_ids": [
+    "character-daniya"
+  ],
+  "location_asset_ids": [
+    "location-player-bedroom"
+  ],
+  "prop_asset_ids": [
+    "effect-void-rift"
+  ],
+  "episode_id": "ep001",
+  "time_range": "3",
+  "active_storyboard_artifact_id": null,
+  "active_seedance_task_artifact_id": null,
+  "active_raw_video_artifact_id": null,
+  "active_approved_video_artifact_id": null,
+  "current_phase": "PLANNED"
+}

@@ -1,0 +1,65 @@
+{
+  "panels": [
+    {
+      "action": "帽子从糯糯手中回到菲比啾比头上；糯糯轻轻调整帽檐，菲比啾比停住原先闻香动作。",
+      "camera_intent": "以低机位清楚呈现糯糯从后戴帽的手部关系，保留锅具在远景安全位置。",
+      "character_positions": "无帽菲比啾比站在中右，动作停住；糯糯在左后方将唯一帽子轻放回菲比啾比头上并整理帽檐。",
+      "composition": "16:9低机位中广景；菲比啾比在中右前景面向安全远景锅具，糯糯在其身后，双手围绕唯一帽子的帽檐。",
+      "continuity_state": "承接s04：同一顶帽子仅从糯糯手中转移至菲比啾比头上；两人仍在串串香店安全空处；锅具稳定且未被触碰。",
+      "expression": "菲比啾比安静专注；糯糯温和体贴。",
+      "image_artifact_id": "artifact-1abcc83022505047bb7943f7e16de49b",
+      "image_path": "panels/panel_001.v01.png",
+      "image_sha256": "941822ce13735f9e54942ec059a533ed5ccc87ca6c482b942dd847520c4d14ce",
+      "panel_id": "ep001-s05-p01",
+      "sequence_index": 1,
+      "story_beat": "60-65s：糯糯从菲比啾比身后将同一顶帽子轻轻戴回并整理帽檐，菲比啾比动作停住。",
+      "visual_asset_hashes": [
+        "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+        "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+        "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b",
+        "503c856a6659be334bffadd8c6f81005afda20b84ee955fb9a98dc3cfccdd519"
+      ]
+    },
+    {
+      "action": "戴帽后的菲比啾比恢复端正姿态，回头发现糯糯并停下。",
+      "camera_intent": "保持低机位和亲近中景，以回头视线和帽檐轮廓强调帽子已稳定佩戴。",
+      "character_positions": "唯一帽子佩戴在菲比啾比头上；菲比啾比位于右侧回头看向左后的糯糯；糯糯站在左后方完成整理后平静回应。",
+      "composition": "16:9低机位中广景；戴帽的菲比啾比在右前景端正站立并回身，糯糯处于左后方，稳定锅具位于远景。",
+      "continuity_state": "唯一帽子已戴回菲比啾比头上且不在任何手中；两人仍在安全空处；锅具、桌椅均稳定且无接触。",
+      "expression": "菲比啾比可爱疑惑；糯糯温和安定。",
+      "image_artifact_id": "artifact-b6f71fd1ad635e3eb8fa2dba3d925375",
+      "image_path": "panels/panel_002.v02.png",
+      "image_sha256": "51c4a16c75f874aea35020fca7fb6153a344a029b9c04ba3c8c91cc3bdcccafb",
+      "panel_id": "ep001-s05-p02",
+      "sequence_index": 2,
+      "story_beat": "65-70s：戴帽后的菲比啾比恢复端正，回头看见糯糯，露出可爱疑惑。",
+      "visual_asset_hashes": [
+        "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+        "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+        "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b",
+        "503c856a6659be334bffadd8c6f81005afda20b84ee955fb9a98dc3cfccdd519"
+      ]
+    },
+    {
+      "action": "新一缕锅蒸汽飘来；菲比啾比想摸帽檐摘下帽子；糯糯温柔而坚定地按住她的手，动作定格。",
+      "camera_intent": "以低机位将帽檐、相接的双手和地面接触阴影置于清晰焦点，蒸汽与稳定锅具提供安全背景层次。",
+      "character_positions": "唯一帽子仍佩戴在菲比啾比头上；菲比啾比在右侧抬起欲摘帽的手；糯糯在左侧以手轻压菲比啾比的抬手。",
+      "composition": "16:9低机位中广景；两人位于前中景，戴帽菲比啾比抬手触碰帽檐，糯糯从左侧温和按住该手；稳定锅具与轻蒸汽位于右后景。",
+      "continuity_state": "最终状态：唯一帽子仍被菲比啾比佩戴；糯糯按住的是菲比啾比欲摘帽的手；两人于蒸汽和接触阴影中定格，锅具保持安全稳定。",
+      "expression": "菲比啾比犹豫而柔和；糯糯温柔坚定。",
+      "image_artifact_id": "artifact-ac81d8dfd42f5ace996ae2ccd8819dc9",
+      "image_path": "panels/panel_003.v03.png",
+      "image_sha256": "83e522dabbb6bb731324edd9ec5540bc98f96189f718931ef64ade05b5a457ba",
+      "panel_id": "ep001-s05-p03",
+      "sequence_index": 3,
+      "story_beat": "70-75s：新锅蒸汽飘来，菲比啾比伸手摸帽檐想主动摘下；糯糯温柔而坚定地按住她的手，两人在蒸汽和接触阴影中定格。",
+      "visual_asset_hashes": [
+        "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+        "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+        "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b",
+        "503c856a6659be334bffadd8c6f81005afda20b84ee955fb9a98dc3cfccdd519"
+      ]
+    }
+  ],
+  "segment_id": "ep001-s05"
+}

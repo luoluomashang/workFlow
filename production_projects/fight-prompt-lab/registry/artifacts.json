@@ -1,0 +1,818 @@
+{
+  "artifact-096924543dee5988ac88bb6a3dfc217d": {
+    "artifact_id": "artifact-096924543dee5988ac88bb6a3dfc217d",
+    "artifact_type": "SEEDANCE_PROMPT_PREFLIGHT_SOURCE",
+    "byte_size": 13089,
+    "created_at": "2026-08-02T08:19:22+00:00",
+    "input_artifact_hashes": [
+      "66419e822a6e462390b084976b84b8efed9d49ec14394144c3fcf4bd6d64ebe6",
+      "a0017572b68f32adcbb8235f9f7abcdb09d84da67b9d17b7245a9d28e6321609",
+      "366b93272ad6d8ff9f198eb19c9077297f40a264d38a7520f0fd7453fd0c708f",
+      "460a702036118617539f6dbaa1a1dc63ccf60e372f8ff617ac7462d3735f451a",
+      "3c60d88c035b5045eac668603f59f530b7b891e85be685f937144985ba94fa06",
+      "6dc0a53fd71bd5fbe83144703fe43facec9eedbacef2bfac536ca03b72c4a752",
+      "e1809513f13bff5b44952b268c155aab39a2b708457abaa9aa7d1c05f0e57558",
+      "3e896dca4f318dc5eac2e4e4cd86c023991b17df4fed562576c00c43778e92cb",
+      "330ca6d8be4b8a7a7f112bb278a24624be320ba7d10157c856f713dc2378a824",
+      "6c610fcf2baaa4ca04260290b66dc301ba8889575e8a271b4dfd5653e96dbef2"
+    ],
+    "input_artifact_ids": [
+      "artifact-610d015fc0e75f208690b058e986f574",
+      "artifact-a44bcdd63e7b5fc79a60cc2a3cacd5c2",
+      "artifact-935c1a42d610535cbec81664ea28a322"
+    ],
+    "media_metadata": {
+      "character_asset_ids": [
+        "artifact-935c1a42d610535cbec81664ea28a322",
+        "artifact-a44bcdd63e7b5fc79a60cc2a3cacd5c2"
+      ],
+      "shot_bindings": [
+        {
+          "panel_id": "preflight-beat-001",
+          "shot_number": 1
+        },
+        {
+          "panel_id": "preflight-beat-002",
+          "shot_number": 2
+        },
+        {
+          "panel_id": "preflight-beat-003",
+          "shot_number": 3
+        },
+        {
+          "panel_id": "preflight-beat-004",
+          "shot_number": 4
+        },
+        {
+          "panel_id": "preflight-beat-005",
+          "shot_number": 5
+        },
+        {
+          "panel_id": "preflight-beat-006",
+          "shot_number": 6
+        },
+        {
+          "panel_id": "preflight-beat-007",
+          "shot_number": 7
+        },
+        {
+          "panel_id": "preflight-beat-008",
+          "shot_number": 8
+        },
+        {
+          "panel_id": "preflight-beat-009",
+          "shot_number": 9
+        }
+      ]
+    },
+    "owner_id": "A2",
+    "owner_type": "segment",
+    "producer_run_id": "run-a80c36cb9b08551b95e196cd6284b8e7",
+    "relative_path": "episodes/ep001/05_seedance_tasks/A2/prompt_source.v01.json",
+    "sha256": "6b286fd8063ffaa5396dac6b13c82c1908ddecea717e9e335d4fe1b11fe4db2d",
+    "status": "VALIDATED",
+    "version": 1
+  },
+  "artifact-10ca60ea0ba14c0597d833fca8906533": {
+    "artifact_id": "artifact-10ca60ea0ba14c0597d833fca8906533",
+    "artifact_type": "EPISODE_BRIEF",
+    "byte_size": 1576,
+    "created_at": "2026-08-02T06:34:18+00:00",
+    "input_artifact_hashes": [
+      "e7c669b38e0483f13161f38930dfe17f0d324a57b7561bf354c892248c419d47",
+      "e588df50f0d3521f0d90f5d9b174a2fb486f815df231936a180e713c5dded678"
+    ],
+    "input_artifact_ids": [
+      "artifact-af2b5b7da7cf481abe18155a9ca2c6f3",
+      "artifact-4c0b8a3764e641ef862027db253f7ed4"
+    ],
+    "media_metadata": {},
+    "owner_id": "ep001",
+    "owner_type": "episode",
+    "producer_run_id": null,
+    "relative_path": "episodes/ep001/00_brief/episode_brief.v01.md",
+    "sha256": "297d6e272794ab5dc74055f749815159880a97021aa43959561dbb5632289784",
+    "status": "VALIDATED",
+    "version": 1
+  },
+  "artifact-135bae54c8be52d2b5eb5ac730210382": {
+    "artifact_id": "artifact-135bae54c8be52d2b5eb5ac730210382",
+    "artifact_type": "SEEDANCE_PROMPT_PREFLIGHT",
+    "byte_size": 5635,
+    "created_at": "2026-08-02T08:19:22+00:00",
+    "input_artifact_hashes": [
+      "fb741fa40b37e7b16bac8a1b4faa2b4c6f114391c52416f81a5a2ad3e5652f94",
+      "66419e822a6e462390b084976b84b8efed9d49ec14394144c3fcf4bd6d64ebe6",
+      "366b93272ad6d8ff9f198eb19c9077297f40a264d38a7520f0fd7453fd0c708f",
+      "a0017572b68f32adcbb8235f9f7abcdb09d84da67b9d17b7245a9d28e6321609"
+    ],
+    "input_artifact_ids": [
+      "artifact-df5d48d182d25f7fb5fdc360f418c9c5",
+      "artifact-610d015fc0e75f208690b058e986f574",
+      "artifact-935c1a42d610535cbec81664ea28a322",
+      "artifact-a44bcdd63e7b5fc79a60cc2a3cacd5c2"
+    ],
+    "media_metadata": {},
+    "owner_id": "A1",
+    "owner_type": "segment",
+    "producer_run_id": "run-0f0cbb8e878059799322c29440b042ee",
+    "relative_path": "episodes/ep001/05_seedance_tasks/A1/Seedance提示词.v01.txt",
+    "sha256": "2f0b62d7cd968bb35d34729fb614d9368082a1b15aa1d2f66b2f1839af04ec0d",
+    "status": "VALIDATED",
+    "version": 1
+  },
+  "artifact-1c1def8624145c94bc6ad7195fdcd76d": {
+    "artifact_id": "artifact-1c1def8624145c94bc6ad7195fdcd76d",
+    "artifact_type": "SCRIPT",
+    "byte_size": 8386,
+    "created_at": "2026-08-02T06:37:31+00:00",
+    "input_artifact_hashes": [
+      "47a7172f921d0b0937df332c1038dfc1ce33ab3183a1e70faf89552dc15371d6",
+      "297d6e272794ab5dc74055f749815159880a97021aa43959561dbb5632289784"
+    ],
+    "input_artifact_ids": [
+      "artifact-971faa84c69e4763b51988458de5abf8",
+      "artifact-10ca60ea0ba14c0597d833fca8906533"
+    ],
+    "media_metadata": {},
+    "owner_id": "ep001",
+    "owner_type": "episode",
+    "producer_run_id": "run-1ceaec25869f5d5ea8dd026ea3dfe98f",
+    "relative_path": "episodes/ep001/01_script/episode_script.v01.md",
+    "sha256": "896eef0f0a869b0af9031b2468adfaa1ed7c4445a43c04e524f6d0e9ea6a8277",
+    "status": "SUPERSEDED",
+    "version": 1
+  },
+  "artifact-3f375db8719955898ee165012d35f018": {
+    "artifact_id": "artifact-3f375db8719955898ee165012d35f018",
+    "artifact_type": "SEGMENT_REVIEW",
+    "byte_size": 3077,
+    "created_at": "2026-08-02T07:09:55+00:00",
+    "input_artifact_hashes": [
+      "0249edbefa0dce419ac4a3d316dbcc733f1e7071a4fee07efbbc4522f088ca09",
+      "a0017572b68f32adcbb8235f9f7abcdb09d84da67b9d17b7245a9d28e6321609",
+      "366b93272ad6d8ff9f198eb19c9077297f40a264d38a7520f0fd7453fd0c708f",
+      "54159ca3ba7c7e0c6236182b05acf4a6ef8925b2d86b2c844452da3619cafa4d",
+      "f293d4462de2d4aa69cacafafc3da8d040e3b2cc37a8c485a739c6b9b0c9350b",
+      "086bf1b5a9db403e0f5960d60c57eb9b10a78e8f4c0cfcebb2000f5e555223ed",
+      "8d3f99dd815f57e06917ae7404e6f25587269ba354e240bd114dbe8cae730e2c",
+      "6dc0a53fd71bd5fbe83144703fe43facec9eedbacef2bfac536ca03b72c4a752",
+      "c8433d234a97c754ccec6fe101cfb0fdeb1d8ee45ed748be3ed6424ebff4a67b",
+      "33bd05bb18725ff9105394529170937b8a6682895adeea72362be6147224f7e0",
+      "241d06d8f46978e71c6ed8c9b5e5f7a9ea0956535438271b73cb7490bb04d503",
+      "6c610fcf2baaa4ca04260290b66dc301ba8889575e8a271b4dfd5653e96dbef2"
+    ],
+    "input_artifact_ids": [
+      "artifact-da6d9c42c44f5fdb9476fc8a7a897a80",
+      "artifact-a44bcdd63e7b5fc79a60cc2a3cacd5c2",
+      "artifact-935c1a42d610535cbec81664ea28a322",
+      "artifact-58b1bccb6f8b581eb87aab2bfefcae2e"
+    ],
+    "media_metadata": {},
+    "owner_id": "ep001",
+    "owner_type": "episode",
+    "producer_run_id": "run-210ad8fb32d8524e880c542b218be0aa",
+    "relative_path": "episodes/ep001/02_segments/segment_review.v02.md",
+    "sha256": "2dea5828de306b05d97b076367fff87aca5fd988d90e22ffe20f324c67b88e25",
+    "status": "VALIDATED",
+    "version": 2
+  },
+  "artifact-4abbe2f85cdf538d8292bc25aeb3b836": {
+    "artifact_id": "artifact-4abbe2f85cdf538d8292bc25aeb3b836",
+    "artifact_type": "SCRIPT_DATA",
+    "byte_size": 7001,
+    "created_at": "2026-08-02T06:42:38+00:00",
+    "input_artifact_hashes": [
+      "896eef0f0a869b0af9031b2468adfaa1ed7c4445a43c04e524f6d0e9ea6a8277",
+      "96e6beee5d54d8311531038fd6a23073dd5663e01041ef81834507dcfcc63069"
+    ],
+    "input_artifact_ids": [
+      "artifact-1c1def8624145c94bc6ad7195fdcd76d",
+      "artifact-ec9eb3dbda285521b8c43dea60888be5"
+    ],
+    "media_metadata": {},
+    "owner_id": "ep001",
+    "owner_type": "episode",
+    "producer_run_id": "run-a56589fffe5e5b4e8ed34e84a1f9fa7f",
+    "relative_path": "episodes/ep001/01_script/verified_script.v02.json",
+    "sha256": "56f6d1f217fb0063ee94510428fa80418b01c9c8059c6539dcf0883ee8364478",
+    "status": "VALIDATED",
+    "version": 2
+  },
+  "artifact-4c0b8a3764e641ef862027db253f7ed4": {
+    "artifact_id": "artifact-4c0b8a3764e641ef862027db253f7ed4",
+    "artifact_type": "DECISION",
+    "byte_size": 843,
+    "created_at": "2026-08-02T06:34:17+00:00",
+    "input_artifact_hashes": [],
+    "input_artifact_ids": [],
+    "media_metadata": {},
+    "owner_id": "ep001",
+    "owner_type": "episode",
+    "producer_run_id": null,
+    "relative_path": "discussions/decisions/episode_ep001_decision.v01.md",
+    "sha256": "e588df50f0d3521f0d90f5d9b174a2fb486f815df231936a180e713c5dded678",
+    "status": "VALIDATED",
+    "version": 1
+  },
+  "artifact-58b1bccb6f8b581eb87aab2bfefcae2e": {
+    "artifact_id": "artifact-58b1bccb6f8b581eb87aab2bfefcae2e",
+    "artifact_type": "VISUAL_CATALOG",
+    "byte_size": 3717,
+    "created_at": "2026-08-02T06:59:34+00:00",
+    "input_artifact_hashes": [
+      "366b93272ad6d8ff9f198eb19c9077297f40a264d38a7520f0fd7453fd0c708f",
+      "a0017572b68f32adcbb8235f9f7abcdb09d84da67b9d17b7245a9d28e6321609"
+    ],
+    "input_artifact_ids": [
+      "artifact-935c1a42d610535cbec81664ea28a322",
+      "artifact-a44bcdd63e7b5fc79a60cc2a3cacd5c2"
+    ],
+    "media_metadata": {},
+    "owner_id": "ep001",
+    "owner_type": "episode",
+    "producer_run_id": "run-ec9a43db40fa5025a4cc27a762724081",
+    "relative_path": "episodes/ep001/03_visual_assets/visual_catalog.v01.json",
+    "sha256": "54159ca3ba7c7e0c6236182b05acf4a6ef8925b2d86b2c844452da3619cafa4d",
+    "status": "VALIDATED",
+    "version": 1
+  },
+  "artifact-610d015fc0e75f208690b058e986f574": {
+    "artifact_id": "artifact-610d015fc0e75f208690b058e986f574",
+    "artifact_type": "SEGMENT_PLAN",
+    "byte_size": 17890,
+    "created_at": "2026-08-02T07:09:55+00:00",
+    "input_artifact_hashes": [
+      "0249edbefa0dce419ac4a3d316dbcc733f1e7071a4fee07efbbc4522f088ca09"
+    ],
+    "input_artifact_ids": [
+      "artifact-da6d9c42c44f5fdb9476fc8a7a897a80"
+    ],
+    "media_metadata": {
+      "visual_gate_approval_id": "approval-b4af4be258b546f9bb108b353b3159a4",
+      "visual_gate_artifact_hashes": [
+        "54159ca3ba7c7e0c6236182b05acf4a6ef8925b2d86b2c844452da3619cafa4d",
+        "366b93272ad6d8ff9f198eb19c9077297f40a264d38a7520f0fd7453fd0c708f",
+        "a0017572b68f32adcbb8235f9f7abcdb09d84da67b9d17b7245a9d28e6321609"
+      ],
+      "visual_gate_artifact_ids": [
+        "artifact-58b1bccb6f8b581eb87aab2bfefcae2e",
+        "artifact-935c1a42d610535cbec81664ea28a322",
+        "artifact-a44bcdd63e7b5fc79a60cc2a3cacd5c2"
+      ]
+    },
+    "owner_id": "ep001",
+    "owner_type": "episode",
+    "producer_run_id": "run-210ad8fb32d8524e880c542b218be0aa",
+    "relative_path": "episodes/ep001/02_segments/segments.v01.json",
+    "sha256": "66419e822a6e462390b084976b84b8efed9d49ec14394144c3fcf4bd6d64ebe6",
+    "status": "VALIDATED",
+    "version": 1
+  },
+  "artifact-6acd9321cd5c56048503393250a9043b": {
+    "artifact_id": "artifact-6acd9321cd5c56048503393250a9043b",
+    "artifact_type": "SEEDANCE_PROMPT_PREFLIGHT",
+    "byte_size": 6829,
+    "created_at": "2026-08-02T08:24:43+00:00",
+    "input_artifact_hashes": [
+      "71a89b90bdc6fa1f7765ff6c3a3cf6dcead60651df57a02599c697d9560c4a36",
+      "66419e822a6e462390b084976b84b8efed9d49ec14394144c3fcf4bd6d64ebe6",
+      "366b93272ad6d8ff9f198eb19c9077297f40a264d38a7520f0fd7453fd0c708f",
+      "a0017572b68f32adcbb8235f9f7abcdb09d84da67b9d17b7245a9d28e6321609"
+    ],
+    "input_artifact_ids": [
+      "artifact-f37c5c5b26175458a8e87ae9bb0f8103",
+      "artifact-610d015fc0e75f208690b058e986f574",
+      "artifact-935c1a42d610535cbec81664ea28a322",
+      "artifact-a44bcdd63e7b5fc79a60cc2a3cacd5c2"
+    ],
+    "media_metadata": {},
+    "owner_id": "B1",
+    "owner_type": "segment",
+    "producer_run_id": "run-7cc7abfc4a6157a5991a3c5944d05489",
+    "relative_path": "episodes/ep001/05_seedance_tasks/B1/Seedance提示词.v01.txt",
+    "sha256": "ee83abf61c539bf99297771237f40637874a5aeccb6b75b8acf8c518f36fb575",
+    "status": "VALIDATED",
+    "version": 1
+  },
+  "artifact-8b6bf06cd2005b06b1cf6bcfd922f54c": {
+    "artifact_id": "artifact-8b6bf06cd2005b06b1cf6bcfd922f54c",
+    "artifact_type": "SEEDANCE_PROMPT_PREFLIGHT_SOURCE",
+    "byte_size": 14781,
+    "created_at": "2026-08-02T08:24:43+00:00",
+    "input_artifact_hashes": [
+      "66419e822a6e462390b084976b84b8efed9d49ec14394144c3fcf4bd6d64ebe6",
+      "a0017572b68f32adcbb8235f9f7abcdb09d84da67b9d17b7245a9d28e6321609",
+      "366b93272ad6d8ff9f198eb19c9077297f40a264d38a7520f0fd7453fd0c708f",
+      "460a702036118617539f6dbaa1a1dc63ccf60e372f8ff617ac7462d3735f451a",
+      "3c60d88c035b5045eac668603f59f530b7b891e85be685f937144985ba94fa06",
+      "6dc0a53fd71bd5fbe83144703fe43facec9eedbacef2bfac536ca03b72c4a752",
+      "e1809513f13bff5b44952b268c155aab39a2b708457abaa9aa7d1c05f0e57558",
+      "3e896dca4f318dc5eac2e4e4cd86c023991b17df4fed562576c00c43778e92cb",
+      "330ca6d8be4b8a7a7f112bb278a24624be320ba7d10157c856f713dc2378a824",
+      "6c610fcf2baaa4ca04260290b66dc301ba8889575e8a271b4dfd5653e96dbef2"
+    ],
+    "input_artifact_ids": [
+      "artifact-610d015fc0e75f208690b058e986f574",
+      "artifact-a44bcdd63e7b5fc79a60cc2a3cacd5c2",
+      "artifact-935c1a42d610535cbec81664ea28a322"
+    ],
+    "media_metadata": {
+      "character_asset_ids": [
+        "artifact-935c1a42d610535cbec81664ea28a322",
+        "artifact-a44bcdd63e7b5fc79a60cc2a3cacd5c2"
+      ],
+      "shot_bindings": [
+        {
+          "panel_id": "preflight-beat-001",
+          "shot_number": 1
+        },
+        {
+          "panel_id": "preflight-beat-002",
+          "shot_number": 2
+        },
+        {
+          "panel_id": "preflight-beat-003",
+          "shot_number": 3
+        },
+        {
+          "panel_id": "preflight-beat-004",
+          "shot_number": 4
+        },
+        {
+          "panel_id": "preflight-beat-005",
+          "shot_number": 5
+        },
+        {
+          "panel_id": "preflight-beat-006",
+          "shot_number": 6
+        },
+        {
+          "panel_id": "preflight-beat-007",
+          "shot_number": 7
+        },
+        {
+          "panel_id": "preflight-beat-008",
+          "shot_number": 8
+        },
+        {
+          "panel_id": "preflight-beat-009",
+          "shot_number": 9
+        }
+      ]
+    },
+    "owner_id": "B2",
+    "owner_type": "segment",
+    "producer_run_id": "run-3592aa5da4405583aba40ff6b86853a1",
+    "relative_path": "episodes/ep001/05_seedance_tasks/B2/prompt_source.v01.json",
+    "sha256": "8d66bd656bdd03e46f9cd81c493fd3e2b17c4b5af3935bf4dae7d08226b6971d",
+    "status": "VALIDATED",
+    "version": 1
+  },
+  "artifact-935c1a42d610535cbec81664ea28a322": {
+    "artifact_id": "artifact-935c1a42d610535cbec81664ea28a322",
+    "artifact_type": "VISUAL_ASSET",
+    "byte_size": 1712980,
+    "created_at": "2026-08-02T06:59:34+00:00",
+    "input_artifact_hashes": [
+      "56f6d1f217fb0063ee94510428fa80418b01c9c8059c6539dcf0883ee8364478",
+      "0249edbefa0dce419ac4a3d316dbcc733f1e7071a4fee07efbbc4522f088ca09"
+    ],
+    "input_artifact_ids": [
+      "artifact-4abbe2f85cdf538d8292bc25aeb3b836",
+      "artifact-da6d9c42c44f5fdb9476fc8a7a897a80"
+    ],
+    "media_metadata": {
+      "applicable_segments": [
+        "A1",
+        "A2",
+        "B1",
+        "B2"
+      ],
+      "asset_id": "character-red-fighter",
+      "asset_type": "character",
+      "fixed_traits": [
+        "约30岁的成年虚构男性，人物身份、五官与年龄感四段保持一致",
+        "较矮壮的爆发型力量选手，宽肩、厚躯干、粗壮四肢",
+        "温暖中等肤色，方形脸，黑色极短寸发",
+        "暗绯红无袖压缩上衣",
+        "黑色格斗短裤，带低调暗红拼片",
+        "红色手绑带，赤脚",
+        "沉稳、克制、具有压迫感"
+      ],
+      "forbidden_drift": [
+        "不得改变人物身份、脸型、肤色、发型、年龄感或矮壮宽厚体型",
+        "不得更换上衣、短裤、暗红配色、红色手绑带或赤脚状态",
+        "不得变成高瘦长肢体型，不得与蓝方外貌或服装特征混淆",
+        "不得增加鞋袜、拳套、武器、品牌标记、Logo、文字或水印",
+        "不得出现血液、开放性伤口、残肢或可见严重伤害",
+        "不得增加第二个红方、额外肢体或不稳定的人体结构"
+      ],
+      "reference_name": "红方",
+      "variable_traits": [
+        "可随九节拍变化的格斗架势、重心、步幅与肢体动作",
+        "可随接触和防守变化的轻微表情、呼吸与肌肉张力",
+        "可随固定全景或动态跟拍产生的合理视角与透视变化"
+      ]
+    },
+    "owner_id": "ep001",
+    "owner_type": "episode",
+    "producer_run_id": "run-ec9a43db40fa5025a4cc27a762724081",
+    "relative_path": "episodes/ep001/03_visual_assets/characters/red_fighter/reference.v02.png",
+    "sha256": "366b93272ad6d8ff9f198eb19c9077297f40a264d38a7520f0fd7453fd0c708f",
+    "status": "VALIDATED",
+    "version": 2
+  },
+  "artifact-971faa84c69e4763b51988458de5abf8": {
+    "artifact_id": "artifact-971faa84c69e4763b51988458de5abf8",
+    "artifact_type": "EPISODE_BRIEF_DATA",
+    "byte_size": 775,
+    "created_at": "2026-08-02T06:34:18+00:00",
+    "input_artifact_hashes": [
+      "e7c669b38e0483f13161f38930dfe17f0d324a57b7561bf354c892248c419d47",
+      "e588df50f0d3521f0d90f5d9b174a2fb486f815df231936a180e713c5dded678"
+    ],
+    "input_artifact_ids": [
+      "artifact-af2b5b7da7cf481abe18155a9ca2c6f3",
+      "artifact-4c0b8a3764e641ef862027db253f7ed4"
+    ],
+    "media_metadata": {},
+    "owner_id": "ep001",
+    "owner_type": "episode",
+    "producer_run_id": null,
+    "relative_path": "episodes/ep001/00_brief/episode_brief.v01.json",
+    "sha256": "47a7172f921d0b0937df332c1038dfc1ce33ab3183a1e70faf89552dc15371d6",
+    "status": "VALIDATED",
+    "version": 1
+  },
+  "artifact-a44bcdd63e7b5fc79a60cc2a3cacd5c2": {
+    "artifact_id": "artifact-a44bcdd63e7b5fc79a60cc2a3cacd5c2",
+    "artifact_type": "VISUAL_ASSET",
+    "byte_size": 2116017,
+    "created_at": "2026-08-02T06:59:34+00:00",
+    "input_artifact_hashes": [
+      "56f6d1f217fb0063ee94510428fa80418b01c9c8059c6539dcf0883ee8364478",
+      "0249edbefa0dce419ac4a3d316dbcc733f1e7071a4fee07efbbc4522f088ca09"
+    ],
+    "input_artifact_ids": [
+      "artifact-4abbe2f85cdf538d8292bc25aeb3b836",
+      "artifact-da6d9c42c44f5fdb9476fc8a7a897a80"
+    ],
+    "media_metadata": {
+      "applicable_segments": [
+        "A1",
+        "A2",
+        "B1",
+        "B2"
+      ],
+      "asset_id": "character-blue-fighter",
+      "asset_type": "character",
+      "fixed_traits": [
+        "约28岁的成年虚构男性，人物身份、五官与年龄感四段保持一致",
+        "明显更高、更精瘦的灵活反击型选手，长臂长腿",
+        "深棕肤色，高颧骨，短而紧密的黑色卷发",
+        "深海军蓝短袖压缩上衣",
+        "石板灰格斗短裤，带低调暗蓝拼片",
+        "蓝色手绑带，赤脚",
+        "冷静、警觉、敏捷"
+      ],
+      "forbidden_drift": [
+        "不得改变人物身份、脸型、肤色、发型、年龄感或高瘦长肢体型",
+        "不得更换上衣、短裤、深蓝配色、蓝色手绑带或赤脚状态",
+        "不得变成矮壮厚躯干体型，不得与红方外貌或服装特征混淆",
+        "不得增加鞋袜、拳套、武器、品牌标记、Logo、文字或水印",
+        "不得出现血液、开放性伤口、残肢或可见严重伤害",
+        "不得增加第二个蓝方、额外肢体或不稳定的人体结构"
+      ],
+      "reference_name": "蓝方",
+      "variable_traits": [
+        "可随九节拍变化的格斗架势、重心、步幅与肢体动作",
+        "可随后仰、拨挡、下潜和反击变化的轻微表情、呼吸与肌肉张力",
+        "可随固定全景或动态跟拍产生的合理视角与透视变化"
+      ]
+    },
+    "owner_id": "ep001",
+    "owner_type": "episode",
+    "producer_run_id": "run-ec9a43db40fa5025a4cc27a762724081",
+    "relative_path": "episodes/ep001/03_visual_assets/characters/blue_fighter/reference.v01.png",
+    "sha256": "a0017572b68f32adcbb8235f9f7abcdb09d84da67b9d17b7245a9d28e6321609",
+    "status": "VALIDATED",
+    "version": 1
+  },
+  "artifact-af2b5b7da7cf481abe18155a9ca2c6f3": {
+    "artifact_id": "artifact-af2b5b7da7cf481abe18155a9ca2c6f3",
+    "artifact_type": "DISCUSSION",
+    "byte_size": 676,
+    "created_at": "2026-08-02T06:34:17+00:00",
+    "input_artifact_hashes": [],
+    "input_artifact_ids": [],
+    "media_metadata": {},
+    "owner_id": "ep001",
+    "owner_type": "episode",
+    "producer_run_id": null,
+    "relative_path": "discussions/episode/ep001/discussion.v01.md",
+    "sha256": "e7c669b38e0483f13161f38930dfe17f0d324a57b7561bf354c892248c419d47",
+    "status": "VALIDATED",
+    "version": 1
+  },
+  "artifact-cab9f2c8a24d505d9cfa2af75c994f82": {
+    "artifact_id": "artifact-cab9f2c8a24d505d9cfa2af75c994f82",
+    "artifact_type": "SEEDANCE_PROMPT_PREFLIGHT",
+    "byte_size": 8126,
+    "created_at": "2026-08-02T08:19:22+00:00",
+    "input_artifact_hashes": [
+      "6b286fd8063ffaa5396dac6b13c82c1908ddecea717e9e335d4fe1b11fe4db2d",
+      "66419e822a6e462390b084976b84b8efed9d49ec14394144c3fcf4bd6d64ebe6",
+      "366b93272ad6d8ff9f198eb19c9077297f40a264d38a7520f0fd7453fd0c708f",
+      "a0017572b68f32adcbb8235f9f7abcdb09d84da67b9d17b7245a9d28e6321609"
+    ],
+    "input_artifact_ids": [
+      "artifact-096924543dee5988ac88bb6a3dfc217d",
+      "artifact-610d015fc0e75f208690b058e986f574",
+      "artifact-935c1a42d610535cbec81664ea28a322",
+      "artifact-a44bcdd63e7b5fc79a60cc2a3cacd5c2"
+    ],
+    "media_metadata": {},
+    "owner_id": "A2",
+    "owner_type": "segment",
+    "producer_run_id": "run-a80c36cb9b08551b95e196cd6284b8e7",
+    "relative_path": "episodes/ep001/05_seedance_tasks/A2/Seedance提示词.v01.txt",
+    "sha256": "8ce9d21c563333687ae9a7ab3f8d4d9c4122f24e532acf0081f55accf4fc1295",
+    "status": "VALIDATED",
+    "version": 1
+  },
+  "artifact-d2ae2d9a498e51b6974daafd35861895": {
+    "artifact_id": "artifact-d2ae2d9a498e51b6974daafd35861895",
+    "artifact_type": "SEEDANCE_PROMPT_PREFLIGHT",
+    "byte_size": 9818,
+    "created_at": "2026-08-02T08:24:43+00:00",
+    "input_artifact_hashes": [
+      "8d66bd656bdd03e46f9cd81c493fd3e2b17c4b5af3935bf4dae7d08226b6971d",
+      "66419e822a6e462390b084976b84b8efed9d49ec14394144c3fcf4bd6d64ebe6",
+      "366b93272ad6d8ff9f198eb19c9077297f40a264d38a7520f0fd7453fd0c708f",
+      "a0017572b68f32adcbb8235f9f7abcdb09d84da67b9d17b7245a9d28e6321609"
+    ],
+    "input_artifact_ids": [
+      "artifact-8b6bf06cd2005b06b1cf6bcfd922f54c",
+      "artifact-610d015fc0e75f208690b058e986f574",
+      "artifact-935c1a42d610535cbec81664ea28a322",
+      "artifact-a44bcdd63e7b5fc79a60cc2a3cacd5c2"
+    ],
+    "media_metadata": {},
+    "owner_id": "B2",
+    "owner_type": "segment",
+    "producer_run_id": "run-3592aa5da4405583aba40ff6b86853a1",
+    "relative_path": "episodes/ep001/05_seedance_tasks/B2/Seedance提示词.v01.txt",
+    "sha256": "b31c6b68a50bb82fef451652f5257e46675e023a248b274bca6042c905157151",
+    "status": "VALIDATED",
+    "version": 1
+  },
+  "artifact-da6d9c42c44f5fdb9476fc8a7a897a80": {
+    "artifact_id": "artifact-da6d9c42c44f5fdb9476fc8a7a897a80",
+    "artifact_type": "SCRIPT",
+    "byte_size": 5009,
+    "created_at": "2026-08-02T06:42:38+00:00",
+    "input_artifact_hashes": [
+      "896eef0f0a869b0af9031b2468adfaa1ed7c4445a43c04e524f6d0e9ea6a8277",
+      "96e6beee5d54d8311531038fd6a23073dd5663e01041ef81834507dcfcc63069"
+    ],
+    "input_artifact_ids": [
+      "artifact-1c1def8624145c94bc6ad7195fdcd76d",
+      "artifact-ec9eb3dbda285521b8c43dea60888be5"
+    ],
+    "media_metadata": {},
+    "owner_id": "ep001",
+    "owner_type": "episode",
+    "producer_run_id": "run-a56589fffe5e5b4e8ed34e84a1f9fa7f",
+    "relative_path": "episodes/ep001/01_script/verified_script.v02.md",
+    "sha256": "0249edbefa0dce419ac4a3d316dbcc733f1e7071a4fee07efbbc4522f088ca09",
+    "status": "VALIDATED",
+    "version": 2
+  },
+  "artifact-df5d48d182d25f7fb5fdc360f418c9c5": {
+    "artifact_id": "artifact-df5d48d182d25f7fb5fdc360f418c9c5",
+    "artifact_type": "SEEDANCE_PROMPT_PREFLIGHT_SOURCE",
+    "byte_size": 12872,
+    "created_at": "2026-08-02T08:19:22+00:00",
+    "input_artifact_hashes": [
+      "66419e822a6e462390b084976b84b8efed9d49ec14394144c3fcf4bd6d64ebe6",
+      "a0017572b68f32adcbb8235f9f7abcdb09d84da67b9d17b7245a9d28e6321609",
+      "366b93272ad6d8ff9f198eb19c9077297f40a264d38a7520f0fd7453fd0c708f",
+      "460a702036118617539f6dbaa1a1dc63ccf60e372f8ff617ac7462d3735f451a",
+      "3c60d88c035b5045eac668603f59f530b7b891e85be685f937144985ba94fa06",
+      "6dc0a53fd71bd5fbe83144703fe43facec9eedbacef2bfac536ca03b72c4a752",
+      "e1809513f13bff5b44952b268c155aab39a2b708457abaa9aa7d1c05f0e57558",
+      "3e896dca4f318dc5eac2e4e4cd86c023991b17df4fed562576c00c43778e92cb",
+      "330ca6d8be4b8a7a7f112bb278a24624be320ba7d10157c856f713dc2378a824",
+      "6c610fcf2baaa4ca04260290b66dc301ba8889575e8a271b4dfd5653e96dbef2"
+    ],
+    "input_artifact_ids": [
+      "artifact-610d015fc0e75f208690b058e986f574",
+      "artifact-a44bcdd63e7b5fc79a60cc2a3cacd5c2",
+      "artifact-935c1a42d610535cbec81664ea28a322"
+    ],
+    "media_metadata": {
+      "character_asset_ids": [
+        "artifact-935c1a42d610535cbec81664ea28a322",
+        "artifact-a44bcdd63e7b5fc79a60cc2a3cacd5c2"
+      ],
+      "shot_bindings": [
+        {
+          "panel_id": "preflight-beat-001",
+          "shot_number": 1
+        },
+        {
+          "panel_id": "preflight-beat-002",
+          "shot_number": 2
+        },
+        {
+          "panel_id": "preflight-beat-003",
+          "shot_number": 3
+        },
+        {
+          "panel_id": "preflight-beat-004",
+          "shot_number": 4
+        },
+        {
+          "panel_id": "preflight-beat-005",
+          "shot_number": 5
+        },
+        {
+          "panel_id": "preflight-beat-006",
+          "shot_number": 6
+        },
+        {
+          "panel_id": "preflight-beat-007",
+          "shot_number": 7
+        },
+        {
+          "panel_id": "preflight-beat-008",
+          "shot_number": 8
+        },
+        {
+          "panel_id": "preflight-beat-009",
+          "shot_number": 9
+        }
+      ]
+    },
+    "owner_id": "A1",
+    "owner_type": "segment",
+    "producer_run_id": "run-0f0cbb8e878059799322c29440b042ee",
+    "relative_path": "episodes/ep001/05_seedance_tasks/A1/prompt_source.v01.json",
+    "sha256": "fb741fa40b37e7b16bac8a1b4faa2b4c6f114391c52416f81a5a2ad3e5652f94",
+    "status": "VALIDATED",
+    "version": 1
+  },
+  "artifact-e877be521d925215a7860acf4cafcc58": {
+    "artifact_id": "artifact-e877be521d925215a7860acf4cafcc58",
+    "artifact_type": "SCRIPT_REVIEW",
+    "byte_size": 4577,
+    "created_at": "2026-08-02T06:42:38+00:00",
+    "input_artifact_hashes": [
+      "896eef0f0a869b0af9031b2468adfaa1ed7c4445a43c04e524f6d0e9ea6a8277",
+      "96e6beee5d54d8311531038fd6a23073dd5663e01041ef81834507dcfcc63069"
+    ],
+    "input_artifact_ids": [
+      "artifact-1c1def8624145c94bc6ad7195fdcd76d",
+      "artifact-ec9eb3dbda285521b8c43dea60888be5"
+    ],
+    "media_metadata": {},
+    "owner_id": "ep001",
+    "owner_type": "episode",
+    "producer_run_id": "run-a56589fffe5e5b4e8ed34e84a1f9fa7f",
+    "relative_path": "episodes/ep001/01_script/script_review.v01.md",
+    "sha256": "2095aef9b509be1bccd7b46eeeb99906ec75b782b9654a4cbeb984c5883fd0d4",
+    "status": "VALIDATED",
+    "version": 1
+  },
+  "artifact-ec9eb3dbda285521b8c43dea60888be5": {
+    "artifact_id": "artifact-ec9eb3dbda285521b8c43dea60888be5",
+    "artifact_type": "SCRIPT_DATA",
+    "byte_size": 7178,
+    "created_at": "2026-08-02T06:37:31+00:00",
+    "input_artifact_hashes": [
+      "47a7172f921d0b0937df332c1038dfc1ce33ab3183a1e70faf89552dc15371d6",
+      "297d6e272794ab5dc74055f749815159880a97021aa43959561dbb5632289784"
+    ],
+    "input_artifact_ids": [
+      "artifact-971faa84c69e4763b51988458de5abf8",
+      "artifact-10ca60ea0ba14c0597d833fca8906533"
+    ],
+    "media_metadata": {},
+    "owner_id": "ep001",
+    "owner_type": "episode",
+    "producer_run_id": "run-1ceaec25869f5d5ea8dd026ea3dfe98f",
+    "relative_path": "episodes/ep001/01_script/script.v01.json",
+    "sha256": "96e6beee5d54d8311531038fd6a23073dd5663e01041ef81834507dcfcc63069",
+    "status": "SUPERSEDED",
+    "version": 1
+  },
+  "artifact-f37c5c5b26175458a8e87ae9bb0f8103": {
+    "artifact_id": "artifact-f37c5c5b26175458a8e87ae9bb0f8103",
+    "artifact_type": "SEEDANCE_PROMPT_PREFLIGHT_SOURCE",
+    "byte_size": 11764,
+    "created_at": "2026-08-02T08:24:43+00:00",
+    "input_artifact_hashes": [
+      "66419e822a6e462390b084976b84b8efed9d49ec14394144c3fcf4bd6d64ebe6",
+      "a0017572b68f32adcbb8235f9f7abcdb09d84da67b9d17b7245a9d28e6321609",
+      "366b93272ad6d8ff9f198eb19c9077297f40a264d38a7520f0fd7453fd0c708f",
+      "460a702036118617539f6dbaa1a1dc63ccf60e372f8ff617ac7462d3735f451a",
+      "3c60d88c035b5045eac668603f59f530b7b891e85be685f937144985ba94fa06",
+      "6dc0a53fd71bd5fbe83144703fe43facec9eedbacef2bfac536ca03b72c4a752",
+      "e1809513f13bff5b44952b268c155aab39a2b708457abaa9aa7d1c05f0e57558",
+      "3e896dca4f318dc5eac2e4e4cd86c023991b17df4fed562576c00c43778e92cb",
+      "330ca6d8be4b8a7a7f112bb278a24624be320ba7d10157c856f713dc2378a824",
+      "6c610fcf2baaa4ca04260290b66dc301ba8889575e8a271b4dfd5653e96dbef2"
+    ],
+    "input_artifact_ids": [
+      "artifact-610d015fc0e75f208690b058e986f574",
+      "artifact-a44bcdd63e7b5fc79a60cc2a3cacd5c2",
+      "artifact-935c1a42d610535cbec81664ea28a322"
+    ],
+    "media_metadata": {
+      "character_asset_ids": [
+        "artifact-935c1a42d610535cbec81664ea28a322",
+        "artifact-a44bcdd63e7b5fc79a60cc2a3cacd5c2"
+      ],
+      "shot_bindings": [
+        {
+          "panel_id": "preflight-beat-001",
+          "shot_number": 1
+        },
+        {
+          "panel_id": "preflight-beat-002",
+          "shot_number": 2
+        },
+        {
+          "panel_id": "preflight-beat-003",
+          "shot_number": 3
+        },
+        {
+          "panel_id": "preflight-beat-004",
+          "shot_number": 4
+        },
+        {
+          "panel_id": "preflight-beat-005",
+          "shot_number": 5
+        },
+        {
+          "panel_id": "preflight-beat-006",
+          "shot_number": 6
+        },
+        {
+          "panel_id": "preflight-beat-007",
+          "shot_number": 7
+        },
+        {
+          "panel_id": "preflight-beat-008",
+          "shot_number": 8
+        },
+        {
+          "panel_id": "preflight-beat-009",
+          "shot_number": 9
+        }
+      ]
+    },
+    "owner_id": "B1",
+    "owner_type": "segment",
+    "producer_run_id": "run-7cc7abfc4a6157a5991a3c5944d05489",
+    "relative_path": "episodes/ep001/05_seedance_tasks/B1/prompt_source.v01.json",
+    "sha256": "71a89b90bdc6fa1f7765ff6c3a3cf6dcead60651df57a02599c697d9560c4a36",
+    "status": "VALIDATED",
+    "version": 1
+  },
+  "artifact-fdedd5661cef51e88d88c1327e07f254": {
+    "artifact_id": "artifact-fdedd5661cef51e88d88c1327e07f254",
+    "artifact_type": "SEGMENT_REVIEW",
+    "byte_size": 484,
+    "created_at": "2026-08-02T07:09:55+00:00",
+    "input_artifact_hashes": [
+      "0249edbefa0dce419ac4a3d316dbcc733f1e7071a4fee07efbbc4522f088ca09",
+      "a0017572b68f32adcbb8235f9f7abcdb09d84da67b9d17b7245a9d28e6321609",
+      "366b93272ad6d8ff9f198eb19c9077297f40a264d38a7520f0fd7453fd0c708f",
+      "54159ca3ba7c7e0c6236182b05acf4a6ef8925b2d86b2c844452da3619cafa4d",
+      "f293d4462de2d4aa69cacafafc3da8d040e3b2cc37a8c485a739c6b9b0c9350b",
+      "086bf1b5a9db403e0f5960d60c57eb9b10a78e8f4c0cfcebb2000f5e555223ed",
+      "8d3f99dd815f57e06917ae7404e6f25587269ba354e240bd114dbe8cae730e2c",
+      "6dc0a53fd71bd5fbe83144703fe43facec9eedbacef2bfac536ca03b72c4a752",
+      "c8433d234a97c754ccec6fe101cfb0fdeb1d8ee45ed748be3ed6424ebff4a67b",
+      "33bd05bb18725ff9105394529170937b8a6682895adeea72362be6147224f7e0",
+      "241d06d8f46978e71c6ed8c9b5e5f7a9ea0956535438271b73cb7490bb04d503",
+      "6c610fcf2baaa4ca04260290b66dc301ba8889575e8a271b4dfd5653e96dbef2"
+    ],
+    "input_artifact_ids": [
+      "artifact-da6d9c42c44f5fdb9476fc8a7a897a80",
+      "artifact-a44bcdd63e7b5fc79a60cc2a3cacd5c2",
+      "artifact-935c1a42d610535cbec81664ea28a322",
+      "artifact-58b1bccb6f8b581eb87aab2bfefcae2e"
+    ],
+    "media_metadata": {},
+    "owner_id": "ep001",
+    "owner_type": "episode",
+    "producer_run_id": "run-210ad8fb32d8524e880c542b218be0aa",
+    "relative_path": "episodes/ep001/02_segments/segment_review.v01.json",
+    "sha256": "315730964279181981fd67625881c8e9b5f5e425c9fa458cfe1a83d07e6abb87",
+    "status": "VALIDATED",
+    "version": 1
+  }
+}

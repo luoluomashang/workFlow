@@ -1,0 +1,331 @@
+diff --git "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-5-fix-1-head/ai_manga_workflow/kernel/store.py" "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-5-fix-2-head/ai_manga_workflow/kernel/store.py"
+index 0e33d97..2bf92b0 100644
+--- "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-5-fix-1-head/ai_manga_workflow/kernel/store.py"
++++ "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-5-fix-2-head/ai_manga_workflow/kernel/store.py"
+@@ -1354,27 +1354,53 @@ class ProjectStore:
+                     existing_bytes = self.event_path.read_bytes()
+                     handle.write(existing_bytes)
+                     if existing_bytes and not existing_bytes.endswith(b"\n"):
+                         handle.write(b"\n")
+                 for line in new_event_lines:
+                     handle.write(line)
+                 handle.flush()
+                 os.fsync(handle.fileno())
+ 
+             try:
+-                for prepared, source, destination in prepared_paths:
++                for (
++                    (prepared, source, destination),
++                    expected_spec,
++                ) in zip(
++                    prepared_paths,
++                    expected_file_specs,
++                    strict=True,
++                ):
+                     destination.parent.mkdir(parents=True, exist_ok=True)
++                    destination_exists = destination.exists()
++                    if destination_exists and (
++                        not destination.is_file()
++                        or file_sha256(destination)
++                        != expected_spec["sha256"]
++                    ):
++                        raise CommandFailure(
++                            "CONFLICT",
++                            "destination already exists with different content",
++                            {
++                                "path": prepared.relative_destination
++                            },
++                        )
+                     if source.exists():
+-                        if destination.is_file():
++                        if destination_exists:
+                             source.unlink()
+                         else:
+                             os.replace(source, destination)
++                    elif not destination_exists:
++                        raise CommandFailure(
++                            "ARTIFACT_MISSING",
++                            "prepared source and recovery destination are missing",
++                            {"path": str(source)},
++                        )
+                 os.replace(event_temporary, self.event_path)
+                 event_temporary = None
+                 all_events = [*current_events, *new_event_dicts]
+                 self._write_projections(reduce_events(all_events))
+                 if intent_path.exists():
+                     intent_path.unlink()
+                 return [
+                     self._as_event(event)
+                     for event in all_events
+                     if event.get("command_id") == command_id
+diff --git "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-5-fix-1-head/ai_manga_workflow/services/stages.py" "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-5-fix-2-head/ai_manga_workflow/services/stages.py"
+index 024701e..0738861 100644
+--- "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-5-fix-1-head/ai_manga_workflow/services/stages.py"
++++ "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-5-fix-2-head/ai_manga_workflow/services/stages.py"
+@@ -367,20 +367,26 @@ def _single_exact_artifact(
+     return matches[0]
+ 
+ 
+ def _ordered_segment_characters(
+     snapshot: dict[str, Any],
+     segment_id: str,
+     artifacts: list[dict[str, Any]],
+ ) -> list[dict[str, Any]]:
+     segment = snapshot["segments"].get(segment_id, {})
+     episode_id = segment.get("episode_id")
++    project = snapshot.get("project")
++    project_id = (
++        project.get("project_id")
++        if isinstance(project, dict)
++        else None
++    )
+     logical_ids = segment.get("character_asset_ids")
+     if (
+         not isinstance(logical_ids, list)
+         or len(logical_ids) != len(set(logical_ids))
+     ):
+         raise CommandFailure(
+             "TASK_PACKET_STALE",
+             "segment character asset bindings must be ordered and unique",
+         )
+     candidates: dict[str, dict[str, Any]] = {}
+@@ -389,20 +395,24 @@ def _ordered_segment_characters(
+         logical_id = metadata.get("asset_id")
+         if (
+             artifact.get("artifact_type") != "VISUAL_ASSET"
+             or artifact.get("status")
+             in {"STALE", "SUPERSEDED", "REJECTED"}
+             or artifact.get("owner_type") not in {"episode", "project"}
+             or (
+                 artifact.get("owner_type") == "episode"
+                 and artifact.get("owner_id") != episode_id
+             )
++            or (
++                artifact.get("owner_type") == "project"
++                and artifact.get("owner_id") != project_id
++            )
+             or metadata.get("asset_type") != "character"
+             or logical_id not in logical_ids
+         ):
+             continue
+         if logical_id in candidates:
+             raise CommandFailure(
+                 "TASK_PACKET_STALE",
+                 "segment character asset binding is ambiguous",
+             )
+         candidates[logical_id] = artifact
+diff --git "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-5-fix-1-head/tests/test_kernel.py" "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-5-fix-2-head/tests/test_kernel.py"
+index c446b39..556cec3 100644
+--- "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-5-fix-1-head/tests/test_kernel.py"
++++ "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-5-fix-2-head/tests/test_kernel.py"
+@@ -325,20 +325,97 @@ def test_commit_rechecks_prepared_destination_under_lock(tmp_path, monkeypatch):
+             actor="test",
+             drafts=(EventDraft("NOOP", "project", "p", {}),),
+             files=(PreparedFile(source, "reports/asset.v01.bin"),),
+         )
+ 
+     assert failure.value.error_code == "CONFLICT"
+     assert destination.read_bytes() == b"intruder"
+     assert source.exists()
+ 
+ 
++def test_identical_destination_drain_rechecks_hash_after_intent_fsync(
++    tmp_path,
++    monkeypatch,
++):
++    project = init_project(tmp_path)
++    store = ProjectStore(project)
++    destination_relative = "reports/asset.v01.bin"
++    destination = project / destination_relative
++    initial_source = project / "staging" / "initial-asset.bin"
++    initial_source.write_bytes(b"registered")
++    artifact = record_to_dict(
++        ArtifactRecord(
++            "registered-identical-destination",
++            "TEST_ASSET",
++            "project",
++            "p",
++            1,
++            destination_relative,
++            file_sha256(initial_source),
++            initial_source.stat().st_size,
++            {},
++            None,
++            (),
++            "VALIDATED",
++            "2026-01-01T00:00:00+00:00",
++            (),
++        )
++    )
++    store.commit(
++        command_id="register-identical-destination",
++        actor="test",
++        drafts=(
++            EventDraft(
++                "ARTIFACT_REGISTERED",
++                "artifact",
++                artifact["artifact_id"],
++                {"artifact": artifact},
++            ),
++        ),
++        files=(PreparedFile(initial_source, destination_relative),),
++    )
++    duplicate_source = project / "staging" / "duplicate-asset.bin"
++    duplicate_source.write_bytes(b"registered")
++    before_events = store.event_path.read_bytes()
++    command_id = "drain-identical-destination"
++    intent_path = store._intent_path(command_id)
++    write_json_atomic = store._write_json_atomic
++
++    def replace_destination_after_intent_fsync(path, payload):
++        write_json_atomic(path, payload)
++        if path.resolve() == intent_path.resolve():
++            destination.write_bytes(b"changed-after-preflight")
++
++    monkeypatch.setattr(
++        store,
++        "_write_json_atomic",
++        replace_destination_after_intent_fsync,
++    )
++
++    with pytest.raises(CommandFailure) as failure:
++        store.commit(
++            command_id=command_id,
++            actor="test",
++            drafts=(EventDraft("NOOP", "project", "p", {}),),
++            files=(
++                PreparedFile(duplicate_source, destination_relative),
++            ),
++        )
++
++    assert failure.value.error_code == "CONFLICT"
++    assert store.event_path.read_bytes() == before_events
++    assert command_id not in store.snapshot()["commands"]
++    assert duplicate_source.read_bytes() == b"registered"
++    assert intent_path.is_file()
++    assert destination.read_bytes() == b"changed-after-preflight"
++
++
+ def test_commit_serializes_all_drafts_before_moving_or_appending(tmp_path):
+     project = init_project(tmp_path)
+     store = ProjectStore(project)
+     source = project / "staging" / "asset.bin"
+     source.write_bytes(b"prepared")
+     before = store.event_path.read_bytes()
+ 
+     with pytest.raises(TypeError):
+         store.commit(
+             command_id="bad-multi",
+diff --git "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-5-fix-1-head/tests/test_storyboard_revisions.py" "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-5-fix-2-head/tests/test_storyboard_revisions.py"
+index fa54e2c..7ce0c6e 100644
+--- "a/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-5-fix-1-head/tests/test_storyboard_revisions.py"
++++ "b/E:\\codex\\workFlow\\.superpowers\\sdd\\2026-07-29-seedance-package-workflow-optimization\\review-snapshots\\task-5-fix-2-head/tests/test_storyboard_revisions.py"
+@@ -9,21 +9,25 @@ from ai_manga_workflow.kernel.errors import CommandFailure
+ from ai_manga_workflow.kernel.hashing import file_sha256, json_sha256
+ from ai_manga_workflow.kernel.models import (
+     ArtifactRecord,
+     EventDraft,
+     PreparedFile,
+     record_to_dict,
+ )
+ from ai_manga_workflow.kernel.projections import reduce_events
+ from ai_manga_workflow.kernel.store import ProjectStore
+ from ai_manga_workflow.services.seedance_prompts import compile_seedance_prompt
+-from ai_manga_workflow.services.stages import complete_stage, prepare_stage
++from ai_manga_workflow.services.stages import (
++    _ordered_segment_characters,
++    complete_stage,
++    prepare_stage,
++)
+ from ai_manga_workflow.services.storyboard_revisions import (
+     build_storyboard_grid,
+     prepare_storyboard_redraw,
+     reserve_storyboard_redraw,
+ )
+ from tests.helpers import (
+     WorkflowFixture,
+     approved_segment_project,
+     approved_visual_project,
+     prechecked_storyboard_project,
+@@ -46,20 +50,81 @@ def test_grid_is_row_major_without_labels(tmp_path):
+     build_storyboard_grid(panels, output)
+ 
+     with Image.open(output) as grid:
+         assert grid.size == (16, 16)
+         assert grid.getpixel((4, 4)) == (255, 0, 0)
+         assert grid.getpixel((12, 4)) == (0, 128, 0)
+         assert grid.getpixel((4, 12)) == (0, 0, 255)
+         assert grid.getpixel((12, 12)) == (255, 255, 0)
+ 
+ 
++def test_character_resolver_rejects_foreign_project_owner() -> None:
++    snapshot = {
++        "project": {"project_id": "current-project"},
++        "segments": {
++            "seg-001": {
++                "episode_id": "ep001",
++                "character_asset_ids": ["hero"],
++            }
++        },
++    }
++    foreign_character = {
++        "artifact_id": "foreign-project-hero",
++        "artifact_type": "VISUAL_ASSET",
++        "owner_type": "project",
++        "owner_id": "foreign-project",
++        "status": "VALIDATED",
++        "media_metadata": {
++            "asset_id": "hero",
++            "asset_type": "character",
++        },
++    }
++
++    with pytest.raises(CommandFailure) as failure:
++        _ordered_segment_characters(
++            snapshot,
++            "seg-001",
++            [foreign_character],
++        )
++
++    assert failure.value.error_code == "TASK_PACKET_STALE"
++
++
++def test_character_resolver_accepts_current_project_owner() -> None:
++    snapshot = {
++        "project": {"project_id": "current-project"},
++        "segments": {
++            "seg-001": {
++                "episode_id": "ep001",
++                "character_asset_ids": ["hero"],
++            }
++        },
++    }
++    current_character = {
++        "artifact_id": "current-project-hero",
++        "artifact_type": "VISUAL_ASSET",
++        "owner_type": "project",
++        "owner_id": "current-project",
++        "status": "VALIDATED",
++        "media_metadata": {
++            "asset_id": "hero",
++            "asset_type": "character",
++        },
++    }
++
++    assert _ordered_segment_characters(
++        snapshot,
++        "seg-001",
++        [current_character],
++    ) == [current_character]
++
++
+ @pytest.mark.parametrize("panel_id", ("panel-001", "panel-002"))
+ def test_panel_redraw_auto_budget_requires_fresh_authorization(
+     approved_segment_project: WorkflowFixture,
+     panel_id: str,
+ ) -> None:
+     store = ProjectStore(approved_segment_project.root)
+     for index in (1, 2):
+         result = reserve_storyboard_redraw(
+             store, "seg-001", "panel", panel_id, "fix pose", False,
+             f"panel-auto-{panel_id}-{index}", "test",

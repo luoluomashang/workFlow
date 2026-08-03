@@ -1,0 +1,73 @@
+{
+  "allowed_input_paths": [
+    "episodes/ep001/03_visual_assets/assets/chuanchuan-location.v01.png",
+    "episodes/ep001/03_visual_assets/assets/nuonu-character.v04.png",
+    "episodes/ep001/03_visual_assets/assets/phibee-character.v06.png",
+    "episodes/ep001/03_visual_assets/assets/phibee-hat.v07.png",
+    "episodes/ep001/04_storyboards/ep001-s04/panels/panel_001.v01.png",
+    "episodes/ep001/04_storyboards/ep001-s04/panels/panel_002.v04.png",
+    "episodes/ep001/04_storyboards/ep001-s04/panels/panel_003.v03.png",
+    "episodes/ep001/04_storyboards/ep001-s04/storyboard.v02.json",
+    "episodes/ep001/04_storyboards/ep001-s04/storyboard_grid.v02.png"
+  ],
+  "allowed_output_root": "staging/agent-runs/run-bd5f9a49676350b2939fd77d04f6f9ac",
+  "locked_input_artifact_ids": {
+    "episodes/ep001/03_visual_assets/assets/chuanchuan-location.v01.png": "artifact-61f8c872107b5d95ad1f425c5511b571",
+    "episodes/ep001/03_visual_assets/assets/nuonu-character.v04.png": "artifact-057c846d102056ecadab10190928c653",
+    "episodes/ep001/03_visual_assets/assets/phibee-character.v06.png": "artifact-54e14fc5d058570490415008be0f4d7b",
+    "episodes/ep001/03_visual_assets/assets/phibee-hat.v07.png": "artifact-6b37290329505ac7a7b24635d2a1a7d9",
+    "episodes/ep001/04_storyboards/ep001-s04/panels/panel_001.v01.png": "artifact-777e6189ee1552529b8eedbf598061ad",
+    "episodes/ep001/04_storyboards/ep001-s04/panels/panel_002.v04.png": "artifact-a134b8963d6358749320f1e70cf53492",
+    "episodes/ep001/04_storyboards/ep001-s04/panels/panel_003.v03.png": "artifact-e5c479e6686d5f8abab70f699891cc8d",
+    "episodes/ep001/04_storyboards/ep001-s04/storyboard.v02.json": "artifact-dd70f2422a355619a061f788d94057a2",
+    "episodes/ep001/04_storyboards/ep001-s04/storyboard_grid.v02.png": "artifact-e43b5dfac1de5a138dbb2167f71ee63b"
+  },
+  "locked_input_hashes": {
+    "episodes/ep001/03_visual_assets/assets/chuanchuan-location.v01.png": "503c856a6659be334bffadd8c6f81005afda20b84ee955fb9a98dc3cfccdd519",
+    "episodes/ep001/03_visual_assets/assets/nuonu-character.v04.png": "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+    "episodes/ep001/03_visual_assets/assets/phibee-character.v06.png": "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+    "episodes/ep001/03_visual_assets/assets/phibee-hat.v07.png": "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b",
+    "episodes/ep001/04_storyboards/ep001-s04/panels/panel_001.v01.png": "a7251f9f84b47016816e219f6aed79793f35eb4770490cf8f7ea1f3eef0ce12a",
+    "episodes/ep001/04_storyboards/ep001-s04/panels/panel_002.v04.png": "6acc7d0db0ac6f27e98038576a3549b1916ce58391322d3912b234375b7547c6",
+    "episodes/ep001/04_storyboards/ep001-s04/panels/panel_003.v03.png": "d98195e1c27c8ba4d5e2ac10ad7f0cc137d3a61e5cdd2bb2df34ae9c0d274cbc",
+    "episodes/ep001/04_storyboards/ep001-s04/storyboard.v02.json": "dd0b1eea1b52097852f3ca779c786a4d30f73f6630cb23b3c13c7ab6bbc8971c",
+    "episodes/ep001/04_storyboards/ep001-s04/storyboard_grid.v02.png": "622b724ac7b51fc7ff2de54461b0deaa590a8ec7c7bd0c3cd9ab8fe30c60b459"
+  },
+  "redraw": {
+    "automatic": true,
+    "mode": "panel",
+    "panel_id": "ep001-s04-p02",
+    "prompt_only": {
+      "can_fix_current_visual_defect": false,
+      "explanation": "Prompt-only changes cannot alter the existing storyboard pixels described by visual_defect."
+    },
+    "reason": "复审确认糯糯介入时序已修复,但菲比啾比双手未接触竹签;仅修正为菲比啾比明确双手握住并拖动竹签,糯糯继续在后方观察且不介入。",
+    "reservation": {
+      "attempt_number": 2,
+      "command_id": "chengdu-v2-storyboard-redraw-s04-p02-prepare-002-reserve",
+      "resulting_counters": {
+        "full_auto_redraws_used": 0,
+        "panel_auto_redraws_used": {
+          "ep001-s04-p02": 2
+        }
+      }
+    },
+    "unchanged_panel_ids": [
+      "ep001-s04-p01",
+      "ep001-s04-p03"
+    ],
+    "user_authorized": false,
+    "visual_defect": "复审确认糯糯介入时序已修复,但菲比啾比双手未接触竹签;仅修正为菲比啾比明确双手握住并拖动竹签,糯糯继续在后方观察且不介入。"
+  },
+  "required_outputs": [
+    "panel_update.json",
+    "panels/panel_002.png"
+  ],
+  "role": "storyboard_designer",
+  "run_id": "run-bd5f9a49676350b2939fd77d04f6f9ac",
+  "scope": {
+    "id": "ep001-s04",
+    "type": "segment"
+  },
+  "stage": "storyboard_redraw"
+}

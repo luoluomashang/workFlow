@@ -1,0 +1,85 @@
+{
+  "panels": [
+    {
+      "action": "糯糯双手将帽子按原朝向戴回，轻扶正帽檐。",
+      "camera_intent": "完整保留戴帽手部、两人、盘签与远锅的中心16:9安全横带。",
+      "character_positions": "菲比啾比位于桌左；糯糯在右侧后半步踮脚为她戴帽。",
+      "composition": "同一正面桌面中广景，菲比啾比左、糯糯右，盘签与远锅留在两人之间及后方。",
+      "continuity_state": "承接s04末格同一桌面与左右站位；空盘、裸签稳定，锅远在后方。",
+      "expression": "菲比啾比安静配合；糯糯温柔专注。",
+      "image_artifact_id": "artifact-6cc361c91a615ac1bccde6e84593b274",
+      "image_path": "panels/panel_001.v05.png",
+      "image_sha256": "2e0c934346efd15b8005bab1cee82574534fcf2a2d3e4855cb3d421181806362",
+      "panel_id": "p001",
+      "sequence_index": 1,
+      "story_beat": "糯糯在同一桌椅位置踮脚，将帽子按原朝向端正戴回并扶正帽檐。",
+      "visual_asset_hashes": [
+        "503c856a6659be334bffadd8c6f81005afda20b84ee955fb9a98dc3cfccdd519",
+        "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+        "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+        "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b"
+      ]
+    },
+    {
+      "action": "菲比啾比双手已松开竹签，环顾帽子、竹签与四周。",
+      "camera_intent": "在中心16:9横带内清楚保留唯一帽子、人物完整站姿与稳定物件。",
+      "character_positions": "戴帽的菲比啾比在左侧礼貌站立；糯糯空手在右侧后半步观察。",
+      "composition": "同一正面平衡桌面构图，两人完整站姿、帽子、盘签和远锅同框。",
+      "continuity_state": "唯一帽子已端正戴在菲比啾比头上；糯糯不持任何帽子或物件，盘签和远锅稳定。",
+      "expression": "菲比啾比可爱疑惑、仿佛毫不知情；糯糯安静温柔。",
+      "image_artifact_id": "artifact-726f00521347519590127d65a9e998fe",
+      "image_path": "panels/panel_002.v06.png",
+      "image_sha256": "5119ed16968a457fc91cc428f47b765f44999ab053dfaa580c1d37e81be05094",
+      "panel_id": "p002",
+      "sequence_index": 2,
+      "story_beat": "菲比啾比松开稳定竹签，恢复礼貌站姿，环顾帽子、竹签和四周，露出可爱疑惑表情，仿佛完全不知道刚才发生过什么。",
+      "visual_asset_hashes": [
+        "503c856a6659be334bffadd8c6f81005afda20b84ee955fb9a98dc3cfccdd519",
+        "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+        "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+        "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b"
+      ]
+    },
+    {
+      "action": "新锅蒸汽飘来，菲比啾比右手刚碰自身帽檐，左手未伸向食物。",
+      "camera_intent": "保证右手—帽檐接触、蒸汽来源、稳定盘签和远锅都在中心16:9安全横带。",
+      "character_positions": "戴帽菲比啾比在左侧，糯糯空手在右侧。",
+      "composition": "同一正面桌面中景，蒸汽从远锅上升，菲比啾比右手与帽檐的接触居中清晰。",
+      "continuity_state": "唯一帽子仍端正戴在菲比啾比头上；糯糯不持物；盘、裸签和锅保持稳定。",
+      "expression": "菲比啾比被香味无意牵动；糯糯温柔而早有预料。",
+      "image_artifact_id": "artifact-8b13015c934c589995bb67665a8617e6",
+      "image_path": "panels/panel_003.v07.png",
+      "image_sha256": "05ec6f21c5f52aae3f643c6923c3a92d7f33d8190a5a6d9335b078b2a6844850",
+      "panel_id": "p003",
+      "sequence_index": 3,
+      "story_beat": "新锅蒸汽飘来，菲比啾比被香味吸引，右手刚碰帽檐。",
+      "visual_asset_hashes": [
+        "503c856a6659be334bffadd8c6f81005afda20b84ee955fb9a98dc3cfccdd519",
+        "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+        "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+        "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b"
+      ]
+    },
+    {
+      "action": "糯糯以一手温柔按住菲比啾比准备碰帽檐的右手，两人安全定格。",
+      "camera_intent": "中心16:9横带完整呈现帽檐、手对手接触、人物、盘签及远锅。",
+      "character_positions": "菲比啾比在左，右手停在帽檐前；糯糯在右侧相邻位置轻按其右手。",
+      "composition": "同一正面终景，两人靠近，手部轻触、完整盘签与远锅同框。",
+      "continuity_state": "菲比啾比帽子端正，右手被糯糯按住；空盘、裸签与周围器物稳定，锅远离角色。",
+      "expression": "菲比啾比无辜微笑；糯糯温柔且带早有预料的无奈。",
+      "image_artifact_id": "artifact-8e565449347e5e55bf5088b04a39b418",
+      "image_path": "panels/panel_004.v08.png",
+      "image_sha256": "e0fee35530e5b5cb654879f50e6cba388e8dc1ad479cf057532adbca7e091147",
+      "panel_id": "p004",
+      "sequence_index": 4,
+      "story_beat": "菲比啾比保持无辜笑容，糯糯温柔按住她的手并带一点早有预料的无奈；两人在稳定物件与自然环境音中定格。",
+      "visual_asset_hashes": [
+        "503c856a6659be334bffadd8c6f81005afda20b84ee955fb9a98dc3cfccdd519",
+        "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+        "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+        "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b"
+      ]
+    }
+  ],
+  "segment_id": "ep001-s05"
+}

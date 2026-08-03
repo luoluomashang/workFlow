@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0", "segment_id": "ep001-s05", "duration_seconds": 15.0,
+  "scene": "宽窄巷子串串香店安全空处，稳定串串锅和蒸汽位于远景；开场糯糯手持唯一帽子，菲比啾比无帽并面向锅具。",
+  "look_and_feel": "成都环境保持摄影级真实材质、自然光、真实景深和反光。角色保持Q版2D平面原画，以接触阴影和环境光融合；禁止背景卡通化或角色写实化。",
+  "characters": [
+    {"name": "菲比啾比", "visual_asset_id": "artifact-54e14fc5d058570490415008be0f4d7b", "persistent_rule": "角色保持Q版2D原画、平面材质、描边、既有造型与20—30厘米尺度；唯一帽子从糯糯手中戴回头上后持续佩戴。"},
+    {"name": "糯糯", "visual_asset_id": "artifact-057c846d102056ecadab10190928c653", "persistent_rule": "角色保持Q版2D原画、平面材质、描边、既有造型与20—30厘米尺度；全程无帽。"}
+  ],
+  "shots": [
+    {"shot_number": 1, "panel_id": "ep001-s05-p01", "start_seconds": 0, "end_seconds": 5, "framing_and_composition": "16:9低机位中广景，菲比啾比在中右前景面向安全远景锅具，糯糯在其身后，双手围绕唯一帽子的帽檐。", "camera": "低机位稳定呈现从后戴帽的手部关系，锅具留在远景安全位置。", "beats": [{"kind": "action", "character": "糯糯", "description": "糯糯从菲比啾比身后把同一顶帽子轻轻戴回她头上并整理帽檐。"}, {"kind": "dialogue", "speaker": "糯糯", "tone": "温和", "text": "糯糯", "synchronous_action": "戴帽时"}, {"kind": "action", "character": "菲比啾比", "description": "菲比啾比停住原先闻香的动作，保持站立。"}]},
+    {"shot_number": 2, "panel_id": "ep001-s05-p02", "start_seconds": 5, "end_seconds": 10, "framing_and_composition": "16:9低机位中广景，戴帽的菲比啾比在右前景端正站立并回身，糯糯处于左后方，稳定锅具位于远景。", "camera": "保持低机位亲近中景，以回头视线和帽檐轮廓确认帽子稳定佩戴。", "beats": [{"kind": "reaction", "character": "菲比啾比", "description": "戴帽后的菲比啾比恢复端正姿态，回头看见糯糯并露出可爱疑惑。"}, {"kind": "dialogue", "speaker": "菲比啾比", "tone": "疑惑", "text": "菲比啾比？", "synchronous_action": "回头发现糯糯时"}, {"kind": "reaction", "character": "糯糯", "description": "糯糯站在左后方平静回应。"}]},
+    {"shot_number": 3, "panel_id": "ep001-s05-p03", "start_seconds": 10, "end_seconds": 15, "framing_and_composition": "16:9低机位中广景，两人位于前中景，戴帽的菲比啾比抬手触碰帽檐，糯糯从左侧按住该手，稳定锅具与轻蒸汽位于右后景。", "camera": "低机位将帽檐、相接的双手和地面接触阴影置于清晰焦点，蒸汽缓慢掠过背景。", "beats": [{"kind": "event", "description": "一缕新的锅蒸汽飘向两人，唯一帽子始终佩戴在菲比啾比头上。"}, {"kind": "action", "character": "菲比啾比", "description": "菲比啾比抬手摸向帽檐，想主动摘下帽子。"}, {"kind": "dialogue", "speaker": "菲比啾比", "tone": "犹豫", "text": "菲比啾比…", "synchronous_action": "触碰帽檐时"}, {"kind": "action", "character": "糯糯", "description": "糯糯温柔而坚定地按住菲比啾比欲摘帽的那只手，两人在蒸汽和接触阴影中定格。"}, {"kind": "dialogue", "speaker": "糯糯", "tone": "温柔坚定", "text": "糯糯", "synchronous_action": "按住她的手时"}]}
+  ]
+}

@@ -1,0 +1,592 @@
+{
+  "episode_id": "ep001",
+  "segments": [
+    {
+      "segment_id": "seg-001",
+      "order": 1,
+      "target_duration_seconds": 6,
+      "panel_count": 3,
+      "story_beats": [
+        "第一视角坐在书桌前，显示器的不可读粉蓝抽取光效定格为达妮娅动态角色影像，玩家兴奋前倾。",
+        "玩家的手按住桌沿，从抽取成功的惊喜转为认真，对屏幕说出一定会找到达妮娅的承诺。",
+        "承诺落下后显示器骤暗，玩家的注意力被异常打断，床铺上方开始聚起第一缕粉蓝回音。"
+      ],
+      "rhythm_plan": [
+        {
+          "duration_seconds": 2.0,
+          "narrative_function": "建立现实卧室、第一视角与抽取成功结果",
+          "required_information_points": 3,
+          "result_target_phase": "middle",
+          "intentional_hold": null
+        },
+        {
+          "duration_seconds": 2.5,
+          "narrative_function": "让兴奋转为郑重承诺并建立玩家对达妮娅的主动寻找",
+          "required_information_points": 2,
+          "result_target_phase": "late",
+          "intentional_hold": null
+        },
+        {
+          "duration_seconds": 1.5,
+          "narrative_function": "以屏幕闪暗和床上方回音把游戏结果转入现实异常",
+          "required_information_points": 3,
+          "result_target_phase": "end",
+          "intentional_hold": null
+        }
+      ],
+      "dialogue_intent": [
+        {
+          "speaker": "玩家／漂泊者",
+          "text": "终于抽到达妮娅了……达妮娅，我一定会找到你的。",
+          "delivery": "先惊喜，后认真；后半句不抢拍"
+        }
+      ],
+      "visual_continuity": {
+        "pov": "全程玩家第一视角坐姿，只有手和局部手臂，不出现脸或反射中的脸",
+        "character": "达妮娅仅以显示器中的不可读动态角色影像出现，保持二转三身份造型",
+        "location": "写实夜间卧室，显示器左前景、床右侧，冷蓝窗光与暖灯不变",
+        "effect": "末拍仅出现粉蓝回音聚集，黑色核心尚未完全撕开"
+      },
+      "entry_state": "玩家以第一视角坐在书桌前，双手靠近桌沿；显示器正在播放不可读的粉蓝抽取光效；床铺平整且空着；床上方没有裂缝；现实卧室保持冷蓝窗光与暖色台灯。",
+      "exit_state": "玩家仍在书桌前但因异常停止前倾；显示器刚刚闪暗；床铺平整且空着；床上方开始聚起淡淡粉蓝回音但黑色裂口尚未成形；达妮娅尚未进入现实。",
+      "character_asset_ids": [
+        "character-daniya"
+      ],
+      "location_asset_ids": [
+        "location-player-bedroom"
+      ],
+      "prop_asset_ids": [
+        "effect-void-rift"
+      ]
+    },
+    {
+      "segment_id": "seg-002",
+      "order": 2,
+      "target_duration_seconds": 7,
+      "panel_count": 4,
+      "story_beats": [
+        "床铺上方的粉蓝回音包住黑色虚空并撕成旋转裂缝，显示器同步失真。",
+        "玩家猛地回头、推椅起身并本能后退，第一视角随身体抬高并让抬起的手进入画面。",
+        "达妮娅从裂缝失衡跌落，侧身砸进床铺；床垫深陷回弹，粉发、外摆与配饰随后落下。",
+        "玩家面对本不该存在于现实的达妮娅结巴惊呼；她开始撑起上身并循声望来。"
+      ],
+      "rhythm_plan": [
+        {
+          "duration_seconds": 1.5,
+          "narrative_function": "让淡回音完成为具有黑色核心的裂缝",
+          "required_information_points": 3,
+          "result_target_phase": "late",
+          "intentional_hold": null
+        },
+        {
+          "duration_seconds": 1.5,
+          "narrative_function": "用转头、起身、退步呈现玩家的物理震惊",
+          "required_information_points": 3,
+          "result_target_phase": "late",
+          "intentional_hold": null
+        },
+        {
+          "duration_seconds": 2.0,
+          "narrative_function": "完成达妮娅从虚空到床面的穿越结果和床垫反应",
+          "required_information_points": 4,
+          "result_target_phase": "late",
+          "intentional_hold": null
+        },
+        {
+          "duration_seconds": 2.0,
+          "narrative_function": "用玩家叫出名字触发达妮娅循声转头",
+          "required_information_points": 2,
+          "result_target_phase": "end",
+          "intentional_hold": null
+        }
+      ],
+      "dialogue_intent": [
+        {
+          "speaker": "玩家／漂泊者",
+          "text": "发、发生什么了？达……达妮娅？！",
+          "delivery": "结巴着后退，震惊压过音量"
+        }
+      ],
+      "visual_continuity": {
+        "pov": "第一视角只因真实转头、起身和后退运动，玩家脸始终不可见",
+        "character": "达妮娅保持二转三游戏CG质感；粉发、红手套和完整服装配件参与坠落惯性",
+        "location": "裂缝在既定床上方负空间，跌落只改变床品褶皱，不改变桌床布局",
+        "effect": "粉蓝淡紫回音环绕纯黑核心，光线照到床面和达妮娅轮廓"
+      },
+      "entry_state": "玩家仍在书桌前但因异常停止前倾；显示器刚刚闪暗；床铺平整且空着；床上方开始聚起淡淡粉蓝回音但黑色裂口尚未成形；达妮娅尚未进入现实。",
+      "exit_state": "玩家已推椅站起并后退，第一视角抬高后正对床铺，一只手挡在身前；达妮娅侧落在凹陷回弹后的床垫上并开始撑起上身；粉蓝黑心裂缝在床上方保持开启和低频脉动；玩家刚叫出她的名字。",
+      "character_asset_ids": [
+        "character-daniya"
+      ],
+      "location_asset_ids": [
+        "location-player-bedroom"
+      ],
+      "prop_asset_ids": [
+        "effect-void-rift"
+      ]
+    },
+    {
+      "segment_id": "seg-003",
+      "order": 3,
+      "target_duration_seconds": 13,
+      "panel_count": 4,
+      "story_beats": [
+        "达妮娅撑起上身警觉扫视写实卧室，床垫余震渐止；玩家挡在身前的手仍僵着。",
+        "她循声看清镜头后的漂泊者，警觉立刻变为惊喜，直接确认身份并连续询问地点与是否回到索拉里斯。",
+        "玩家盯着她缓了半拍才回答这里是自己的世界，挡在身前的手随镇定稍微放低。",
+        "达妮娅消化回答时被左侧显示器微光吸引，视线和身体方向从床边转向书桌。"
+      ],
+      "rhythm_plan": [
+        {
+          "duration_seconds": 1.5,
+          "narrative_function": "稳定坠落后的身体状态并让达妮娅核对陌生环境",
+          "required_information_points": 3,
+          "result_target_phase": "late",
+          "intentional_hold": null
+        },
+        {
+          "duration_seconds": 7.0,
+          "narrative_function": "完成达妮娅对漂泊者的直接相认和急切三连问",
+          "required_information_points": 3,
+          "result_target_phase": "middle",
+          "intentional_hold": null
+        },
+        {
+          "duration_seconds": 3.5,
+          "narrative_function": "让玩家从震惊转为勉强解释并明确现实世界归属",
+          "required_information_points": 2,
+          "result_target_phase": "late",
+          "intentional_hold": null
+        },
+        {
+          "duration_seconds": 1.0,
+          "narrative_function": "用显示器微光改变达妮娅的注意方向并引向下一段",
+          "required_information_points": 2,
+          "result_target_phase": "end",
+          "intentional_hold": null
+        }
+      ],
+      "dialogue_intent": [
+        {
+          "speaker": "达妮娅",
+          "text": "漂泊者！真的是你。你怎么在这里？这里是哪儿？我们回到索拉里斯了吗？",
+          "delivery": "先惊喜确认，再急切连续发问"
+        },
+        {
+          "speaker": "玩家／漂泊者",
+          "text": "这可能有点难解释。这里是我的世界。",
+          "delivery": "缓半拍后努力镇定"
+        }
+      ],
+      "visual_continuity": {
+        "pov": "玩家保持站姿第一视角并轻微后仰，手的放低显示情绪变化，不切第三人称",
+        "character": "达妮娅由床上警觉撑起转为认出漂泊者后的惊喜，身份外观不漂移",
+        "location": "床品保留坠落褶皱，显示器在左侧、裂缝在床上方，空间关系一致",
+        "effect": "裂缝持续脉动并有可见冷色投光，对白不靠无因声音填时"
+      },
+      "entry_state": "玩家已推椅站起并后退，第一视角抬高后正对床铺，一只手挡在身前；达妮娅侧落在凹陷回弹后的床垫上并开始撑起上身；粉蓝黑心裂缝在床上方保持开启和低频脉动；玩家刚叫出她的名字。",
+      "exit_state": "玩家保持站立并稍微放低挡在身前的手，已说明这里是自己的世界；达妮娅在床边撑稳身体并直接认出玩家是漂泊者，随后把视线和身体方向转向左侧显示器；床品留有坠落褶皱；裂缝仍在床上方稳定脉动。",
+      "character_asset_ids": [
+        "character-daniya"
+      ],
+      "location_asset_ids": [
+        "location-player-bedroom"
+      ],
+      "prop_asset_ids": [
+        "effect-void-rift"
+      ]
+    },
+    {
+      "segment_id": "seg-004",
+      "order": 4,
+      "target_duration_seconds": 9,
+      "panel_count": 3,
+      "story_beats": [
+        "达妮娅从床边下地走到书桌，第一视角随她侧移；显示器中的达妮娅影像恰好转身。",
+        "她用红手套指向屏幕，低头比对自身服装轮廓，错愕确认屏幕中的人是不是自己。",
+        "玩家放缓语速解释游戏是自己在这个世界观察索拉里斯的方式；她在屏幕与镜头之间重新建立理解。"
+      ],
+      "rhythm_plan": [
+        {
+          "duration_seconds": 1.5,
+          "narrative_function": "把人物位置从床边转到书桌并保持第一视角空间可追踪",
+          "required_information_points": 3,
+          "result_target_phase": "late",
+          "intentional_hold": null
+        },
+        {
+          "duration_seconds": 1.5,
+          "narrative_function": "用指屏和服装比对明确另一个自己的误解",
+          "required_information_points": 3,
+          "result_target_phase": "late",
+          "intentional_hold": null
+        },
+        {
+          "duration_seconds": 6.0,
+          "narrative_function": "给足玩家解释媒介关系的语速与达妮娅的可见理解反应",
+          "required_information_points": 2,
+          "result_target_phase": "end",
+          "intentional_hold": null
+        }
+      ],
+      "dialogue_intent": [
+        {
+          "speaker": "达妮娅",
+          "text": "这是……我？",
+          "delivery": "错愕，先指屏再低头比对"
+        },
+        {
+          "speaker": "玩家／漂泊者",
+          "text": "那是游戏。你可以把它理解成……我在这个世界观察索拉里斯的方式。",
+          "delivery": "放缓语速，停顿用于观察她是否理解"
+        }
+      ],
+      "visual_continuity": {
+        "pov": "第一视角跟随达妮娅从床到桌的侧移，不越轴，不出现玩家脸",
+        "character": "达妮娅的红手套、粉发和服装轮廓同时与屏幕中的不可读动态影像对应",
+        "location": "桌床仍在同一房间，显示器无可读UI、字幕、Logo或水印",
+        "effect": "裂缝留在身后床上方，只以脉动和投光维持存在"
+      },
+      "entry_state": "玩家保持站立并稍微放低挡在身前的手，已说明这里是自己的世界；达妮娅在床边撑稳身体并直接认出玩家是漂泊者，随后把视线和身体方向转向左侧显示器；床品留有坠落褶皱；裂缝仍在床上方稳定脉动。",
+      "exit_state": "玩家站在书桌与床之间并朝显示器方向侧身，已解释游戏是观察索拉里斯的方式；达妮娅站在桌边，红手套仍指向显示器并完成与自身服装的比对；显示器只有她的动态影像和不可读光效；床上方裂缝继续脉动。",
+      "character_asset_ids": [
+        "character-daniya"
+      ],
+      "location_asset_ids": [
+        "location-player-bedroom"
+      ],
+      "prop_asset_ids": [
+        "effect-void-rift"
+      ]
+    },
+    {
+      "segment_id": "seg-005",
+      "order": 5,
+      "target_duration_seconds": 10,
+      "panel_count": 3,
+      "story_beats": [
+        "达妮娅离开屏幕依次打量床铺、台灯和窗外陌生城市虚焦灯色，最后回望镜头，恍然把这里理解为漂泊者的故乡。",
+        "她想起穿越前听见的开场话，微眯眼并带着审视笑意，注意目标由房间重新锁定漂泊者。",
+        "她直问“终于抽到我”是什么意思；玩家的手指在画面下方因被追问而开始尴尬蜷起。"
+      ],
+      "rhythm_plan": [
+        {
+          "duration_seconds": 6.0,
+          "narrative_function": "通过连续可见对象完成陌生卧室到漂泊者故乡的认知变化",
+          "required_information_points": 4,
+          "result_target_phase": "middle",
+          "intentional_hold": null
+        },
+        {
+          "duration_seconds": 1.0,
+          "narrative_function": "让新奇目光转为想起旧话后的带笑审视",
+          "required_information_points": 2,
+          "result_target_phase": "end",
+          "intentional_hold": null
+        },
+        {
+          "duration_seconds": 3.0,
+          "narrative_function": "抛出抽取误解并用玩家蜷指形成可见受压反应",
+          "required_information_points": 2,
+          "result_target_phase": "end",
+          "intentional_hold": null
+        }
+      ],
+      "dialogue_intent": [
+        {
+          "speaker": "达妮娅",
+          "text": "所以这里才是漂泊者的故乡？难怪和我知道的地方完全不一样。",
+          "delivery": "从新奇观察转为恍然，目光最终落回漂泊者"
+        },
+        {
+          "speaker": "达妮娅",
+          "text": "‘终于抽到我’是什么意思？",
+          "delivery": "微眯眼，带笑审视，问完等待回答"
+        }
+      ],
+      "visual_continuity": {
+        "pov": "玩家站姿第一视角随达妮娅环顾而小幅转动，手指尴尬蜷起，不露脸",
+        "character": "达妮娅由屏幕错愕转为新奇、恍然和调笑，仍保持二转三面部与服装",
+        "location": "只使用同一卧室中的床、台灯、窗外虚焦城市和书桌，不扩展为第二场景",
+        "effect": "裂缝仍在床上方轻微起伏，对人物投光方向连续"
+      },
+      "entry_state": "玩家站在书桌与床之间并朝显示器方向侧身，已解释游戏是观察索拉里斯的方式；达妮娅站在桌边，红手套仍指向显示器并完成与自身服装的比对；显示器只有她的动态影像和不可读光效；床上方裂缝继续脉动。",
+      "exit_state": "玩家仍站在书桌与床之间，画面下方的手指因被追问而开始蜷起；达妮娅已离开屏幕转回玩家，站在近中景并微眯眼带笑，刚问完“终于抽到我”的含义；卧室布局未变；裂缝仍在床上方轻微脉动。",
+      "character_asset_ids": [
+        "character-daniya"
+      ],
+      "location_asset_ids": [
+        "location-player-bedroom"
+      ],
+      "prop_asset_ids": [
+        "effect-void-rift"
+      ]
+    },
+    {
+      "segment_id": "seg-006",
+      "order": 6,
+      "target_duration_seconds": 15,
+      "panel_count": 3,
+      "story_beats": [
+        "玩家被问住，蜷起的手指在说到“身边”时收紧，坦白自己一直想让达妮娅来到身边。",
+        "达妮娅靠近镜头并歪头含笑；玩家意识到暧昧后慌忙摊开手，语速加快解释是从现在开始一起行动。",
+        "达妮娅没有退开，反而维持骤然拉近的距离，含笑追问漂泊者原来这么希望她来到身边。"
+      ],
+      "rhythm_plan": [
+        {
+          "duration_seconds": 3.5,
+          "narrative_function": "让玩家无意坦白愿望并以收紧手指显示尴尬升级",
+          "required_information_points": 2,
+          "result_target_phase": "middle",
+          "intentional_hold": null
+        },
+        {
+          "duration_seconds": 7.0,
+          "narrative_function": "通过达妮娅靠近与玩家摊手补救制造明确的关系距离变化",
+          "required_information_points": 4,
+          "result_target_phase": "late",
+          "intentional_hold": null
+        },
+        {
+          "duration_seconds": 4.5,
+          "narrative_function": "让达妮娅不退反进并把玩家解释重新转为直白调笑",
+          "required_information_points": 2,
+          "result_target_phase": "end",
+          "intentional_hold": null
+        }
+      ],
+      "dialogue_intent": [
+        {
+          "speaker": "玩家／漂泊者",
+          "text": "就是……我一直想让你来我身边。",
+          "delivery": "被问住后无意坦白，说到身边时手指收紧"
+        },
+        {
+          "speaker": "玩家／漂泊者",
+          "text": "那个不是你想的意思！就是……从现在开始，你可以和我一起行动了。",
+          "delivery": "意识到暧昧后慌张加速，但句意必须清楚"
+        },
+        {
+          "speaker": "达妮娅",
+          "text": "哦，原来漂泊者这么希望我来到你身边？",
+          "delivery": "不退开，歪头含笑追问"
+        }
+      ],
+      "visual_continuity": {
+        "pov": "第一视角因达妮娅靠近产生轻微本能后仰，玩家只露手部，不切反打",
+        "character": "达妮娅从近中景进入近景，表情由审视变为有兴致的笑，造型无漂移",
+        "location": "靠近发生在书桌与床之间既定通道，背景仍能看见床和裂缝",
+        "effect": "裂缝保持开启，尚未收缩；低频和投光必须有画面内裂缝因果"
+      },
+      "entry_state": "玩家仍站在书桌与床之间，画面下方的手指因被追问而开始蜷起；达妮娅已离开屏幕转回玩家，站在近中景并微眯眼带笑，刚问完“终于抽到我”的含义；卧室布局未变；裂缝仍在床上方轻微脉动。",
+      "exit_state": "玩家仍站在书桌与床之间并因暧昧补救而把蜷起的手摊开，第一视角轻微后仰；达妮娅已靠到镜头近景，歪头含笑且没有退开，刚追问漂泊者为何如此希望她来到身边；床上方裂缝仍完整开启，尚未收缩。",
+      "character_asset_ids": [
+        "character-daniya"
+      ],
+      "location_asset_ids": [
+        "location-player-bedroom"
+      ],
+      "prop_asset_ids": [
+        "effect-void-rift"
+      ]
+    },
+    {
+      "segment_id": "seg-007",
+      "order": 7,
+      "target_duration_seconds": 7,
+      "panel_count": 4,
+      "story_beats": [
+        "玩家面对近景中的达妮娅脱口说出只是没想到她真的会过来，她保持笑意听完。",
+        "话音未落，床上方裂缝骤然收缩；两人同时转头，第一视角由达妮娅近景急转向床上方。",
+        "粉蓝回音被吸回黑缝并闭成一点；玩家走近后伸手只摸到正常空气，担心询问她能否回去。",
+        "达妮娅走到消失处，抬起红手套闭眼感应；指尖没有回音响应，安静卧室底噪取代裂缝声。"
+      ],
+      "rhythm_plan": [
+        {
+          "duration_seconds": 2.5,
+          "narrative_function": "用玩家脱口而出的事实回应结束暧昧追问",
+          "required_information_points": 2,
+          "result_target_phase": "middle",
+          "intentional_hold": null
+        },
+        {
+          "duration_seconds": 1.5,
+          "narrative_function": "让裂缝收缩成为打断近距离关系的可见突变",
+          "required_information_points": 3,
+          "result_target_phase": "late",
+          "intentional_hold": null
+        },
+        {
+          "duration_seconds": 2.0,
+          "narrative_function": "完成通道闭合、手摸空气和能否返回的担忧",
+          "required_information_points": 4,
+          "result_target_phase": "late",
+          "intentional_hold": null
+        },
+        {
+          "duration_seconds": 1.0,
+          "narrative_function": "用无回音的指尖感应把问题推向明确结果",
+          "required_information_points": 2,
+          "result_target_phase": "end",
+          "intentional_hold": null
+        }
+      ],
+      "dialogue_intent": [
+        {
+          "speaker": "玩家／漂泊者",
+          "text": "我只是没想到你会真的过来啊！",
+          "delivery": "面对近距离追问脱口而出"
+        },
+        {
+          "speaker": "玩家／漂泊者",
+          "text": "通道没了……你还能回去吗？",
+          "delivery": "摸到正常空气后担心发问"
+        }
+      ],
+      "visual_continuity": {
+        "pov": "镜头只随玩家同步转头和走近床边，急转有明确裂缝收缩原因",
+        "character": "达妮娅由镜头近景转身走向床边，红手套抬起感应，脸和服装连续",
+        "location": "裂缝闭合位置仍是既定床上方负空间，玩家手与达妮娅位置可追踪",
+        "effect": "粉蓝回音吸回黑心并闭成一点，声音依次由收缩、闭合转为室内底噪"
+      },
+      "entry_state": "玩家仍站在书桌与床之间并因暧昧补救而把蜷起的手摊开，第一视角轻微后仰；达妮娅已靠到镜头近景，歪头含笑且没有退开，刚追问漂泊者为何如此希望她来到身边；床上方裂缝仍完整开启，尚未收缩。",
+      "exit_state": "玩家已转向床铺并走近裂缝消失的位置，一只手伸在正常空气中，刚担心询问能否回去；达妮娅站在床边闭眼抬起红手套感应，指尖没有任何粉蓝回音响应但尚未开口下结论；裂缝已经完全关闭；卧室只剩稳定底噪。",
+      "character_asset_ids": [
+        "character-daniya"
+      ],
+      "location_asset_ids": [
+        "location-player-bedroom"
+      ],
+      "prop_asset_ids": [
+        "effect-void-rift"
+      ]
+    },
+    {
+      "segment_id": "seg-008",
+      "order": 8,
+      "target_duration_seconds": 8,
+      "panel_count": 2,
+      "story_beats": [
+        "达妮娅感应片刻后睁眼明确摇头，接受暂时找不到回去的路并说看来要打扰一阵子。",
+        "玩家立刻转回她面前并摊开手掌，以带笑的“欢迎打扰”明确欢迎；达妮娅的眼神被逗得柔软。"
+      ],
+      "rhythm_plan": [
+        {
+          "duration_seconds": 6.0,
+          "narrative_function": "让无回音感应落为无法返回的明确判断与暂住接受",
+          "required_information_points": 3,
+          "result_target_phase": "late",
+          "intentional_hold": null
+        },
+        {
+          "duration_seconds": 2.0,
+          "narrative_function": "用玩家毫不犹豫的欢迎改变两人的接纳关系",
+          "required_information_points": 3,
+          "result_target_phase": "end",
+          "intentional_hold": null
+        }
+      ],
+      "dialogue_intent": [
+        {
+          "speaker": "达妮娅",
+          "text": "暂时找不到回去的路。看来，要打扰你一阵子了。",
+          "delivery": "感应无果后接受现状，语气不自怜"
+        },
+        {
+          "speaker": "玩家／漂泊者",
+          "text": "欢迎打扰！",
+          "delivery": "立刻回应，笑意进入声音"
+        }
+      ],
+      "visual_continuity": {
+        "pov": "玩家从摸空气转回达妮娅面前，第一视角手掌朝上，脸不出现",
+        "character": "达妮娅先摇头接受，再因欢迎而眼神变软；红手套从感应姿势放下",
+        "location": "裂缝已关闭且不再投光，床品褶皱和桌床布局延续",
+        "effect": "本段不再绑定裂缝资产，声音只剩有画面空间支撑的卧室底噪"
+      },
+      "entry_state": "玩家已转向床铺并走近裂缝消失的位置，一只手伸在正常空气中，刚担心询问能否回去；达妮娅站在床边闭眼抬起红手套感应，指尖没有任何粉蓝回音响应但尚未开口下结论；裂缝已经完全关闭；卧室只剩稳定底噪。",
+      "exit_state": "玩家已转回达妮娅面前，第一视角摊开一只欢迎的手掌并刚说完“欢迎打扰”；达妮娅站在床边，红手套已放下，确认暂时无法回去并接受留下，她的眼神因欢迎而变软；裂缝保持关闭；卧室照明与底噪稳定。",
+      "character_asset_ids": [
+        "character-daniya"
+      ],
+      "location_asset_ids": [
+        "location-player-bedroom"
+      ],
+      "prop_asset_ids": []
+    },
+    {
+      "segment_id": "seg-009",
+      "order": 9,
+      "target_duration_seconds": 15,
+      "panel_count": 4,
+      "story_beats": [
+        "达妮娅脸颊泛红，压住加快的呼吸后心动靠近，用红手套握住玩家摊开的手，镜头被轻轻牵近。",
+        "她不躲目光，拇指在玩家掌侧扣紧，坦率重申把所有讨厌换成喜欢，并确认现在真的见到了漂泊者。",
+        "她仍握着手，短暂环顾床、台灯与窗外这个陌生现实房间，认真接纳漂泊者的故乡。",
+        "达妮娅重新直视镜头后的漂泊者，明确说会努力喜欢他的故乡、却已经喜欢上漂泊者；相握的手未松，笑意自然停留至结束。"
+      ],
+      "rhythm_plan": [
+        {
+          "duration_seconds": 2.0,
+          "narrative_function": "让欢迎引发羞红、主动靠近和第一次握手的关系变化",
+          "required_information_points": 4,
+          "result_target_phase": "middle",
+          "intentional_hold": null
+        },
+        {
+          "duration_seconds": 6.5,
+          "narrative_function": "给第一句长告白完整发声、目光与拇指扣紧的表演空间",
+          "required_information_points": 3,
+          "result_target_phase": "middle",
+          "intentional_hold": null
+        },
+        {
+          "duration_seconds": 1.0,
+          "narrative_function": "用握手不松和短暂环顾表现对陌生故乡的主动接纳",
+          "required_information_points": 2,
+          "result_target_phase": "end",
+          "intentional_hold": null
+        },
+        {
+          "duration_seconds": 5.5,
+          "narrative_function": "让最终直白告白落在重新对视和持续握手的明确结果上",
+          "required_information_points": 3,
+          "result_target_phase": "end",
+          "intentional_hold": {
+            "purpose": "让“已经喜欢上了”在相握与笑意变亮的可见反应中落地",
+            "duration_seconds": 0.5,
+            "before_state": "达妮娅刚说完最后一个字，目光笃定，相握未松",
+            "after_state": "半秒后她仍直视漂泊者，相握未松，笑意比话音落下时更明亮"
+          }
+        }
+      ],
+      "dialogue_intent": [
+        {
+          "speaker": "达妮娅",
+          "text": "我说过，下次见面，会把所有的讨厌都换成喜欢。现在，我真的见到你了。",
+          "delivery": "坦率，目光不躲；握手后完整说完，不压缩停顿"
+        },
+        {
+          "speaker": "达妮娅",
+          "text": "你的故乡，我会努力喜欢。至于漂泊者……不用努力，我已经喜欢上了。",
+          "delivery": "环顾后重新直视，直白而笃定；最后半秒保留笑意落点"
+        }
+      ],
+      "visual_continuity": {
+        "pov": "全段保持玩家第一视角，镜头只因手被牵近而自然前移，终点是相握的手与她的表情",
+        "character": "达妮娅从眼神变软到羞红、主动握手、坦率告白，二转三脸部和全套服装配件稳定",
+        "location": "同一写实卧室保持冷蓝窗光和暖灯，裂缝关闭后的正常照明不突变",
+        "effect": "无裂缝效果；手套触掌、衣饰和呼吸声都有画面内接触或动作原因"
+      },
+      "entry_state": "玩家已转回达妮娅面前，第一视角摊开一只欢迎的手掌并刚说完“欢迎打扰”；达妮娅站在床边，红手套已放下，确认暂时无法回去并接受留下，她的眼神因欢迎而变软；裂缝保持关闭；卧室照明与底噪稳定。",
+      "exit_state": "玩家第一视角被达妮娅轻轻牵近，摊开的手与她的红手套相握；达妮娅脸颊泛红，已经直白确认会努力喜欢漂泊者的故乡并已经喜欢上漂泊者，最后仍直视玩家且笑意更明亮；裂缝保持关闭；写实卧室与二转三角色状态稳定，画面自然结束。",
+      "character_asset_ids": [
+        "character-daniya"
+      ],
+      "location_asset_ids": [
+        "location-player-bedroom"
+      ],
+      "prop_asset_ids": []
+    }
+  ]
+}

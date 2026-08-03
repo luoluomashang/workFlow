@@ -1,0 +1,140 @@
+{
+  "approval-0511d3cd7d5c4259abb29d338b2e411d": {
+    "approval_id": "approval-0511d3cd7d5c4259abb29d338b2e411d",
+    "created_at": "2026-07-27T11:18:48+00:00",
+    "decision": "PASS",
+    "gate_type": "PROJECT_GATE",
+    "review_notes": "用户在Codex任务中明确回复PROJECT_GATE: PASS",
+    "reviewed_artifact_hashes": [
+      "afc7604ed8fda67e915e8cd2cfc880e12646504dce7452d959ad9539739c8f71",
+      "38e5e5f22a504b1712eb731afdf95431bcb7c7d0468a892d038b0d69f0d5761c"
+    ],
+    "reviewed_artifact_ids": [
+      "artifact-9eefd2d184604d0cb6df272da66d4454",
+      "artifact-ef500d573a2c4ab49b2aec1c7c6e665a"
+    ],
+    "reviewer": "user",
+    "scope_id": "ep001",
+    "scope_type": "episode",
+    "status": "APPROVED",
+    "superseded_by": null
+  },
+  "approval-24f80a79f8a04266bba00b87c7ad8393": {
+    "approval_id": "approval-24f80a79f8a04266bba00b87c7ad8393",
+    "created_at": "2026-07-27T11:41:39+00:00",
+    "decision": "PASS",
+    "gate_type": "SCRIPT_GATE",
+    "review_notes": "用户在Codex任务中明确回复SCRIPT_GATE: PASS",
+    "reviewed_artifact_hashes": [
+      "72390347464248a6b62f79c317b9b39ca613b7dcab51de7250b80379c2321e85",
+      "b94593c21d0d9d22952b279f9fc24f9b8d32c878708cf5af78093a48e17c4eb3"
+    ],
+    "reviewed_artifact_ids": [
+      "artifact-5f29ab93b49653e58c3b82fa5dc94e9c",
+      "artifact-93f941d19e195866846f46e6662dd48b"
+    ],
+    "reviewer": "user",
+    "scope_id": "ep001",
+    "scope_type": "episode",
+    "status": "APPROVED",
+    "superseded_by": null
+  },
+  "approval-46ecef2fe0494ed295a7c4bcf83ba29c": {
+    "approval_id": "approval-46ecef2fe0494ed295a7c4bcf83ba29c",
+    "created_at": "2026-07-27T12:46:27+00:00",
+    "decision": "PASS",
+    "gate_type": "VISUAL_GATE",
+    "review_notes": "用户于验收对话中明确回复 VISUAL_GATE: PASS，确认成都篇角色、20至30厘米尺度融合、代表性地点与帽子道具视觉基准。",
+    "reviewed_artifact_hashes": [
+      "02c4271e30867c0f4cec51d595584a492ddb9e62619b5150a2729e61ab8798ab",
+      "1d511f8b1c5683a290adf765c9d52430cb32569747790e1d779a22d08086e704",
+      "07741304475efc92e1f729446c6e9fc22930b61dfab32f336b8f23756cea124d",
+      "062732ffbab9ea19b09b4b8a19759815702a03b6fdef8a571980d852177b3f41",
+      "d958c682723f98d7ef31ae693ab2ca9f5ebab7b72cf58e1e27e5da8e6a8c9924",
+      "95bcf19339334dd36172aa438eebd098f260a34139eb59b9304dbeaf3f0f9fe9",
+      "503c856a6659be334bffadd8c6f81005afda20b84ee955fb9a98dc3cfccdd519",
+      "e08a0e765d7566a91d55b5b2d57c61d257d34bc5e254b8a6a36cbdcfddb72e5b"
+    ],
+    "reviewed_artifact_ids": [
+      "artifact-f3a361887c5855f2bba35ca983899e6a",
+      "artifact-a75c48b7e8d8591fa02298d4e707b045",
+      "artifact-eb50fc2b59535532b0ec2d74a088ffe8",
+      "artifact-68942853238d5ba4a8e4a215f557d580",
+      "artifact-e3a4590979365a698d4806fe2972e4f3",
+      "artifact-01a80079a2b45b47b4d9df3269c28432",
+      "artifact-ff63254fee10563ca3764c7566535465",
+      "artifact-fd1e6d9c05005c9aabcb258792f20bf2"
+    ],
+    "reviewer": "user",
+    "scope_id": "ep001",
+    "scope_type": "episode",
+    "status": "APPROVED",
+    "superseded_by": null
+  },
+  "approval-c7cc2813326749ea9c83da4fe550e4d6": {
+    "approval_id": "approval-c7cc2813326749ea9c83da4fe550e4d6",
+    "created_at": "2026-07-29T12:26:33+00:00",
+    "decision": "PASS",
+    "gate_type": "STORYBOARD_GATE",
+    "review_notes": "User explicitly approved STORYBOARD_GATE: PASS after final storyboard and animatic acceptance.",
+    "reviewed_artifact_hashes": [
+      "8901349b413422b01fd1fc8acf13bb5c02982830c6e6ae74ff51cc5ba761a4f8",
+      "9246412dd263ea8763630b9b50824eaab9e2c1937da2c8ee73a09c79ee7c9948",
+      "593016108e5e50acfb6b683b52bd11cfd1494fbdd220500de4bd560fc38adf77",
+      "85000a18042ec4373ff147b9ed66b48612c0bcd23f1c2b4d04a896b12f81ac6f",
+      "3fd9a4c5861d9554b88366627c3afc297345bc4900b43dba37baf699d99b398a",
+      "509fd9cebbb4543afcead203bccd5e143b43dae70d3514cdba706a1d9e2b5fe5",
+      "8ca70ba8c86691cc5bb612361cfc41b1b4c5766cc3c6211490dbcf7ec5741320",
+      "22e01068eef74f78f7646846a14fc3143775a19311af099c8557108080109d92",
+      "d0282d1620e36288ff1bd439f89ca9c27bcf6ccf5b2e3f59338722b7de04236a",
+      "793ecfc85f1be352e0579b8fd0e0b582c0c5160bf778b61098305e8c6361a675",
+      "3df7c754cf8aeeb9a280073a686531ad14c3fc4715336ae2b5ff74d53b3601a3",
+      "bea9ce7e5db975eba9a8bcc5bec3b9d5fe7c68f50865e5f61ddde98cce0a374c",
+      "058f5586a0e3b4f80d121b407dad92c0c3fd143fcbfc7a1935896fcc74235a45",
+      "1e16c936f1d1f25a96e50798a6e124e543e548fea2eb6a04cd823c7ebd01b0c6",
+      "a5fe24b9bf03a75041c06d63e8ff6fe05ff1fd5683a62352fc9a9ff991a7e67d"
+    ],
+    "reviewed_artifact_ids": [
+      "artifact-5fb3284e8edf5c6b8c79f905109d3909",
+      "artifact-362a55f799165afd949baf74211723f1",
+      "artifact-145f18c2e5825fe18bb7911a44c323a6",
+      "artifact-5da273e7470658629e026794cddea5a1",
+      "artifact-d308c1531bcd5dc9a8bf1965ec28e1a6",
+      "artifact-9a30e6484b8c52c2a90201aba3f58b75",
+      "artifact-5d29d31be3de503ba74ad0a78aa24af6",
+      "artifact-5f548d3d3553540e8a7299b07deb64c1",
+      "artifact-f1fc1e42db025a6791f8470a79b33b18",
+      "artifact-e174aea81080580c8df31632843f11bb",
+      "artifact-7116ca293a3c50c6b5ebf50ed92fe623",
+      "artifact-13631599864a517fa75af9947b0f9de4",
+      "artifact-021d9a37a98b5c52bff8945778ae714b",
+      "artifact-991a30a86b0b5604a86eb596bf83f439",
+      "artifact-192a280937d158eba9b9929ef85c9623"
+    ],
+    "reviewer": "user",
+    "scope_id": "ep001",
+    "scope_type": "episode",
+    "status": "APPROVED",
+    "superseded_by": null
+  },
+  "approval-ced8c954b5104ae18b0b6f6ea7fc279a": {
+    "approval_id": "approval-ced8c954b5104ae18b0b6f6ea7fc279a",
+    "created_at": "2026-07-27T13:32:31+00:00",
+    "decision": "PASS",
+    "gate_type": "SEGMENT_GATE",
+    "review_notes": "用户于验收对话中明确回复 SEGMENT_GATE: PASS，确认成都篇5个15秒分段计划及分段审查。",
+    "reviewed_artifact_hashes": [
+      "5bbe05c8f38094019bcc697ec973d0ab117d4c296925a0c3400246657f31b659",
+      "66cc4f68241ce0a3fc1527793225b09c625d9e13fdc05a3af8bb62360239574b"
+    ],
+    "reviewed_artifact_ids": [
+      "artifact-9c6ba54e345a5814a08e32ac386e98ea",
+      "artifact-a5474a0177a151eb932a56414eb38172"
+    ],
+    "reviewer": "user",
+    "scope_id": "ep001",
+    "scope_type": "episode",
+    "status": "APPROVED",
+    "superseded_by": null
+  }
+}
